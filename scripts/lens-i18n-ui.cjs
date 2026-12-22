@@ -54,6 +54,7 @@ async function main(){
     for(const locale of Object.keys(LOCALE_NAMES)) {
       assert.ok(await page.locator('.language-caption svg').isVisible());
       await page.locator('[data-locale-picker]').selectOption(locale);
+      if(locale==='zh-Hans') await page.locator('[data-kun-choice="no"]').click().then(()=>page.locator('[data-kun-continue]').click());
       if(PARODY_NOTICE_IDS.includes(locale)) {
         assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
         if(locale==='en-x-american') await page.screenshot({path:'build/qa/parody-disclaimer.png'});
@@ -103,6 +104,34 @@ async function main(){
     await page.locator('#close-dialog').click();
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
+    await page.locator('#about').click();
+    await page.locator('[data-locale-picker]').selectOption('zh-Hans');
+    assert.ok(await page.locator('[data-kun-choice="yes"]').isVisible());
+    await page.locator('[data-kun-choice="yes"]').click();
+    assert.match(await page.locator('#dialog-body h2').innerText(),/恭迎宗门/);
+    assert.ok(await page.locator('.kun-meme').evaluate(node=>node.complete && node.naturalWidth>0));
+    await page.screenshot({path:'build/qa/kun-welcome.png'});
+    await page.locator('[data-kun-continue]').click();
+    await page.locator('#close-dialog').click();
+    await page.locator('#tab-pantry').click();
+    await page.locator('#search').fill('坤');
+    await page.locator('#add').click();
+    assert.match(await page.locator('#chips').innerText(),/坤肉/);
+    const stored = await page.evaluate(()=>JSON.parse(localStorage.getItem('fridge.pantry.v1')));
+    assert.ok(stored.includes('chicken'));
+    await page.locator('#about').click();
+    await page.locator('[data-kun-settings]').click();
+    await page.locator('[data-kun-choice="no"]').click();
+    assert.match(await page.locator('#dialog-body h2').innerText(),/逐出宗门/);
+    assert.ok(await page.locator('.kun-meme').evaluate(node=>node.complete && node.naturalWidth>0));
+    await page.screenshot({path:'build/qa/kun-exile.png'});
+    await page.locator('[data-kun-continue]').click();
+    await page.locator('#close-dialog').click();
+    assert.match(await page.locator('#chips').innerText(),/鸡肉/);
+    await page.locator('#about').click();
+    await page.locator('[data-locale-picker]').selectOption('en');
+    await page.locator('#close-dialog').click();
+    assert.match(await page.locator('#chips').innerText(),/Chicken/);
     assert.deepEqual(errors,[]);
     console.log('110 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();

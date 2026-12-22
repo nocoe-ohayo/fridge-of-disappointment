@@ -60,3 +60,7 @@ The additional regional options include Tsugaru-ben, Kansai-ben, Uchinaaguchi, W
 
 
 Four pronunciation display options: **Hànyǔ Pīnyīn** with tone marks; **ふりがな（ひらがな）** uses kana-only Japanese readings rather than Chinese Zhuyin; UK and US English **IPA** use separate offline, isolated-word pronunciation tables covering all English interface words. These are display modes, not audio speech or a professionally reviewed phonetic transcript. Numeric values and source catalog names stay unchanged.
+
+
+## Simplified Chinese chicken/Kun display easter egg
+When the user explicitly chooses Simplified Chinese, a real accessible confirmation asks whether to replace 鸡 with 坤. Yes and No both enter Simplified Chinese; yes enables an optional presentation-only substitution and shows an original fan-style basketball celebration card, while no retains 鸡 and shows a fictional humorous exile card. Neither outcome restricts the user. The choice persists locally and can be changed in About. Relevant chicken and egg ingredient/recipe presentation aliases support searching with both 鸡 and 坤; original source data and canonical ranking IDs are unchanged. No external celebrity photos, logos, audio, or third-party memes are bundled. The illustrations are original vectors, not claims of affiliation or real events.

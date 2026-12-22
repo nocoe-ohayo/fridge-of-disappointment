@@ -393,3 +393,5 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .token-guide { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); padding: var(--space-8) var(--space-16); background: var(--surface); border-bottom: var(--hairline) solid var(--separator); color: var(--text); font-size: var(--type-12); }
 :root[data-symbolic='true'] { --mobile-bottom-space: var(--metric-160); }
 :root[data-symbolic='true'] .tab-bar button span { font-size: var(--type-11); overflow-wrap: anywhere; }
+
+.kun-meme { width: 100%; max-width: var(--metric-480); height: auto; display: block; border-radius: var(--radius-12); margin: var(--space-12) auto; }
