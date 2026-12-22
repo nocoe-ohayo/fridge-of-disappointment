@@ -34,7 +34,7 @@ let results = [];
 let localeChoice = readLocal('fridge.locale', 'en');
 let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
 const tr = (key, values) => translate(locale, key, values);
-const symbolicLocale = () => ['en-x-upside','en-x-sga','en-x-emoji','en-x-morse','en-x-hiero','en-x-leet','en-x-binary','en-x-ai','en-x-token','sux-x-approx','en-x-hex','en-x-base64','en-x-zalgo','en-x-braille','zxx-x-silent','en-x-python','en-x-c','en-x-sql'].includes(locale);
+const symbolicLocale = () => ['en-x-upside','en-x-sga','en-x-emoji','en-x-morse','en-x-hiero','en-x-leet','en-x-binary','en-x-ai','en-x-token','sux-x-approx','en-x-hex','en-x-base64','en-x-zalgo','en-x-braille','zxx-x-silent','en-x-python','en-x-c','en-x-sql','en-GB-x-ipa','en-US-x-ipa'].includes(locale);
 const accessibleText = (key, values) => symbolicLocale() ? translate('en', key, values) : tr(key, values);
 const countryName = name => countryLabel(name, locale);
 const mealName = name => tr(name);

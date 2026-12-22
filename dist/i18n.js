@@ -109,7 +109,11 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-sky": "Sky Sports Commentary",
   "zh-Hant-x-scoot": "機車語",
   "ja-x-nhk": "NHKニュース語",
-  "en-x-xqc": "xQc Speak"
+  "en-x-xqc": "xQc Speak",
+  "zh-Latn-x-pinyin": "Hànyǔ Pīnyīn",
+  "ja-x-kana": "ふりがな（ひらがな）",
+  "en-GB-x-ipa": "ˈbrɪtɪʃ aɪ piː eɪ",
+  "en-US-x-ipa": "əˈmɛrɪkən aɪ piː eɪ"
 });
 
 const CHINESE_LANGUAGE_IDS = Object.freeze(["wuu-x-wenzhou","nan","hak","nan-x-teochew","wuu-x-shanghai","zh-Hans-x-sichuan","zh-Hans-x-dongbei","yue","zh-Hans","zh-Hant"]);
@@ -710,12 +714,26 @@ const LOCALE_PACKS = {
     "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
   ],
   "en-x-xqc": [
-  "AGENT: FRIDGE STATE|RECIPE TASKS|ADD INGREDIENT. NOW.|FIND THE INGREDIENT.|ADD MATCH ONLY. LOCK IN.|CURRENT INVENTORY. CHECK IT.|LOAD SAMPLE. GO GO GO.|CLEAR INVENTORY. CONFIRM STATE.|FILTER CONSTRAINTS|COUNTRY CONSTRAINT|MEAL TYPE|TIME LIMIT|ALL OF IT|ANY. JUST WORK.|{n} min|{n} hours|LOCAL STATE SAVED. GOOD.|SHOW THE DAMN RECIPES.",
-  "RECIPE|MISSING. HOW?|AVAILABLE|MATCHED. GOOD.|REQUIRED|NONE. WHAT THE HELL?|SELECTED RECIPE|INGREDIENT LIST|MORE. KEEP GOING.|DONE. FINALLY.|CHANGE THE THEME. DON'T BREAK IT.|ABOUT THE APP|RANKING TASK|APP SECTIONS|AGENT, there are no matching ingredients. LOCK IN.|ADD IT.|DUDE. THE FRIDGE HAS ZERO INGREDIENTS. WHAT THE HELL?",
-  "{n} ingredients. GOOD.|REMOVE {name}. JUST THAT.|Pick the ingredient below. GO.|Ingredient not found. DAMN.|{a} MISSING · {b} MATCHED|ONLY MATCH INGREDIENT IDS. NO ALLERGY OR NUTRITION CLAIMS.|SHOW THE INGREDIENTS.|ZERO INGREDIENTS.|ZERO RECIPES. DUDE.|ADD INGREDIENTS FIRST. LOCK IN.|FIX THE FILTERS. GO.|OPEN THE FRIDGE.|{n} RESULTS. {m} WITH ZERO MATCHING INGREDIENTS.",
-  "BUILD VERSION|TASK: Rank recipes by missing ingredients. No account or internet. Keep it local. LOCK IN.|DATA|DATASET|DATA LICENSE|CHECK THE LATEST BUILD.|Get the new build from GitHub, update manually. GO.|LANGUAGE.|SYSTEM DEFAULT.|{n} recipes. NICE.|{n} countries or regions.|{a}/{b} MISSING.|{n} min · {m} ingredients|DO NOT CHANGE THE SOURCE RECIPE AND INGREDIENT NAMES.",
-  "MAIN DISH|SOUP|BREAD|SNACK|SALAD|SAUCE|BREAKFAST|DESSERT|SIDE DISH|DRINK"
-]
+    "AGENT: FRIDGE STATE|RECIPE TASKS|ADD INGREDIENT. NOW.|FIND THE INGREDIENT.|ADD MATCH ONLY. LOCK IN.|CURRENT INVENTORY. CHECK IT.|LOAD SAMPLE. GO GO GO.|CLEAR INVENTORY. CONFIRM STATE.|FILTER CONSTRAINTS|COUNTRY CONSTRAINT|MEAL TYPE|TIME LIMIT|ALL OF IT|ANY. JUST WORK.|{n} min|{n} hours|LOCAL STATE SAVED. GOOD.|SHOW THE DAMN RECIPES.",
+    "RECIPE|MISSING. HOW?|AVAILABLE|MATCHED. GOOD.|REQUIRED|NONE. WHAT THE HELL?|SELECTED RECIPE|INGREDIENT LIST|MORE. KEEP GOING.|DONE. FINALLY.|CHANGE THE THEME. DON'T BREAK IT.|ABOUT THE APP|RANKING TASK|APP SECTIONS|AGENT, there are no matching ingredients. LOCK IN.|ADD IT.|DUDE. THE FRIDGE HAS ZERO INGREDIENTS. WHAT THE HELL?",
+    "{n} ingredients. GOOD.|REMOVE {name}. JUST THAT.|Pick the ingredient below. GO.|Ingredient not found. DAMN.|{a} MISSING · {b} MATCHED|ONLY MATCH INGREDIENT IDS. NO ALLERGY OR NUTRITION CLAIMS.|SHOW THE INGREDIENTS.|ZERO INGREDIENTS.|ZERO RECIPES. DUDE.|ADD INGREDIENTS FIRST. LOCK IN.|FIX THE FILTERS. GO.|OPEN THE FRIDGE.|{n} RESULTS. {m} WITH ZERO MATCHING INGREDIENTS.",
+    "BUILD VERSION|TASK: Rank recipes by missing ingredients. No account or internet. Keep it local. LOCK IN.|DATA|DATASET|DATA LICENSE|CHECK THE LATEST BUILD.|Get the new build from GitHub, update manually. GO.|LANGUAGE.|SYSTEM DEFAULT.|{n} recipes. NICE.|{n} countries or regions.|{a}/{b} MISSING.|{n} min · {m} ingredients|DO NOT CHANGE THE SOURCE RECIPE AND INGREDIENT NAMES.",
+    "MAIN DISH|SOUP|BREAD|SNACK|SALAD|SAUCE|BREAKFAST|DESSERT|SIDE DISH|DRINK"
+  ],
+  "zh-Latn-x-pinyin": [
+    "bīng xiāng|shí pǔ|jiā shí cái|sōu suǒ shí cái|jiā shàng pǐ pèi de shí cái|nǐ yǐ yǒu de shí cái|shì shì shì lì shí cái|qīng kōng|shāi xuǎn|guó jiā huò dì qū|cān shí lèi xíng|shí jiān|quán bù|bù xiàn|{n} fēn zhōng|{n} xiǎo shí|bǎo cún zài zhè tái shè bèi|kàn shí pǔ",
+    "shí pǔ|quē shǎo|yǐ yǒu|pǐ pèi|xū yào|wú|yǐ xuǎn shí pǔ|shí cái|kàn gèng duō|wán chéng|qiē huàn zhǔ tí|guān yú yìng yòng|pái xù fāng shì|yìng yòng lán mù|méi yǒu pǐ pèi de shí cái.|tiān jiā|bīng xiāng kōng le.",
+    "{n} xiàng|yí chú {name}|qǐng zài xià fāng xuǎn shí cái.|méi zhǎo dào shí cái.|quē shǎo {a} · pǐ pèi {b}|zhǐ àn shí cái ID pǐ pèi, bù yòng yú guò mǐn huò yíng yǎng pàn duàn.|kàn shí cái|zàn wú shí cái|méi zhǎo dào shí pǔ|qǐng xiān tiān jiā shí cái.|tiáo zhěng shāi xuǎn tiáo jiàn.|dǎ kāi bīng xiāng|{n} gè jié guǒ · {m} gè wú pǐ pèi shí cái",
+    "bǎn běn|àn quē shǎo de shí cái bǐ lì pái xù shí pǔ. wú xū zhàng hào hé wǎng luò.|shù jù|shù jù jí|shù jù xǔ kě|jiǎn chá gēng xīn|cóng GitHub xià zǎi xīn bǎn běn yǐ shǒu dòng gēng xīn.|yǔ yán|gēn suí xì tǒng|{n} dào shí pǔ|{n} gè guó jiā huò dì qū|quē shǎo {a}/{b}|{n} fēn zhōng · {m} zhǒng shí cái|shí pǔ hé shí cái míng chēng bǎo liú yuán wén.",
+    "zhǔ cài|tāng|miàn bāo|xiǎo chī|shā lā|jiàng liào|zǎo cān|tián diǎn|pèi cài|yǐn pǐn"
+  ],
+  "ja-x-kana": [
+    "しょくざいこ|れしぴ|しょくざいをついか|しょくざいをけんさく|いっちするしょくざいをついか|てもちのしょくざい|さんぷるをためす|すべてさくじょ|しぼりこみ|くに・ちいき|りょうりのしゅるい|じかん|すべて|していなし|{n} ふん|{n} じかん|このたんまつにほぞん|れしぴをみる",
+    "れしぴ|ふそく|てもち|いっち|ひつよう|なし|せんたくちゅうのれしぴ|しょくざい|もっとみる|かんりょう|てーまをきりかえ|あぷりについて|ならべかえ|あぷりのせくしょん|いっちするしょくざいがありません。|ついか|しょくざいこはからです。",
+    "{n} けん|{name} をさくじょ|したからしょくざいをせんたくしてください。|しょくざいがみつかりません。|ふそく {a} · いっち {b}|しょくざいのあいでぃーのみでしょうごうします。あれるぎーやえいようのかくにんにはつかえません。|しょくざいをみる|しょくざいがありません|れしぴがみつかりません|しょくざいをついかしてください。|しぼりこみじょうけんをへんこうしてください。|しょくざいこをひらく|{n} けん · いっちするしょくざいなし {m} けん",
+    "ばーじょん|ふそくしているしょくざいのわりあいでれしぴをならべかえます。あかうんとやつうしんはふようです。|でーた|でーたせっと|でーたらいせんす|こうしんをかくにん|GitHub からあたらしいばーじょんをだうんろーどしてこうしんします。|げんご|しすてむせってい|{n} けんのれしぴ|{n} のくに・ちいき|{a}/{b} ふそく|{n} ふん · しょくざい {m} しゅ|れしぴとしょくざいのめいしょうはでーたもとのげんごでひょうじされます。",
+    "しゅさい|すーぷ|ぱん|けいしょく|さらだ|そーす|ちょうしょく|でざーと|ふくさい|のみもの"
+  ]
 };
 
 const INVERTED = Object.freeze(Object.fromEntries([...Object.entries({
@@ -803,6 +821,18 @@ makeEnglish('en-x-python',s=>'print('+JSON.stringify(s)+')');
 makeEnglish('en-x-c',s=>'puts('+JSON.stringify(s)+');');
 makeEnglish('en-x-sql',s=>"SELECT '"+s.replaceAll("'","''")+"' AS message;");
 
+
+/* Offline, isolated-word IPA approximations for two common accent models.
+   Interpolation tokens, numeric values, and source catalog names are preserved. */
+const IPA_UK = Object.freeze({"about":"əˈbaʊt","add":"æd","adjust":"əˈdʒʌst","all":"ɔːl","any":"ˈeni","application":"ˌæplɪˈkeɪʃən","available":"əˈveɪləbəl","bread":"bred","breakfast":"ˈbrekfəst","check":"tʃek","choose":"tʃuːz","clear":"klɪə","country":"ˈkʌntri","data":"ˈdeɪtə","dataset":"ˈdeɪtəset","dessert":"dɪˈzɜːt","done":"dʌn","download":"ˌdaʊnˈləʊd","drink":"drɪŋk","filters":"ˈfɪltəz","github":"ˈɡɪthʌb","id":"ˌaɪˈdiː","ids":"ˌaɪˈdiːz","in":"ɪn","ingredient":"ɪnˈɡriːdiənt","ingredients":"ɪnˈɡriːdiənts","language":"ˈlæŋɡwɪdʒ","main":"meɪn","matched":"mætʃt","matches":"ˈmætʃɪz","meal":"miːl","missing":"ˈmɪsɪŋ","no":"nəʊ","none":"nʌn","not":"nɒt","open":"ˈəʊpən","pantry":"ˈpæntri","ranking":"ˈræŋkɪŋ","recipe":"ˈresɪpi","recipes":"ˈresɪpiz","remove":"rɪˈmuːv","required":"rɪˈkwaɪəd","salad":"ˈsæləd","sauce":"sɔːs","search":"sɜːtʃ","see":"siː","selected":"sɪˈlektɪd","show":"ʃəʊ","side":"saɪd","snack":"snæk","soup":"suːp","stored":"stɔːd","switch":"swɪtʃ","system":"ˈsɪstəm","time":"taɪm","try":"traɪ","version":"ˈvɜːʃən","view":"vjuː","your":"jɔː","a":"ə","account":"əˈkaʊnt","allergy":"ˈælədʒi","an":"ən","and":"ənd","app":"æp","below":"bɪˈləʊ","by":"baɪ","color":"ˈkʌlə","countries":"ˈkʌntriz","default":"dɪˈfɔːlt","device":"dɪˈvaɪs","do":"duː","empty":"ˈempti","for":"fɔː","found":"faʊnd","from":"frɒm","have":"hæv","hours":"ˈaʊəz","how":"haʊ","internet":"ˈɪntənet","is":"ɪz","items":"ˈaɪtəmz","license":"ˈlaɪsəns","manually":"ˈmænjuəli","many":"ˈmeni","matching":"ˈmætʃɪŋ","min":"mɪn","mode":"məʊd","more":"mɔː","names":"neɪmz","newer":"ˈnjuːə","nutrition":"njuːˈtrɪʃən","on":"ɒn","only":"ˈəʊnli","or":"ɔː","ranked":"ræŋkt","release":"rɪˈliːs","results":"rɪˈzʌlts","retain":"rɪˈteɪn","sample":"ˈsɑːmpəl","sections":"ˈsekʃənz","source":"sɔːs","the":"ðə","their":"ðeə","theme":"θiːm","this":"ðɪs","to":"tuː","type":"taɪp","update":"ʌpˈdeɪt","updates":"ˈʌpdeɪts","with":"wɪð","you":"juː"});
+const IPA_US = Object.freeze({"about":"əˈbaʊt","add":"æd","adjust":"əˈdʒʌst","all":"ɔːl","any":"ˈeni","application":"ˌæplɪˈkeɪʃən","available":"əˈveɪləbəl","bread":"bred","breakfast":"ˈbrekfəst","check":"tʃek","choose":"tʃuːz","clear":"klɪr","country":"ˈkʌntri","data":"ˈdeɪtə","dataset":"ˈdeɪtəset","dessert":"dɪˈzɝt","done":"dʌn","download":"ˌdaʊnˈloʊd","drink":"drɪŋk","filters":"ˈfɪltərz","github":"ˈɡɪthʌb","id":"ˌaɪˈdiː","ids":"ˌaɪˈdiːz","in":"ɪn","ingredient":"ɪnˈɡriːdiənt","ingredients":"ɪnˈɡriːdiənts","language":"ˈlæŋɡwɪdʒ","main":"meɪn","matched":"mætʃt","matches":"ˈmætʃɪz","meal":"miːl","missing":"ˈmɪsɪŋ","no":"noʊ","none":"nʌn","not":"nɑt","open":"ˈoʊpən","pantry":"ˈpæntri","ranking":"ˈræŋkɪŋ","recipe":"ˈresɪpi","recipes":"ˈresɪpiz","remove":"rɪˈmuːv","required":"rɪˈkwaɪərd","salad":"ˈsæləd","sauce":"sɔs","search":"sɝtʃ","see":"siː","selected":"sɪˈlektɪd","show":"ʃoʊ","side":"saɪd","snack":"snæk","soup":"suːp","stored":"stɔrd","switch":"swɪtʃ","system":"ˈsɪstəm","time":"taɪm","try":"traɪ","version":"ˈvɝʒən","view":"vjuː","your":"jʊr","a":"ə","account":"əˈkaʊnt","allergy":"ˈælərdʒi","an":"ən","and":"ənd","app":"æp","below":"bɪˈloʊ","by":"baɪ","color":"ˈkʌlər","countries":"ˈkʌntriz","default":"dɪˈfɔːlt","device":"dɪˈvaɪs","do":"duː","empty":"ˈempti","for":"fɔr","found":"faʊnd","from":"frəm","have":"hæv","hours":"ˈaʊərz","how":"haʊ","internet":"ˈɪntərˌnɛt","is":"ɪz","items":"ˈaɪtəmz","license":"ˈlaɪsəns","manually":"ˈmænjuəli","many":"ˈmeni","matching":"ˈmætʃɪŋ","min":"mɪn","mode":"moʊd","more":"mɔr","names":"neɪmz","newer":"ˈnuər","nutrition":"nuˈtrɪʃən","on":"ɑn","only":"ˈoʊnli","or":"ɔr","ranked":"ræŋkt","release":"rɪˈliːs","results":"rɪˈzʌlts","retain":"rɪˈteɪn","sample":"ˈsæmpəl","sections":"ˈsekʃənz","source":"sɔrs","the":"ðə","their":"ðɛr","theme":"θiːm","this":"ðɪs","to":"tuː","type":"taɪp","update":"ʌpˈdeɪt","updates":"ˈʌpdeɪts","with":"wɪð","you":"juː"});
+function ipaText(text, variety='uk') {
+  const lexicon=variety==='us'?IPA_US:IPA_UK;
+  return String(text).replace(/\{\w+\}|[A-Za-z]+/g,word=>word.startsWith('{')?word:lexicon[word.toLowerCase()]??word);
+}
+makeEnglish('en-GB-x-ipa',s=>ipaText(s,'uk'));
+makeEnglish('en-US-x-ipa',s=>ipaText(s,'us'));
+
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
@@ -852,4 +882,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText };
