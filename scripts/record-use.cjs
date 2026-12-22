@@ -61,12 +61,15 @@ async function record(browser, mobile) {
   execFileSync(ffmpeg, ['-hide_banner','-loglevel','error','-i',dest,'-f','null','-']);
   console.log(name, fs.statSync(dest).size, 'bytes', 'decoded successfully');
   for (const [time, suffix] of [[3,'early'],[8,'middle'],[14,'later']]) {
-    execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',dest,'-frames:v','1','build/recordings/'+name+'-'+suffix+'.png']);
+    execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',dest,'-frames:v','1','build/recordings/'+name+'-'+suffix+'.png']);
   }
 }
 (async () => {
   fs.mkdirSync('build/recordings', { recursive: true });
   const browser = await chromium.launch({ headless: true });
-  try { await Promise.all([record(browser, false), record(browser, true)]); }
+  try {
+    const results = await Promise.allSettled([record(browser, false), record(browser, true)]);
+    for (const result of results) if (result.status === 'rejected') throw result.reason;
+  }
   finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
