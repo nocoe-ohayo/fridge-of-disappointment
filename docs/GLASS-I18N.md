@@ -13,3 +13,5 @@ A second novelty locale, **嘉豪语** (`zh-Hans-x-jiahao`), is a deliberately t
 
 
 Two more opt-in variations: **tlhIngan Hol (Klingon)** is an experimental original localization, drawing on [KLI vocabulary](https://www.kli.org/about-klingon/new-klingon-words/all/) (for instance, recipe and ingredient terminology). It has not been reviewed by a fluent Klingon speaker. **Upside-down English** algorithmically maps and reverses English text using Unicode glyphs; placeholder names and numeric runs are preserved, and canonical source recipe and ingredient names are not transformed. All locales share one language list, without separate sections.
+
+The picker always shows locale autonyms, including the inverted title itself. System default is the only localized non-language list entry.

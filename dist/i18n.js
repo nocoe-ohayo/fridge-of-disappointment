@@ -23,8 +23,8 @@ const LOCALE_NAMES = Object.freeze({
   "th": "ไทย",
   "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★",
   "zh-Hans-x-jiahao": "嘉豪语",
-  "tlh-x-lab": "tlhIngan Hol (Klingon)",
-  "en-x-upside": "ɥsᴉlƃuƎ uʍoᗡ ǝpᴉsd∩"
+  "tlh-x-lab": "tlhIngan Hol",
+  "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",

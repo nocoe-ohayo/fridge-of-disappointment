@@ -21,6 +21,8 @@ test('system locale mapping and normalized country label', () => {
   assert.match(translate('zh-Hans-x-ciallo','aboutText'), /Ciallo/);
   assert.equal(resolveLocale('zh-Hans-x-jiahao'),'zh-Hans-x-jiahao');
   assert.match(translate('zh-Hans-x-jiahao','clear'), /羁绊/);
+  assert.equal(LOCALE_NAMES['tlh-x-lab'],'tlhIngan Hol');
+  assert.equal(LOCALE_NAMES['en-x-upside'],upsideDown('Upside-down English'));
   assert.equal(resolveLocale('tlh-x-lab'),'tlh-x-lab');
   assert.equal(resolveLocale('en-x-upside'),'en-x-upside');
   assert.equal(upsideDown('hello 12'),'12 ollǝɥ');
