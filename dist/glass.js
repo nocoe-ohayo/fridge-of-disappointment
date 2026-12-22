@@ -1,31 +1,146 @@
 'use strict';
 
-/* A movable optical surface, not an image of a control. SVG displacement is
-   progressive enhancement; the translucent blurred capsule always works. */
+/* The field stores displacement vectors and a Fresnel reflection coefficient,
+   not image pixels. Live backdrop pixels are sampled by the compositor. */
+const OPTICAL_SCALE = .36;
+const clampOptical = (n,min,max) => Math.min(max,Math.max(min,n));
+const smoothOptical = (a,b,x) => { const v=clampOptical((x-a)/(b-a),0,1); return v*v*(3-2*v); };
+function traceLensSample(u,v,aspect,ior=1.46) {
+  const x=(u-.5)*aspect, y=v-.5;
+  const cap=Math.max(0,(aspect-1)/2), qx=x-clampOptical(x,-cap,cap), qy=y;
+  const distance=Math.hypot(qx,qy), r=distance*2;
+  if (distance<1e-8 || r>=1) return [.5,.5,0];
+  const nx=qx/distance, ny=qy/distance;
+  const slope=.64*r/Math.sqrt(Math.max(.045,1-r*r));
+  const theta=Math.atan(slope);
+  const refracted=Math.asin(Math.sin(theta)/ior);
+  const fade=1-smoothOptical(.91,1,r);
+  const shift=Math.min(.155,.43*Math.tan(theta-refracted))*fade;
+  const r0=((ior-1)/(ior+1))**2;
+  const fresnel=r0+(1-r0)*(1-Math.cos(theta))**5;
+  const light=.35+.65*Math.max(0,-.58*nx-.82*ny);
+  const reflection=clampOptical(fresnel*light*.8*smoothOptical(.68,.95,r)*fade,0,.20);
+  return [clampOptical(.5-nx*shift/(aspect*OPTICAL_SCALE),0,1),
+    clampOptical(.5-ny*shift/OPTICAL_SCALE,0,1),reflection];
+}
+function createFieldRenderer() {
+  const canvas=document.createElement('canvas');
+  canvas.width=384; canvas.height=192;
+  let gl;
+  try { gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true}); } catch {}
+  if (gl) {
+    try {
+      const vertex='attribute vec2 p; varying vec2 uv; void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+      const fragment=`
+        precision highp float;
+        varying vec2 uv;
+        uniform float aspect;
+        uniform float ior;
+        void main(){
+          vec2 xy=(vec2(uv.x,1.-uv.y)-.5)*vec2(aspect,1.);
+          float cap=max(0.,(aspect-1.)/2.);
+          vec2 q=vec2(xy.x-clamp(xy.x,-cap,cap),xy.y);
+          float d=length(q), r=d*2.;
+          if(d<.000001 || r>=1.) {gl_FragColor=vec4(.5,.5,0.,1.);return;}
+          vec2 n=q/d;
+          float slope=.64*r/sqrt(max(.045,1.-r*r));
+          float theta=atan(slope);
+          float ray=asin(sin(theta)/ior);
+          float fade=1.-smoothstep(.91,1.,r);
+          float shift=min(.155,.43*tan(theta-ray))*fade;
+          float r0=pow((ior-1.)/(ior+1.),2.);
+          float fresnel=r0+(1.-r0)*pow(1.-cos(theta),5.);
+          float light=.35+.65*max(0.,dot(n,vec2(-.58,-.82)));
+          float reflectance=clamp(fresnel*light*.8*smoothstep(.68,.95,r)*fade,0.,.20);
+          vec2 field=.5-n*shift/vec2(aspect*.36,.36);
+          gl_FragColor=vec4(clamp(field,0.,1.),reflectance,1.);
+        }`;
+      const compile=(type,src)=>{
+        const shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error('optical shader unavailable');
+        return shader;
+      };
+      const program=gl.createProgram();
+      gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));
+      gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));
+      gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error('optical shader unavailable');
+      gl.useProgram(program);
+      const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const pos=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+      const aspectLocation=gl.getUniformLocation(program,'aspect'), iorLocation=gl.getUniformLocation(program,'ior');
+      return {backend:'webgl',render(aspect,ior){
+        gl.viewport(0,0,canvas.width,canvas.height);
+        gl.uniform1f(aspectLocation,aspect);gl.uniform1f(iorLocation,ior);
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        return canvas.toDataURL('image/png');
+      }};
+    } catch {}
+  }
+  // Same analytic ray model on devices without a WebGL context.
+  const fallback=document.createElement('canvas');fallback.width=384;fallback.height=192;
+  const ctx=fallback.getContext('2d');
+  return {backend:'cpu-field',render(aspect,ior){
+    const data=ctx.createImageData(fallback.width,fallback.height);
+    for(let y=0;y<fallback.height;y++)for(let x=0;x<fallback.width;x++){
+      const sample=traceLensSample((x+.5)/fallback.width,(y+.5)/fallback.height,aspect,ior);
+      const at=(y*fallback.width+x)*4;
+      data.data[at]=Math.round(sample[0]*255);
+      data.data[at+1]=Math.round(sample[1]*255);
+      data.data[at+2]=Math.round(sample[2]*255);
+      data.data[at+3]=255;
+    }
+    ctx.putImageData(data,0,0);return fallback.toDataURL('image/png');
+  }};
+}
 function createLensOptics() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const node = (name, attrs = {}) => {
-    const el = document.createElementNS(ns, name);
-    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+  const ns='http://www.w3.org/2000/svg';
+  const node=(name,attrs={})=>{
+    const el=document.createElementNS(ns,name);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
     return el;
   };
-  const svg = node('svg', { class: 'glass-definitions', width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
-  const defs = node('defs');
-  const filter = node('filter', { id:'glass-optics', x:0, y:0, width:1, height:1, filterUnits:'objectBoundingBox', primitiveUnits:'objectBoundingBox', 'color-interpolation-filters':'sRGB' });
-  // Sample inward from each edge, as a convex lens would. The center is
-  // neutral and refraction increases smoothly toward the rounded rim.
-  const vectorMap = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f0"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="edge"><stop stop-color="#777"/><stop offset=".70" stop-color="#aaa"/><stop offset=".93" stop-color="#eee"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="mask"><rect width="100" height="100" fill="url(#edge)"/></mask></defs><rect width="100" height="100" fill="#808080"/><g mask="url(#mask)"><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></g></svg>';
-  filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
-  // Continuous neutral displacement keeps the surface transparent without
-  // separating the color channels into visible digital fringes.
-  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.028',xChannelSelector:'R',yChannelSelector:'G'}));
-  defs.append(filter);
-  svg.append(defs);
-  document.body.prepend(svg);
+  const svg=node('svg',{class:'glass-definitions',width:0,height:0,'aria-hidden':'true',focusable:'false'});
+  const defs=node('defs');
+  const renderer=createFieldRenderer();
+  const registry=new Map();
+  for(const kind of ['segment','dock']){
+    const filter=node('filter',{id:'glass-optics-'+kind,x:0,y:0,width:1,height:1,filterUnits:'objectBoundingBox',primitiveUnits:'objectBoundingBox','color-interpolation-filters':'sRGB'});
+    const maps=new Map();
+    for(const [channel,index] of [['neutral',1.46],['red',1.445],['blue',1.475]]){
+      const image=node('feImage',{href:renderer.render(kind==='dock'?2.1:4,index),x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'field-'+channel});
+      maps.set(channel,{image,index});
+      filter.append(image,node('feDisplacementMap',{in:'SourceGraphic',in2:'field-'+channel,scale:OPTICAL_SCALE,xChannelSelector:'R',yChannelSelector:'G',result:'ray-'+channel}));
+    }
+    // Separate physically close wavelengths and blend into the neutral ray.
+    for(const [channel,source,values] of [
+      ['r','red','1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+      ['g','neutral','0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+      ['b','blue','0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']]){
+      filter.append(node('feColorMatrix',{in:'ray-'+source,type:'matrix',values,result:channel}));
+    }
+    filter.append(node('feBlend',{in:'r',in2:'g',mode:'screen',result:'rg'}),
+      node('feBlend',{in:'rg',in2:'b',mode:'screen',result:'spectrum'}),
+      node('feComposite',{in:'spectrum',in2:'ray-neutral',operator:'arithmetic',k1:0,k2:.22,k3:.78,k4:0,result:'refraction'}),
+      node('feColorMatrix',{in:'field-neutral',type:'matrix',values:'0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0',result:'reflection'}),
+      node('feComposite',{in:'reflection',in2:'refraction',operator:'over'}));
+    defs.append(filter);registry.set(kind,{maps,aspect:kind==='dock'?2.1:4});
+  }
+  svg.append(defs);document.body.prepend(svg);
+  return {backend:renderer.backend,update(kind,width,height){
+    if(!Number.isFinite(width)||!Number.isFinite(height)||height<=0)return;
+    const aspect=Math.max(1,width/height), entry=registry.get(kind);
+    if(Math.abs(entry.aspect-aspect)<.025)return;
+    entry.aspect=aspect;
+    for(const {image,index} of entry.maps.values()) image.setAttribute('href',renderer.render(aspect,index));
+  }};
 }
 
-function bindGlassSwitch(group, selected) {
+function bindGlassSwitch(group, selected, optics) {
   const choices = [...group.querySelectorAll('button')];
+  const kind=group.classList.contains('tab-bar')?'dock':'segment';
+  group.dataset.opticsBackend=optics.backend;
   if (choices.length !== 2) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const threshold = 6; // pointer movement threshold, physical CSS pixels
@@ -38,6 +153,11 @@ function bindGlassSwitch(group, selected) {
     const {width,height,rects} = pointer.geometry;
     const [first,last] = pointer.centers;
     const cx = first+(last-first)*value;
+    const groupRect=pointer.geometry.groupRect;
+    group.style.setProperty('--dock-mask-width',width+'px');
+    group.style.setProperty('--dock-mask-height',height+'px');
+    group.style.setProperty('--dock-mask-x',(cx-groupRect.left-group.clientLeft-width/2)+'px');
+    group.style.setProperty('--dock-mask-y',((groupRect.height-height)/2)+'px');
     for (let index=0;index<choices.length;index++) {
       const choice=choices[index], rect=rects[index];
       choice.style.setProperty('--lens-mask-width',width+'px');
@@ -106,9 +226,12 @@ function bindGlassSwitch(group, selected) {
     const geometry={
       width:parseFloat(lens.width)*Number(groupStyle.getPropertyValue('--lens-press-scale-x')),
       height:parseFloat(lens.height)*Number(groupStyle.getPropertyValue('--lens-press-scale-y')),
+      groupRect:group.getBoundingClientRect(),
       rects:choices.map(choice=>choice.getBoundingClientRect())
     };
     pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, geometry, dragging:false };
+    optics.update(kind,geometry.width,geometry.height);
+    position(index());
     group.dataset.lensActive = 'true';
     syncInk();
   });
@@ -162,7 +285,10 @@ function bindGlassSwitch(group, selected) {
   });
 }
 function initializeGlassSwitches() {
-  createLensOptics();
-  bindGlassSwitch(document.querySelector('.seg'), choice => choice.getAttribute('aria-pressed') === 'true');
-  bindGlassSwitch(document.querySelector('.tab-bar'), choice => choice.getAttribute('aria-current') === 'page');
+  const optics=createLensOptics();
+  document.documentElement.dataset.opticsBackend=optics.backend;
+  bindGlassSwitch(document.querySelector('.seg'), choice => choice.getAttribute('aria-pressed') === 'true',optics);
+  bindGlassSwitch(document.querySelector('.tab-bar'), choice => choice.getAttribute('aria-current') === 'page',optics);
 }
+
+if(typeof module!=='undefined')module.exports={traceLensSample,OPTICAL_SCALE};

@@ -339,8 +339,17 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 }
 .glass-switch[data-lens-active="true"]::before { opacity: 0; transform: scale(var(--lens-press-scale-x), var(--lens-press-scale-y)); }
 .glass-switch[data-lens-active="true"]::after { opacity: 1; transform: scale(var(--lens-press-scale-x), var(--lens-press-scale-y)); }
-@supports (backdrop-filter: url("#glass-optics")) {
+@supports (backdrop-filter: url("#glass-optics-segment")) {
   .glass-switch[data-lens-active="true"]::after { backdrop-filter: var(--lens-refract-filter); }
+}
+@supports (mask-composite: exclude) {
+  .tab-bar.glass-switch[data-lens-active="true"] .glass-dock-material {
+    mask-image: linear-gradient(var(--lens-mask-opaque),var(--lens-mask-opaque)),var(--lens-dock-mask);
+    mask-size: 100% 100%, var(--dock-mask-width) var(--dock-mask-height);
+    mask-position: 0 0, var(--dock-mask-x) var(--dock-mask-y);
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+  }
 }
 .glass-switch[data-lens-dragging="true"]::before, .glass-switch[data-lens-dragging="true"]::after { transition: none; }
 .glass-switch > button {
@@ -365,6 +374,7 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .glass-switch > button:focus-visible { outline-offset: calc(-1 * var(--focus-offset)); }
 .glass-switch[data-lens-active="true"] > button { user-select: none; }
 .tab-bar.glass-switch {
+  --lens-refract-filter: var(--lens-dock-refract-filter);
   --lens-press-scale-x: var(--lens-dock-press-scale-x);
   --lens-press-scale-y: var(--lens-dock-press-scale-y);
   --lens-width: min(var(--lens-span), var(--lens-dock-width));
@@ -423,6 +433,7 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .glass-switch::before { background: var(--lens-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .glass-dock-material { background: var(--chrome-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tab-bar.glass-switch[data-lens-active='true'] .glass-dock-material { mask-image: none; }
   .glass-switch::after, .glass-ink-layer { display: none; }
   .tab-bar.glass-switch[data-lens-dragging='true'] > button[aria-current='page'], .seg.glass-switch[data-lens-dragging='true'] > button[aria-pressed='true'] { color: var(--accent); }
 }

@@ -32,6 +32,10 @@ async function main(){
     const errors=[]; page.on('pageerror', e=>errors.push(e.message));
     await page.goto(url);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    const opticalBackend=await page.locator('html').getAttribute('data-optics-backend');
+    assert.ok(['webgl','cpu-field'].includes(opticalBackend));
+    console.log('Live optical vector field:',opticalBackend);
+    assert.equal(await page.locator('filter#glass-optics-dock feDisplacementMap').count(),3);
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
