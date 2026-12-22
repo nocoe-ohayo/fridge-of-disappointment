@@ -15,6 +15,9 @@ async function drag(page, from, to, screenshot) {
   await page.mouse.move((x+end)/2,y,{steps:6});
   const group = page.locator(from).locator('..');
   assert.equal(await group.getAttribute('data-lens-dragging'),'true');
+  if(await group.evaluate(node=>node.classList.contains('tab-bar'))) {
+    assert.match(await group.evaluate(node=>getComputedStyle(node,'::before').backdropFilter),/blur\(18px\)/);
+  }
   assert.equal(await group.locator('.glass-ink-layer').getAttribute('aria-hidden'),'true');
   assert.equal(await group.locator('.glass-ink-layer').evaluate(node=>getComputedStyle(node).opacity),'1');
   if(screenshot) await page.screenshot({path:screenshot});

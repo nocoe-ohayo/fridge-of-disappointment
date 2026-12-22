@@ -155,11 +155,6 @@ function bindGlassSwitch(group, selected, optics) {
     const {width,height,rects} = pointer.geometry;
     const [first,last] = pointer.centers;
     const cx = first+(last-first)*value;
-    const groupRect=pointer.geometry.groupRect;
-    group.style.setProperty('--dock-mask-width',width+'px');
-    group.style.setProperty('--dock-mask-height',height+'px');
-    group.style.setProperty('--dock-mask-x',(cx-groupRect.left-group.clientLeft-width/2)+'px');
-    group.style.setProperty('--dock-mask-y',((groupRect.height-height)/2)+'px');
     for (let index=0;index<choices.length;index++) {
       const choice=choices[index], rect=rects[index];
       choice.style.setProperty('--lens-mask-width',width+'px');
@@ -228,7 +223,6 @@ function bindGlassSwitch(group, selected, optics) {
     const geometry={
       width:parseFloat(lens.width)*Number(groupStyle.getPropertyValue('--lens-press-scale-x')),
       height:parseFloat(lens.height)*Number(groupStyle.getPropertyValue('--lens-press-scale-y')),
-      groupRect:group.getBoundingClientRect(),
       rects:choices.map(choice=>choice.getBoundingClientRect())
     };
     pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, geometry, dragging:false };
