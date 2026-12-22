@@ -15,14 +15,17 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: xcodebuild -version && xcodebuild -showsdks
+      - name: Verify Xcode 26 and simulator runtimes
+        run: xcodebuild -version && xcodebuild -showsdks && xcrun simctl list runtimes
       - name: Generate exact shared offline data
         run: node scripts/prepare-ios.cjs
       - name: Swift and JavaScript ranking parity
