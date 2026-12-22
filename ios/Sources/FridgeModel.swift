@@ -41,6 +41,13 @@ final class FridgeModel: ObservableObject {
         localeChoice=UserDefaults.standard.string(forKey:"fridge.locale") ?? "en"
         kun=UserDefaults.standard.bool(forKey:"fridge.kun")
         theme=UserDefaults.standard.string(forKey:"fridge.theme") ?? "auto"
+        #if DEBUG
+        // Simulator smoke fixture, never written to the user's data store.
+        if ProcessInfo.processInfo.arguments.contains("--qa-sample") {
+            pantry=Set(["egg","rice","tomato","milk","bread"])
+            tab = .recipes
+        }
+        #endif
     }
     var locale:String {
         let requested=localeChoice=="auto" ? (Locale.preferredLanguages.first ?? "en"):localeChoice

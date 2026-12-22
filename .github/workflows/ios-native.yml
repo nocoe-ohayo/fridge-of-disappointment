@@ -45,6 +45,10 @@ jobs:
           xcrun simctl launch "$device" org.fridgedisappointment
           sleep 3
           xcrun simctl io "$device" screenshot build/ios/ios-startup.png
+          xcrun simctl terminate "$device" org.fridgedisappointment
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample
+          sleep 3
+          xcrun simctl io "$device" screenshot build/ios/ios-sample-recipes.png
           xcrun simctl shutdown "$device"
       - name: Package unsigned outputs
         run: |
@@ -58,5 +62,6 @@ jobs:
             build/ios/Fridge-iOS-simulator.zip
             build/ios/Fridge-iOS-device-unsigned.zip
             build/ios/ios-startup.png
+            build/ios/ios-sample-recipes.png
           if-no-files-found: error
           retention-days: 14
