@@ -18,7 +18,7 @@ function createLensOptics() {
   filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
   // Continuous neutral displacement keeps the surface transparent without
   // separating the color channels into visible digital fringes.
-  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.22',xChannelSelector:'R',yChannelSelector:'G'}));
+  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.028',xChannelSelector:'R',yChannelSelector:'G'}));
   defs.append(filter);
   svg.append(defs);
   document.body.prepend(svg);
@@ -32,7 +32,20 @@ function bindGlassSwitch(group, selected) {
   let pointer = null;
   let ignoreClickUntil = 0;
   const index = () => Math.max(0, choices.findIndex(selected));
-  const position = value => group.style.setProperty('--lens-position', String(value));
+  const position = value => {
+    group.style.setProperty('--lens-position', String(value));
+    if (!pointer?.geometry) return;
+    const {width,height,rects} = pointer.geometry;
+    const [first,last] = pointer.centers;
+    const cx = first+(last-first)*value;
+    for (let index=0;index<choices.length;index++) {
+      const choice=choices[index], rect=rects[index];
+      choice.style.setProperty('--lens-mask-width',width+'px');
+      choice.style.setProperty('--lens-mask-height',height+'px');
+      choice.style.setProperty('--lens-mask-x',(cx-rect.left-width/2)+'px');
+      choice.style.setProperty('--lens-mask-y',((rect.height-height)/2)+'px');
+    }
+  };
   const sync = () => {
     group.dataset.lensIndex = String(index());
     if (!pointer?.dragging) position(index());
@@ -49,10 +62,13 @@ function bindGlassSwitch(group, selected) {
   const inkLayer = document.createElement('div');
   inkLayer.className = 'glass-ink-layer';
   inkLayer.setAttribute('aria-hidden','true');
+  const inkField = document.createElement('div');
+  inkField.className = 'glass-ink-field';
+  inkLayer.append(inkField);
   const ink = choices.map(() => {
     const item = document.createElement('div');
     item.className = 'glass-ink-item';
-    inkLayer.append(item);
+    inkField.append(item);
     return item;
   });
   group.append(inkLayer);
@@ -86,7 +102,13 @@ function bindGlassSwitch(group, selected) {
       const bounds = choice.getBoundingClientRect();
       return bounds.left + bounds.width / 2;
     });
-    pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, dragging:false };
+    const lens=getComputedStyle(group,'::before'), groupStyle=getComputedStyle(group);
+    const geometry={
+      width:parseFloat(lens.width)*Number(groupStyle.getPropertyValue('--lens-press-scale-x')),
+      height:parseFloat(lens.height)*Number(groupStyle.getPropertyValue('--lens-press-scale-y')),
+      rects:choices.map(choice=>choice.getBoundingClientRect())
+    };
+    pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, geometry, dragging:false };
     group.dataset.lensActive = 'true';
     syncInk();
   });
