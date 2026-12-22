@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const data = globalThis.FR_DATA;
 const engine = globalThis.Fridge;
 const catalog = engine.buildCatalog(data.catalog);
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const PANTRY_KEY = 'fridge.pantry.v1';
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
 const SAMPLE = ['egg', 'rice', 'tomato', 'milk', 'bread'];
@@ -160,6 +160,28 @@ function renderEmpty(heading, description) {
   $('hero').replaceChildren(node);
 }
 
+function scoreRing(score) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('class', 'gauge-ring');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const name of ['ring-track', 'ring-value']) {
+    const circle = document.createElementNS(ns, 'circle');
+    circle.setAttribute('cx', '50');
+    circle.setAttribute('cy', '50');
+    circle.setAttribute('r', '45');
+    circle.setAttribute('pathLength', '100');
+    circle.setAttribute('class', name);
+    if (name === 'ring-value') {
+      circle.setAttribute('stroke-dasharray', '100');
+      circle.setAttribute('stroke-dashoffset', String(100 - 100 * score));
+    }
+    svg.append(circle);
+  }
+  return svg;
+}
+
 function heroCard(row) {
   const recipe = row.recipe;
   const node = element('article', undefined, 'hero');
@@ -171,7 +193,7 @@ function heroCard(row) {
     button('See ingredients', 'hero-action', () => showDetails(row))
   );
   const gauge = element('div', undefined, 'gauge');
-  gauge.append(element('strong', pct(activeScore(row))), element('span', mode === 'inverse' ? 'MISSING' : 'MATCHED'));
+  gauge.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))), element('span', mode === 'inverse' ? 'MISSING' : 'MATCHED'));
   node.append(body, gauge);
   return node;
 }

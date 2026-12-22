@@ -35,7 +35,8 @@ function handleOpen(url) {
 function createWindow() {
   const win = new BrowserWindow({
     width: 1180, height: 880, minWidth: 375, minHeight: 600,
-    title: 'Fridge of Disappointment', backgroundColor: '#f6f6f2',
+    title: 'Fridge of Disappointment', backgroundColor: '#f4f6fb',
+    icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true, show: false,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true }
   });

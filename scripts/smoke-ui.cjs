@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 
 async function main() {
@@ -12,6 +13,8 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
     await page.locator('#sample').click();
+    fs.mkdirSync('build/qa', { recursive: true });
+    await page.screenshot({path: 'build/qa/desktop-light.png', animations: 'disabled', fullPage: true});
     assert.match(await page.locator('#hero').innerText(), /Katong laksa/);
     assert.match(await page.locator('#hero').innerText(), /17\/17/);
 
@@ -30,6 +33,8 @@ async function main() {
     await page.reload();
     assert.equal(await page.locator('#pantry-count').innerText(), '6 items');
     await page.locator('#theme').click();
+    await page.locator('#sample').click();
+    await page.screenshot({path: 'build/qa/desktop-dark.png', animations: 'disabled', fullPage: true});
     await page.locator('#about').click();
     assert.ok((await page.locator('#dialog-body').innerText()).includes('Version ' + require('../package.json').version));
     assert.equal(await page.getByRole('link', { name: 'Check for updates' }).getAttribute('href'),
@@ -42,6 +47,10 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 844 });
     const layout = await page.locator('body').evaluate(node => ({ width: node.scrollWidth, viewport: innerWidth }));
     assert.ok(layout.width <= layout.viewport, 'mobile viewport must not scroll horizontally');
+    assert.equal(await page.locator('.gauge-ring').count(), 1);
+    await page.screenshot({path: 'build/qa/mobile-dark.png', animations: 'disabled', fullPage: true});
+    await page.locator('#theme').click();
+    await page.screenshot({path: 'build/qa/mobile-light.png', animations: 'disabled', fullPage: true});
     console.log('Mobile renderer width check passed');
   } finally {
     await browser.close();

@@ -9,8 +9,8 @@ ROOT="$TMP/Fridge of Disappointment"
 mkdir -p "$ROOT"; unzip -q "$ELECTRON_ZIP" -d "$ROOT"
 mv "$ROOT/electron.exe" "$ROOT/Fridge of Disappointment.exe"
 mkdir -p "$ROOT/resources/app/dist"
-cp desktop/package.json desktop/main.cjs "$ROOT/resources/app/"
+cp desktop/package.json desktop/main.cjs desktop/icon.png "$ROOT/resources/app/"
 cp dist/* "$ROOT/resources/app/dist/"
-cp README.md LICENSE DATA-LICENSE.md "$ROOT/resources/app/" 2>/dev/null || true
+cp README.md README.zh-CN.md LICENSE DATA-LICENSE.md "$ROOT/resources/app/" 2>/dev/null || true
 (cd "$TMP" && zip -qr "$OUT/Fridge-of-Disappointment-Windows-x64.zip" "Fridge of Disappointment")
 unzip -tq "$OUT/Fridge-of-Disappointment-Windows-x64.zip"
