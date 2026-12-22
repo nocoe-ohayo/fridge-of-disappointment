@@ -38,5 +38,5 @@ Latest candidate CI [51129602682](https://github.com/nocoe-ohayo/fridge-of-disap
 
 - Dataset: 3,332 recipes, 21,239 source steps, all original 501 IDs and original ingredient mappings preserved; 31,588 measurement rows. 2,054 recipe origins unspecified; 793 machine-translated Polish Wikibooks recipes explicitly identified.
 - 25 Node unit tests passed on the cloud runner, including the 5-platform URL allowlist, ingredient screening limitations, and 120 language dictionaries. Video links are external, user-initiated searches; no claim that all results are reviewed.
-- JavaScript/Swift generated ranking fixtures: 222 cases prepared; Swift compilation and actual device execution pending CI.
-- New desktop/mobile visual layout, new iOS screen, signed Android upgrade and Windows native packaging must pass CI/device validation before release.
+- Native iOS CI runs 51162373351 and 51166076234 passed all 222 Swift/JavaScript ranking parity cases and both Xcode device and simulator builds. Simulator startup and sample recipe listing on iOS 26.5 were visually verified (3,332 recipes loaded); physical iPhone installation is not verified.
+- Desktop/mobile renderer CI run 51162373127 passed engine, HIG, language and actual feature-recording jobs. Release workflow verifies artifact integrity and the original Android certificate. Native Windows and physical Android/iOS installation and upgrades have not been verified.

@@ -16,7 +16,7 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 
 ## 下载
 
-本源码对应 v1.3.0 开发版本；目前已公开发布的 v1.2.0 安装包不含扩充后的菜谱。
+源码版本：v1.3.0。发行包及校验值请见 GitHub Releases。
 
 [最新正式版本](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 | --- | --- |
 | Windows x64 | 免安装 ZIP，解压后运行 `Fridge of Disappointment.exe` |
 | Android 6.0 及以上 | 已签名 APK |
-| iOS 17 及以上 | Xcode 工程；CI 构建模拟器包及未签名真机包。暂未上架 App Store 或 TestFlight。 |
+| iOS 17 及以上 | 原生 Xcode 工程、模拟器 ZIP 与供自行签名的 IPA；暂未提供 App Store 或 TestFlight 分发。 |
 | 文件校验 | `release.json`，包含 SHA-256 校验值 |
 
 Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采用固定签名证书及递增版本号，支持覆盖升级。Windows 和 Android 目前通过 GitHub Releases 手动下载更新；iOS 真机安装需要具备授权的 Apple 开发团队签名。

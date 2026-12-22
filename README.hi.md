@@ -16,7 +16,7 @@ Fridge of Disappointment एक क्रॉस-प्लेटफ़ॉर्�
 
 ## डाउनलोड
 
-यह स्रोत ट्री विकासाधीन v1.3.0 के लिए है। सार्वजनिक v1.2.0 बाइनरी में अभी विस्तारित कैटलॉग नहीं है।
+स्रोत कोड संस्करण: v1.3.0। रिलीज़ पैकेज और चेकसम GitHub Releases पर देखें।
 
 [नवीनतम प्रकाशित रिलीज़](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Fridge of Disappointment एक क्रॉस-प्लेटफ़ॉर्�
 | --- | --- |
 | Windows x64 | पोर्टेबल ZIP; निकालकर Fridge of Disappointment.exe चलाएँ। |
 | Android 6.0+ | हस्ताक्षरित APK। |
-| iOS 17+ | Xcode प्रोजेक्ट; सिम्युलेटर बिल्ड और बिना हस्ताक्षर वाला डिवाइस बिल्ड। App Store और TestFlight वितरण अभी उपलब्ध नहीं है। |
+| iOS 17+ | नेटिव Xcode प्रोजेक्ट, सिम्युलेटर ZIP और स्वयं हस्ताक्षर के लिए बिना हस्ताक्षर वाला IPA। App Store या TestFlight वितरण उपलब्ध नहीं है। |
 | सत्यापन | release.json में SHA-256 चेकसम। |
 
 Windows ऐप Authenticode हस्ताक्षरित नहीं है। Android एक स्थिर हस्ताक्षर प्रमाणपत्र और बढ़ते संस्करण कोड का उपयोग करता है। Windows तथा Android अपडेट GitHub Releases से मैन्युअल रूप से मिलते हैं; iOS डिवाइस पर इंस्टॉल करने के लिए अधिकृत Apple विकास टीम का हस्ताक्षर चाहिए।

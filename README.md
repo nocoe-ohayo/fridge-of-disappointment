@@ -16,7 +16,7 @@ All three editions share the same catalog, ranking rules and interface vocabular
 
 ## Downloads
 
-This source tree targets v1.3.0. The currently published v1.2.0 binaries do not contain the expanded catalog.
+Source version: v1.3.0. Release packages and checksums are available from GitHub Releases.
 
 [Latest release](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ This source tree targets v1.3.0. The currently published v1.2.0 binaries do not 
 | --- | --- |
 | Windows x64 | Portable ZIP; extract and run `Fridge of Disappointment.exe` |
 | Android 6.0+ | Signed APK |
-| iOS 17+ | Xcode project; CI produces a simulator build and an unsigned device build. App Store/TestFlight distribution is not yet available. |
+| iOS 17+ | Native Xcode project, simulator ZIP and unsigned IPA for personal signing. App Store/TestFlight distribution is not available. |
 | Verification | `release.json` containing SHA-256 checksums |
 
 The Windows application is not Authenticode-signed. Android releases use a consistent signing certificate and incrementing version codes to support in-place updates. Windows and Android updates are installed manually from GitHub Releases. iOS device installation requires signing by an authorized Apple development team.

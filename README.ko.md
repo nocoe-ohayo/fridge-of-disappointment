@@ -16,7 +16,7 @@ Fridge of Disappointment는 보유 식재료와의 불일치도를 기준으로 
 
 ## 다운로드
 
-이 소스 트리는 v1.3.0 개발 버전입니다. 현재 공개된 v1.2.0 설치 파일에는 확장된 카탈로그가 포함되어 있지 않습니다.
+소스 코드 버전: v1.3.0. 배포 파일 및 체크섬은 GitHub Releases에서 확인할 수 있습니다.
 
 [최신 공개 릴리스](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Fridge of Disappointment는 보유 식재료와의 불일치도를 기준으로 
 | --- | --- |
 | Windows x64 | 포터블 ZIP. 압축을 풀고 Fridge of Disappointment.exe 실행. |
 | Android 6.0+ | 서명된 APK. |
-| iOS 17+ | Xcode 프로젝트. 시뮬레이터 빌드와 미서명 기기용 빌드를 생성하며 App Store 및 TestFlight 배포는 아직 제공되지 않습니다. |
+| iOS 17+ | 네이티브 Xcode 프로젝트, 시뮬레이터 ZIP 및 개인 서명용 미서명 IPA. App Store 및 TestFlight 배포는 제공되지 않습니다. |
 | 검증 | release.json의 SHA-256 체크섬. |
 
 Windows는 Authenticode 서명이 없습니다. Android는 동일한 서명 인증서와 증가하는 버전 코드를 사용합니다. Windows 및 Android 업데이트는 GitHub Releases에서 직접 다운로드하며, iOS 실기기 설치에는 승인된 Apple 개발팀의 서명이 필요합니다.

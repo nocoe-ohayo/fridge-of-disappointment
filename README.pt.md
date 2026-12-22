@@ -16,7 +16,7 @@ As três versões utilizam os mesmos dados, regras de classificação e vocabul�
 
 ## Downloads
 
-Esta árvore de código corresponde à versão de desenvolvimento v1.3.0. Os binários publicados da v1.2.0 ainda não incluem o catálogo expandido.
+Versão do código-fonte: v1.3.0. Os pacotes e as somas de verificação estão no GitHub Releases.
 
 [Versão publicada mais recente](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Esta árvore de código corresponde à versão de desenvolvimento v1.3.0. Os bin
 | --- | --- |
 | Windows x64 | ZIP portátil; extraia e execute Fridge of Disappointment.exe. |
 | Android 6.0+ | APK assinado. |
-| iOS 17+ | Projeto Xcode; builds para simulador e dispositivo sem assinatura. Ainda não disponível na App Store ou no TestFlight. |
+| iOS 17+ | Projeto Xcode nativo, ZIP para simulador e IPA sem assinatura para assinatura pessoal. Sem distribuição pela App Store ou TestFlight. |
 | Verificação | Checksums SHA-256 em release.json. |
 
 O Windows não possui assinatura Authenticode. O Android usa um certificado de assinatura estável e códigos de versão crescentes. Atualizações para Windows e Android são obtidas manualmente no GitHub Releases; iOS exige assinatura de uma equipe de desenvolvimento Apple autorizada.

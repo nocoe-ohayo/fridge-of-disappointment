@@ -16,7 +16,7 @@ Fridge of Disappointment تطبيق متعدد المنصات يقترح وصف�
 
 ## التنزيلات
 
-هذا المصدر يخص إصدار التطوير v1.3.0. ملفات v1.2.0 المنشورة حاليًا لا تتضمن الفهرس الموسّع.
+إصدار الشفرة المصدرية: v1.3.0. تتوفر حزم الإصدار وقيم التحقق عبر GitHub Releases.
 
 [أحدث إصدار منشور](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Fridge of Disappointment تطبيق متعدد المنصات يقترح وصف�
 | --- | --- |
 | Windows x64 | ZIP محمول؛ فك الضغط وشغّل Fridge of Disappointment.exe. |
 | Android 6.0+ | APK موقّع. |
-| iOS 17+ | مشروع Xcode؛ نسخة للمحاكي ونسخة غير موقّعة للجهاز. لم يُنشر بعد على App Store أو TestFlight. |
+| iOS 17+ | مشروع Xcode أصلي، وملف ZIP للمحاكي وملف IPA غير موقّع للتوقيع الشخصي. لا يتوفر التوزيع عبر App Store أو TestFlight. |
 | التحقق | بصمات SHA-256 في release.json. |
 
 تطبيق Windows غير موقّع بتقنية Authenticode. يستخدم Android شهادة توقيع ثابتة ورموز إصدارات متزايدة. تُحدّث نسختا Windows وAndroid يدويًا من GitHub Releases؛ ويتطلب تثبيت iOS على الجهاز توقيع فريق تطوير Apple مخوّل.

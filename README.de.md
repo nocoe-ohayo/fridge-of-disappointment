@@ -16,7 +16,7 @@ Alle drei Versionen verwenden denselben Katalog, dieselben Sortierregeln und das
 
 ## Downloads
 
-Dieser Quellcode entspricht der Entwicklungsversion v1.3.0. Die veröffentlichten v1.2.0-Binärdateien enthalten den erweiterten Katalog noch nicht.
+Quellcodeversion: v1.3.0. Installationspakete und Prüfsummen finden sich unter GitHub Releases.
 
 [Neueste veröffentlichte Version](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -24,7 +24,7 @@ Dieser Quellcode entspricht der Entwicklungsversion v1.3.0. Die veröffentlichte
 | --- | --- |
 | Windows x64 | Portables ZIP; entpacken und Fridge of Disappointment.exe ausführen. |
 | Android 6.0+ | Signierte APK. |
-| iOS 17+ | Xcode-Projekt; Simulator-Build und unsignierter Geräte-Build. Noch nicht im App Store oder über TestFlight verfügbar. |
+| iOS 17+ | Natives Xcode-Projekt, Simulator-ZIP und unsignierte IPA zur eigenen Signierung. Keine Verteilung über App Store oder TestFlight. |
 | Prüfung | SHA-256-Prüfsummen in release.json. |
 
 Die Windows-Anwendung ist nicht Authenticode-signiert. Android verwendet ein gleichbleibendes Signaturzertifikat und steigende Versionscodes. Windows und Android werden manuell über GitHub Releases aktualisiert; iOS erfordert die Signierung durch ein autorisiertes Apple-Entwicklerteam.
