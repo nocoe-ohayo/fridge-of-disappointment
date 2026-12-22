@@ -33,6 +33,8 @@ let results = [];
 let localeChoice = readLocal('fridge.locale', 'en');
 let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
 const tr = (key, values) => translate(locale, key, values);
+const symbolicLocale = () => ['en-x-upside','en-x-sga','en-x-emoji','en-x-morse'].includes(locale);
+const accessibleText = (key, values) => symbolicLocale() ? translate('en', key, values) : tr(key, values);
 const countryName = name => countryLabel(name, locale);
 const mealName = name => tr(name);
 const minutes = n => tr('min', { n });
@@ -93,8 +95,12 @@ function applyLocale() {
   locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
   document.documentElement.lang = locale;
   document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-  const set = (selector, key) => document.querySelector(selector).textContent = tr(key);
-  const attr = (selector, name, key) => document.querySelector(selector).setAttribute(name, tr(key));
+  const set = (selector, key) => {
+    const node = document.querySelector(selector);
+    node.textContent = tr(key);
+    if (node.tagName === 'BUTTON') node.setAttribute('aria-label', accessibleText(key));
+  };
+  const attr = (selector, name, key) => document.querySelector(selector).setAttribute(name, name === 'aria-label' ? accessibleText(key) : tr(key));
   const controls = {
     '.pane-heading h1':'pantry', '.results-toolbar h1':'recipes',
     '.field-label':'addIngredient', '.group-header:nth-of-type(1)':'inPantry',
@@ -117,6 +123,7 @@ function applyLocale() {
   attr('#theme','title','theme');
   attr('#about','title','about');
   attr('#search','placeholder','search');
+  for (const [selector,key] of [['#search','search'],['#country','country'],['#category','meal'],['#max-time','time'],['#tab-pantry','pantry'],['#tab-recipes','recipes'],['#show-recipes','view']]) attr(selector,'aria-label',key);
   replaceText($('show-recipes'),tr('view'));
   const footer = document.querySelector('.sidebar-footer');
   for (const child of [...footer.childNodes]) if (child.nodeType === Node.TEXT_NODE) child.remove();
@@ -180,7 +187,7 @@ function renderPantry() {
       pantryChanged();
     });
     remove.append(symbol('remove'));
-    remove.setAttribute('aria-label', tr('remove', { name }));
+    remove.setAttribute('aria-label', accessibleText('remove', { name }));
     chip.append(element('span', name), remove);
     chips.append(chip);
   }

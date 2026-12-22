@@ -37,7 +37,11 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-american": "SUPER AMERICA",
   "zh-Hans-x-sino": "超级中国",
   "zh-Hans-x-libai": "李白语",
-  "en-x-sga": "ᓭℸᔑリ↸ᔑ∷↸ ⊣ᔑꖎᔑᓵℸ╎ᓵ ᔑꖎ!¡⍑ᔑʖᒷℸ"
+  "en-x-sga": "ᓭℸᔑリ↸ᔑ∷↸ ⊣ᔑꖎᔑᓵℸ╎ᓵ ᔑꖎ!¡⍑ᔑʖᒷℸ",
+  "en-x-emoji": "😀🗣️",
+  "en-x-morse": "-- --- .-. ... . / -.-. --- -.. .",
+  "zh-Hans-x-mars": "吙煋攵",
+  "zh-Hans-x-waste": "废话语（就是废话）"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -270,6 +274,20 @@ const LOCALE_PACKS = {
   "已有 {n} 味|辞别 {name}|君且于下择一味。|千里寻味，终不可见。|尚缺 {a} · 已逢 {b}|此间惟按食材编号相合，非医者之过敏营养之验。|展览百味|空厨无味|遍寻千方，未有合者|且添百味入吾仓。|另择山河之肴。|开启月下粮仓|寻得 {n} 方 · {m} 方无味相逢",
   "新卷|循所缺之味多寡，列天下食方。无须开户，无须联网，独坐月下亦可览。|百味之籍|食材籍册|籍册之许可|访新卷|欲见新篇，且向 GitHub 取之，手动更新。|言语流光|随此器之语|{n} 卷食方|{n} 方山河|尚缺 {a}/{b}|{n} 分 · {m} 味食材|食方与食材之名，仍依其原卷。",
   "席间主肴|一盏热羹|麦香之饼|闲时小食|翠叶凉盘|百味之酱|朝霞之食|甜梦佳肴|佐席佳肴|清泉之饮"
+],
+  "en-x-emoji": [
+  "🧊📦|🍲📖|➕🥕|🔎🥕|➕✅🥕|🧊✅🥕|🧪🧊🥕|🗑️📦|🔎⚙️|🌍|🍽️|⏱️|🌐|🔓|{n} ⏱️|{n} 🕐|💾📱|👀🍲",
+  "🍲|❌|✅|🤝|📋|🚫|🎯🍲|🥕🍅|➕📜|✅|🌗|ℹ️📱|📊↕️|🧭|🔎❌🥕|➕|🧊🈳",
+  "{n} 🥕|➖ {name}|👇🥕👆|🔎❌🥕|❌ {a} · ✅ {b}|🔢🥕✅ · 🚫🩺|👀🥕|🧊🈳|🔎❌🍲|➕🥕🧊|⚙️🔎|🧊📂|🔎 {n} 🍲 · {m} ❌🥕",
+  "🔢|🍲📊❌🥕 · 🚫👤 · 🚫🌐|📊|📚📊|📄🔐|🔎🔄|⬇️ GitHub 🔄|🗣️🌍|⚙️🌍|{n} 🍲|{n} 🌍|❌ {a}/{b}|{n} ⏱️ · {m} 🥕|🍲🥕📛 = 📚📊",
+  "🍽️|🥣|🍞|🍿|🥗|🥫|🌅🍳|🍰|🍚|🥤"
+],
+  "zh-Hans-x-waste": [
+  "冰箱（装东西的箱）|食谱（谱就是食谱）|添加食材进去|搜索要找的食材|加上能加的食材|已经拥有的现有食材|尝试试用示例|全部清空至空|筛选出筛过的选项|国家或国家所在地区|吃的东西的类型|花费的耗时|所有全部|没有限制的不限|耗时 {n} 分钟|耗时 {n} 小时|保存在本机这台机器里|查看可看的食谱",
+  "食谱|缺少还没有的|拥有已经有的|匹配上的匹配|需要所需的|没有任何一个|已选中的选项|作为食材的食材|显示尚未显示的更多|完成已经完成|更换另一主题|关于这个应用本身|排序的排列方式|应用中的应用分区|没找到就是没有找到匹配食材。|添加进去|冰箱为空，说明冰箱里没有东西。",
+  "共有 {n} 项之多|移除不再保留的 {name}|从下方的下面选择食材。|未找到要找的食材。|缺少 {a} · 已匹配 {b}|食材编号对照编号，没有进行未进行的过敏和营养检查。|查看食材的详情|没有任何食材存在|未找得能找到的食谱|请把想添加的食材添加进去。|调整需要调整的筛选。|打开尚未打开的冰箱|共 {n} 个结果 · {m} 个没有匹配的食材",
+  "当前版本号|按照缺少多少食材的比例来排列食谱。无需账号就是不用账号，不联网就是不用联网。|作为数据的数据|包含数据的数据集|数据的许可授权|检查有没有更新出现|下载 GitHub 上的新版本，以新版本替换旧版本，即手动更新。|说话的语言|系统默认的默认值|总计 {n} 道食谱|总计 {n} 个国家或地区|还缺少 {a}/{b}|耗时 {n} 分钟 · 有 {m} 种食材|名称保持原名，所以没有把名称换成新名字。",
+  "主菜|汤类的汤|面包类面包|小吃的小吃|沙拉|酱汁的酱汁|早上吃的早餐|甜的甜点|搭配的配菜|喝的饮品"
 ]
 };
 
@@ -295,6 +313,20 @@ function galactic(text) {
     token.startsWith('{') ? token : (GALACTIC[token.toLowerCase()] || token));
 }
 LOCALE_PACKS['en-x-sga'] = LOCALE_PACKS.en.map(group => group.split('|').map(galactic).join('|'));
+const MORSE = Object.freeze({"0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.","a":".-","b":"-...","c":"-.-.","d":"-..","e":".","f":"..-.","g":"--.","h":"....","i":"..","j":".---","k":"-.-","l":".-..","m":"--","n":"-.","o":"---","p":".--.","q":"--.-","r":".-.","s":"...","t":"-","u":"..-","v":"...-","w":".--","x":"-..-","y":"-.--","z":"--..",".":".-.-.-",",":"--..--","?":"..--..","!":"-.-.--","'":".----.","-":"-....-","/":"-..-.",":":"---...","(":"-.--.",")":"-.--.-"});
+function morse(text) {
+  // Text-only International Morse code. Keep template tokens as single
+  // values and make words visibly separate using a slash.
+  const symbols = String(text).match(/\{\w+\}|\s+|[\s\S]/gu) || [];
+  return symbols.map(symbol => symbol.startsWith('{') ? symbol :
+    /^\s+$/.test(symbol) ? '/' : MORSE[symbol.toLowerCase()] || symbol).join(' ');
+}
+const MARTIAN = Object.freeze({"火":"吙","星":"煋","文":"攵","食":"飠","库":"庫","谱":"譜","加":"伽","搜":"蒐","索":"鎍","选":"選","已":"巳","有":"洧","用":"苚","没":"莈","找":"扌戈","的":"嘚","你":"伱","无":"無","个":"嗰","可":"岢","查":"査","开":"開","关":"関","语":"語","言":"訁","是":"昰","时":"埘","间":"間","数":"數","据":"據","网":"網","请":"請","这":"這","为":"為","与":"與","后":"後","会":"會","们":"們","现":"現","应":"應","页":"頁","还":"還","需":"繻","要":"崾","同":"茼","作":"莋","对":"對","况":"況","国":"囯","区":"區","书":"書","点":"點","试":"試","全":"铨","部":"蔀","清":"淸","空":"涳","缺":"蒛","少":"尐","配":"蓜","合":"詥","看":"瞅","阅":"閱","显":"顯","示":"礻","设":"設","置":"寘","存":"侟","储":"儲","机":"機","载":"載","更":"莄","新":"薪","本":"夲","版":"蝂","名":"佲","称":"稱","保":"葆","留":"畱","饭":"飯","饮":"飲","汤":"湯","面":"麵","包":"苞","菜":"埰","甜":"甛","味":"菋","钟":"鈡","分":"汾","小时":"尐埘","完":"琓","成":"晟"});
+function martianText(text) {
+  return String(text).replace(/\{\w+\}|[\s\S]/gu, token => token.startsWith('{') ? token : MARTIAN[token] || token);
+}
+LOCALE_PACKS['en-x-morse'] = LOCALE_PACKS.en.map(group => group.split('|').map(morse).join('|'));
+LOCALE_PACKS['zh-Hans-x-mars'] = LOCALE_PACKS['zh-Hans'].map(group => group.split('|').map(martianText).join('|'));
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
@@ -311,6 +343,9 @@ function resolveLocale(requested) {
   if (input === 'zh-hans-x-sino') return 'zh-Hans-x-sino';
   if (input === 'zh-hans-x-libai') return 'zh-Hans-x-libai';
   if (input === 'en-x-sga') return 'en-x-sga';
+  if (input === 'en-x-emoji' || input === 'en-x-morse') return input;
+  if (input === 'zh-hans-x-mars') return 'zh-Hans-x-mars';
+  if (input === 'zh-hans-x-waste') return 'zh-Hans-x-waste';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
@@ -339,4 +374,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText };
