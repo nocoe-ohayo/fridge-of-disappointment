@@ -59,6 +59,7 @@ function button(text, className, action) {
 function symbol(name) {
   const paths = {
     remove: 'M6 6l12 12M18 6 6 18',
+    search: 'M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
     chevron: 'm9 6 6 6-6 6',
     matched: 'm5 12 5 5L19 7',
     missing: 'M7 12h10',
@@ -570,6 +571,9 @@ function showAbout(refresh = false) {
   picker.dataset.localePicker = 'true';
   picker.setAttribute('aria-label',accessibleText('language'));
   picker.title='Language';
+  const searchBar = element('div', undefined, 'language-search-bar');
+  const searchField = element('div', undefined, 'language-search-field');
+  searchField.append(symbol('search'));
   const languageSearch = document.createElement('input');
   languageSearch.type = 'search';
   languageSearch.className = 'language-search';
@@ -577,6 +581,7 @@ function showAbout(refresh = false) {
   languageSearch.setAttribute('aria-label','Search languages');
   languageSearch.placeholder = 'Search languages';
   languageSearch.autocomplete = 'off';
+  languageSearch.spellcheck = false;
   const populateLanguages = () => {
     const query = languageSearch.value.trim();
     picker.replaceChildren();
@@ -594,8 +599,40 @@ function showAbout(refresh = false) {
     if (query && picker.options.length === 1) picker.options[0].textContent = 'No languages found';
     picker.value = query ? '' : (localeChoice in LOCALE_NAMES ? localeChoice : 'auto');
   };
-  languageSearch.addEventListener('input', populateLanguages);
+  const clearSearch = button('', 'language-clear', () => {
+    languageSearch.value = '';
+    populateLanguages();
+    syncSearch();
+    languageSearch.focus();
+  });
+  clearSearch.setAttribute('aria-label','Clear search');
+  clearSearch.append(symbol('remove'));
+  const endSearch = () => {
+    languageSearch.value = '';
+    populateLanguages();
+    syncSearch();
+    picker.focus({preventScroll:true});
+  };
+  const cancelSearch = button('', 'language-cancel', endSearch);
+  cancelSearch.setAttribute('aria-label','Cancel language search');
+  cancelSearch.append(symbol('remove'));
+  const syncSearch = () => {
+    const hasQuery = languageSearch.value.length > 0;
+    searchBar.dataset.query = String(hasQuery);
+    clearSearch.hidden = !hasQuery;
+  };
+  searchField.append(languageSearch, clearSearch);
+  searchBar.append(searchField, cancelSearch);
+  languageSearch.addEventListener('input', () => { populateLanguages(); syncSearch(); });
+  languageSearch.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      endSearch();
+    }
+  });
   populateLanguages();
+  syncSearch();
   picker.addEventListener('change', () => {
     const next = picker.value;
     if (next === 'zh-Hans') showKunChoice();
@@ -603,7 +640,7 @@ function showAbout(refresh = false) {
     else changeLocale(next);
   });
   languageRow.append(picker);
-  body.append(languageSearch, languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
+  body.append(searchBar, languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
   if(locale==='zh-Hans') {
     const opt=button(kunMode?'鸡 / 坤：已启用替换':'鸡 / 坤：保留原字','text-button',showKunChoice);
     opt.dataset.kunSettings='true';

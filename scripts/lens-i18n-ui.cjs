@@ -36,10 +36,16 @@ async function main(){
     assert.deepEqual(order.slice(0,2),['en','auto']);
     await page.locator('[data-locale-search]').fill('Upside-down English');
     assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),['','en-x-upside']);
+    await page.waitForTimeout(400);
+    await page.screenshot({path:'build/qa/language-search-active.png'});
+    assert.ok(await page.getByRole('button',{name:'Cancel language search'}).isVisible());
+    await page.getByRole('button',{name:'Clear search'}).click();
+    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
     await page.locator('[data-locale-search]').fill('zzzznotalanguage');
     assert.equal(await page.locator('[data-locale-picker] option').count(),1);
     assert.equal(await page.locator('[data-locale-picker] option').textContent(),'No languages found');
-    await page.locator('[data-locale-search]').fill('');
+    await page.getByRole('button',{name:'Cancel language search'}).click();
+    assert.equal(await page.locator('[data-locale-search]').inputValue(),'');
     assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
