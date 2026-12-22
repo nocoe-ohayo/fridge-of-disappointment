@@ -64,6 +64,8 @@ async function main(){
       if(locale==='tlh-x-lab') await page.screenshot({path:'build/qa/klingon-locale.png'});
       if(locale==='en-x-upside') await page.screenshot({path:'build/qa/upside-down-locale.png'});
       if(locale==='lzh-x-classic') await page.screenshot({path:'build/qa/classical-chinese-locale.png'});
+      if(locale==='eo') await page.screenshot({path:'build/qa/esperanto-locale.png'});
+      if(locale==='jbo') await page.screenshot({path:'build/qa/lojban-locale.png'});
       await page.locator('#tab-pantry').click();
       await page.locator('#about').click();
     }
@@ -72,7 +74,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('22 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('24 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }

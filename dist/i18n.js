@@ -25,7 +25,9 @@ const LOCALE_NAMES = Object.freeze({
   "zh-Hans-x-jiahao": "嘉豪语",
   "tlh-x-lab": "tlhIngan Hol",
   "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
-  "lzh-x-classic": "文言"
+  "lzh-x-classic": "文言",
+  "eo": "Esperanto",
+  "jbo": "la lojban"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -181,6 +183,20 @@ const LOCALE_PACKS = {
   "凡 {n} 件|除 {name}|請於下擇材。|未得此材。|闕 {a} · 合 {b}|惟驗食材之識號，非辨過敏與養生之法也。|覽食材|藏中無材|未覓食方|請先納材於藏。|更其篩選之法。|啟食藏|得 {n} 方 · {m} 方無一材相合",
   "版次|此器以所闕之材多寡為食方次序。無須立戶，亦毋須通網。|資料|資料之集|資料許可|察新篇|欲更其版，請自 GitHub 取新版而置之。|語言|從其器之語|食方 {n} 則|邦國 {n} 處|闕 {a}/{b}|{n} 分 · 材 {m} 種|食方與食材之名，悉仍原文。",
   "主膳|羹|麵包|小食|生菜|醬|朝食|甘饌|佐膳|飲"
+],
+  "eo": [
+  "Manĝostoko|Receptoj|Aldoni ingrediencon|Serĉi ingrediencojn|Aldoni kongruan ingrediencon|En via manĝostoko|Provi ekzemplan stokon|Forigi ĉion|Filtriloj|Lando aŭ regiono|Tipo de plado|Tempo|Ĉiuj|Ajna|{n} min|{n} h|Konservita en ĉi tiu aparato|Vidi receptojn",
+  "Recepto|Mankas|Disponeblaj|Kongruas|Bezonataj|Neniu|Elektita recepto|Ingrediencoj|Montri pli|Farita|Ŝanĝi etoson|Pri la aplikaĵo|Ordigmaniero|Sekcioj de la aplikaĵo|Neniu kongrua ingredienco.|Aldoni|Via manĝostoko estas malplena.",
+  "{n} ingrediencoj|Forigi {name}|Elektu ingrediencon sube.|Ingredienco ne trovita.|{a} mankas · {b} kongruas|Komparas nur identigilojn de ingrediencoj. Ne kontrolas alergiojn aŭ nutradon.|Vidi ingrediencojn|Neniu ingredienco|Neniu recepto trovita|Aldonu ingrediencojn al via stoko.|Ĝustigu la receptofiltrilojn.|Malfermi manĝostokon|{n} rezultoj · {m} sen kongruaj ingrediencoj",
+  "Versio|Receptoj estas ordigitaj laŭ la proporcio de mankantaj ingrediencoj. Konto kaj interreto ne necesas.|Datumoj|Datumaro|Permesilo de datumoj|Kontroli ĝisdatigojn|Elŝutu pli novan version de GitHub por permane ĝisdatigi.|Lingvo|Sistema lingvo|{n} receptoj|{n} landoj aŭ regionoj|{a}/{b} mankas|{n} min · {m} ingrediencoj|La nomoj de receptoj kaj ingrediencoj restas en la fonta lingvo.",
+  "Ĉefplado|Supo|Pano|Manĝeto|Salato|Saŭco|Matenmanĝo|Deserto|Garnaĵo|Trinkaĵo"
+],
+  "jbo": [
+  "lo cidja sorcu|lo te jukpa|jmina lo cidja pagbu|sisku lo cidja pagbu|jmina lo mintu cidja pagbu|lo cidja pagbu poi do ponse|troci lo mupli sorcu|vimcu ro da|lo cuxna tadji|lo gugde ja tutra|lo cidja klesi|lo temci|ro da|da|{n} mentu|{n} cacra|vreji vi le cabra|catlu lo te jukpa",
+  "lo te jukpa|claxu|ponse|mintu|nitcu|no da|lo te jukpa poi se cuxna|lo cidja pagbu|catlu lo zmadu|mulno|galfi lo skari|lo samselpla|lo porsi tadji|lo samselpla pagbu|no cidja pagbu cu mintu|jmina|lo cidja sorcu cu kunti",
+  "{n} cidja pagbu|vimcu {name}|ko cuxna lo cidja pagbu ne'i lo liste|na facki lo cidja pagbu|{a} claxu · {b} mintu|lo samselpla cu lanli lo cidja sinxa po'o .i na cipra lo ka bilma kei ja lo ka cidja|catlu lo cidja pagbu|no cidja pagbu|no te jukpa se facki|ko jmina lo cidja pagbu lo sorcu|ko galfi lo cuxna tadji|kalri lo cidja sorcu|{n} se facki · {m} no mintu cidja pagbu",
+  "lo farvi namcu|lo te jukpa cu se porsi lo namcu be lo cidja pagbu poi do claxu .i na nitcu lo jaspu .a lo kibro|lo datni|lo datni gunma|lo datni curmi|sisku lo cnino samselpla|ko cpacu lo cnino samselpla la .gitxab.|lo bangu|lo ciste bangu|{n} te jukpa|{n} gugde ja tutra|{a}/{b} claxu|{n} mentu · {m} cidja pagbu|lo cmene be lo te jukpa .e lo cidja pagbu cu stali lo ka bangu lo krasi",
+  "lo ralju cidja|lo stasu|lo nanba|lo cmalu cidja|lo salta|lo jisra cidja|lo cerni sanmi|lo titla cidja|lo sidju cidja|lo se pinxe"
 ]
 };
 
