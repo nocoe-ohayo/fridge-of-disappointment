@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {traceLensSample}=require('../dist/glass.js');
+const {traceLensSample,advanceElastic}=require('../dist/glass.js');
 test('optical center and field exterior remain neutral',()=>{
   assert.deepEqual(traceLensSample(.5,.5,2),[.5,.5,0]);
   assert.deepEqual(traceLensSample(0,0,2),[.5,.5,0]);
