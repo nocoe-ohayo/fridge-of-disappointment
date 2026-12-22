@@ -1,0 +1,69 @@
+// Record the actual renderer. No overlays, captions, synthetic UI, or music.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { execFileSync } = require('node:child_process');
+
+async function record(browser, mobile) {
+  const viewport = mobile ? { width: 430, height: 900 } : { width: 1280, height: 800 };
+  const context = await browser.newContext({
+    viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1,
+    colorScheme: 'light', recordVideo: { dir: 'build/recordings/raw', size: viewport }
+  });
+  const page = await context.newPage();
+  const video = page.video();
+  const pause = ms => page.waitForTimeout(ms);
+  const click = async selector => { await page.locator(selector).click(); await pause(900); };
+  try {
+    await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+    await pause(900);
+    await page.locator('#search').click();
+    await page.locator('#search').pressSequentially('garlic', { delay: 100 });
+    await pause(700);
+    await click('#add');
+    assert.match(await page.locator('#pantry-count').innerText(), /1 item/);
+    await click('#sample');
+    assert.match(await page.locator('#result-list .recipe-card').first().innerText(), /Katong laksa/);
+    if (mobile) {
+      await click('#result-list .recipe-card:first-child');
+      await pause(650);
+      await page.locator('#dialog').evaluate(node => node.scrollTo({ top: node.scrollHeight / 2, behavior: 'smooth' }));
+      await pause(1000);
+      await click('#close-dialog');
+    } else {
+      await click('#result-list .recipe-card:nth-child(2)');
+      await pause(600);
+      await click('#result-list .recipe-card:first-child');
+      await click('.hero-action');
+      await pause(700);
+      await click('#close-dialog');
+    }
+    await click('#mode-normal');
+    assert.match(await page.locator('#result-list .recipe-card').first().innerText(), /Karelian pies/);
+    await click('#mode-inverse');
+    await click('#theme');
+    await pause(1000);
+    await click('#about');
+    await pause(1200);
+    await click('#close-dialog');
+    if (mobile) await click('#tab-pantry');
+    await pause(1000);
+  } finally { await context.close(); }
+  const source = await video.path();
+  const name = mobile ? 'mobile' : 'desktop';
+  const dest = 'build/recordings/' + name + '-actual-use.mp4';
+  execFileSync('ffmpeg', ['-hide_banner','-loglevel','error','-y','-i',source,'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',dest]);
+  execFileSync('ffmpeg', ['-hide_banner','-loglevel','error','-i',dest,'-f','null','-']);
+  console.log(name, execFileSync('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,r_frame_rate','-of','json',dest],{encoding:'utf8'}));
+  for (const [time, suffix] of [[3,'early'],[8,'middle'],[14,'later']]) {
+    execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',dest,'-frames:v','1','build/recordings/'+name+'-'+suffix+'.png']);
+  }
+}
+(async () => {
+  fs.mkdirSync('build/recordings', { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+  try { await Promise.all([record(browser, false), record(browser, true)]); }
+  finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
