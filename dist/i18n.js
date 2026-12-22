@@ -34,8 +34,8 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-bard": "Shakespearean English",
   "ang-x-lab": "Ænglisc",
   "en-x-anglish": "Anglish",
-  "en-x-american": "SUPER AMERICAN ENGLISH",
-  "zh-Hans-x-sino": "超级中式中文",
+  "en-x-american": "SUPER AMERICA",
+  "zh-Hans-x-sino": "超级中国",
   "zh-Hans-x-libai": "李白语",
   "en-x-sga": "ᓭℸᔑリ↸ᔑ∷↸ ⊣ᔑꖎᔑᓵℸ╎ᓵ ᔑꖎ!¡⍑ᔑʖᒷℸ"
 });

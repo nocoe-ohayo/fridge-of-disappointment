@@ -34,6 +34,8 @@ test('system locale mapping and normalized country label', () => {
   assert.equal(resolveLocale('en-x-bard'),'en-x-bard');
   assert.equal(resolveLocale('ang-x-lab'),'ang-x-lab');
   assert.equal(resolveLocale('en-x-anglish'),'en-x-anglish');
+  assert.equal(LOCALE_NAMES['en-x-american'],'SUPER AMERICA');
+  assert.equal(LOCALE_NAMES['zh-Hans-x-sino'],'超级中国');
   assert.equal(resolveLocale('en-x-american'),'en-x-american');
   assert.equal(resolveLocale('zh-Hans-x-sino'),'zh-Hans-x-sino');
   assert.equal(resolveLocale('zh-Hans-x-libai'),'zh-Hans-x-libai');

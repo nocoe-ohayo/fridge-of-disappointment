@@ -35,7 +35,7 @@ The picker always shows locale autonyms, including the inverted title itself. Sy
 **Shakespearean English** (`en-x-bard`) uses original Early Modern English-inspired phrasing (not copied literary passages). It retains the same functional interface and appears in the same language picker.
 
 
-**Ænglisc** (`ang-x-lab`) and **Anglish** (`en-x-anglish`) are distinct: an experimental Old English-inspired rendering (see [Bosworth–Toller](https://bosworthtoller.com/55312) for food vocabulary) and a puristic modern English interface, respectively. **SUPER AMERICAN ENGLISH** and **超级中式中文** are optional fictional cultural parodies with original non-derogatory phrasing. Each requires an explicit bilingual disclaimer confirmation before language changes; Cancel retains the prior choice. They are not selected automatically. None of these translations has been professionally or academically reviewed.
+**Ænglisc** (`ang-x-lab`) and **Anglish** (`en-x-anglish`) are distinct: an experimental Old English-inspired rendering (see [Bosworth–Toller](https://bosworthtoller.com/55312) for food vocabulary) and a puristic modern English interface, respectively. **SUPER AMERICA** and **超级中国** are optional fictional cultural parodies with original non-derogatory phrasing. Each requires an explicit bilingual disclaimer confirmation before language changes; Cancel retains the prior choice. They are not selected automatically. None of these translations has been professionally or academically reviewed.
 
 
 **李白语** (`zh-Hans-x-libai`) is a poetic Chinese interface with original imagery and verse-inspired phrasing. It is distinct from the concise Literary Chinese option; no poems are presented as authentic works of Li Bai.
