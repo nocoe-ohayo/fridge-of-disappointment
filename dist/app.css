@@ -431,3 +431,6 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .language-search-field, .language-cancel, .search { background: var(--chrome-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+.language-row select option { color: var(--text); }
+.language-row select option[data-featured='true'], .language-row select[data-featured='true'] { color: var(--locale-featured-color); }

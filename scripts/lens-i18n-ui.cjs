@@ -36,6 +36,10 @@ async function main(){
     assert.deepEqual([...order].sort(),['auto',...Object.keys(LOCALE_NAMES)].sort());
     assert.deepEqual(order.slice(-CHINESE_LANGUAGE_IDS.length),CHINESE_LANGUAGE_IDS);
     assert.deepEqual(order.slice(0,2),['en','auto']);
+    const featured = page.locator('[data-locale-picker] option[data-featured="true"]');
+    assert.equal(await featured.count(),3);
+    for (const name of await featured.allTextContents()) assert.match(name,/♡$/);
+    assert.ok(await featured.first().evaluate(node=>getComputedStyle(node).color === getComputedStyle(node.closest('select')).getPropertyValue('--locale-featured-color').trim() || getComputedStyle(node).color !== getComputedStyle(node.closest('select')).color));
     await page.locator('[data-locale-search]').fill('Upside-down English');
     assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),['','en-x-upside']);
     await page.waitForTimeout(400);
@@ -95,7 +99,7 @@ async function main(){
       assert.equal(check.horizontalOverflow,0,locale);
       if(locale==='ar') await page.screenshot({path:'build/qa/arabic-rtl.png'});
       if(locale==='zh-Hans-x-ciallo') await page.screenshot({path:'build/qa/ciallo-locale.png'});
-      if(['zh-Hans-x-chuuni','ja-x-chuuni','zh-Hans-x-memes','en-x-memes','zh-Hans-x-maid','en-x-maid','ja-x-maid'].includes(locale)) await page.screenshot({path:'build/qa/'+locale+'.png'});
+      if(['zh-Hans-x-chuuni','ja-x-chuuni','zh-Hans-x-memes','en-x-memes','zh-Hans-x-maid','en-x-maid','ja-x-maid','zh-Hans-x-nacho','en-x-nacho','ja-x-nacho'].includes(locale)) await page.screenshot({path:'build/qa/'+locale+'.png'});
       if(locale==='zh-Hans-x-jiahao') await page.screenshot({path:'build/qa/jiahao-locale.png'});
       if(locale==='tlh-x-lab') await page.screenshot({path:'build/qa/klingon-locale.png'});
       if(locale==='en-x-upside') await page.screenshot({path:'build/qa/upside-down-locale.png'});
@@ -150,7 +154,7 @@ async function main(){
     await page.locator('#close-dialog').click();
     assert.match(await page.locator('#chips').innerText(),/Chicken/);
     assert.deepEqual(errors,[]);
-    console.log('117 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('120 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }

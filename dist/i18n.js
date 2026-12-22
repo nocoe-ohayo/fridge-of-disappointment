@@ -30,6 +30,9 @@ const LOCALE_NAMES = Object.freeze({
   "zh-Hans-x-maid": "女仆语",
   "en-x-maid": "Maid Cafe English",
   "ja-x-maid": "メイド語",
+  "zh-Hans-x-nacho": "甘城语言 ♡",
+  "en-x-nacho": "Nachoneko-style English ♡",
+  "ja-x-nacho": "なちょ猫風（日本語） ♡",
   "tlh-x-lab": "tlhIngan Hol",
   "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
   "lzh-x-classic": "文言",
@@ -41,8 +44,8 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-bard": "Shakespearean English",
   "ang-x-lab": "Ænglisc",
   "en-x-anglish": "Anglish",
-  "en-x-american": "SUPER AMERICA",
-  "zh-Hans-x-sino": "超级中国",
+  "en-x-american": "SUPER AMERICA 🇺🇸",
+  "zh-Hans-x-sino": "超级中国 🇨🇳",
   "zh-Hans-x-libai": "李白语",
   "en-x-sga": "ᓭℸᔑリ↸ᔑ∷↸ ⊣ᔑꖎᔑᓵℸ╎ᓵ ᔑꖎ!¡⍑ᔑʖᒷℸ",
   "en-x-emoji": "😀🗣️",
@@ -124,7 +127,7 @@ const LOCALE_NAMES = Object.freeze({
 });
 
 const CHINESE_LANGUAGE_IDS = Object.freeze(["zh-Hans","zh-Hant"]);
-const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk","en-x-xqc"]);
+const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk","en-x-xqc","zh-Hans-x-nacho","en-x-nacho","ja-x-nacho"]);
 function orderedLocaleIds(random = Math.random) {
   const middle = Object.keys(LOCALE_NAMES).filter(id => id !== 'en' && !CHINESE_LANGUAGE_IDS.includes(id));
   for (let index = middle.length - 1; index > 0; index--) {
@@ -134,6 +137,7 @@ function orderedLocaleIds(random = Math.random) {
   return ['en', ...middle, ...CHINESE_LANGUAGE_IDS];
 }
 const LOCALE_SEARCH_ALIASES = Object.freeze({
+  'zh-Hans-x-nacho':'Nachoneko Chinese なちょ猫 甘城なつき', 'en-x-nacho':'Nachoneko English なちょ猫', 'ja-x-nacho':'Nachoneko Japanese 甘城なつき',
   'zh-Hans-x-maid':'Maid Cafe Chinese 女仆', 'en-x-maid':'Maid Cafe English', 'ja-x-maid':'Maid Cafe Japanese メイド',
   'zh-Hans-x-memes':'Chinese Internet Memes 中国网络梗', 'en-x-memes':'English Internet Memes 外国梗',
   'zh-Hans-x-chuuni':'Chuunibyou Chinese 中二病', 'ja-x-chuuni':'Chuunibyou Japanese 厨二病',
@@ -291,6 +295,27 @@ const LOCALE_PACKS = {
     "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
     "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
   ],
+  "zh-Hans-x-nacho": [
+    "冰箱～|今天的料理|加点食材吧|找找那个食材|找到了就加进去|有的食材|试试这个|都清掉吧|筛选一下|哪里来的|什么料理|要多久|都看看|都行呀|{n} 分钟|{n} 小时|存好啦|来看看料理吧",
+    "料理|还缺的|有啦|对上了|要准备的食材|没有哦|这个料理|食材|再看看|好啦～|切个主题|关于这个|料理排序|去哪里|嗯？好像没找到呢。|加进去吧|嗯……冰箱空空的，怎么办呀。",
+    "{n} 种食材|把 {name} 拿出来|从下面选一个吧。|那个好像找不到诶。|还缺 {a} · 有 {b}|只按食材 ID 算哦，不检查过敏和营养。|看看材料|还什么都没有|没有这样的料理呢|先加点食材吧～|筛选条件换一下试试？|回冰箱啦|{n} 道料理 · {m} 道完全没匹配到",
+    "版本|嗯～这是个按缺少食材比例排列菜谱的冰箱。不需要账号，也不用联网哦。|数据|数据集|数据许可|看看有没有更新|从 GitHub 下载新版本手动更新就好了。|语言|跟随系统|{n} 道料理|{n} 个国家或地区|还缺 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名还是原数据的语言哦。",
+    "主料理|汤|面包|零食|沙拉|酱料|早饭|甜品|配菜|喝的"
+],
+  "en-x-nacho": [
+    "Pantry~|Today's little menu|Let's add ingredients|Find an ingredient|Add that matching one|What we've got|Try this one|Clear it all|Filter a bit|Where from?|Kind of dish|How long?|All of them|Anything's fine~|{n} min|{n} hr|Saved here~|Let's look at recipes",
+    "Dish|Still missing|We've got it|Matches|What we need|Nothing~|This dish|Ingredients|More, maybe?|Okay~|Change the theme|About this|Recipe order|Navigation|Hmm? Can't find a matching ingredient.|Add it~|Mmm... the fridge is empty. What now?",
+    "{n} ingredients|Remove {name}|Pick one down here.|Huh, couldn't find that one.|Missing {a} · matched {b}|Ingredient IDs only, okay? Allergies and nutrition aren't checked.|Let's see the ingredients|Nothing in the pantry yet|No recipes like that~|Add some ingredients first, okay?|Maybe try changing the filters?|Back to the pantry~|{n} recipes · {m} with no matching ingredients",
+    "Version|Mmm~ this fridge sorts recipes by how much you're missing. No account or internet needed.|Data|Dataset|Data license|Anything new?|Download a new release from GitHub and update it manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Dish and ingredient names stay in their source language, okay?",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+],
+  "ja-x-nacho": [
+    "冷蔵庫〜|今日のお料理|食材入れよ〜|食材さがそ|合う食材を入れる|持ってる食材|これ試してみる|ぜんぶ消す|ちょっと絞る|どこの国？|料理の種類|どのくらい？|ぜんぶ|なんでも〜|{n} 分|{n} 時間|この端末に保存したよ〜|レシピ見よ",
+    "お料理|足りないやつ|あるやつ|一致|必要な食材|ないよ〜|この料理|食材|もっと見る|おっけ〜|テーマ変える|これについて|レシピの順番|移動する|ん？ 合う食材ないみたい。|入れよ〜|ん〜……冷蔵庫、からっぽだね。",
+    "{n} 種の食材|{name} を抜く|下からひとつ選んでね〜。|あれ、その食材ないみたい。|不足 {a} · 一致 {b}|食材 ID だけで比べてるよ。栄養やアレルギーは判定しないよ。|食材みてみよ|まだ食材ないね|そういう料理ないみたい|先に食材を入れよっか。|絞り込み変えてみる？|冷蔵庫に戻ろ〜|{n} 件の料理 · 一致なし {m} 件",
+    "バージョン|ん〜、この冷蔵庫は足りない食材の割合でレシピを並べるよ。アカウントも通信もいらないの。|データ|データセット|データライセンス|更新あるかな？|GitHub から新しい版をダウンロードして手動で更新してね。|言語|システムに合わせる|{n} 件のレシピ|{n} の国|不足 {a}/{b}|{n} 分 · {m} 種の食材|料理と食材の名前は元データの言語のままだよ〜。",
+    "メイン|スープ|パン|おやつ|サラダ|ソース|朝ごはん|デザート|副菜|飲み物"
+],
   "zh-Hans-x-maid": [
     "主人の食材库|料理菜单|添置食材|请寻找食材|添加匹配食材|现有食材|准备示例食材|清理食材库|筛选菜单|国家与地区|料理类别|准备时间|全部|随意|{n} 分钟|{n} 小时|已经在本机保存好啦|请查看菜单",
     "料理|缺少的食材|已有食材|匹配度|需要准备的食材|没有呢|主人选中的料理|食材|还想看更多吗|完成啦|切换主题|关于本店|菜单排序|导航|抱歉，没找到匹配的食材呢。|添加好啦|欢迎回来，主人♪ 冰箱里还没有食材呢。",

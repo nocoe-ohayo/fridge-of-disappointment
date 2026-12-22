@@ -591,13 +591,18 @@ function showAbout(refresh = false) {
       picker.append(prompt);
     }
     for (const id of languageOrder) {
-      if (!query || matchesLocale(id, query)) picker.append(new Option(LOCALE_NAMES[id],id));
+      if (!query || matchesLocale(id, query)) {
+        const option = new Option(LOCALE_NAMES[id],id);
+        if (id.endsWith('-x-nacho')) option.dataset.featured = 'true';
+        picker.append(option);
+      }
       if (id === 'en' && (!query || 'system default auto'.includes(query.toLowerCase()))) {
         picker.append(new Option(tr('system'),'auto'));
       }
     }
     if (query && picker.options.length === 1) picker.options[0].textContent = 'No languages found';
     picker.value = query ? '' : (localeChoice in LOCALE_NAMES ? localeChoice : 'auto');
+    picker.dataset.featured = String(picker.value.endsWith('-x-nacho'));
   };
   const clearSearch = button('', 'language-clear', () => {
     languageSearch.value = '';
