@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-ios-${{ github.ref }}
+  group: native-ios-verified-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   ios:
@@ -41,10 +41,25 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/device CODE_SIGNING_ALLOWED=NO build
-      - name: Verify simulator startup
+      - name: Package unsigned outputs
         run: |
           set -euo pipefail
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for _,v in reversed(list(d.items())) for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          ditto -c -k --sequesterRsrc --keepParent build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app build/ios/Fridge-iOS-simulator.zip
+          ditto -c -k --sequesterRsrc --keepParent build/ios/device/Build/Products/Release-iphoneos/Fridge.app build/ios/Fridge-iOS-device-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-apps
+          path: |
+            build/ios/Fridge-iOS-simulator.zip
+            build/ios/Fridge-iOS-device-unsigned.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify simulator startup
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if k.endswith("iOS-26-5") for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          echo "Selected iOS 26.5 simulator: $device"
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
           xcrun simctl install "$device" build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app
@@ -56,17 +71,10 @@ jobs:
           sleep 3
           xcrun simctl io "$device" screenshot build/ios/ios-sample-recipes.png
           xcrun simctl shutdown "$device"
-      - name: Package unsigned outputs
-        run: |
-          set -euo pipefail
-          ditto -c -k --sequesterRsrc --keepParent build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app build/ios/Fridge-iOS-simulator.zip
-          ditto -c -k --sequesterRsrc --keepParent build/ios/device/Build/Products/Release-iphoneos/Fridge.app build/ios/Fridge-iOS-device-unsigned.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: ios-unsigned-and-simulator
+          name: ios-simulator-screenshots
           path: |
-            build/ios/Fridge-iOS-simulator.zip
-            build/ios/Fridge-iOS-device-unsigned.zip
             build/ios/ios-startup.png
             build/ios/ios-sample-recipes.png
           if-no-files-found: error
