@@ -25,6 +25,8 @@ const LOCALE_NAMES = Object.freeze({
   "zh-Hans-x-jiahao": "嘉豪语",
   "zh-Hans-x-chuuni": "中二语",
   "ja-x-chuuni": "厨二病語",
+  "zh-Hans-x-memes": "中国梗语",
+  "en-x-memes": "Internet Meme English",
   "tlh-x-lab": "tlhIngan Hol",
   "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
   "lzh-x-classic": "文言",
@@ -129,6 +131,7 @@ function orderedLocaleIds(random = Math.random) {
   return ['en', ...middle, ...CHINESE_LANGUAGE_IDS];
 }
 const LOCALE_SEARCH_ALIASES = Object.freeze({
+  'zh-Hans-x-memes':'Chinese Internet Memes 中国网络梗', 'en-x-memes':'English Internet Memes 外国梗',
   'zh-Hans-x-chuuni':'Chuunibyou Chinese 中二病', 'ja-x-chuuni':'Chuunibyou Japanese 厨二病',
   'zh-Hans':'Simplified Chinese Mandarin 简体中文', 'zh-Hant':'Traditional Chinese Mandarin 繁體中文',
   'en-x-upside':'Upside-down English 颠倒英语', 'en-x-sga':'Standard Galactic Alphabet Minecraft enchanting table 附魔台语',
@@ -284,6 +287,20 @@ const LOCALE_PACKS = {
     "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
     "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
   ],
+  "zh-Hans-x-memes": [
+    "冰箱这块|逆天菜谱|加点料|搜一搜家人们|对上了就加|咱就是说现有食材|一键来点狠活|全部重开|条件这块|哪国的|什么类型|多久啊|全部拿下|随便整|{n} 分钟|{n} 小时|本地存着呢|来点菜谱",
+    "菜谱|寄了的食材|手里有的|对上了|需要的食材|无|就它了|食材|还有狠活|搞定|换个皮肤|这啥玩意|排序这块|传送门|不是哥们，这食材都没有？|安排|绷不住了，冰箱空的。",
+    "{n} 种食材|拿走 {name}|下面挑一个就完事了。|查无此料，寄！|缺 {a} · 有 {b}|匹配只认食材 ID，过敏营养这块不瞎说。|食材给我看看|啥也没有|没菜谱，绷住|先整点食材再说。|条件改改，别硬来。|回冰箱|{n} 道菜 · {m} 道完全不沾边",
+    "版本号|逆天菜谱推荐：越缺食材越往前排。没有账号也不用联网，主打一个 666。|数据这块|数据集|数据许可|看看有没有更新|GitHub 下载新版，手动更一下就行。|语言这块|跟系统走|{n} 道菜|{n} 个国家或地区|缺 {a}/{b}|{n} 分钟 · {m} 种料|食材菜谱原名还是源数据的语言哈。",
+    "正餐|汤|面包|零嘴|沙拉|蘸料|早饭|甜的|配菜|喝的"
+],
+  "en-x-memes": [
+    "Fridge check|Certified recipe moments|Add loot|Find the loot, bro|Add the match|Our inventory|We are so back|It's so over|Filter arc|Where on Earth|Food tier|Time budget|All of it|Whatever|{n} min|{n} hr|Saved locally. W.|Show the recipes",
+    "Recipe|Missing loot|We have it|Match|Required loot|None|This one, chief|Ingredients|There's more?!|GG|Switch the vibe|The lore|Recipe ranking|Main quest|Bro, no matches.|Add it|Bro opened the fridge and found absolutely nothing.",
+    "{n} items|Remove {name}|Pick an ingredient down here.|Ingredient not found. It's over.|Missing {a} · matched {b}|Ingredient IDs only, not allergies or nutrition. No cap.|Show the loot list|Inventory is cooked|No recipes. Bruh.|Add ingredients first. Trust.|Change the filters, chief.|Back to the fridge|{n} recipes · {m} zero-match absolute Ls",
+    "Version|Bro really ranked recipes by ingredients you DON'T have. No accounts, no internet. We live in a society.|Data|Dataset|Data license|Update check|Grab the new GitHub release and update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain the source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+],
   "zh-Hans-x-chuuni": [
     "封印冰箱|禁忌料理典|召唤素材|搜寻魔导素材|契约匹配素材|已缔约素材|唤醒初始魔力|解除全部契约|筛选结界|异界国度|术式类型|施法时长|全域|任意|{n} 分钟|{n} 小时|记忆铭刻于此终端|开启料理禁典",
     "禁忌料理|缺失素材|已掌握|契约率|所需素材|虚无|选定术式|魔导素材|解锁更多|术式终了|切换光暗结界|吾之真名|禁典排序|异界之门|魔力感知失败，无匹配素材。|缔结契约|吾之冰箱尚处于虚无封印。",

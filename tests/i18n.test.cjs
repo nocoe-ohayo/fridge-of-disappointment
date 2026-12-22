@@ -2,8 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
-test('complete translation keys and placeholders for 112 locales', () => {
-  assert.equal(Object.keys(LOCALE_NAMES).length,112);
+test('complete translation keys and placeholders for 114 locales', () => {
+  assert.equal(Object.keys(LOCALE_NAMES).length,114);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [id, name] of Object.entries(LOCALE_NAMES)) {
     assert.ok(name);
@@ -21,6 +21,10 @@ test('system locale mapping and normalized country label', () => {
   assert.match(translate('zh-Hans-x-ciallo','aboutText'), /Ciallo/);
   assert.equal(resolveLocale('zh-Hans-x-jiahao'),'zh-Hans-x-jiahao');
   assert.equal(resolveLocale('zh-Hans-x-chuuni'),'zh-Hans-x-chuuni');
+  assert.equal(resolveLocale('zh-Hans-x-memes'),'zh-Hans-x-memes');
+  assert.equal(resolveLocale('en-x-memes'),'en-x-memes');
+  assert.match(translate('zh-Hans-x-memes','emptyPantry'),/绷不住/);
+  assert.match(translate('en-x-memes','emptyPantry'),/Bro/);
   assert.equal(resolveLocale('ja-x-chuuni'),'ja-x-chuuni');
   assert.match(translate('zh-Hans-x-chuuni','emptyPantry'),/封印/);
   assert.match(translate('ja-x-chuuni','emptyPantry'),/封印/);
