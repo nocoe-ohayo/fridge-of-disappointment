@@ -1,6 +1,6 @@
 # Fridge of Disappointment
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 

@@ -1,6 +1,6 @@
 # Fridge of Disappointment
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
 Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推荐软件。系统根据用户提供的现有食材清单，计算各菜谱的食材缺失比例，并优先推荐与当前库存匹配度最低的菜谱。
 

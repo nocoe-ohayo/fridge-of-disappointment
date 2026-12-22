@@ -1,0 +1,67 @@
+# Fridge of Disappointment
+
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | Deutsch | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
+
+Fridge of Disappointment ist eine plattformübergreifende Rezeptempfehlungs-App, die nach der Nichtübereinstimmung von Zutaten sortiert. Sie vergleicht die vorhandenen Zutaten mit den Anforderungen jedes Rezepts und bevorzugt Rezepte mit dem höchsten Anteil fehlender Zutaten.
+
+Der Katalog umfasst 3.332 Rezepte, 21.239 Zubereitungsschritte mit Quellenangabe und 6.086 normalisierte Zutaten-IDs. 130 Herkunftsländer oder -regionen sind bekannt; nicht angegebene Herkunft wird entsprechend gekennzeichnet. 120 Sprach- und Anzeigeoptionen, Rezeptanzeige, Rangfolge und Speicherung funktionieren lokal. Nur externe Links und Videosuchen benötigen Internet.
+
+## Unterstützte Plattformen
+
+- **Windows x64**: Electron-Desktopanwendung.
+- **Android 6.0 oder neuer**: Android-Anwendung als signierte APK.
+- iOS 17 oder neuer: native SwiftUI-Anwendung; natives Liquid Glass ab iOS 26. [Build-Anleitung](ios/README.md).
+
+Alle drei Versionen verwenden denselben Katalog, dieselben Sortierregeln und dasselbe Oberflächenvokabular.
+
+## Downloads
+
+Dieser Quellcode entspricht der Entwicklungsversion v1.3.0. Die veröffentlichten v1.2.0-Binärdateien enthalten den erweiterten Katalog noch nicht.
+
+[Neueste veröffentlichte Version](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
+
+| Plattform | Verteilung |
+| --- | --- |
+| Windows x64 | Portables ZIP; entpacken und Fridge of Disappointment.exe ausführen. |
+| Android 6.0+ | Signierte APK. |
+| iOS 17+ | Xcode-Projekt; Simulator-Build und unsignierter Geräte-Build. Noch nicht im App Store oder über TestFlight verfügbar. |
+| Prüfung | SHA-256-Prüfsummen in release.json. |
+
+Die Windows-Anwendung ist nicht Authenticode-signiert. Android verwendet ein gleichbleibendes Signaturzertifikat und steigende Versionscodes. Windows und Android werden manuell über GitHub Releases aktualisiert; iOS erfordert die Signierung durch ein autorisiertes Apple-Entwicklerteam.
+
+## Empfehlungsmodell
+
+```text
+compatibility(P, R)   = |P ∩ R| / |R|
+incompatibility(P, R) = 1 - compatibility(P, R)
+```
+
+P ist die Menge der vorhandenen Zutaten-IDs und R die für ein Rezept erforderliche Menge. Der Standardmodus maximiert die Nichtübereinstimmung, der Normalmodus die Übereinstimmung. Bei Gleichstand wird nach absteigender Anzahl fehlender Zutaten und anschließend nach aufsteigender Rezept-ID sortiert. Der Vergleich erfolgt mit ganzzahligen Kreuzprodukten; gerundet wird nur bei der Anzeige. Mengen, Ersatzprodukte, Nährwerte und Allergien werden nicht bewertet.
+
+## Implementierung
+
+- Zutatensuche, Aliasnamen, lokaler Vorrat und Rezeptfilter.
+- Mengen und Zubereitungsschritte mit Quellenangaben; maschinelle Übersetzungen werden gekennzeichnet.
+- Vom Nutzer gestartete Videosuchen bei YouTube, TikTok, Douyin, Bilibili und Google; ausgewählte Videolinks.
+- Offizielle US-Hinweise zur Küchenhygiene, Gartemperatur und möglichen Allergenen. Eine Prüfung nach Zutatennamen garantiert keine Allergenfreiheit.
+- Electron für Windows, Java WebView für Android und SwiftUI für iOS; gleichwertige Sortierung in Swift.
+- Glasartige Steuerelemente, helle/dunkle Darstellung und barrierearme Alternativen; kein Konto, Backend oder Telemetrie.
+
+## Sprachen
+
+Beim ersten Start Englisch. Die durchsuchbare Liste hält Englisch oben und vereinfachtes sowie traditionelles Chinesisch unten; übrige Einträge werden beim Start gemischt. Namen und Zubereitungsschritte bleiben in der Regel in der Quellsprache. Experimentelle Modi können Annäherungen verwenden. Siehe [Lokalisierung](docs/GLASS-I18N.md).
+
+## Entwicklung
+
+Node.js 20+ und Python 3 für die Entwicklungsvorschau. Für iOS ist ein Mac mit Xcode 26+ erforderlich. Siehe [Build und Signierung](docs/RELEASING.md) sowie [QA-Bericht](docs/QA.md). Benchmarks verwenden synthetische Vorräte.
+
+```sh
+npm run prepare-data
+npm test
+npm run benchmark
+npm start
+```
+
+## Lizenz
+
+Code: MIT. Daten: CC BY-SA 4.0 aus UniTools World Recipes, dem englischen Wikibooks Cookbook und dem polnischen Wikibooks-Teil von Open recipe corpus. Siehe [Quellen und Reproduktion](DATA-LICENSE.md).
