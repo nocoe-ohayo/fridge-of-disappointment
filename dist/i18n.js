@@ -27,7 +27,8 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
   "lzh-x-classic": "文言",
   "eo": "Esperanto",
-  "jbo": "la lojban"
+  "jbo": "la lojban",
+  "yue": "粵語"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -197,6 +198,13 @@ const LOCALE_PACKS = {
   "{n} cidja pagbu|vimcu {name}|ko cuxna lo cidja pagbu ne'i lo liste|na facki lo cidja pagbu|{a} claxu · {b} mintu|lo samselpla cu lanli lo cidja sinxa po'o .i na cipra lo ka bilma kei ja lo ka cidja|catlu lo cidja pagbu|no cidja pagbu|no te jukpa se facki|ko jmina lo cidja pagbu lo sorcu|ko galfi lo cuxna tadji|kalri lo cidja sorcu|{n} se facki · {m} no mintu cidja pagbu",
   "lo farvi namcu|lo te jukpa cu se porsi lo namcu be lo cidja pagbu poi do claxu .i na nitcu lo jaspu .a lo kibro|lo datni|lo datni gunma|lo datni curmi|sisku lo cnino samselpla|ko cpacu lo cnino samselpla la .gitxab.|lo bangu|lo ciste bangu|{n} te jukpa|{n} gugde ja tutra|{a}/{b} claxu|{n} mentu · {m} cidja pagbu|lo cmene be lo te jukpa .e lo cidja pagbu cu stali lo ka bangu lo krasi",
   "lo ralju cidja|lo stasu|lo nanba|lo cmalu cidja|lo salta|lo jisra cidja|lo cerni sanmi|lo titla cidja|lo sidju cidja|lo se pinxe"
+],
+  "yue": [
+  "雪櫃|食譜|加食材|搵食材|加符合嘅食材|你有嘅食材|試吓範例食材|清晒|篩選|國家或地區|菜式類型|時間|全部|冇限制|{n} 分鐘|{n} 個鐘|已經儲喺呢部機|睇食譜",
+  "食譜|欠缺|有齊|啱用|需要|冇|揀咗嘅食譜|食材|睇多啲|完成|轉主題|關於呢個 App|排序方式|App 分頁|搵唔到啱嘅食材。|加入|你個雪櫃空晒喇。",
+  "{n} 項|移除 {name}|喺下面揀食材啦。|搵唔到呢種食材。|差 {a} · 啱用 {b}|淨係對照食材 ID，唔係用嚟檢查敏感或營養。|睇食材|仲未有食材|搵唔到食譜|先加啲食材入雪櫃啦。|改吓食譜篩選條件。|打開雪櫃|{n} 個結果 · {m} 個完全冇啱用嘅食材",
+  "版本|按你差幾多食材嚟排列食譜，唔使開帳號，亦唔使上網。|資料|數據集|數據授權|睇吓有冇更新|喺 GitHub 下載新版就可以手動更新。|語言|跟系統|{n} 個食譜|{n} 個國家或地區|差 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜同食材名保留原本資料嘅語言。",
+  "主菜|湯|麵包|小食|沙律|醬汁|早餐|甜品|配菜|飲品"
 ]
 };
 
@@ -236,7 +244,7 @@ const REGION_ALIASES = Object.freeze({Korea:'KR', Russia:'RU', Taiwan:'TW', Turk
 let regionIndex;
 const regionDisplays = new Map();
 function countryLabel(name, locale) {
-  if (locale === 'lzh-x-classic') locale = 'zh-Hant';
+  if (locale === 'lzh-x-classic' || locale === 'yue') locale = 'zh-Hant';
   if (locale === 'en' || typeof Intl.DisplayNames !== 'function') return name;
   if (!regionIndex) {
     regionIndex = new Map(Object.entries(REGION_ALIASES));
