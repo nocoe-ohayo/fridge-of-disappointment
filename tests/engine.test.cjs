@@ -1,10 +1,87 @@
-const test=require('node:test'),assert=require('node:assert/strict'),E=require('../dist/engine.js');require('../dist/data.js');const D=globalThis.FR_DATA;
-const recipe=(id,ids)=>({id,name:id,country:'X',category:'main',minutes:10,ingredients:ids.map(id=>({id,name:id}))});
-test('source corpus integrity',()=>{assert.equal(D.recipes.length,501);assert.equal(new Set(D.recipes.map(r=>r.id)).size,D.recipes.length);assert.equal(D.source.license,'CC BY-SA 4.0');const ids=new Set(D.catalog.map(x=>x.id));for(const r of D.recipes){assert.ok(r.ingredients.length);assert.equal(new Set(r.ingredients.map(x=>x.id)).size,r.ingredients.length);assert.ok(r.ingredients.every(i=>ids.has(i.id)))}})
-test('normalization and aliases',()=>{const c=E.buildCatalog(D.catalog);assert.equal(c.exact('  EGGS '),'egg');assert.equal(c.exact('tomatoes'),'tomato');assert.equal(c.exact('this does not exist'),null);assert.ok(c.search('rice').some(x=>x.id==='rice'))})
-test('zero matches and forward comparison',()=>{const r=[recipe('a',['egg']),recipe('b',['rice','salt']),recipe('c',['egg','rice'])];assert.equal(E.rankRecipes(r,['egg'])[0].recipe.id,'b');assert.equal(E.rankRecipes(r,['egg'],{mode:'normal'})[0].recipe.id,'a')})
-test('exact integer tie, stable missing-count and ID',()=>{let r=[recipe('b',['x','b']),recipe('a',['x','c']),recipe('z',['x','y','a','b'])];assert.deepEqual(E.rankRecipes(r,['x','y']).map(i=>i.recipe.id),['z','a','b'])})
-test('duplicate input and recipe ingredients not inflated',()=>{const a=E.evaluate(recipe('a',['x','x','y']),['x','x']);assert.equal(a.total,2);assert.equal(a.matched,1);assert.equal(a.disappointment,.5)})
-test('no phantom zero',()=>{const r=[recipe('a',['x','y']),recipe('b',['x'])];const a=E.rankRecipes(r,['x'])[0];assert.equal(a.disappointment,.5)})
-test('empty inventory and filtering',()=>{assert.deepEqual(E.rankRecipes([recipe('a',['x'])],[]),[]);assert.deepEqual(E.rankRecipes([recipe('a',['x'])],['y'],{country:'Y'}),[])})
-test('ranking invariants across seeded sample inventories',()=>{for(let n=0;n<20;n++){const p=D.catalog.filter((_,i)=>i%73===n).map(x=>x.id);const a=E.rankRecipes(D.recipes,p);for(let i=1;i<a.length;i++)assert.ok(a[i-1].matched*a[i].total<=a[i].matched*a[i-1].total);for(const x of a)assert.equal(x.missing.length+x.matched,x.total);const b=E.rankRecipes(D.recipes,[...p,'salt']);for(const row of a){const other=b.find(v=>v.recipe.id===row.recipe.id);assert.ok(other.disappointment<=row.disappointment+1e-12)}}})
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const engine = require('../dist/engine.js');
+require('../dist/data.js');
+const data = globalThis.FR_DATA;
+
+function recipe(id, ids) {
+  return {
+    id, name: id, country: 'X', category: 'main', minutes: 10,
+    ingredients: ids.map(id => ({ id, name: id }))
+  };
+}
+
+test('source corpus integrity', () => {
+  assert.equal(data.recipes.length, 501);
+  assert.equal(new Set(data.recipes.map(row => row.id)).size, data.recipes.length);
+  assert.equal(data.source.license, 'CC BY-SA 4.0');
+  const ids = new Set(data.catalog.map(item => item.id));
+  for (const row of data.recipes) {
+    assert.ok(row.ingredients.length);
+    assert.equal(new Set(row.ingredients.map(item => item.id)).size, row.ingredients.length);
+    assert.ok(row.ingredients.every(item => ids.has(item.id)));
+  }
+});
+
+test('normalization and aliases', () => {
+  const catalog = engine.buildCatalog(data.catalog);
+  assert.equal(catalog.exact('  EGGS '), 'egg');
+  assert.equal(catalog.exact('tomatoes'), 'tomato');
+  assert.equal(catalog.exact('this does not exist'), null);
+  assert.ok(catalog.search('rice').some(item => item.id === 'rice'));
+});
+
+test('zero matches and forward comparison', () => {
+  const recipes = [recipe('a', ['egg']), recipe('b', ['rice', 'salt']), recipe('c', ['egg', 'rice'])];
+  assert.equal(engine.rankRecipes(recipes, ['egg'])[0].recipe.id, 'b');
+  assert.equal(engine.rankRecipes(recipes, ['egg'], { mode: 'normal' })[0].recipe.id, 'a');
+});
+
+test('exact integer tie, stable missing-count and ID', () => {
+  const recipes = [recipe('b', ['x', 'b']), recipe('a', ['x', 'c']), recipe('z', ['x', 'y', 'a', 'b'])];
+  assert.deepEqual(engine.rankRecipes(recipes, ['x', 'y']).map(row => row.recipe.id), ['z', 'a', 'b']);
+});
+
+test('duplicate recipe and pantry IDs are not counted twice', () => {
+  const row = engine.evaluate(recipe('a', ['x', 'x', 'y']), ['x', 'x']);
+  assert.equal(row.total, 2);
+  assert.equal(row.matched, 1);
+  assert.equal(row.disappointment, 0.5);
+});
+
+test('no phantom zero', () => {
+  const recipes = [recipe('a', ['x', 'y']), recipe('b', ['x'])];
+  assert.equal(engine.rankRecipes(recipes, ['x'])[0].disappointment, 0.5);
+});
+
+test('empty inventory and filtering', () => {
+  const recipes = [recipe('a', ['x'])];
+  assert.deepEqual(engine.rankRecipes(recipes, []), []);
+  assert.deepEqual(engine.rankRecipes(recipes, ['y'], { country: 'Y' }), []);
+  assert.deepEqual(engine.rankRecipes(recipes, ['y'], { maxMinutes: 5 }), []);
+});
+
+test('ranking invariants across sampled inventories', () => {
+  for (let n = 0; n < 20; n++) {
+    const pantry = data.catalog.filter((_, i) => i % 73 === n).map(item => item.id);
+    const before = engine.rankRecipes(data.recipes, pantry);
+    const after = engine.rankRecipes(data.recipes, [...pantry, 'salt']);
+    const afterById = new Map(after.map(row => [row.recipe.id, row]));
+    for (let i = 1; i < before.length; i++) {
+      const a = before[i - 1], b = before[i];
+      assert.ok(a.matched * b.total <= b.matched * a.total);
+    }
+    for (const row of before) {
+      assert.equal(row.missing.length + row.matched, row.total);
+      assert.ok(afterById.get(row.recipe.id).disappointment <= row.disappointment + 1e-12);
+    }
+  }
+});
+
+test('sample pantry still gets all 17 ingredients wrong', () => {
+  const pantry = ['egg', 'rice', 'tomato', 'milk', 'bread'];
+  const row = engine.rankRecipes(data.recipes, pantry)[0];
+  assert.equal(row.recipe.name, 'Katong laksa');
+  assert.equal(row.missing.length, 17);
+  assert.equal(row.matched, 0);
+});

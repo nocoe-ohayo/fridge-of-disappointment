@@ -14,6 +14,7 @@ import android.webkit.WebSettings;
 import android.widget.FrameLayout;
 
 public final class MainActivity extends Activity {
+    private static final String RELEASES = "https://github.com/nocoe-ohayo/fridge-of-disappointment/releases";
     private WebView web;
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -47,7 +48,9 @@ public final class MainActivity extends Activity {
             private boolean navigate(Uri u) {
                 if ("file".equals(u.getScheme()) && "/android_asset/index.html".equals(u.getPath())) return false;
                 String host = u.getHost();
-                if ("https".equals(u.getScheme()) && ("theunitools.com".equals(host) || "creativecommons.org".equals(host))) {
+                boolean credits = ("theunitools.com".equals(host) || "creativecommons.org".equals(host));
+                if ("https".equals(u.getScheme()) && u.getUserInfo() == null && u.getPort() == -1
+                        && (credits || RELEASES.equals(u.toString()))) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
                 }
                 return true;
