@@ -26,7 +26,7 @@ async function main() {
           result = await page.evaluate(() => runSelfTests());
           reports.push({ phase: 'recipes', ...result });
           if (mobile) await page.locator('.recipe-card').first().click();
-          else await page.locator('.hero-action').click();
+          else await page.locator('#hero .hero-action').click();
           const dialog = await page.locator('#dialog').evaluate(node => ({
             scrollTop: node.scrollTop,
             name: node.querySelector('h2').id,
