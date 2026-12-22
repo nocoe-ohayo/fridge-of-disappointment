@@ -47,3 +47,25 @@ jobs:
             build/recordings/*.png
           if-no-files-found: error
           retention-days: 7
+  recipe-record:
+    if: github.ref == 'refs/heads/ios-native'
+    needs: engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/prepare-data.cjs
+      - run: node scripts/record-recipe-features.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recipe-feature-recordings
+          path: |
+            build/recordings/*.mp4
+            build/recordings/*.png
+          if-no-files-found: error
+          retention-days: 14
