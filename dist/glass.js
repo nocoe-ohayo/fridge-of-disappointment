@@ -16,21 +16,9 @@ function createLensOptics() {
   // neutralizes the center so text remains recognizable during the press.
   const vectorMap = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><linearGradient id="x"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient><radialGradient id="edge"><stop offset=".58" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="mask"><rect width="100" height="100" fill="url(#edge)"/></mask></defs><rect width="100" height="100" fill="#808080"/><g mask="url(#mask)"><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></g></svg>';
   filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
-  // The neutral optical displacement is the primary surface. A low-strength
-  // spectral overlay adds only a slight rim tint, not three separated images.
-  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.044',xChannelSelector:'R',yChannelSelector:'G',result:'neutral-lens'}));
-  const channels = [
-    ['red', '.049', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['green', '.044', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['blue', '.039', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']
-  ];
-  for (const [channel, scale, values] of channels) {
-    filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale,xChannelSelector:'R',yChannelSelector:'G',result:channel+'-lens'}));
-    filter.append(node('feColorMatrix', {in:channel+'-lens',type:'matrix',values,result:channel}));
-  }
-  filter.append(node('feBlend',{in:'red',in2:'green',mode:'screen',result:'rg'}));
-  filter.append(node('feBlend',{in:'rg',in2:'blue',mode:'screen',result:'spectral-rim'}));
-  filter.append(node('feComposite',{in:'spectral-rim',in2:'neutral-lens',operator:'arithmetic',k1:0,k2:'.12',k3:'.88',k4:0}));
+  // Continuous neutral displacement keeps the surface transparent without
+  // separating the color channels into visible digital fringes.
+  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.048',xChannelSelector:'R',yChannelSelector:'G'}));
   defs.append(filter);
   svg.append(defs);
   document.body.prepend(svg);
@@ -50,9 +38,42 @@ function bindGlassSwitch(group, selected) {
     if (!pointer?.dragging) position(index());
   };
   group.classList.add('glass-switch');
+  // Decorative ink is clipped by the moving lens. The original buttons alone
+  // receive input and accessibility focus. No bitmap or duplicate controls.
+  const inkLayer = document.createElement('div');
+  inkLayer.className = 'glass-ink-layer';
+  inkLayer.setAttribute('aria-hidden','true');
+  const ink = choices.map(() => {
+    const item = document.createElement('div');
+    item.className = 'glass-ink-item';
+    inkLayer.append(item);
+    return item;
+  });
+  group.append(inkLayer);
+  const syncInk = () => {
+    const bounds = group.getBoundingClientRect();
+    choices.forEach((choice,i) => {
+      const item = ink[i], rect = choice.getBoundingClientRect(), style = getComputedStyle(choice);
+      Object.assign(item.style, {
+        left: (rect.left-bounds.left-group.clientLeft)+'px',
+        top: (rect.top-bounds.top-group.clientTop)+'px',
+        width: rect.width+'px', height: rect.height+'px',
+        font: style.font, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing,
+        padding: style.padding, gap: style.gap,
+        flexDirection: style.flexDirection, textAlign: style.textAlign
+      });
+      item.replaceChildren(...[...choice.childNodes].map(child=>child.cloneNode(true)));
+    });
+  };
   sync();
-  const observer = new MutationObserver(sync);
-  choices.forEach(choice => observer.observe(choice, {attributes:true,attributeFilter:['aria-pressed','aria-current']}));
+  syncInk();
+  const observer = new MutationObserver(()=>{sync();syncInk();});
+  choices.forEach(choice => observer.observe(choice, {attributes:true,attributeFilter:['aria-pressed','aria-current'],childList:true,characterData:true,subtree:true}));
+  if (typeof ResizeObserver === 'function') {
+    const resize = new ResizeObserver(syncInk);
+    resize.observe(group);
+    choices.forEach(choice => resize.observe(choice));
+  } else window.addEventListener('resize',syncInk);
   group.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.target.closest('button') || pointer) return;
     const centers = choices.map(choice => {
@@ -61,6 +82,7 @@ function bindGlassSwitch(group, selected) {
     });
     pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, dragging:false };
     group.dataset.lensActive = 'true';
+    syncInk();
   });
   group.addEventListener('pointermove', event => {
     if (!pointer || event.pointerId !== pointer.id) return;

@@ -13,6 +13,8 @@ async function drag(page, from, to, screenshot) {
   await page.mouse.move((x+end)/2,y,{steps:8});
   const group = page.locator(from).locator('..');
   assert.equal(await group.getAttribute('data-lens-dragging'),'true');
+  assert.equal(await group.locator('.glass-ink-layer').getAttribute('aria-hidden'),'true');
+  assert.equal(await group.locator('.glass-ink-layer').evaluate(node=>getComputedStyle(node).opacity),'1');
   if(screenshot) await page.screenshot({path:screenshot});
   await page.mouse.move(end,y,{steps:8});
   await page.mouse.up();

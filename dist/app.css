@@ -293,8 +293,10 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .glass-switch {
   --lens-inset: var(--space-4);
   --lens-gap: var(--space-8);
-  --lens-direction: 1;
   --lens-position: 0;
+  --lens-span: calc((100% - 2 * var(--lens-inset) - var(--lens-gap)) / 2);
+  --lens-width: var(--lens-span);
+  --lens-left: calc(var(--lens-inset) + (var(--lens-span) - var(--lens-width)) / 2 + var(--lens-position) * (var(--lens-span) + var(--lens-gap)));
   isolation: isolate;
   touch-action: pan-y;
   position: relative;
@@ -309,12 +311,12 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   content: "";
   position: absolute;
   inset-block: var(--lens-inset);
-  inset-inline-start: var(--lens-inset);
-  inline-size: calc((100% - 2 * var(--lens-inset) - var(--lens-gap)) / 2);
+  inset-inline-start: var(--lens-left);
+  inline-size: var(--lens-width);
   border-radius: var(--radius-pill);
-  transform: translateX(calc(var(--lens-position) * (100% + var(--lens-gap)) * var(--lens-direction)));
+  transform: scale(1);
   pointer-events: none;
-  transition: transform var(--lens-motion) var(--motion-lens-ease), opacity var(--motion-standard) var(--motion-ease);
+  transition: inset-inline-start var(--lens-motion) var(--motion-lens-ease), transform var(--lens-motion) var(--motion-lens-ease), opacity var(--motion-standard) var(--motion-ease);
 }
 .glass-switch::before {
   z-index: 0;
@@ -325,13 +327,14 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   .glass-switch::before { background: var(--lens-fill); backdrop-filter: var(--lens-filter); -webkit-backdrop-filter: var(--lens-filter); }
 }
 .glass-switch::after {
-  z-index: 2;
+  z-index: 3;
   opacity: 0;
   background: var(--lens-press-fill);
   box-shadow: var(--lens-press-shadow);
-  transform: translateX(calc(var(--lens-position) * (100% + var(--lens-gap)) * var(--lens-direction))) scale(var(--lens-press-scale));
+  transform: scale(1);
 }
-.glass-switch[data-lens-active="true"]::after { opacity: 1; }
+.glass-switch[data-lens-active="true"]::before { opacity: .65; transform: scale(var(--lens-press-scale)); }
+.glass-switch[data-lens-active="true"]::after { opacity: 1; transform: scale(var(--lens-press-scale)); }
 @supports (backdrop-filter: url("#glass-optics")) {
   .glass-switch[data-lens-active="true"]::after { backdrop-filter: var(--lens-refract-filter); }
 }
@@ -359,6 +362,7 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .glass-switch[data-lens-active="true"] > button { user-select: none; }
 .tab-bar.glass-switch {
   --lens-press-scale: var(--lens-dock-press-scale);
+  --lens-width: min(var(--lens-span), var(--lens-dock-width));
   position: fixed;
   background: var(--chrome-solid);
   display: none;
@@ -367,7 +371,12 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 @supports (backdrop-filter: blur(1px)) {
   .tab-bar.glass-switch { background: var(--glass-dock); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); }
 }
-:root[dir="rtl"] .glass-switch { --lens-direction: -1; }
+.glass-ink-layer { --ink-width: calc(var(--lens-width) * var(--lens-press-scale)); --ink-left: calc(var(--lens-left) - (var(--ink-width) - var(--lens-width)) / 2); --ink-top: calc(var(--lens-inset) - (100% - 2 * var(--lens-inset)) * (var(--lens-press-scale) - 1) / 2); position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; clip-path: inset(var(--ink-top) calc(100% - var(--ink-left) - var(--ink-width)) var(--ink-top) var(--ink-left) round var(--radius-pill)); }
+.glass-ink-item { position: absolute; display: flex; box-sizing: border-box; align-items: center; justify-content: center; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+.seg.glass-switch[data-lens-dragging="true"] > button[aria-pressed], .tab-bar.glass-switch[data-lens-dragging="true"] > button[aria-current], .glass-switch[data-lens-dragging="true"] > button { color: var(--secondary); }
+.glass-switch[data-lens-dragging="true"] .glass-ink-layer { opacity: 1; }
+:root[dir="rtl"] .glass-ink-layer { clip-path: inset(var(--ink-top) var(--ink-left) var(--ink-top) calc(100% - var(--ink-left) - var(--ink-width)) round var(--radius-pill)); }
+:root[data-symbolic="true"] .tab-bar.glass-switch { --lens-width: var(--lens-span); }
 :root[dir="rtl"] .recipe-row-score { text-align: start; }
 :root[dir="rtl"] .chevron svg { transform: rotate(180deg); }
 :root[dir="rtl"] .setting-row select { text-align: left; }
@@ -381,11 +390,13 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-switch::before, .glass-switch::after { transition: none; }
-  .glass-switch::after { display: none; }
+  .glass-switch::after, .glass-ink-layer { display: none; }
+  .tab-bar.glass-switch[data-lens-dragging='true'] > button[aria-current='page'], .seg.glass-switch[data-lens-dragging='true'] > button[aria-pressed='true'] { color: var(--accent); }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .glass-switch::before { background: var(--lens-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .glass-switch::after { display: none; }
+  .glass-switch::after, .glass-ink-layer { display: none; }
+  .tab-bar.glass-switch[data-lens-dragging='true'] > button[aria-current='page'], .seg.glass-switch[data-lens-dragging='true'] > button[aria-pressed='true'] { color: var(--accent); }
 }
 
 .language-caption { display: flex; min-width: 0; flex: 1; align-items: center; gap: var(--space-8); overflow-wrap: anywhere; }
