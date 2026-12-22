@@ -53,6 +53,8 @@ async function main() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({path: 'build/qa/mobile-dark.png', animations: 'disabled'});
     await page.locator('#hero').scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('.recipe-card').count(), 8);
+    assert.equal(await page.locator('.recipe-card').first().evaluate(node => getComputedStyle(node).opacity), '1');
     await page.screenshot({path: 'build/qa/mobile-result-dark.png', animations: 'disabled'});
     await page.locator('#theme').click();
     await page.evaluate(() => window.scrollTo(0, 0));

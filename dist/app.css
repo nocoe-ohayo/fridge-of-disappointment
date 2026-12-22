@@ -89,7 +89,7 @@ button:active:not(:disabled) { transform: scale(.97); }
   box-shadow: var(--glass-shadow);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .glass, .panel, .recipe-card, .top {
+  .glass, .panel, .top {
     background: var(--glass);
     -webkit-backdrop-filter: blur(24px) saturate(145%);
     backdrop-filter: blur(24px) saturate(145%);
@@ -234,10 +234,11 @@ select { width: 100%; padding: 11px 30px 11px 13px; appearance: none; border: 1p
   gap: 22px;
   align-items: center;
   color: var(--text);
-  animation: appear .42s cubic-bezier(.2,.8,.2,1) both;
 }
 .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 100% 0%, rgba(255,255,255,.33), transparent 42%), radial-gradient(ellipse at 0% 100%, rgba(104,175,255,.12), transparent 50%); }
 .hero > * { position: relative; }
+/* Keep result cards in the stable compositor layer while scrolling. The
+   floating toolbar and larger surfaces carry the expensive live blur. */
 .hero .eyebrow { color: var(--accent); }
 .hero h3 { font-size: clamp(29px, 3.7vw, 45px); line-height: 1.06; letter-spacing: -.055em; margin: 13px 0 10px; font-weight: 710; overflow-wrap: anywhere; }
 .hero p { color: var(--muted); margin: 0; font-size: 14px; }
@@ -254,7 +255,7 @@ select { width: 100%; padding: 11px 30px 11px 13px; appearance: none; border: 1p
 .gauge span { position: relative; font-weight: 650; font-size: 10px; color: var(--faint); letter-spacing: .10em; margin-top: 6px; }
 
 .result-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-top: 16px; }
-.recipe-card { text-align: left; color: var(--text); padding: 20px; border-radius: 23px; display: flex; flex-direction: column; gap: 9px; min-width: 0; animation: appear .38s cubic-bezier(.2,.8,.2,1) both; }
+.recipe-card { text-align: left; color: var(--text); padding: 20px; border-radius: 23px; display: flex; flex-direction: column; gap: 9px; min-width: 0; background: var(--glass-strong); }
 .recipe-card:hover { background: var(--glass-strong); transform: translateY(-3px); box-shadow: var(--shadow), inset 0 1px 2px var(--highlight); }
 .card-top, .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .country { color: var(--faint); font-size: 11px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; overflow-wrap: anywhere; }
