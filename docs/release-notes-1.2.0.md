@@ -1,13 +1,19 @@
-## Changes / 更新
+# Major Update / 重大更新
 
-- 120 interface language and display options, searchable with a shuffled list; English defaults on first launch.
-- Draggable translucent selection controls and responsive desktop/mobile layouts.
-- Optional Simplified Chinese ingredient naming, language parody notices, and an offline token vocabulary.
-- No changes to the recipe-ranking model or source catalog.
+## English
 
-- 120 种界面语言及显示方式，支持语言搜索与随机顺序；首次启动默认为英文。
-- 可拖动的半透明选中滑块及桌面、手机双端布局。
-- 简体中文可选食材名称替换、戏仿语言提示及离线 Token 词表。
-- 推荐模型和源食材数据不变。
+- Redesigned glass interface and navigation with continuously draggable selection controls and lens magnification.
+- Added 120 interface language and display options, searchable language selection and randomized ordering.
+- Added localized Easter eggs, constructed-language variants, phonetic displays and offline text encodings.
+- Improved responsive layouts, light/dark themes, focus feedback and accessibility fallbacks.
+- Verified 16 unit tests, 48 layout checks and all 120 interface options. The recommendation engine and source catalog remain unchanged.
 
-Windows x64: extract the ZIP and run the executable. Android 6.0+: install the signed APK; the release retains the existing signing certificate and uses version code 4. SHA-256 checksums are included in release.json. Windows is not Authenticode-signed. Automated renderer, package integrity and APK signature checks are required before publication; physical Windows and Android runtime testing is not included in these checks.
+## 简体中文
+
+- 重做液态玻璃风格界面及导航，加入连续拖动、透镜放大和选中态反馈。
+- 新增至 120 种界面语言及显示方式，支持语言搜索和随机排序。
+- 加入多语言彩蛋、人造语言、语音标注和离线文本编码。
+- 完善响应式布局、浅色及深色主题、焦点反馈与无障碍降级。
+- 16 项单元测试、48 组布局测试及全部 120 个语言选项通过验证，推荐引擎及源数据保持不变。
+
+Windows x64: extract the ZIP and run the executable. Android 6.0+: install the signed APK (version code 4). SHA-256 checksums are included in release.json. Windows is not Authenticode-signed. Automated renderer tests do not replace physical-device testing. Some experimental language options use partial dictionaries or approximations.
