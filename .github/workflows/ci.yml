@@ -65,6 +65,7 @@ jobs:
         with:
           name: recipe-feature-recordings
           path: |
+            build/recordings/*.webm
             build/recordings/*.mp4
             build/recordings/*.png
           if-no-files-found: error
