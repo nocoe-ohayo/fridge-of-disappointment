@@ -79,6 +79,8 @@
     if(plan.mode==='symbolic')return zh?'文字编码/彩蛋显示，非真正翻译；烹饪请核对源文。':'Experimental script or encoding, not a translation; use the readable source when cooking.';
     if(plan.mode==='style')return zh?'语言彩蛋仅修饰显示名称。步骤使用基础语言或原文，请核对原文。':'Stylistic names only; cooking directions use the base language or source. Compare the readable original.';
     if(!has)return zh?'食谱语言包未加载或不完整，未翻译内容显示原文。':'Recipe translation pack unavailable or loading; untranslated content stays in its source language.';
+    const total=pack?.metadata?.expectedEntries, done=Object.keys(pack?.entries||{}).length;
+    if(Number.isSafeInteger(total)&&total>done) return zh?`部分食谱内容已译（${done}/${total} 条）；未翻译内容保留原文。烹饪请核对源文。`:`Partially translated catalog (${done}/${total} strings). Untranslated content remains original; check the source before cooking.`;
     return zh?'食谱为离线机器翻译；未翻译内容保留原文，烹饪请核对源文。':'Offline machine translation. Untranslated content remains in the source language; check original directions before cooking.';
   }
   function searchKey(value){

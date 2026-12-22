@@ -49,7 +49,6 @@ struct PantryView: View {
                         let label=model.ingredientText(item.id,item.name)
                         VStack(alignment:.leading,spacing:2) {
                             Text(verbatim:label.text)
-                            if label.differs { Text(verbatim:label.original).font(.caption).foregroundStyle(.secondary) }
                         }
                         Spacer()
                         Button(role:.destructive){model.remove(item.id)}label:{Image(systemName:"minus.circle")}
@@ -79,7 +78,6 @@ struct PantryView: View {
                                 let label=model.ingredientText(item.id,item.name)
                                 VStack(alignment:.leading,spacing:2){
                                     Text(verbatim:label.text).foregroundStyle(.primary)
-                                    if label.differs {Text(verbatim:label.original).font(.caption).foregroundStyle(.secondary)}
                                 }
                                 Spacer();Text(verbatim:model.string("add")).foregroundStyle(Color.accentColor)
                             }
@@ -188,7 +186,6 @@ struct RecipesView: View {
                                 VStack(alignment:.leading,spacing:4) {
                                     let title=model.recipeText(row.recipe)
                                     Text(verbatim:title.text).font(.headline).foregroundStyle(.primary)
-                                    if title.differs {Text(verbatim:title.original).font(.caption).foregroundStyle(.secondary)}
                                     Text(verbatim:model.countryName(row.recipe.country)+" · "+((row.recipe.minutes ?? 0)>0 ? model.string("min",["n":row.recipe.minutes ?? 0]) : model.string("unknownTime"))).font(.subheadline).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -220,12 +217,10 @@ struct RecipeDetailView:View {
     var body:some View {
         List {
             Section {
-                let title=model.recipeText(row.recipe)
-                if title.differs {Text(verbatim:title.original).font(.subheadline).foregroundStyle(.secondary)}
                 Text(verbatim:model.contentLanguageSummary).font(.footnote).foregroundStyle(.secondary)
                 Text(verbatim: detailMeta).foregroundStyle(.secondary)
                 if let servings=row.recipe.servings, !servings.isEmpty {
-                    LabeledContent { Text(verbatim:servings) } label: { Text(verbatim:model.string("servings")) }
+                    LabeledContent { Text(verbatim:model.contentText(servings,kind:"measurement").text) } label: { Text(verbatim:model.string("servings")) }
                 }
                 Text(verbatim:model.countryName(row.recipe.country)+" / "+model.string(row.recipe.category)).font(.subheadline)
                 LabeledContent {Text(verbatim:Ranker.percentage(row.disappointment)).font(.title2.monospacedDigit()).foregroundStyle(Color.accentColor)} label:{Text(verbatim:model.string("missing"))}
@@ -263,36 +258,27 @@ struct RecipeDetailView:View {
     private var methodSection:some View {
         Section {
             if let steps=row.recipe.steps, !steps.isEmpty {
-                Text(verbatim:row.recipe.source?.machineTranslated == true
-                     ? (model.locale.hasPrefix("zh") ? "此食谱为第三方机器翻译，请核对原始食谱。" : "These directions are a third-party machine translation; compare with the original.")
-                     : model.string("sourceInstructions")).font(.footnote).foregroundStyle(.secondary)
-                ForEach(Array(steps.enumerated()),id:\.offset) { index, step in
-                    HStack(alignment:.top,spacing:12) {
-                        Text(verbatim:String(index+1)).font(.headline.monospacedDigit()).foregroundStyle(Color.accentColor)
-                        VStack(alignment:.leading,spacing:6) {
-                            let localized=model.contentText(step.text,kind:"step")
-                            if localized.status=="symbolic" {
-                                // Encoded text must never obscure actionable cooking instructions.
-                                Text(verbatim:localized.original)
-                                if localized.differs {Text(verbatim:localized.text).font(.caption).foregroundStyle(.secondary)}
-                            } else {
-                                Text(verbatim:localized.text)
-                                if localized.differs {
-                                    Text(verbatim:"Original source:").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                                    Text(verbatim:localized.original).font(.footnote)
-                                } else if localized.status=="unavailable" {
-                                    Text(verbatim:"Translation unavailable · original shown").font(.caption).foregroundStyle(.secondary)
+                if model.canShowMethod(steps) {
+                    if row.recipe.source?.machineTranslated == true {
+                        Text(verbatim:model.locale.hasPrefix("zh") ? "此食谱为第三方机器翻译，请谨慎参考。" : "These directions are a third-party machine translation. Use with care.").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    ForEach(Array(steps.enumerated()),id:\.offset) { index, step in
+                        HStack(alignment:.top,spacing:12) {
+                            Text(verbatim:String(index+1)).font(.headline.monospacedDigit()).foregroundStyle(Color.accentColor)
+                            VStack(alignment:.leading,spacing:6) {
+                                Text(verbatim:model.contentText(step.text,kind:"step").text)
+                                if let minutes=step.minutes,minutes>0 {
+                                    Text(verbatim:model.string("min",["n":minutes])).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
-                            if let minutes=step.minutes,minutes>0 {
-                                Text(verbatim:model.string("min",["n":minutes])).font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
-                    }.accessibilityElement(children:.combine)
+                        }.accessibilityElement(children:.combine)
+                    }
+                } else {
+                    Text(verbatim:model.methodWarning).font(.footnote).foregroundStyle(.secondary)
                 }
             } else { Text(verbatim:model.string("methodUnavailable")).foregroundStyle(.secondary) }
         } header: { Text(verbatim:model.string("cookingMethod")) }
-          footer: { Text(verbatim:model.string("recipeSource")+": "+sourceCredit) }
+          footer: { if model.locale=="en" {Text(verbatim:model.string("recipeSource")+": "+sourceCredit)} }
     }
     private var guidance:RecipeGuidance? { model.locale.hasPrefix("zh") ? row.recipe.guidanceZh : row.recipe.guidanceEn }
     private func platformTile(_ icon:String)->Color {
@@ -341,16 +327,13 @@ struct RecipeDetailView:View {
                 VStack(alignment:.leading,spacing:4) {
                     let label=model.ingredientText(item.id,item.name)
                     Text(verbatim:label.text)
-                    if label.differs {Text(verbatim:label.original).font(.caption).foregroundStyle(.secondary)}
-                    else if label.status=="unavailable" {Text(verbatim:"Translation unavailable · original shown").font(.caption).foregroundStyle(.secondary)}
                     ForEach(Array(measurements(for:item).enumerated()),id:\.offset) { _,measurement in
-                        // Never translate or encode recipe quantities, raw measures, units, or notes.
+                        // Preserve source quantities while translating display labels and measures.
                         let name=model.contentText(measurement.name,kind:"name")
                         if name.original != label.original {
                             Text(verbatim:name.text).font(.caption)
-                            if name.differs {Text(verbatim:name.original).font(.caption).foregroundStyle(.secondary)}
                         }
-                        if !measurement.amount.isEmpty {Text(verbatim:measurement.amount).font(.caption).foregroundStyle(.secondary)}
+                        if !measurement.amount.isEmpty {Text(verbatim:model.measureText(measurement)).font(.caption).foregroundStyle(.secondary)}
                     }
                 }
             }}

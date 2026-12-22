@@ -23,6 +23,8 @@ struct ContentLocalePack: Decodable {
     let locale: String
     let sourceSha256: String
     let entries: [String:String]
+    struct Metadata: Decodable { let expectedEntries:Int? }
+    let metadata: Metadata?
 }
 struct LocalizedRecipeText: Equatable {
     let original: String
@@ -60,34 +62,66 @@ final class ContentLocalizer {
               p.entries.count==manifest.packs[base]?.entries else{return nil}
         loadedPack=p;return p
     }
+    func unavailable(_ locale:String)->String {
+        if locale=="zh-Hant" {return "暫無譯文"}
+        if locale.hasPrefix("zh") || locale=="yue" {return "暂无译文"}
+        if locale=="en" {return "Translation unavailable"}
+        return "—"
+    }
+    func methodWarning(_ locale:String)->String {
+        if locale=="zh-Hant" {return "目前的語言沒有完整可讀的烹飪方法，請切換至英文後再烹飪。"}
+        if locale.hasPrefix("zh") || locale=="yue" {return "当前语言没有完整可读的制作方法，请切换至英文后再烹饪。"}
+        return "Complete readable cooking instructions are unavailable in this language. Switch to English before cooking."
+    }
+    private func usesChinese(_ base:String)->Bool {base.hasPrefix("zh") || base=="yue"}
+    private func readableInChinese(_ text:String)->Bool {
+        // In Chinese modes even a partial source-language word is not displayed.
+        text.range(of:#"[A-Za-z]"#,options:.regularExpression)==nil
+    }
     func render(_ original:String, locale:String, curated:String?=nil, kind:String="name")->LocalizedRecipeText {
         let m=mapping(locale)
-        if m.mode=="unsupported" {return LocalizedRecipeText(original:original,text:original,status:"unavailable")}
+        let missing=LocalizedRecipeText(original:original,text:unavailable(locale),status:"unavailable")
+        if original.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {return LocalizedRecipeText(original:original,text:original,status:"original")}
+        if m.mode=="unsupported" {return missing}
         let text:String, status:String
         if m.base=="en" || m.mode=="source" {
             text=original;status="original"
-        } else if let value=pack(m.base)?.entries[original],!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
+        } else if let value=pack(m.base)?.entries[original],!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+                  !usesChinese(m.base) || readableInChinese(value) {
             text=value;status="machine"
         } else if let curated=curated,!curated.isEmpty {
             text=curated;status="approximate"
-        } else {text=original;status="unavailable"}
+        } else if usesChinese(m.base) && readableInChinese(original) {
+            text=original;status="original"
+        } else if kind=="measurement" && original.range(of:#"^[0-9\s\p{P}½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘]+$"#,options:.regularExpression) != nil {
+            text=original;status="original"
+        } else {return missing}
         if m.mode=="symbolic",kind != "measurement",kind != "base",let transform=m.transform,
            let result=RecipeContentTransforms.apply(transform,text) {
             return LocalizedRecipeText(original:original,text:result,status:"symbolic")
         }
-        let finalStatus=status=="unavailable" ? status:((m.mode=="style" || m.mode=="approximate" || m.mode=="symbolic") ? "approximate":status)
+        let finalStatus=(m.mode=="style" || m.mode=="approximate" || m.mode=="symbolic") ? "approximate":status
         let display=kind=="name" && m.mode=="style" ? text+(m.suffix ?? ""):text
         return LocalizedRecipeText(original:original,text:display,status:finalStatus)
     }
+    func canShowMethod(_ steps:[String], locale:String)->Bool {
+        let m=mapping(locale)
+        guard m.mode != "unsupported",m.mode != "symbolic",!steps.isEmpty else{return false}
+        if m.mode=="approximate" && m.base=="en" && locale != "en" {return false}
+        return steps.allSatisfy {render($0,locale:locale,kind:"step").status != "unavailable"}
+    }
     func summary(_ locale:String)->String {
-        let m=mapping(locale),zh=locale.hasPrefix("zh") || locale=="yue"
-        if m.mode=="unsupported" {return zh ? "此语言暂无食谱翻译，显示源文。":"Recipe translation is unavailable in this language. Source text is shown."}
-        if m.mode=="symbolic" {return zh ? "文字编码/彩蛋显示，非真正翻译；烹饪请核对源文。":"Experimental encoding, not a translation; use the readable source when cooking."}
-        if m.mode=="style" {return zh ? "语言彩蛋仅修饰显示名称。步骤使用基础语言或原文，请核对原文。":"Stylistic names only; cooking directions use the base language or source. Compare the readable original."}
-        if m.mode=="approximate" {return zh ? "食谱内容使用近似语言或原文，并非该语言的专业翻译。":"Recipe content uses an approximate base language or source text, not a verified translation."}
-        if m.base=="en" || m.mode=="source" {return "Original source recipe text."}
-        if pack(m.base)==nil {return zh ? "食谱语言包不可用或不完整，未翻译内容显示原文。":"Recipe translation pack unavailable or incomplete. Original source text is shown where needed."}
-        return zh ? "食谱为离线机器翻译；未翻译内容保留原文，烹饪请核对源文。":"Offline machine translation. Untranslated content remains in the source language; verify original directions before cooking."
+        let m=mapping(locale),zh=locale.hasPrefix("zh") || locale=="yue",hant=locale=="zh-Hant"
+        if m.mode=="unsupported" {return zh ? "此语言暂无食谱翻译。":"Recipe translation is unavailable in this language."}
+        if m.mode=="symbolic" {return zh ? "文字编码仅供娱乐，烹饪请切换至英文。":"Experimental encoding; switch to English before cooking."}
+        if m.mode=="style" {return zh ? "语言彩蛋仅修饰名称，方法使用基础语言。":"Stylistic names only; directions use the base language."}
+        if m.mode=="approximate" {return zh ? "食谱内容使用近似语言，并非专业翻译。":"Recipe content uses an approximate base language, not a verified translation."}
+        if m.base=="en" || m.mode=="source" {return ""}
+        guard let active=pack(m.base) else {return hant ? "食譜語言包不可用，未翻譯內容不顯示。":(zh ? "食谱语言包不可用，未翻译内容不显示。":"Recipe translation pack unavailable; untranslated content is hidden.")}
+        if let total=active.metadata?.expectedEntries,total>active.entries.count {
+            return hant ? "已翻譯 \(active.entries.count)/\(total) 條內容；部分食譜內容暫不可用。":(zh ? "已翻译 \(active.entries.count)/\(total) 条内容；部分食谱内容暂不可用。":"Partially translated catalog (\(active.entries.count)/\(total) strings); some content is unavailable.")
+        }
+        return hant ? "食譜採用離線機器翻譯，請謹慎參考。":(zh ? "食谱使用离线机器翻译，请谨慎参考。":"Offline machine translation; use cooking instructions with care.")
     }
 
 }

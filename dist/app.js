@@ -222,11 +222,49 @@ function ingredientContent(item) {
   const canonical = catalog.records.get(item.id) || item;
   return content.localize(item.name, locale, 'name', {kun:kunMode, alias:locale==='zh-Hans' ? ZH_INGREDIENTS[canonical.id] : undefined});
 }
-function ingredientName(item) { return ingredientContent(item).display; }
+// Natural-language selections never mix untranslated English into the recipe.
+// Missing content is visibly unavailable; switching to English restores the source.
+const CONTENT_NOTICES = {
+  'zh-Hans':['食材名未翻译','菜名未翻译','用量未翻译','部分食谱尚未翻译。可切换至英语查看完整内容。','制作方法尚未完整翻译。请切换至英语查看完整步骤后再烹饪。'],
+  'zh-Hant':['食材名稱尚未翻譯','菜名尚未翻譯','用量尚未翻譯','部分食譜尚未翻譯。可切換至英語查看完整內容。','烹飪方法尚未完整翻譯。請切換至英語查看完整步驟後再烹飪。'],
+  ja:['食材名は未翻訳','料理名は未翻訳','分量は未翻訳','未翻訳のレシピがあります。全内容は英語に切り替えてください。','手順が未翻訳です。英語に切り替え、全手順を確認してから調理してください。'],
+  ko:['재료명 미번역','요리명 미번역','분량 미번역','번역되지 않은 레시피가 있습니다. 전체 내용은 영어로 전환하세요.','조리법 번역이 완료되지 않았습니다. 영어로 전환하여 전체 조리법을 확인하세요.'],
+  es:['Ingrediente sin traducir','Plato sin traducir','Cantidad sin traducir','Hay recetas sin traducir. Cambia al inglés para ver el contenido completo.','La traducción de las instrucciones no está completa. Cambia al inglés antes de cocinar.'],
+  fr:['Ingrédient non traduit','Plat non traduit','Quantité non traduite','Certaines recettes ne sont pas traduites. Passez à l’anglais pour voir le contenu complet.','La traduction des instructions est incomplète. Passez à l’anglais avant de cuisiner.'],
+  de:['Zutat nicht übersetzt','Gericht nicht übersetzt','Menge nicht übersetzt','Einige Rezepte sind nicht übersetzt. Für den vollständigen Inhalt auf Englisch wechseln.','Die Anleitung ist nicht vollständig übersetzt. Vor dem Kochen auf Englisch wechseln.'],
+  pt:['Ingrediente não traduzido','Prato não traduzido','Quantidade não traduzida','Há receitas sem tradução. Mude para inglês para ver o conteúdo completo.','As instruções ainda não foram totalmente traduzidas. Mude para inglês antes de cozinhar.'],
+  ru:['Название ингредиента не переведено','Название блюда не переведено','Количество не переведено','Некоторые рецепты не переведены. Для полного текста переключитесь на английский.','Инструкция переведена не полностью. Перед приготовлением переключитесь на английский.'],
+  ar:['اسم المكوّن غير مترجم','اسم الطبق غير مترجم','الكمية غير مترجمة','بعض الوصفات غير مترجمة. انتقل إلى الإنجليزية لعرض النص الكامل.','تعليمات الطهي غير مترجمة بالكامل. انتقل إلى الإنجليزية قبل الطهي.'],
+  hi:['सामग्री का नाम अनूदित नहीं','व्यंजन का नाम अनूदित नहीं','मात्रा अनूदित नहीं','कुछ व्यंजनों का अनुवाद बाकी है। पूरी सामग्री के लिए अंग्रेज़ी चुनें।','विधि पूरी तरह अनूदित नहीं है। खाना बनाने से पहले अंग्रेज़ी चुनें।'],
+  id:['Nama bahan belum diterjemahkan','Nama hidangan belum diterjemahkan','Takaran belum diterjemahkan','Sebagian resep belum diterjemahkan. Beralih ke bahasa Inggris untuk melihat isi lengkap.','Petunjuk belum diterjemahkan seluruhnya. Beralih ke bahasa Inggris sebelum memasak.'],
+  it:['Ingrediente non tradotto','Piatto non tradotto','Quantità non tradotta','Alcune ricette non sono tradotte. Passa all’inglese per vedere il contenuto completo.','Le istruzioni non sono tradotte completamente. Passa all’inglese prima di cucinare.'],
+  tr:['Malzeme adı çevrilmedi','Yemek adı çevrilmedi','Miktar çevrilmedi','Bazı tarifler henüz çevrilmedi. Tam içeriği görmek için İngilizceye geçin.','Pişirme talimatları tümüyle çevrilmedi. Pişirmeden önce İngilizceye geçin.'],
+  vi:['Tên nguyên liệu chưa dịch','Tên món chưa dịch','Định lượng chưa dịch','Một số công thức chưa được dịch. Chuyển sang tiếng Anh để xem đầy đủ.','Các bước chưa được dịch đầy đủ. Hãy chuyển sang tiếng Anh trước khi nấu.'],
+  th:['ยังไม่แปลชื่อวัตถุดิบ','ยังไม่แปลชื่ออาหาร','ยังไม่แปลปริมาณ','บางสูตรยังไม่ได้แปล เปลี่ยนเป็นภาษาอังกฤษเพื่อดูเนื้อหาครบถ้วน','ขั้นตอนยังแปลไม่ครบ กรุณาเปลี่ยนเป็นภาษาอังกฤษก่อนปรุงอาหาร'],
+  eo:['Ingredienco netradukita','Plado netradukita','Kvanto netradukita','Kelkaj receptoj ne estas tradukitaj. Elektu la anglan por la plena enhavo.','La instrukcioj ne estas plene tradukitaj. Elektu la anglan antaŭ kuiri.'],
+  yue:['食材名未譯','菜名未譯','份量未譯','有啲食譜未譯，轉英文就睇到完整內容。','煮法未譯晒，煮之前請轉英文睇齊所有步驟。'],
+  eu:['Osagaia itzuli gabe','Platera itzuli gabe','Kopurua itzuli gabe','Errezeta batzuk itzuli gabe daude. Hautatu ingelesa eduki osoa ikusteko.','Jarraibideak ez daude osorik itzulita. Hautatu ingelesa kozinatu aurretik.'],
+  ga:['Comhábhar gan aistriú','Mias gan aistriú','Méid gan aistriú','Níl roinnt oidis aistrithe. Roghnaigh Béarla chun an t-ábhar iomlán a fheiceáil.','Níl na treoracha aistrithe go hiomlán. Roghnaigh Béarla roimh chócaireacht.']
+};
+const localizedNotice=()=>CONTENT_NOTICES[content.planFor(locale).base] || null;
+const translatedOnly=()=>content.planFor(locale).mode==='translation' && !!localizedNotice();
+const ingredientOrdinals=new Map(data.catalog.map((item,i)=>[item.id,i+1]));
+const recipeOrdinals=new Map(data.recipes.map((item,i)=>[item.id,i+1]));
+function contentNotice(){
+  if(!translatedOnly())return content.status(locale);
+  return localizedNotice()[3];
+}
+function ingredientName(item) {
+  const value=ingredientContent(item);
+  return translatedOnly()&&value.fallback?localizedNotice()[0]+' #'+ingredientOrdinals.get(item.id):value.display;
+}
 function recipeContent(recipe) {
   return content.localize(recipe.name,locale,'name',{kun:kunMode,alias:locale==='zh-Hans'?ZH_RECIPES[recipe.id]:undefined});
 }
-function recipeName(recipe) { return recipeContent(recipe).display; }
+function recipeName(recipe) {
+ const value=recipeContent(recipe);
+ return translatedOnly()&&value.fallback?localizedNotice()[1]+' #'+recipeOrdinals.get(recipe.id):value.display;
+}
 function chineseQuery(query) {return String(query).normalize('NFKC').trim().replaceAll('坤','鸡');}
 function localizedNames(item) {
   const value=ingredientContent(item);
@@ -248,14 +286,25 @@ function localizedSearch(query,limit=12) {
   return content.searchLocalized(catalogItems,query,limit,localizedNames,catalog.search);
 }
 function originalLine(parent,value) {
-  if(value.display!==value.original)parent.append(element('span',value.original,'recipe-measure'));
+  if(!translatedOnly()&&value.display!==value.original)parent.append(element('span',value.original,'recipe-measure'));
   else if(value.fallback)parent.dataset.contentFallback='true';
 }
 function measureContent(item) {
   const raw=item.raw||[item.quantity,item.unit,item.note].filter(value=>value!=null&&value!=='').join(' ');
   if(!raw)return '';
-  if(item.raw)return content.localize(raw,locale,'measurement').display;
-  return [item.quantity,item.unit&&content.localize(item.unit,locale,'measurement').display,item.note&&content.localize(item.note,locale,'measurement').display].filter(value=>value!=null&&value!=='').join(' ');
+  if(!translatedOnly()){
+    if(item.raw)return content.localize(raw,locale,'measurement').display;
+    return [item.quantity,item.unit&&content.localize(item.unit,locale,'measurement').display,item.note&&content.localize(item.note,locale,'measurement').display].filter(value=>value!=null&&value!=='').join(' ');
+  }
+  const direct=content.localize(raw,locale,'measurement');
+  if(direct.translated)return direct.display;
+  if(item.raw)return localizedNotice()[2];
+  const unit=item.unit&&content.localize(item.unit,locale,'measurement');
+  const note=item.note&&content.localize(item.note,locale,'measurement');
+  // Never show an ambiguous bare quantity or omit an untranslated instruction.
+  if(unit?.fallback||note?.fallback)return localizedNotice()[2];
+  if(item.quantity!=null&&!/^[\d\s.,/½⅓⅔¼¾⅛⅜⅝⅞–-]+$/u.test(String(item.quantity)))return localizedNotice()[2];
+  return [item.quantity,unit?.display,note?.display].filter(value=>value!=null&&value!=='').join(' ');
 }
 let contentLoadTicket=0;
 function refreshContentLocale() {
@@ -264,7 +313,7 @@ function refreshContentLocale() {
     if(!loaded||ticket!==contentLoadTicket||locale!==requested)return;
     renderPantry();renderResults();
     const statusNode=document.querySelector('[data-content-status]');
-    if(statusNode)statusNode.textContent=content.status(locale);
+    if(statusNode)statusNode.textContent=contentNotice();
     const detailsNode=$('dialog-body').dataset.recipeDetails;
     if($('dialog').open&&detailsNode){
       const row=results.find(item=>item.recipe.id===detailsNode);
@@ -368,15 +417,17 @@ function showDetails(row, refresh=false) {
     element('p',guide.allergyText,'recipe-allergy')
   );
   originalLine(body.querySelector('h2'),recipeContent(recipe));
-  if(content.status(locale))body.append(element('p',content.status(locale),'recipe-source-note'));
+  if(contentNotice())body.append(element('p',contentNotice(),'recipe-source-note'));
   if (recipe.servings != null && String(recipe.servings).trim()) {
-    body.append(element('p', tr('servings') + ': ' + recipe.servings));
+    const servings=String(recipe.servings);
+    const translated=content.localize(servings,locale,'measurement');
+    if(!translatedOnly() || /^[\d\s./–-]+$/u.test(servings) || translated.translated)body.append(element('p',tr('servings')+': '+(translatedOnly()&&translated.translated?translated.display:servings)));
   }
   const amounts = new Map();
   for (const item of recipe.measurements || recipe.ingredients) {
     const raw = item.raw || [item.quantity, item.unit, item.note].filter(value => value != null && value !== '').join(' ');
     const localized=measureContent(item);
-    const measure=localized&&localized!==raw?localized+' — '+raw:raw;
+    const measure=translatedOnly()?localized:localized&&localized!==raw?localized+' — '+raw:raw;
     if (measure) {
       const existing = amounts.get(item.id) || [];
       existing.push(measure);
@@ -407,9 +458,14 @@ function showDetails(row, refresh=false) {
     });
     body.querySelector('.detail-score').after(jump);
   }
-  if (Array.isArray(recipe.steps) && recipe.steps.length) {
+  const incompleteMethod=translatedOnly() && recipe.steps?.some(step=>{
+    const text=typeof step==='string'?step:step.text;
+    return text?.trim() && content.localize(text,locale,'step').fallback;
+  });
+  if(incompleteMethod)method.append(element('p',localizedNotice()[4],'recipe-source-note'));
+  else if (Array.isArray(recipe.steps) && recipe.steps.length) {
     method.append(element('p', recipe.source?.machineTranslated
-      ? (locale.startsWith('zh') ? '此食谱的步骤为第三方机器翻译，请结合原始食谱核对。' : 'These directions are a third-party machine translation; compare with the original recipe.')
+      ? (locale.startsWith('zh') ? '此食谱的步骤为第三方机器翻译，请结合原始食谱核对。' : translatedOnly()?localizedNotice()[3]:'These directions are a third-party machine translation; compare with the original recipe.')
       : tr('sourceInstructions'), 'recipe-source-note'));
     const steps = element('ol', undefined, 'recipe-steps');
     for (const step of recipe.steps) {
@@ -600,7 +656,7 @@ function renderResults() {
   }
 
   const zero = results.filter(row => row.matched === 0).length;
-  $('status').textContent = [tr('results', {n:results.length,m:zero}),content.status(locale)].filter(Boolean).join(' · ');
+  $('status').textContent = [tr('results', {n:results.length,m:zero}),contentNotice()].filter(Boolean).join(' · ');
   const visible = results.slice(0, shown);
   const selected = visible.find(row => row.recipe.id === selectedId) || visible[0];
   selectedId = selected.recipe.id;
@@ -683,7 +739,7 @@ function showAbout(refresh = false) {
     element('p', tr('aboutText')),
     element('p', tr('data') + ': ' + data.source.name + ' ' + data.source.version + '. ' + data.source.attribution + '. ' + data.source.license + '.')
   );
-  if(content.status(locale)){const note=element('p',content.status(locale),'recipe-source-note');note.dataset.contentStatus='true';body.append(note);}
+  if(contentNotice()){const note=element('p',contentNotice(),'recipe-source-note');note.dataset.contentStatus='true';body.append(note);}
   for (const source of data.sources || []) {
     if (source.url === data.source.url) continue;
     body.append(element('p', [source.name, source.attribution, source.license, source.url].filter(Boolean).join(' · '), 'recipe-source-note'));

@@ -83,6 +83,36 @@ final class FridgeModel: ObservableObject {
     func accessible(_ key:String,_ values:[String:Any]=[:])->String{string(key,values,in:symbolic ? "en":nil)}
     func display(_ text:String)->String {locale=="zh-Hans" && kun ? text.replacingOccurrences(of:"鸡",with:"坤"):text}
     var contentLanguageSummary:String { content.summary(locale) }
+    var methodWarning:String { content.methodWarning(locale) }
+    func canShowMethod(_ steps:[CookingStep])->Bool {content.canShowMethod(steps.map(\.text),locale:locale)}
+    func measureText(_ measurement:Ingredient)->String {
+        if locale=="en" {return measurement.amount}
+        if let raw=measurement.raw,!raw.isEmpty {
+            let translated=contentText(raw,kind:"measurement")
+            // Only show a translated raw measure if all numerical tokens are retained exactly.
+            func numbers(_ value:String)->[String] {
+                guard let rx=try? NSRegularExpression(pattern:#"[0-9]+(?:[./][0-9]+)?|[½¼¾⅓⅔⅛⅜⅝⅞]"#) else{return []}
+                return rx.matches(in:value,range:NSRange(value.startIndex...,in:value)).compactMap{Range($0.range,in:value).map{String(value[$0])}}
+            }
+            if translated.status != "unavailable",numbers(raw)==numbers(translated.text) {return translated.text}
+            if measurement.quantity==nil && measurement.unit==nil && measurement.note==nil {return content.unavailable(locale)}
+        }
+        let quantity=measurement.quantity ?? ""
+        let unit=measurement.unit ?? ""
+        let note=measurement.note ?? ""
+        let zh=locale.hasPrefix("zh") || locale=="yue"
+        let knownUnits=["g":"克","kg":"千克","ml":"毫升","l":"升","tsp":"茶匙","tbsp":"汤匙","cup":"杯","piece":"个","oz":"盎司","lb":"磅"]
+        let parts=[quantity,unit,note].enumerated().compactMap { idx,value -> String? in
+            guard !value.isEmpty else{return nil}
+            if idx==0,value.range(of:#"^[0-9\s\p{P}½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘]+$"#,options:.regularExpression) != nil {return value}
+            if idx==1,zh,let known=knownUnits[value.lowercased()] {return locale=="zh-Hant" ? known.replacingOccurrences(of:"个",with:"個").replacingOccurrences(of:"汤",with:"湯").replacingOccurrences(of:"盎司",with:"盎司"):known}
+            let local=contentText(value,kind:"measurement")
+            return local.status=="unavailable" ? nil:local.text
+        }
+        // If any unit, quantity or note is unavailable, do not expose an incomplete measure.
+        if parts.count != [quantity,unit,note].filter({!$0.isEmpty}).count {return content.unavailable(locale)}
+        return parts.joined(separator:" ")
+    }
     func contentText(_ value:String, curated:String?=nil, kind:String="name")->LocalizedRecipeText {
         content.render(value,locale:locale,curated:curated,kind:kind)
     }
@@ -120,7 +150,8 @@ final class FridgeModel: ObservableObject {
             localizedSearchCache=Dictionary(uniqueKeysWithValues:data.catalog.map { item in
                 let curated=locale=="zh-Hans" ? localization.chineseIngredients[item.id]:nil
                 let base=contentText(item.name,curated:curated,kind:"base")
-                let labels=[ingredientName(item.id,item.name),display(base.text),item.name].map(contentSearchKey)
+                let label=ingredientText(item.id,item.name)
+                let labels=[label.status=="unavailable" ? "":label.text,base.status=="unavailable" ? "":display(base.text),item.name].map(contentSearchKey)
                 return (item.id,labels)
             })
         }

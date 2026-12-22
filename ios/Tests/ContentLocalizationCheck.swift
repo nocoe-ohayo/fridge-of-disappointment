@@ -31,7 +31,12 @@ struct ContentLocalizationCheck {
         assert(localizer.render("Boil for 5 minutes.",locale:"style",kind:"step").text=="煮五分钟。")
         assert(localizer.render("Chicken",locale:"style").text=="鸡肉☆")
         assert(localizer.render("Other",locale:"zh-Hans").status=="unavailable")
-        assert(localizer.render("Chicken",locale:"missing").text=="Chicken") // mismatched hash
+        assert(localizer.render("Other",locale:"zh-Hans").text=="暂无译文")
+        assert(localizer.render("其他",locale:"zh-Hans").text=="其他")
+        assert(localizer.canShowMethod(["Boil for 5 minutes."],locale:"zh-Hans"))
+        assert(!localizer.canShowMethod(["Boil for 5 minutes.","Unknown direction"],locale:"zh-Hans"))
+        assert(!localizer.canShowMethod(["Boil"],locale:"bin"))
+        assert(localizer.render("Chicken",locale:"missing").text != "Chicken") // mismatched hash must not disclose source
         assert(localizer.render("Chicken",locale:"rare").status=="unavailable")
         let binary=localizer.render("A",locale:"bin")
         assert(binary.original=="A" && binary.text=="01000001")

@@ -1012,6 +1012,11 @@ let regionIndex;
 const regionDisplays = new Map();
 function countryLabel(name, locale) {
   if (locale === 'lzh-x-classic' || locale === 'yue') locale = 'zh-Hant';
+  if (name === 'Origin unspecified') {
+    const base=locale.startsWith('zh-Hant')?'zh-Hant':locale.startsWith('zh')?'zh-Hans':locale.split('-')[0];
+    const labels={'zh-Hans':'来源未注明','zh-Hant':'來源未註明',ja:'出典地域不明',ko:'출처 지역 미상',es:'Origen no especificado',fr:'Origine non précisée',de:'Herkunft nicht angegeben',pt:'Origem não especificada',ru:'Происхождение не указано',ar:'المصدر غير محدد',hi:'मूल क्षेत्र अज्ञात',id:'Asal tidak ditentukan',it:'Origine non specificata',tr:'Köken belirtilmemiş',vi:'Không rõ nguồn gốc',th:'ไม่ระบุแหล่งที่มา',eo:'Origino ne specifita',eu:'Jatorria zehaztu gabe',ga:'Bunús gan sonrú'};
+    return labels[base] || name;
+  }
   if (locale === 'en' || typeof Intl.DisplayNames !== 'function') return name;
   if (!regionIndex) {
     regionIndex = new Map(Object.entries(REGION_ALIASES));

@@ -23,10 +23,7 @@ Native recipe names, ingredient labels and preparation steps use the generated
 `content-locales` bundle resources. The selected locale resolves through the
 shared 120-option mapping. Only its base pack is loaded; the original catalog
 and canonical ingredient identifiers are unchanged. Stylistic and symbolic
-modes are experimental, not verified translations. Unsupported or absent
-translations retain source text. The readable original is displayed alongside
-changed names and steps; source measurements and cooking-time metadata are
-never altered. Machine translations are not reviewed cooking instructions.
+modes are experimental, not verified translations. Unsupported or absent translations are not displayed as English fallback. Select English to read the source recipe. Preparation steps are hidden unless the selected language has a readable complete method; source quantities and cooking-time metadata are never altered. Machine translations are not reviewed cooking instructions.
 
 To check the pure Swift localization helper on macOS, after preparing resources:
 
