@@ -2,8 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
-test('complete translation keys and placeholders for twenty-eight locales', () => {
-  assert.equal(Object.keys(LOCALE_NAMES).length,28);
+test('complete translation keys and placeholders for thirty-two locales', () => {
+  assert.equal(Object.keys(LOCALE_NAMES).length,32);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [id, name] of Object.entries(LOCALE_NAMES)) {
     assert.ok(name);
@@ -32,6 +32,10 @@ test('system locale mapping and normalized country label', () => {
   assert.equal(resolveLocale('en-x-lolcat'),'en-x-lolcat');
   assert.equal(resolveLocale('en-x-pirate'),'en-x-pirate');
   assert.equal(resolveLocale('en-x-bard'),'en-x-bard');
+  assert.equal(resolveLocale('ang-x-lab'),'ang-x-lab');
+  assert.equal(resolveLocale('en-x-anglish'),'en-x-anglish');
+  assert.equal(resolveLocale('en-x-american'),'en-x-american');
+  assert.equal(resolveLocale('zh-Hans-x-sino'),'zh-Hans-x-sino');
   assert.match(translate('en-x-bard','emptyPantry'),/Alas/);
   assert.match(translate('en-x-pirate','emptyPantry'),/Arrr/);
   assert.equal(translate('en-x-lolcat','done'),'Kthx');

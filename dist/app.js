@@ -393,6 +393,31 @@ function renderResults() {
   $('more').hidden = results.length <= shown;
 }
 
+function changeLocale(next) {
+  localeChoice = next;
+  writeLocal('fridge.locale', localeChoice);
+  applyLocale();
+  renderPantry();
+  renderResults();
+  showAbout(true);
+}
+
+function showParodyNotice(next) {
+  const body = $('dialog-body');
+  const heading = element('h2', 'Language notice / 语言免责声明');
+  heading.id = 'dialog-title';
+  heading.tabIndex = -1;
+  const english = element('p', 'This optional language is fictional cultural parody. Its exaggerated references are not statements about any people, nationality, or culture, and are not intended to demean or offend anyone. You can switch back at any time.');
+  const chinese = element('p', '本语言为虚构的文化戏仿，夸张的文化符号不代表任何真实个人、国籍或群体，也无意贬低或冒犯任何人。你可以随时切回其他语言。');
+  const accept = button('Continue / 继续', 'primary', () => changeLocale(next));
+  accept.dataset.confirmLocale = 'true';
+  const cancel = button('Cancel / 取消', 'text-button', () => showAbout(true));
+  cancel.dataset.cancelLocale = 'true';
+  body.replaceChildren(heading, english, chinese, accept, cancel);
+  $('dialog').scrollTop = 0;
+  heading.focus({ preventScroll:true });
+}
+
 function showAbout(refresh = false) {
   const body = $('dialog-body');
   body.replaceChildren(
@@ -416,12 +441,9 @@ function showAbout(refresh = false) {
   for (const [id,name] of [...ordinary,...specials,...chinese]) picker.append(new Option(name,id));
   picker.value = localeChoice in LOCALE_NAMES ? localeChoice : 'auto';
   picker.addEventListener('change', () => {
-    localeChoice = picker.value;
-    writeLocal('fridge.locale', localeChoice);
-    applyLocale();
-    renderPantry();
-    renderResults();
-    showAbout(true);
+    const next = picker.value;
+    if (['en-x-american','zh-Hans-x-sino'].includes(next)) showParodyNotice(next);
+    else changeLocale(next);
   });
   languageRow.append(picker);
   body.append(languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));

@@ -31,7 +31,11 @@ const LOCALE_NAMES = Object.freeze({
   "yue": "粵語",
   "en-x-lolcat": "LOLCAT",
   "en-x-pirate": "Pirate Speak (Th’ Seven Seas)",
-  "en-x-bard": "Shakespearean English"
+  "en-x-bard": "Shakespearean English",
+  "ang-x-lab": "Ænglisc",
+  "en-x-anglish": "Anglish",
+  "en-x-american": "SUPER AMERICAN ENGLISH",
+  "zh-Hans-x-sino": "超级中式中文"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -229,6 +233,34 @@ const LOCALE_PACKS = {
   "{n} victuals|Take away {name}|Pray, choose a victual below.|This victual is not found.|{a} lacking · {b} agreeing|Only the marks of ingredients are compared; no trial of allergy or nourishment.|Behold the victuals|No victuals at hand|No recipes are found|Pray, furnish thy pantry with victuals.|Amend thine assortment of recipes.|Open thy pantry|{n} findings · {m} without a fitting victual",
   "Version|Recipes are ordered by the proportion of victuals thou lackest. No account nor internet is required.|Records|Compendium of data|Licence of data|Seek a newer edition|Fetch a newer edition from GitHub to amend this instrument by hand.|Tongue|Tongue of the system|{n} recipes|{n} lands or realms|{a}/{b} lacking|{n} min · {m} victuals|The names of recipes and victuals remain in their original tongue.",
   "Chief dish|Pottage|Bread|Morsel|Sallet|Sauce|Morning fare|Sweetmeat|Accompaniment|Draught"
+],
+  "ang-x-lab": [
+  "Metehord|Metetǣcinga|Tōdō metes dǣl|Sēc metes dǣlas|Tōdō gerisendne dǣl|Mettas þe þū hæfst|Fanda þǣre bysne|Āweg dō eall|Gecoren þing|Land oþþe rīce|Metes cynn|Tīd|Eall|Ǣnig|{n} min|{n} h|Geheald on þissum tōle|Geseoh metetǣcinga",
+  "Metetǣcing|Wan|On handa|Gelīc|Nēodþearf|Nāwiht|Gecoren metetǣcing|Metes dǣlas|Mā ætīew|Gedōn|Hīw wend|Be þissum tōle|Endebyrdnes|Tōles dǣlas|Nān gelīc metes dǣl ne funden.|Tōdō|Þīn metehord is ǣmtig.",
+  "{n} metes dǣlas|Āweg dō {name}|Ceos metes dǣl her under.|Metes dǣl ne funden.|{a} wan · {b} gelīc|Metes tācna āna beoþ wiðmetene; nā hǣlu ne meteþearf is gescēawod.|Geseoh metes dǣlas|Nān mete|Nān metetǣcing funden|Tōdō mete tō þīnum horde.|Wend þā gecorena þing.|Opena metehord|{n} fundena · {m} būtan gelīcum mete",
+  "Edniwung|Metetǣcinga beoþ gesette be wanum metes dǣlum. Ne þearft þū naman ne webbes bend.|Gewritu|Gewritset|Gewrites lēaf|Sēc nīwe edniwunga|Feta nīwre edniwunge of GitHub and niwa þis tōl.|Sprǣc|Tōles sprǣc|{n} metetǣcinga|{n} land oþþe rīcu|{a}/{b} wan|{n} min · {m} metes dǣlas|Metetǣcinga and metes dǣla naman wuniaþ on þǣre frumlican sprǣce.",
+  "Heafodmete|Briw|Hlāf|Lȳtel mete|Wyrtmete|Sūfel|Undernmete|Swēte mete|Sīdemete|Drinc"
+],
+  "en-x-anglish": [
+  "Foodhold|Foodcrafts|Add a foodstuff|Look for foodstuffs|Add fitting foodstuff|In your foodhold|Try a byword foodhold|Clear all|Sifters|Land or shire|Kind of meal|Time|All|Any|{n} min|{n} h|Kept on this tool|See foodcrafts",
+  "Foodcraft|Lacking|At hand|Fitting|Needed|None|Chosen foodcraft|Foodstuffs|Show more|Done|Shift the looks|About this tool|Rank by|Tool bays|No fitting foodstuffs.|Add|Your foodhold is empty.",
+  "{n} foodstuffs|Take away {name}|Choose a foodstuff below.|Foodstuff not found.|{a} lacking · {b} fitting|Only foodstuff marks are matched. No sickness or wholesomeness check.|See foodstuffs|No foodstuffs|No foodcrafts found|Add foodstuffs to your hold.|Shift the foodcraft sifters.|Open foodhold|{n} findings · {m} without fitting foodstuffs",
+  "Build|Foodcrafts are ranked by the share of foodstuffs you lack. No sign-in or web link needed.|Writs|Writ hoard|Rights of use|Look for newer builds|Fetch a newer build from GitHub to bring this tool up to date by hand.|Tongue|Tool's own tongue|{n} foodcrafts|{n} lands or shires|{a}/{b} lacking|{n} min · {m} foodstuffs|Foodcraft and foodstuff names stay in their first tongue.",
+  "Main meal|Broth|Bread|Bite|Leaf bowl|Dressing|Morning meal|Sweetmeat|Side dish|Drink"
+],
+  "en-x-american": [
+  "FRIDGE|Recipes, dude|Add some grub|Find your grub|Add the matching stuff|What's in the fridge|Load the demo fridge|Wipe it all|Filters|Country or area|What's cookin'|Time|Everything|Whatever|{n} min|{n} hours|Saved right here, buddy|Check out the recipes",
+  "Recipe|Nope, missing|Got it|Matched|Gotta have|Nada|Your pick|Ingredients|Gimme more|HECK YEAH|Switch the vibe|About this thing|Rank it|App sections|No matching grub, dude.|Throw it in|BRO. This fridge is EMPTY.",
+  "{n} things|Get {name} outta here|Pick some grub down below.|Can't find that grub.|{a} missing · {b} got it|We're just matching ingredient IDs, not checking allergies or nutrition.|Show me the grub|No grub here|No recipes, buddy|Throw some groceries in that fridge!|Tweak your filters.|Open the fridge|{n} results · {m} with ZERO matches",
+  "Version|Rank recipes by what you don't have. NO account. NO internet. Let's go!|Data|Data set|Data rights|Check for updates|Grab a new version from GitHub to update it yourself.|Language|System default|{n} recipes|{n} countries or areas|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names stay in the source language.",
+  "Main event|Soup, dude|Bread|Snack time|Salad|Sauce|BREAKFAST|Dessert|Sides|Drinks"
+],
+  "zh-Hans-x-sino": [
+  "熊猫粮仓|八大菜系|添点食材|五湖四海寻食材|把合适的食材放进来|粮仓现有食材|来一份示例菜单|清空粮仓|择菜条件|国家或地区|菜式类别|下厨耗时|全都要|随意|{n} 分钟|{n} 小时|食材账本存于本机|开席看食谱",
+  "菜谱|粮草告急|粮草充足|对上号了|必备食材|空空如也|本次钦点菜式|食材清单|再来一笼|好嘞，收工|切换灯笼明暗|本店介绍|菜谱排列方式|饭馆各区|找了一圈，没找到合适食材。|来一份|斗笠已戴好，粮仓却空空如也。",
+  "{n} 份食材|把 {name} 撤下|请在下面点选食材。|翻遍菜市场也没找到。|尚缺 {a} · 已有 {b}|只按食材编号对照，不做过敏或营养检查。|看食材账本|粮仓空了|未找到菜谱|请先补充粮草，再闯江湖。|换一换择菜条件。|打开熊猫粮仓|{n} 道菜 · {m} 道无一味食材对上",
+  "版本|按缺少食材的比例排列菜谱。戴斗笠、端茶碗、舞功夫都可以，但不用账号和网络。|数据账本|数据清册|数据许可|检查新版|请到 GitHub 取新版，手动更新。|语言选择|跟随系统|{n} 道菜谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 味食材|菜名和食材名沿用原始数据名称。",
+  "主菜|老火汤|包子面包|茶馆小吃|凉拌菜|秘制酱料|早茶|甜点|佐餐小菜|茶饮"
 ]
 };
 
@@ -258,6 +290,8 @@ function resolveLocale(requested) {
   if (input === 'en-x-lolcat') return 'en-x-lolcat';
   if (input === 'en-x-pirate') return 'en-x-pirate';
   if (input === 'en-x-bard') return 'en-x-bard';
+  if (['ang-x-lab','en-x-anglish','en-x-american'].includes(input)) return input;
+  if (input === 'zh-hans-x-sino') return 'zh-Hans-x-sino';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
