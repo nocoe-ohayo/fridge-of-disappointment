@@ -19,3 +19,13 @@ test('dispersion and reflection coefficients remain bounded',()=>{
   for(const v of [a,b]) assert.ok(v.every(x=>x>=0 && x<=1));
   assert.ok(a[2]>=0 && a[2]<=.2);
 });
+
+test('radial sampling remains monotone across a capsule, preventing folds',()=>{
+  let previous=-Infinity;
+  for(let k=0;k<=100;k++){
+    const v=.5+k*.5/100, sample=traceLensSample(.5,v,2);
+    const sampledV=v+(sample[1]-.5)*.36;
+    assert.ok(sampledV>=previous-1e-9);
+    previous=sampledV;
+  }
+});

@@ -13,9 +13,11 @@ function traceLensSample(u,v,aspect,ior=1.46) {
   const nx=qx/distance, ny=qy/distance;
   const slope=.64*r/Math.sqrt(Math.max(.045,1-r*r));
   const theta=Math.atan(slope);
-  const refracted=Math.asin(Math.sin(theta)/ior);
+  // A monotone radial sampling profile prevents foldovers/caustic aliasing
+  // on tiny UI glyphs. Refraction strength is derived from the index.
+  const strength=clampOptical((ior-1)*.46,.12,.24);
   const fade=1-smoothOptical(.91,1,r);
-  const shift=Math.min(.155,.43*Math.tan(theta-refracted))*fade;
+  const shift=.5*r*strength*(1-Math.pow(r,6));
   const r0=((ior-1)/(ior+1))**2;
   const fresnel=r0+(1-r0)*(1-Math.cos(theta))**5;
   const light=.35+.65*Math.max(0,-.58*nx-.82*ny);
@@ -45,9 +47,9 @@ function createFieldRenderer() {
           vec2 n=q/d;
           float slope=.64*r/sqrt(max(.045,1.-r*r));
           float theta=atan(slope);
-          float ray=asin(sin(theta)/ior);
+          float strength=clamp((ior-1.)*.46,.12,.24);
           float fade=1.-smoothstep(.91,1.,r);
-          float shift=min(.155,.43*tan(theta-ray))*fade;
+          float shift=.5*r*strength*(1.-pow(r,6.));
           float r0=pow((ior-1.)/(ior+1.),2.);
           float fresnel=r0+(1.-r0)*pow(1.-cos(theta),5.);
           float light=.35+.65*max(0.,dot(n,vec2(-.58,-.82)));
@@ -122,7 +124,7 @@ function createLensOptics() {
     }
     filter.append(node('feBlend',{in:'r',in2:'g',mode:'screen',result:'rg'}),
       node('feBlend',{in:'rg',in2:'b',mode:'screen',result:'spectrum'}),
-      node('feComposite',{in:'spectrum',in2:'ray-neutral',operator:'arithmetic',k1:0,k2:.22,k3:.78,k4:0,result:'refraction'}),
+      node('feComposite',{in:'spectrum',in2:'ray-neutral',operator:'arithmetic',k1:0,k2:.15,k3:.85,k4:0,result:'refraction'}),
       node('feColorMatrix',{in:'field-neutral',type:'matrix',values:'0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0',result:'reflection'}),
       node('feComposite',{in:'reflection',in2:'refraction',operator:'over'}));
     defs.append(filter);registry.set(kind,{maps,aspect:kind==='dock'?2.1:4});

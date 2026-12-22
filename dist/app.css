@@ -383,12 +383,13 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   --lens-edge-shadow: var(--dock-lens-idle-shadow);
   position: fixed;
   background: transparent;
+  border-color: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   display: none;
   border-radius: var(--radius-pill);
 }
-.glass-dock-material { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: var(--chrome-solid); }
+.glass-dock-material { position: absolute; inset: 0; z-index: -1; border-radius: inherit; border: var(--hairline) solid var(--separator); pointer-events: none; background: var(--chrome-solid); }
 @supports (backdrop-filter: blur(1px)) {
   .glass-dock-material { background: var(--glass-dock); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); }
 }
