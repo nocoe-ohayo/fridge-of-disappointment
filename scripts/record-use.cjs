@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process');
+let ffmpeg;
+try { ffmpeg = require('@ffmpeg-installer/ffmpeg').path; } catch { ffmpeg = 'ffmpeg'; }
 
 async function record(browser, mobile) {
   const viewport = mobile ? { width: 430, height: 900 } : { width: 1280, height: 800 };
@@ -54,9 +56,10 @@ async function record(browser, mobile) {
   const source = await video.path();
   const name = mobile ? 'mobile' : 'desktop';
   const dest = 'build/recordings/' + name + '-actual-use.mp4';
-  execFileSync('ffmpeg', ['-hide_banner','-loglevel','error','-y','-i',source,'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',dest]);
-  execFileSync('ffmpeg', ['-hide_banner','-loglevel','error','-i',dest,'-f','null','-']);
-  console.log(name, execFileSync('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,r_frame_rate','-of','json',dest],{encoding:'utf8'}));
+  fs.copyFileSync(source, 'build/recordings/' + name + '-actual-use.webm');
+  execFileSync(ffmpeg, ['-hide_banner','-loglevel','error','-y','-i',source,'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',dest]);
+  execFileSync(ffmpeg, ['-hide_banner','-loglevel','error','-i',dest,'-f','null','-']);
+  console.log(name, fs.statSync(dest).size, 'bytes', 'decoded successfully');
   for (const [time, suffix] of [[3,'early'],[8,'middle'],[14,'later']]) {
     execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',dest,'-frames:v','1','build/recordings/'+name+'-'+suffix+'.png']);
   }

@@ -31,13 +31,16 @@ jobs:
           retention-days: 7
       - name: Record actual app usage
         if: github.ref == 'refs/heads/workspace-layout'
-        run: node scripts/record-use.cjs
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1 @ffmpeg-installer/ffmpeg@1.1.0
+          node scripts/record-use.cjs
       - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/workspace-layout'
+        if: always() && github.ref == 'refs/heads/workspace-layout'
         with:
           name: actual-use-recordings
           path: |
             build/recordings/*.mp4
+            build/recordings/*.webm
             build/recordings/*.png
           if-no-files-found: error
           retention-days: 7
