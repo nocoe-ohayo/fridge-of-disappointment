@@ -107,7 +107,18 @@ struct CatalogIndex {
             if key.split(separator:" ").contains(where:{$0.hasPrefix(q)}){return 2}
             return key.contains(q) ? 1:0
         }
-        return Array(rows.map{row in (row,(normalized[row.id] ?? []).map(score).max() ?? 0)}
-            .filter{$0.1>0}.sorted{a,b in a.1==b.1 ? popular(a.0,b.0):a.1>b.1}.prefix(limit).map{$0.0})
+        var scored: [(item: CatalogItem, score: Int)] = []
+        for row in rows {
+            var best = 0
+            for key in normalized[row.id] ?? [] {
+                best = max(best, score(key))
+            }
+            if best > 0 { scored.append((item: row, score: best)) }
+        }
+        scored.sort { a, b in
+            if a.score != b.score { return a.score > b.score }
+            return popular(a.item, b.item)
+        }
+        return scored.prefix(limit).map { $0.item }
     }
 }
