@@ -16,18 +16,21 @@ function createLensOptics() {
   // neutralizes the center so text remains recognizable during the press.
   const vectorMap = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><linearGradient id="x"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient><radialGradient id="edge"><stop offset=".58" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="mask"><rect width="100" height="100" fill="url(#edge)"/></mask></defs><rect width="100" height="100" fill="#808080"/><g mask="url(#mask)"><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></g></svg>';
   filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
-  // Slightly different refraction per color channel creates a prismatic rim.
+  // The neutral optical displacement is the primary surface. A low-strength
+  // spectral overlay adds only a slight rim tint, not three separated images.
+  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.044',xChannelSelector:'R',yChannelSelector:'G',result:'neutral-lens'}));
   const channels = [
-    ['red', '.065', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['green', '.048', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['blue', '.034', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']
+    ['red', '.049', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['green', '.044', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['blue', '.039', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']
   ];
   for (const [channel, scale, values] of channels) {
     filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale,xChannelSelector:'R',yChannelSelector:'G',result:channel+'-lens'}));
     filter.append(node('feColorMatrix', {in:channel+'-lens',type:'matrix',values,result:channel}));
   }
   filter.append(node('feBlend',{in:'red',in2:'green',mode:'screen',result:'rg'}));
-  filter.append(node('feBlend',{in:'rg',in2:'blue',mode:'screen'}));
+  filter.append(node('feBlend',{in:'rg',in2:'blue',mode:'screen',result:'spectral-rim'}));
+  filter.append(node('feComposite',{in:'spectral-rim',in2:'neutral-lens',operator:'arithmetic',k1:0,k2:'.12',k3:'.88',k4:0}));
   defs.append(filter);
   svg.append(defs);
   document.body.prepend(svg);
