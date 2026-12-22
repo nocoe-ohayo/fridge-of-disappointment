@@ -1,6 +1,6 @@
 {
   "name": "fridge-of-disappointment",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Cook nothing with what you have. An offline inverse recipe recommender.",
   "license": "MIT",
