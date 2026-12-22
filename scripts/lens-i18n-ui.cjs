@@ -31,9 +31,16 @@ async function main(){
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
-    assert.deepEqual(order,['auto',...orderedLocaleIds()]);
+    assert.deepEqual([...order].sort(),['auto',...Object.keys(LOCALE_NAMES)].sort());
     assert.deepEqual(order.slice(-CHINESE_LANGUAGE_IDS.length),CHINESE_LANGUAGE_IDS);
-    assert.deepEqual(order.slice(0,2),['auto','en']);
+    assert.deepEqual(order.slice(0,2),['en','auto']);
+    await page.locator('[data-locale-search]').fill('Upside-down English');
+    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),['','en-x-upside']);
+    await page.locator('[data-locale-search]').fill('zzzznotalanguage');
+    assert.equal(await page.locator('[data-locale-picker] option').count(),1);
+    assert.equal(await page.locator('[data-locale-picker] option').textContent(),'No languages found');
+    await page.locator('[data-locale-search]').fill('');
+    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -46,6 +53,7 @@ async function main(){
     assert.equal(await page.locator('#tab-pantry').getAttribute('aria-current'),'page');
     assert.equal(await page.locator('#pantry-count').innerText(),'5 项');
     await page.locator('#about').click();
+    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
     await page.locator('[data-locale-picker]').selectOption('en-x-american');
     assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -64,7 +72,7 @@ async function main(){
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
       if(locale==='en-x-token') {
         assert.ok(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).isVisible());
-        assert.equal(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json');
+        assert.equal(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json');
       }
       assert.equal(await page.locator('html').getAttribute('dir'),locale==='ar'?'rtl':'ltr');
       assert.equal(await page.locator('#close-dialog').innerText(),translate(locale,'done'));

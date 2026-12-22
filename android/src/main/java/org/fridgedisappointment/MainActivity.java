@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 
 public final class MainActivity extends Activity {
     private static final String RELEASES = "https://github.com/nocoe-ohayo/fridge-of-disappointment/releases";
-    private static final String VOCABULARY = "https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json";
+    private static final String VOCABULARY = "https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json";
     private WebView web;
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);

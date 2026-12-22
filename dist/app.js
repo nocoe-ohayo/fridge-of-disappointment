@@ -7,7 +7,7 @@ const catalog = engine.buildCatalog(data.catalog);
 const VERSION = '1.2.0';
 const PANTRY_KEY = 'fridge.pantry.v1';
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
-const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json';
+const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
 const SAMPLE = ['egg', 'rice', 'tomato', 'milk', 'bread'];
 
 function readLocal(key, fallback) {
@@ -31,6 +31,7 @@ const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let dialogOpener;
 let theme = readLocal('fridge.theme', 'auto');
 let results = [];
+const languageOrder = Object.freeze(orderedLocaleIds());
 let localeChoice = readLocal('fridge.locale', 'en');
 let kunMode = readLocal('fridge.kun', false) === true;
 let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
@@ -569,10 +570,32 @@ function showAbout(refresh = false) {
   picker.dataset.localePicker = 'true';
   picker.setAttribute('aria-label',accessibleText('language'));
   picker.title='Language';
-  picker.append(new Option(tr('system'),'auto'));
-  // International languages first, then the opt-in novelty locales, then Chinese.
-  for (const id of orderedLocaleIds()) picker.append(new Option(LOCALE_NAMES[id],id));
-  picker.value = localeChoice in LOCALE_NAMES ? localeChoice : 'auto';
+  const languageSearch = document.createElement('input');
+  languageSearch.type = 'search';
+  languageSearch.className = 'language-search';
+  languageSearch.dataset.localeSearch = 'true';
+  languageSearch.setAttribute('aria-label','Search languages');
+  languageSearch.placeholder = 'Search languages';
+  languageSearch.autocomplete = 'off';
+  const populateLanguages = () => {
+    const query = languageSearch.value.trim();
+    picker.replaceChildren();
+    if (query) {
+      const prompt = new Option('Select language','');
+      prompt.disabled = true;
+      picker.append(prompt);
+    }
+    for (const id of languageOrder) {
+      if (!query || matchesLocale(id, query)) picker.append(new Option(LOCALE_NAMES[id],id));
+      if (id === 'en' && (!query || 'system default auto'.includes(query.toLowerCase()))) {
+        picker.append(new Option(tr('system'),'auto'));
+      }
+    }
+    if (query && picker.options.length === 1) picker.options[0].textContent = 'No languages found';
+    picker.value = query ? '' : (localeChoice in LOCALE_NAMES ? localeChoice : 'auto');
+  };
+  languageSearch.addEventListener('input', populateLanguages);
+  populateLanguages();
   picker.addEventListener('change', () => {
     const next = picker.value;
     if (next === 'zh-Hans') showKunChoice();
@@ -580,7 +603,7 @@ function showAbout(refresh = false) {
     else changeLocale(next);
   });
   languageRow.append(picker);
-  body.append(languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
+  body.append(languageSearch, languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
   if(locale==='zh-Hans') {
     const opt=button(kunMode?'鸡 / 坤：已启用替换':'鸡 / 坤：保留原字','text-button',showKunChoice);
     opt.dataset.kunSettings='true';

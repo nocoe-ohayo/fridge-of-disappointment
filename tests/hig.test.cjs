@@ -17,8 +17,8 @@ test('existing static control ids, catalog, ranking and Android permission bound
     let content = fs.readFileSync(file);
     if(file.endsWith('MainActivity.java')) {
       const source = content.toString('utf8');
-      assert.ok(source.includes('https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json'));
-      content = source.replace('    private static final String VOCABULARY = "https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json";\n','')
+      assert.ok(source.includes('https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json'));
+      content = source.replace('    private static final String VOCABULARY = "https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json";\n','')
         .replace('credits || RELEASES.equals(u.toString()) || VOCABULARY.equals(u.toString())','credits || RELEASES.equals(u.toString())');
     }
     assert.equal(crypto.createHash('sha256').update(content).digest('hex'), expected, file);

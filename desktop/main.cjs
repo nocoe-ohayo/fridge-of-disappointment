@@ -7,7 +7,7 @@ const { pathToFileURL } = require('node:url');
 
 const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'icon.svg']);
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
-const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json';
+const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'fridge',

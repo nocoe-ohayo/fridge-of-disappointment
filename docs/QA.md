@@ -27,3 +27,7 @@ Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pa
 - Ranking engine and nine unit tests are unchanged. CI run 51088453125 passed engine tests and desktop/mobile renderer checks, including the mobile filter interaction and layout width. Screenshots are produced as `renderer-preview` workflow artifacts.
 - Android build 51088527335 passed v1/v2/v3 signature verification and retained the same release certificate. Package ID unchanged, version code 3. APK assets matched source bytes.
 - Windows archive integrity and updated files verified byte-for-byte. The application remains a Windows portable distribution and Android APK; effects are CSS-based rather than the native Apple Liquid Glass API. Physical native-device installation and runtime QA remain outstanding.
+
+## Version 1.2.0
+
+- Candidate CI run [51117908593](https://github.com/nocoe-ohayo/fridge-of-disappointment/actions/runs/51117908593) passed 16 unit tests, 48 layout cases, 110 interface options, both movable glass controls and Simplified Chinese chicken/Kun settings. Actual renderer interaction recordings were generated. The release workflow repeats renderer and engine QA, validates both application packages against source bytes, verifies the existing Android signing certificate and publishes checksums with release assets. Physical device checks remain outstanding.

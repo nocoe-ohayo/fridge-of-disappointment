@@ -1,16 +1,27 @@
 name: Android release build
 on:
+  workflow_call:
+    inputs:
+      version_name:
+        required: true
+        type: string
+      version_code:
+        required: true
+        type: string
+    secrets:
+      FRIDGE_ANDROID_SIGNING_BUNDLE:
+        required: true
   workflow_dispatch:
     inputs:
       version_name:
         description: Android version name
         required: true
-        default: '1.1.0'
+        default: '1.2.0'
         type: string
       version_code:
         description: Monotonically increasing Android version code
         required: true
-        default: '3'
+        default: '4'
         type: string
 permissions:
   contents: read
@@ -74,6 +85,15 @@ jobs:
           scripts/build-android.sh
           "$BUILD_TOOLS/apksigner" verify --print-certs build/android/Fridge-of-Disappointment.apk | tee build/android/signature.txt
           grep -qi 'eaf4aa6e93b8649996093a046d4f6136189a9486e2d363840ecf657ca4e1b51a' build/android/signature.txt
+          "$BUILD_TOOLS/aapt2" dump badging build/android/Fridge-of-Disappointment.apk > build/android/badging.txt
+          grep -F "name='org.fridgedisappointment' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" build/android/badging.txt
+          python3 - <<'PY'
+          import pathlib, zipfile
+          with zipfile.ZipFile('build/android/Fridge-of-Disappointment.apk') as apk:
+              for source in pathlib.Path('dist').iterdir():
+                  if source.is_file():
+                      assert apk.read('assets/' + source.name) == source.read_bytes(), source
+          PY
           python3 scripts/release_manifest.py --version "$VERSION_NAME" --version-code "$VERSION_CODE" build/android/Fridge-of-Disappointment.apk -o build/android/android-release.json
       - uses: actions/upload-artifact@v4
         with:

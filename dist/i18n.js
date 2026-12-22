@@ -116,12 +116,35 @@ const LOCALE_NAMES = Object.freeze({
   "en-US-x-ipa": "əˈmɛrɪkən aɪ piː eɪ"
 });
 
-const CHINESE_LANGUAGE_IDS = Object.freeze(["wuu-x-wenzhou","nan","hak","nan-x-teochew","wuu-x-shanghai","zh-Hans-x-sichuan","zh-Hans-x-dongbei","yue","zh-Hans","zh-Hant"]);
+const CHINESE_LANGUAGE_IDS = Object.freeze(["zh-Hans","zh-Hant"]);
 const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk","en-x-xqc"]);
-function orderedLocaleIds() {
-  const all = Object.keys(LOCALE_NAMES);
-  const others = all.filter(id=>!CHINESE_LANGUAGE_IDS.includes(id));
-  return [...others.filter(id=>!id.includes('-x-')),...others.filter(id=>id.includes('-x-')),...CHINESE_LANGUAGE_IDS];
+function orderedLocaleIds(random = Math.random) {
+  const middle = Object.keys(LOCALE_NAMES).filter(id => id !== 'en' && !CHINESE_LANGUAGE_IDS.includes(id));
+  for (let index = middle.length - 1; index > 0; index--) {
+    const next = Math.floor(random() * (index + 1));
+    [middle[index], middle[next]] = [middle[next], middle[index]];
+  }
+  return ['en', ...middle, ...CHINESE_LANGUAGE_IDS];
+}
+const LOCALE_SEARCH_ALIASES = Object.freeze({
+  'zh-Hans':'Simplified Chinese Mandarin 简体中文', 'zh-Hant':'Traditional Chinese Mandarin 繁體中文',
+  'en-x-upside':'Upside-down English 颠倒英语', 'en-x-sga':'Standard Galactic Alphabet Minecraft enchanting table 附魔台语',
+  'en-x-emoji':'Emoji', 'en-x-morse':'Morse Code 摩尔斯电码', 'en-x-hiero':'Egyptian Hieroglyphs 古埃及象形文字',
+  'en-x-leet':'Leetspeak 1337', 'en-x-binary':'Binary 二进制', 'en-x-ai':'AI JSON', 'en-x-token':'Token ID',
+  'sux-x-approx':'Sumerian Cuneiform 苏美尔语', 'en-x-hex':'Hex Hexadecimal', 'en-x-base64':'Base64',
+  'en-x-zalgo':'Zalgo Text', 'en-x-braille':'Braille', 'zxx-x-silent':'Silent 完全静默语',
+  'en-GB-x-ipa':'British English IPA', 'en-US-x-ipa':'American English IPA',
+  'ja-x-kana':'Japanese Furigana Hiragana 日语注音', 'zh-Latn-x-pinyin':'Mandarin Pinyin 拼音',
+  'tlh-x-lab':'Klingon 克林贡语', 'jbo':'Lojban 逻辑语', 'eo':'Esperanto 世界语',
+  'en-x-python':'Python', 'en-x-c':'C', 'en-x-sql':'SQL', 'qya-x-lab':'Quenya', 'sjn-x-lab':'Sindarin',
+  'art-x-doth':'Dothraki', 'art-x-navi':"Na'vi"
+});
+const normalizedLanguageText = text => String(text).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+function matchesLocale(id, query) {
+  let englishName = '';
+  try { englishName = new Intl.DisplayNames(['en'], {type:'language'}).of(id) || ''; } catch {}
+  const haystack = normalizedLanguageText([id, LOCALE_NAMES[id], LOCALE_SEARCH_ALIASES[id] || '', englishName].join(' '));
+  return normalizedLanguageText(query).split(/\s+/).every(term=>haystack.includes(term));
 }
 
 const LOCALE_KEYS = [
@@ -882,4 +905,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale };

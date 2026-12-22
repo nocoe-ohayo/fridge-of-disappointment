@@ -395,3 +395,6 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 :root[data-symbolic='true'] .tab-bar button span { font-size: var(--type-11); overflow-wrap: anywhere; }
 
 .kun-meme { width: 100%; max-width: var(--metric-480); height: auto; display: block; border-radius: var(--radius-12); margin: var(--space-12) auto; }
+
+.language-search { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--target-touch); padding: var(--space-8) var(--space-12); background: var(--surface); color: var(--text); font: inherit; border: var(--hairline) solid var(--control-border); border-radius: var(--radius-10); }
+.language-search::placeholder { color: var(--secondary); }

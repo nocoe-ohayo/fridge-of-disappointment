@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText } = require('../dist/i18n.js');
+const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
 test('complete translation keys and placeholders for 110 locales', () => {
   assert.equal(Object.keys(LOCALE_NAMES).length,110);
@@ -80,6 +80,6 @@ test('project token vocabulary is fixed and matches the documented indexed table
   assert.deepEqual(JSON.parse(translate('en-x-ai','items',{n:5})),{count:5});
 });
 
-test('single language ordering and opt-in style notices', () => { const ids=orderedLocaleIds(); assert.equal(new Set(ids).size,110); assert.equal(ids[0],'en'); assert.deepEqual(ids.slice(-CHINESE_LANGUAGE_IDS.length),CHINESE_LANGUAGE_IDS); assert.ok(PARODY_NOTICE_IDS.includes('en-x-rally')); assert.ok(PARODY_NOTICE_IDS.includes('ja-x-nhk')); assert.ok(PARODY_NOTICE_IDS.includes('en-x-xqc')); assert.match(translate('en-x-xqc','emptyPantry'),/WHAT THE HELL/); });
+test('single language ordering and opt-in style notices', () => { const ids=orderedLocaleIds(()=>0); const other=orderedLocaleIds(()=>0.999999); assert.deepEqual([...ids].sort(),Object.keys(LOCALE_NAMES).sort()); assert.notDeepEqual(ids,other); assert.equal(ids[0],'en'); assert.deepEqual(ids.slice(-2),['zh-Hans','zh-Hant']); assert.deepEqual(other.slice(-2),CHINESE_LANGUAGE_IDS); assert.ok(matchesLocale('en-x-upside','Upside-down English')); assert.ok(matchesLocale('zh-Hant','繁體')); assert.ok(matchesLocale('fr','French')); assert.ok(!matchesLocale('fr','zzzznotalanguage')); assert.ok(PARODY_NOTICE_IDS.includes('en-x-rally')); assert.ok(PARODY_NOTICE_IDS.includes('ja-x-nhk')); assert.ok(PARODY_NOTICE_IDS.includes('en-x-xqc')); assert.match(translate('en-x-xqc','emptyPantry'),/WHAT THE HELL/); });
 
 test('pronunciation options preserve template values and distinguish accent models',()=>{assert.equal(resolveLocale('zh-Latn-x-pinyin'),'zh-Latn-x-pinyin'); assert.equal(resolveLocale('ja-x-kana'),'ja-x-kana'); assert.equal(ipaText('color {n}','uk'),'ˈkʌlə {n}'); assert.equal(ipaText('color {n}','us'),'ˈkʌlər {n}'); assert.equal(translate('ja-x-kana','ingredients'),'しょくざい');});
