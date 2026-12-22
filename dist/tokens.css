@@ -35,6 +35,10 @@
   --glass-track-shadow: inset 0 1px 2px rgba(36,41,48,.08);
   --glass-dock: rgba(255,255,255,.60);
   --lens-solid: #ffffff;
+  --dock-lens-solid: #e5e5ea;
+  --dock-lens-fill: rgba(120,120,128,.15);
+  --dock-lens-idle-shadow: inset 0 1px 0 rgba(255,255,255,.38);
+  --lens-rim: rgba(85,91,105,.26);
   --lens-fill: rgba(255,255,255,.53);
   --lens-filter: blur(6px) saturate(155%);
   --lens-refract-filter: url("#glass-optics") saturate(108%);
@@ -155,6 +159,10 @@
   --glass-track-shadow: inset 0 1px 2px rgba(0,0,0,.24);
   --glass-dock: rgba(38,38,41,.62);
   --lens-solid: #35363b;
+  --dock-lens-solid: #35363b;
+  --dock-lens-fill: rgba(120,127,145,.28);
+  --dock-lens-idle-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+  --lens-rim: rgba(217,223,243,.27);
   --locale-featured-color: #ffa3cf;
   --lens-fill: rgba(120,127,145,.20);
   --lens-press-fill: rgba(188,198,232,.045);

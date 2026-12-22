@@ -329,6 +329,8 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   .glass-switch::before { background: var(--lens-fill); backdrop-filter: var(--lens-filter); -webkit-backdrop-filter: var(--lens-filter); }
 }
 .glass-switch::after {
+  box-sizing: border-box;
+  border: var(--hairline) solid var(--lens-rim);
   z-index: 3;
   opacity: 0;
   background: var(--lens-press-fill);
@@ -366,6 +368,9 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   --lens-press-scale-x: var(--lens-dock-press-scale-x);
   --lens-press-scale-y: var(--lens-dock-press-scale-y);
   --lens-width: min(var(--lens-span), var(--lens-dock-width));
+  --lens-fill: var(--dock-lens-fill);
+  --lens-solid: var(--dock-lens-solid);
+  --lens-edge-shadow: var(--dock-lens-idle-shadow);
   position: fixed;
   background: transparent;
   backdrop-filter: none;
