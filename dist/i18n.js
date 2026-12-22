@@ -20,7 +20,8 @@ const LOCALE_NAMES = Object.freeze({
   "it": "Italiano",
   "tr": "Türkçe",
   "vi": "Tiếng Việt",
-  "th": "ไทย"
+  "th": "ไทย",
+  "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -148,13 +149,21 @@ const LOCALE_PACKS = {
     "{n} รายการ|นำ {name} ออก|เลือกวัตถุดิบด้านล่าง|ไม่พบวัตถุดิบ|ขาด {a} · ตรงกัน {b}|เปรียบเทียบเฉพาะรหัสวัตถุดิบ ไม่ใช่การตรวจสอบอาการแพ้หรือโภชนาการ|ดูวัตถุดิบ|ไม่มีวัตถุดิบ|ไม่พบสูตรอาหาร|เพิ่มวัตถุดิบลงในรายการ|ปรับตัวกรองสูตรอาหาร|เปิดรายการวัตถุดิบ|{n} ผลลัพธ์ · {m} ไม่มีวัตถุดิบที่ตรงกัน",
     "เวอร์ชัน|จัดอันดับสูตรอาหารตามสัดส่วนวัตถุดิบที่ขาด ไม่ต้องมีบัญชีหรืออินเทอร์เน็ต|ข้อมูล|ชุดข้อมูล|ใบอนุญาตข้อมูล|ตรวจสอบการอัปเดต|ดาวน์โหลดเวอร์ชันใหม่จาก GitHub เพื่ออัปเดตด้วยตนเอง|ภาษา|ตามระบบ|{n} สูตรอาหาร|{n} ประเทศหรือภูมิภาค|ขาด {a}/{b}|{n} นาที · {m} วัตถุดิบ|ชื่อสูตรและวัตถุดิบคงไว้ตามภาษาต้นฉบับ",
     "อาหารจานหลัก|ซุป|ขนมปัง|ของว่าง|สลัด|ซอส|อาหารเช้า|ของหวาน|เครื่องเคียง|เครื่องดื่ม"
-  ]
+  ],
+  "zh-Hans-x-ciallo": [
+  "瓦达西の冰箱|料理图鉴|补给材料喵|搜索食材desu|捕捉匹配食材|已有の材料|试试新手礼包★|全部清空|筛选魔法|国度|料理属性|耗时|全部哟|随便喵|{n} 分钟|{n} 小时|已保存在这台设备哟|探索料理",
+  "料理|缺少喵|拥有啦|匹配啦|所需材料|没有呢|选中の料理|材料|再多一点★|完成啦|切换主题魔法|关于瓦达西|料理排序|功能传送门|诶多，没有符合的材料喵。|收下啦|冰箱空空如也desu。",
+  "{n} 份材料喵|放走 {name}|诶多，请从下面选择材料哟。|找不到这个材料喵。|缺少 {a} · 匹配 {b}|仅根据材料 ID 施放匹配魔法，不检查过敏或营养哟。|查看材料图鉴|没有材料了喵|没有找到料理|先向冰箱补充材料吧！|调整筛选魔法试试。|打开冰箱★|{n} 份料理 · {m} 份完全没有匹配喵",
+  "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
+  "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
+]
 };
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
 function resolveLocale(requested) {
   const input = String(requested || '').toLowerCase().replaceAll('_', '-');
+  if (input === 'zh-hans-x-ciallo') return 'zh-Hans-x-ciallo';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
   return Object.hasOwn(LOCALE_NAMES, base) ? base : 'en';

@@ -2,8 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
-test('complete translation keys and placeholders for seventeen locales', () => {
-  assert.equal(Object.keys(LOCALE_NAMES).length,17);
+test('complete translation keys and placeholders for eighteen locales', () => {
+  assert.equal(Object.keys(LOCALE_NAMES).length,18);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [id, name] of Object.entries(LOCALE_NAMES)) {
     assert.ok(name);
@@ -17,6 +17,8 @@ test('complete translation keys and placeholders for seventeen locales', () => {
 });
 test('system locale mapping and normalized country label', () => {
   assert.equal(resolveLocale('zh-CN'),'zh-Hans');
+  assert.equal(resolveLocale('zh-Hans-x-ciallo'),'zh-Hans-x-ciallo');
+  assert.match(translate('zh-Hans-x-ciallo','aboutText'), /Ciallo/);
   assert.equal(resolveLocale('zh-HK'),'zh-Hant');
   assert.equal(resolveLocale('pt-BR'),'pt');
   assert.equal(resolveLocale('ar-SA'),'ar');
