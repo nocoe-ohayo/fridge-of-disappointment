@@ -31,7 +31,7 @@ async function main(){
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
-    assert.deepEqual(order.slice(-15),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','lzh-x-classic','en-x-lolcat','en-x-pirate','en-x-bard','ang-x-lab','en-x-anglish','en-x-american','zh-Hans-x-sino','yue','zh-Hans','zh-Hant']);
+    assert.deepEqual(order.slice(-16),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','lzh-x-classic','en-x-lolcat','en-x-pirate','en-x-bard','ang-x-lab','en-x-anglish','en-x-american','zh-Hans-x-sino','zh-Hans-x-libai','yue','zh-Hans','zh-Hant']);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -80,6 +80,7 @@ async function main(){
       if(locale==='en-x-lolcat') await page.screenshot({path:'build/qa/lolcat-locale.png'});
       if(locale==='en-x-pirate') await page.screenshot({path:'build/qa/pirate-locale.png'});
       if(locale==='en-x-bard') await page.screenshot({path:'build/qa/shakespearean-locale.png'});
+      if(locale==='zh-Hans-x-libai') await page.screenshot({path:'build/qa/poetic-locale.png'});
       for(const [key,name] of [['ang-x-lab','old-english'],['en-x-anglish','anglish'],['en-x-american','super-american'],['zh-Hans-x-sino','super-chinese']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       await page.locator('#tab-pantry').click();
       await page.locator('#about').click();
@@ -89,7 +90,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('32 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('33 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }

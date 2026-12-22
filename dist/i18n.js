@@ -35,7 +35,8 @@ const LOCALE_NAMES = Object.freeze({
   "ang-x-lab": "Ænglisc",
   "en-x-anglish": "Anglish",
   "en-x-american": "SUPER AMERICAN ENGLISH",
-  "zh-Hans-x-sino": "超级中式中文"
+  "zh-Hans-x-sino": "超级中式中文",
+  "zh-Hans-x-libai": "李白语"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -261,6 +262,13 @@ const LOCALE_PACKS = {
   "{n} 份食材|把 {name} 撤下|请在下面点选食材。|翻遍菜市场也没找到。|尚缺 {a} · 已有 {b}|只按食材编号对照，不做过敏或营养检查。|看食材账本|粮仓空了|未找到菜谱|请先补充粮草，再闯江湖。|换一换择菜条件。|打开熊猫粮仓|{n} 道菜 · {m} 道无一味食材对上",
   "版本|按缺少食材的比例排列菜谱。戴斗笠、端茶碗、舞功夫都可以，但不用账号和网络。|数据账本|数据清册|数据许可|检查新版|请到 GitHub 取新版，手动更新。|语言选择|跟随系统|{n} 道菜谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 味食材|菜名和食材名沿用原始数据名称。",
   "主菜|老火汤|包子面包|茶馆小吃|凉拌菜|秘制酱料|早茶|甜点|佐餐小菜|茶饮"
+],
+  "zh-Hans-x-libai": [
+  "月下粮仓|天下食方|添一味|寻百味|纳入合味|吾有之味|试一席珍馐|挥袖尽去|择味|山河之国|席间之肴|烹调之时|天地皆纳|任君所择|{n} 分|{n} 时|此间长藏|展卷览食方",
+  "食方|尚缺|已备|相逢|所求|无可觅|今宵所选|百味食材|更览一卷|且罢|明月换星辰|此间何物|列味之序|两处分舟|寻遍山海，未见合味。|添之|举箸欲尝天下味，开厨方觉此间空。",
+  "已有 {n} 味|辞别 {name}|君且于下择一味。|千里寻味，终不可见。|尚缺 {a} · 已逢 {b}|此间惟按食材编号相合，非医者之过敏营养之验。|展览百味|空厨无味|遍寻千方，未有合者|且添百味入吾仓。|另择山河之肴。|开启月下粮仓|寻得 {n} 方 · {m} 方无味相逢",
+  "新卷|循所缺之味多寡，列天下食方。无须开户，无须联网，独坐月下亦可览。|百味之籍|食材籍册|籍册之许可|访新卷|欲见新篇，且向 GitHub 取之，手动更新。|言语流光|随此器之语|{n} 卷食方|{n} 方山河|尚缺 {a}/{b}|{n} 分 · {m} 味食材|食方与食材之名，仍依其原卷。",
+  "席间主肴|一盏热羹|麦香之饼|闲时小食|翠叶凉盘|百味之酱|朝霞之食|甜梦佳肴|佐席佳肴|清泉之饮"
 ]
 };
 
@@ -292,6 +300,7 @@ function resolveLocale(requested) {
   if (input === 'en-x-bard') return 'en-x-bard';
   if (['ang-x-lab','en-x-anglish','en-x-american'].includes(input)) return input;
   if (input === 'zh-hans-x-sino') return 'zh-Hans-x-sino';
+  if (input === 'zh-hans-x-libai') return 'zh-Hans-x-libai';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
