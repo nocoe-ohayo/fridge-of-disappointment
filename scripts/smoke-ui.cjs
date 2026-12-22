@@ -38,7 +38,7 @@ async function main() {
     await expectText(page.locator('#dialog-body'), 'Method');
     assert.equal(await page.locator('.recipe-steps li').count(), inverse[0].recipe.steps.length);
     assert.ok(await page.locator('.recipe-measure').count()>0);
-    await page.locator('.recipe-method').scrollIntoViewIfNeeded();
+    await page.locator('.recipe-method > h3').first().scrollIntoViewIfNeeded();
     await screenshot(page, 'desktop-method');
     await page.locator('#close-dialog').click();
 
@@ -75,7 +75,7 @@ async function main() {
     await expectText(page.locator('#dialog-body'), inverse[0].recipe.name);
     assert.equal(await page.locator('#dialog').evaluate(node => node.scrollTop), 0);
     await screenshot(page, 'mobile-details-light');
-    await page.locator('.recipe-method h3').scrollIntoViewIfNeeded();
+    await page.locator('.recipe-method > h3').first().scrollIntoViewIfNeeded();
     await screenshot(page, 'mobile-method-light');
     await page.locator('#close-dialog').click();
     await page.locator('#theme').click();
