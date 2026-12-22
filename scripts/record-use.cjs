@@ -55,7 +55,17 @@ async function record(browser, mobile) {
     await click('#theme');
     await pause(1000);
     await click('#about');
-    await pause(1200);
+    await pause(600);
+    await page.locator('[data-locale-search]').click();
+    await page.locator('[data-locale-search]').pressSequentially('Chuunibyou',{delay:110});
+    await pause(800);
+    assert.equal(await page.locator('[data-locale-picker] option').count(),3);
+    await page.getByRole('button',{name:'Clear search'}).click();
+    await pause(500);
+    await page.locator('[data-locale-search]').pressSequentially('Upside-down English',{delay:70});
+    await pause(600);
+    await page.getByRole('button',{name:'Cancel language search'}).click();
+    await pause(600);
     await click('#close-dialog');
     if (mobile) await drag('#tab-recipes','#tab-pantry');
     await pause(1000);
