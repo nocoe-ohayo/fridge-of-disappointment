@@ -81,12 +81,41 @@ async function record(browser, mobile) {
     execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',dest,'-frames:v','1','build/recordings/'+name+'-'+suffix+'.png']);
   }
 }
+
+// Separate light-theme recording of the real tab drag; never switch theme.
+async function recordDock(browser) {
+  const viewport={width:430,height:900};
+  const context=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:1,colorScheme:'light',recordVideo:{dir:'build/recordings/raw',size:viewport}});
+  const page=await context.newPage(), video=page.video();
+  try {
+    await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+    await page.locator('#sample').click();
+    await page.locator('#tab-recipes').click();
+    await page.waitForTimeout(700);
+    const a=await page.locator('#tab-recipes').boundingBox(), b=await page.locator('#tab-pantry').boundingBox();
+    let start=a.x+a.width/2, end=b.x+b.width/2, y=a.y+a.height/2;
+    await page.mouse.move(start,y); await page.mouse.down(); await page.waitForTimeout(300);
+    for(let pass=0;pass<3;pass++){
+      for(let k=1;k<=36;k++){await page.mouse.move(start+(end-start)*k/36,y);await page.waitForTimeout(18);}
+      await page.waitForTimeout(250);
+      [start,end]=[end,start];
+    }
+    await page.mouse.up();await page.waitForTimeout(900);
+  } finally {await context.close();}
+  const source=await video.path();
+  const dest='build/recordings/glass-dock-light.mp4';
+  execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-y','-i',source,'-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',dest]);
+  execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-i',dest,'-f','null','-']);
+  console.log('light dock',fs.statSync(dest).size,'bytes decoded successfully');
+}
+
 (async () => {
   fs.mkdirSync('build/recordings', { recursive: true });
   const browser = await chromium.launch({ headless: true });
   try {
     const results = await Promise.allSettled([record(browser, false), record(browser, true)]);
     for (const result of results) if (result.status === 'rejected') throw result.reason;
+    await recordDock(browser);
   }
   finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

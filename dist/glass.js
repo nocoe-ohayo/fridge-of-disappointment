@@ -12,13 +12,13 @@ function createLensOptics() {
   const svg = node('svg', { class: 'glass-definitions', width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
   const defs = node('defs');
   const filter = node('filter', { id:'glass-optics', x:0, y:0, width:1, height:1, filterUnits:'objectBoundingBox', primitiveUnits:'objectBoundingBox', 'color-interpolation-filters':'sRGB' });
-  // Red and green channels encode opposite-edge offsets. The oval mask
-  // neutralizes the center so text remains recognizable during the press.
-  const vectorMap = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><linearGradient id="x"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient><radialGradient id="edge"><stop offset=".58" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="mask"><rect width="100" height="100" fill="url(#edge)"/></mask></defs><rect width="100" height="100" fill="#808080"/><g mask="url(#mask)"><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></g></svg>';
+  // Sample inward from each edge, as a convex lens would. The center is
+  // neutral and refraction increases smoothly toward the rounded rim.
+  const vectorMap = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f0"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="edge"><stop stop-color="#777"/><stop offset=".70" stop-color="#aaa"/><stop offset=".93" stop-color="#eee"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="mask"><rect width="100" height="100" fill="url(#edge)"/></mask></defs><rect width="100" height="100" fill="#808080"/><g mask="url(#mask)"><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></g></svg>';
   filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
   // Continuous neutral displacement keeps the surface transparent without
   // separating the color channels into visible digital fringes.
-  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.048',xChannelSelector:'R',yChannelSelector:'G'}));
+  filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale:'.22',xChannelSelector:'R',yChannelSelector:'G'}));
   defs.append(filter);
   svg.append(defs);
   document.body.prepend(svg);
@@ -38,6 +38,12 @@ function bindGlassSwitch(group, selected) {
     if (!pointer?.dragging) position(index());
   };
   group.classList.add('glass-switch');
+  if (group.classList.contains('tab-bar')) {
+    const material = document.createElement('div');
+    material.className = 'glass-dock-material';
+    material.setAttribute('aria-hidden','true');
+    group.prepend(material);
+  }
   // Decorative ink is clipped by the moving lens. The original buttons alone
   // receive input and accessibility focus. No bitmap or duplicate controls.
   const inkLayer = document.createElement('div');

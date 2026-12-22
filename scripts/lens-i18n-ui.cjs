@@ -10,7 +10,9 @@ async function drag(page, from, to, screenshot) {
   const x = a.x + a.width/2, y = a.y + a.height/2, end = b.x + b.width/2;
   await page.mouse.move(x,y);
   await page.mouse.down();
-  await page.mouse.move((x+end)/2,y,{steps:8});
+  await page.mouse.move(x+(end-x)*.30,y,{steps:6});
+  if(screenshot) await page.screenshot({path:screenshot.replace('-drag.png','-overlap.png')});
+  await page.mouse.move((x+end)/2,y,{steps:6});
   const group = page.locator(from).locator('..');
   assert.equal(await group.getAttribute('data-lens-dragging'),'true');
   assert.equal(await group.locator('.glass-ink-layer').getAttribute('aria-hidden'),'true');
