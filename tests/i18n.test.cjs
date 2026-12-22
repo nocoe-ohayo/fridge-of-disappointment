@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText } = require('../dist/i18n.js');
+const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
 test('complete translation keys and placeholders for 105 locales', () => {
   assert.equal(Object.keys(LOCALE_NAMES).length,105);
