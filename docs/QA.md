@@ -12,3 +12,11 @@ No physical Android or Windows device currently connected; Android installation,
 
 ## Reproducibility
 Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pantry sets, not an independent real-world validation or user study. Source and build commands in README. Do not mistake ingredient-ID matching for nutritional or allergy certainty.
+
+## Version 1.0.1
+
+- Refactored recommendation engine and UI code for maintainability. Catalog search results and 200 comparative ranking runs matched version 1.0.0 exactly.
+- Nine engine tests passed; GitHub Actions CI run 51083598252 also passed the desktop renderer smoke test and mobile viewport width check. Verified sample pantry, ingredient details, normal ranking, country filter, saved inventory, theme and the release link.
+- Android release build 51083730688 succeeded. Package ID `org.fridgedisappointment`, version name 1.0.1, version code 2. The signing certificate is identical to v1.0.0; v1/v2/v3 signatures passed and archive assets match source bytes.
+- Windows portable archive retained the previously checksum-verified Electron runtime; updated application files were verified byte for byte. ZIP integrity passed. Fresh release checksums are in `docs/release.json`.
+- Physical Android installation/upgrade and native Windows runtime tests remain outstanding. The Chromium test exercises the renderer, not either OS-specific application shell.

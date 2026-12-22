@@ -31,7 +31,7 @@ async function main() {
     assert.equal(await page.locator('#pantry-count').innerText(), '6 items');
     await page.locator('#theme').click();
     await page.locator('#about').click();
-    assert.match(await page.locator('#dialog-body').innerText(), /1\.0\.1/);
+    assert.ok((await page.locator('#dialog-body').innerText()).includes('Version ' + require('../package.json').version));
     assert.equal(await page.getByRole('link', { name: 'Check for updates' }).getAttribute('href'),
       'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases');
     assert.equal((await page.locator('#dialog-body').innerText()).includes('preview'), false);
