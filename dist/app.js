@@ -74,6 +74,7 @@ function renderSuggestions() {
   const matches = catalog.search(query, query.trim() ? 12 : 5)
     .filter(item => !pantry.has(item.id));
   const box = $('suggestions');
+  box.dataset.idle = String(!query.trim() && pantry.size > 0);
   box.replaceChildren();
 
   if (!matches.length) {
@@ -258,6 +259,11 @@ function showAbout() {
 }
 
 function bindEvents() {
+  const compact = matchMedia('(max-width: 760px)');
+  const syncFilters = () => { $('filters').open = !compact.matches; };
+  syncFilters();
+  if (compact.addEventListener) compact.addEventListener('change', syncFilters);
+  else compact.addListener(syncFilters);
   $('theme').onclick = () => {
     theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     writeLocal('fridge.theme', theme);

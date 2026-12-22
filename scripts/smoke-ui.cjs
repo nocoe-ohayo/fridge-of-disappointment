@@ -14,7 +14,8 @@ async function main() {
     await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
     await page.locator('#sample').click();
     fs.mkdirSync('build/qa', { recursive: true });
-    await page.screenshot({path: 'build/qa/desktop-light.png', animations: 'disabled', fullPage: true});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: 'build/qa/desktop-light.png', animations: 'disabled'});
     assert.match(await page.locator('#hero').innerText(), /Katong laksa/);
     assert.match(await page.locator('#hero').innerText(), /17\/17/);
 
@@ -34,7 +35,8 @@ async function main() {
     assert.equal(await page.locator('#pantry-count').innerText(), '6 items');
     await page.locator('#theme').click();
     await page.locator('#sample').click();
-    await page.screenshot({path: 'build/qa/desktop-dark.png', animations: 'disabled', fullPage: true});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: 'build/qa/desktop-dark.png', animations: 'disabled'});
     await page.locator('#about').click();
     assert.ok((await page.locator('#dialog-body').innerText()).includes('Version ' + require('../package.json').version));
     assert.equal(await page.getByRole('link', { name: 'Check for updates' }).getAttribute('href'),
@@ -48,9 +50,18 @@ async function main() {
     const layout = await page.locator('body').evaluate(node => ({ width: node.scrollWidth, viewport: innerWidth }));
     assert.ok(layout.width <= layout.viewport, 'mobile viewport must not scroll horizontally');
     assert.equal(await page.locator('.gauge-ring').count(), 1);
-    await page.screenshot({path: 'build/qa/mobile-dark.png', animations: 'disabled', fullPage: true});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: 'build/qa/mobile-dark.png', animations: 'disabled'});
+    await page.locator('#hero').scrollIntoViewIfNeeded();
+    await page.screenshot({path: 'build/qa/mobile-result-dark.png', animations: 'disabled'});
     await page.locator('#theme').click();
-    await page.screenshot({path: 'build/qa/mobile-light.png', animations: 'disabled', fullPage: true});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: 'build/qa/mobile-light.png', animations: 'disabled'});
+    await page.locator('#hero').scrollIntoViewIfNeeded();
+    await page.screenshot({path: 'build/qa/mobile-result-light.png', animations: 'disabled'});
+    assert.equal(await page.locator('#filters').evaluate(node => node.open), false);
+    await page.locator('#filters summary').click();
+    assert.equal(await page.locator('#filters').evaluate(node => node.open), true);
     console.log('Mobile renderer width check passed');
   } finally {
     await browser.close();

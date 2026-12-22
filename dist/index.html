@@ -64,18 +64,20 @@
           <button class="ghost" id="sample">Try sample pantry</button>
           <button class="ghost" id="clear">Clear all</button>
         </div>
-        <hr>
-        <label for="country">Cuisine / country</label>
-        <select id="country"><option value="">All countries</option></select>
-        <label for="category">Meal type</label>
-        <select id="category"><option value="">All meal types</option></select>
-        <label for="max-time">Maximum total time</label>
-        <select id="max-time">
-          <option value="">Any duration</option>
-          <option value="30">30 minutes</option>
-          <option value="60">60 minutes</option>
-          <option value="120">2 hours</option>
-        </select>
+        <details class="filters" id="filters" open>
+          <summary>Recipe filters</summary>
+          <label for="country">Cuisine / country</label>
+          <select id="country"><option value="">All countries</option></select>
+          <label for="category">Meal type</label>
+          <select id="category"><option value="">All meal types</option></select>
+          <label for="max-time">Maximum total time</label>
+          <select id="max-time">
+            <option value="">Any duration</option>
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+            <option value="120">2 hours</option>
+          </select>
+        </details>
         <div class="footnote"><span class="dot"></span> Pantry stays on this device.</div>
       </aside>
 
