@@ -1,0 +1,16 @@
+{
+  "name": "fridge-of-disappointment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cook nothing with what you have. An offline inverse recipe recommender.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "benchmark": "node scripts/benchmark.cjs",
+    "start": "python3 -m http.server 8080 -d dist",
+    "dev": "python3 scripts/preview.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

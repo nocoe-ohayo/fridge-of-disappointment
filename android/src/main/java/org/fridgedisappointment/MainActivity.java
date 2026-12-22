@@ -1,0 +1,68 @@
+package org.fridgedisappointment;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebSettings;
+import android.widget.FrameLayout;
+
+public final class MainActivity extends Activity {
+    private WebView web;
+    @Override public void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        getWindow().setStatusBarColor(0xfff6f6f2);
+        getWindow().setNavigationBarColor(0xfff6f6f2);
+        if (Build.VERSION.SDK_INT >= 26) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xfff6f6f2);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override public WindowInsets onApplyWindowInsets(View v, WindowInsets i) {
+                    android.graphics.Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
+                    v.setPadding(s.left, s.top, s.right, s.bottom);
+                    return i;
+                }
+            });
+        }
+        web = new WebView(this);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setSupportMultipleWindows(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web.setWebViewClient(new WebViewClient() {
+            private boolean navigate(Uri u) {
+                if ("file".equals(u.getScheme()) && "/android_asset/index.html".equals(u.getPath())) return false;
+                String host = u.getHost();
+                if ("https".equals(u.getScheme()) && ("theunitools.com".equals(host) || "creativecommons.org".equals(host))) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
+                }
+                return true;
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return navigate(Uri.parse(url)); }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return navigate(r.getUrl()); }
+        });
+        root.addView(web, new FrameLayout.LayoutParams(-1,-1));
+        setContentView(root);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+    @Override public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+    @Override protected void onDestroy() {
+        if (web != null) { web.destroy(); web=null; } super.onDestroy();
+    }
+}

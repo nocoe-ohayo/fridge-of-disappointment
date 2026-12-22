@@ -1,0 +1,11 @@
+{
+  "recipes": 501,
+  "trials": 100,
+  "pantryIngredients": 12,
+  "seed": 12345,
+  "meanInverseDisappointment": 1,
+  "meanNormalDisappointment": 0.6170008741258739,
+  "zeroMatchRate": 1,
+  "meanRankingMs": 0.6839060600000002,
+  "note": "Synthetic sampled pantries; not user study or proof of real-world ratings."
+}
