@@ -23,7 +23,7 @@ function traceLensSample(u,v,aspect,ior=1.46) {
   const light=.35+.65*Math.max(0,-.58*nx-.82*ny);
   const reflection=clampOptical(fresnel*light*.8*smoothOptical(.68,.95,r)*fade,0,.20);
   return [clampOptical(.5-nx*shift/(aspect*OPTICAL_SCALE),0,1),
-    clampOptical(.5-ny*shift/OPTICAL_SCALE,0,1),reflection];
+    clampOptical(.5-ny*shift/(aspect*OPTICAL_SCALE),0,1),reflection];
 }
 function createFieldRenderer() {
   const canvas=document.createElement('canvas');
@@ -54,7 +54,7 @@ function createFieldRenderer() {
           float fresnel=r0+(1.-r0)*pow(1.-cos(theta),5.);
           float light=.35+.65*max(0.,dot(n,vec2(-.58,-.82)));
           float reflectance=clamp(fresnel*light*.8*smoothstep(.68,.95,r)*fade,0.,.20);
-          vec2 field=.5-n*shift/vec2(aspect*.36,.36);
+          vec2 field=.5-n*shift/(aspect*.36);
           gl_FragColor=vec4(clamp(field,0.,1.),reflectance,1.);
         }`;
       const compile=(type,src)=>{

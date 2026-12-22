@@ -31,3 +31,5 @@ Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pa
 ## Version 1.2.0
 
 - Candidate CI run [51117908593](https://github.com/nocoe-ohayo/fridge-of-disappointment/actions/runs/51117908593) passed 16 unit tests, 48 layout cases, 110 interface options, both movable glass controls and Simplified Chinese chicken/Kun settings. Actual renderer interaction recordings were generated. The release workflow repeats renderer and engine QA, validates both application packages against source bytes, verifies the existing Android signing certificate and publishes checksums with release assets. Physical device checks remain outstanding.
+
+Latest candidate CI [51129602682](https://github.com/nocoe-ohayo/fridge-of-disappointment/actions/runs/51129602682) passed 20 unit checks, 48 layout cases, all 120 UI locales and real pointer interactions. The runtime reported WebGL as the optical vector-field backend; all three recordings decoded successfully. These tests do not claim Apple-native equivalence, GPU frame rates, or physical Windows/Android device results. The candidate is not a published release.
