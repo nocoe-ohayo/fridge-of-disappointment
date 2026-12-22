@@ -13,7 +13,7 @@ struct RecipeSource: Codable, Hashable {
 struct CatalogItem: Codable, Hashable, Identifiable {
     let id: String; let name: String; let aliases: [String]; let count: Int
 }
-struct GuidanceLink:Codable, Hashable {let name:String;let url:String}
+struct GuidanceLink:Codable, Hashable {let name:String;let url:String;let icon:String?}
 struct RecipeGuidance:Codable,Hashable {
     let videoTitle:String;let videoNote:String;let videoLinks:[GuidanceLink];let curated:GuidanceLink?
     let safetyTitle:String;let allergyText:String;let safetyNotes:[String];let sourceTitle:String;let sources:[GuidanceLink]

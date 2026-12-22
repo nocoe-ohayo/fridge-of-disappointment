@@ -398,7 +398,23 @@ function showDetails(row) {
   video.append(element('h3', guide.videoTitle), element('p', guide.videoNote, 'recipe-source-note'));
   if (guide.curated) video.append(link(guide.curated.name,guide.curated.url));
   const videoLinks = element('div',undefined,'recipe-video-links');
-  for (const item of guide.videoLinks) videoLinks.append(link(item.name,item.url));
+  for (const item of guide.videoLinks) {
+    const platform = link(item.name,item.url);
+    const badge = element('img', undefined, 'recipe-brand-icon');
+    badge.src = 'brand-' + item.icon + '.svg';
+    badge.alt = '';
+    badge.setAttribute('aria-hidden','true');
+    if (item.icon === 'tiktok' || item.icon === 'douyin') {
+      badge.classList.add('recipe-light-brand');
+      const darkBadge = badge.cloneNode();
+      darkBadge.src = 'brand-' + item.icon + '-dark.svg';
+      darkBadge.classList.remove('recipe-light-brand');
+      darkBadge.classList.add('recipe-dark-brand');
+      platform.prepend(darkBadge);
+    }
+    platform.prepend(badge);
+    videoLinks.append(platform);
+  }
   video.append(videoLinks);
   const safety = element('section',undefined,'recipe-method');
   safety.append(element('h3',guide.safetyTitle),element('p',guide.allergyText,'recipe-allergy'));

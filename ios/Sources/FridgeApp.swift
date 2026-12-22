@@ -276,7 +276,13 @@ struct RecipeDetailView:View {
                 }
                 ForEach(guide.videoLinks,id:\.url) { item in
                     if let url=URL(string:item.url) {
-                        Link(destination:url) { Label { Text(verbatim:item.name) } icon: { Image(systemName:"play.rectangle") } }
+                        Link(destination:url) {
+                            Label { Text(verbatim:item.name) } icon: {
+                                if let icon=item.icon {
+                                    Image("Brand-"+icon).resizable().renderingMode(.original).scaledToFit().frame(width:20,height:20)
+                                } else { Image(systemName:"play.rectangle") }
+                            }
+                        }
                     }
                 }
             } header: {Text(verbatim:guide.videoTitle)}

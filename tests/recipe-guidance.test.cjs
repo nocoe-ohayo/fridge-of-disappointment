@@ -4,8 +4,10 @@ const G=require('../dist/recipe-guidance');
 test('all five user-selected video platforms receive only the dish name and cooking query',()=>{
   const recipe={id:'sample',name:'Foo & bar/乌冬',ingredients:[]};
   const links=G.videoLinks(recipe);
-  assert.deepEqual(links.map(x=>x.name),['YouTube','TikTok','抖音','哔哩哔哩','Google']);
+  assert.deepEqual(links.map(x=>x.name),['YouTube','TikTok','抖音','blibli','Google']);
   assert.ok(links.every(x=>G.externalGuidanceAllowed(x.url)));
+  assert.deepEqual(links.map(x=>x.icon),['youtube','tiktok','douyin','bilibili','google']);
+  for(const x of links) assert.ok(require('node:fs').existsSync('dist/brand-'+x.icon+'.svg'));
   assert.match(links[0].url,/%26/);
   assert.equal(new URL(links[0].url).searchParams.get('search_query'),recipe.name+' recipe cooking tutorial');
   assert.equal(new URL(links[4].url).searchParams.get('tbm'),'vid');

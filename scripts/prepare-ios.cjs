@@ -58,6 +58,19 @@ for(const [dir,file] of [['KunWelcome','kun-welcome.svg'],['KunExile','kun-exile
   fs.copyFileSync(path.join(root,'dist',file),path.join(folder,file));
   fs.writeFileSync(path.join(folder,'Contents.json'),JSON.stringify({images:[{filename:file,idiom:'universal'}],info:{author:'xcode',version:1},properties:{'preserves-vector-representation':true}},null,2)+'\n');
 }
+for(const icon of ['youtube','tiktok','douyin','bilibili','google']){
+  const folder=path.join(root,'ios','Assets.xcassets','Brand-'+icon+'.imageset');
+  fs.mkdirSync(folder,{recursive:true});
+  const normal='brand-'+icon+'.svg';
+  fs.copyFileSync(path.join(root,'dist',normal),path.join(folder,normal));
+  const images=[{filename:normal,idiom:'universal'}];
+  const dark='brand-'+icon+'-dark.svg';
+  if(fs.existsSync(path.join(root,'dist',dark))){
+    fs.copyFileSync(path.join(root,'dist',dark),path.join(folder,dark));
+    images.push({filename:dark,idiom:'universal',appearances:[{appearance:'luminosity',value:'dark'}]});
+  }
+  fs.writeFileSync(path.join(folder,'Contents.json'),JSON.stringify({images,info:{author:'xcode',version:1},properties:{'preserves-vector-representation':true}},null,2)+'\n');
+}
 if(process.platform==='darwin'){
   const folder=path.join(root,'ios','Assets.xcassets','AppIcon.appiconset');fs.mkdirSync(folder,{recursive:true});
   execFileSync('sips',['-s','format','png','-z','1024','1024',path.join(root,'desktop','icon.png'),'--out',path.join(folder,'AppIcon.png')]);

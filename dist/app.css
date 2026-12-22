@@ -495,3 +495,9 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .recipe-safety-note, .recipe-allergy { overflow-wrap: anywhere; line-height: 1.6; }
 .recipe-allergy { font-weight: 600; }
 @media (max-width: 599px) { .recipe-video-links a { min-height: var(--target-touch); } }
+
+.recipe-video-links a { gap: var(--space-4); }
+.recipe-brand-icon { display: inline-block; width: var(--metric-18); height: var(--metric-18); flex: none; }
+.recipe-dark-brand { display: none; }
+[data-theme="dark"] .recipe-light-brand { display: none; }
+[data-theme="dark"] .recipe-dark-brand { display: inline-block; }

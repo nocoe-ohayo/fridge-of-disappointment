@@ -15,11 +15,11 @@
     const query=encodeURIComponent(name+' recipe cooking tutorial');
     const zh=encodeURIComponent(cleanName(chineseName || name)+' 做法');
     return [
-      {name:'YouTube', url:'https://www.youtube.com/results?search_query='+query},
-      {name:'TikTok',url:'https://www.tiktok.com/search?q='+query},
-      {name:'抖音',url:'https://www.douyin.com/search/'+zh+'?type=video'},
-      {name:'哔哩哔哩',url:'https://search.bilibili.com/all?keyword='+zh},
-      {name:'Google',url:'https://www.google.com/search?tbm=vid&q='+query}
+      {name:'YouTube',icon:'youtube', url:'https://www.youtube.com/results?search_query='+query},
+      {name:'TikTok',icon:'tiktok',url:'https://www.tiktok.com/search?q='+query},
+      {name:'抖音',icon:'douyin',url:'https://www.douyin.com/search/'+zh+'?type=video'},
+      {name:'blibli',icon:'bilibili',url:'https://search.bilibili.com/all?keyword='+zh},
+      {name:'Google',icon:'google',url:'https://www.google.com/search?tbm=vid&q='+query}
     ];
   }
   function curatedVideo(recipe){

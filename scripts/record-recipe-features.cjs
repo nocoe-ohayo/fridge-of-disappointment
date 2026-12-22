@@ -28,7 +28,9 @@ async function record(browser,mobile){
    await wait(600);
    assert.ok(await page.locator('.recipe-steps li').count()>0);
    await page.locator('.recipe-jump').click();await wait(1000);await shot('method');
-   await scroll('.recipe-video-links');assert.equal(await page.locator('.recipe-video-links a').count(),5);await shot('video-search');
+   await scroll('.recipe-video-links');assert.equal(await page.locator('.recipe-video-links a').count(),5);
+   assert.equal(await page.locator('.recipe-video-links a img:visible').count(),5);
+   assert.equal(await page.locator('.recipe-video-links a').nth(3).innerText(),'blibli');await shot('video-search');
    await scroll('.recipe-safety-note');await shot('food-safety');
    await page.locator('#close-dialog').click();await wait(550);
    await page.locator('#about').click();

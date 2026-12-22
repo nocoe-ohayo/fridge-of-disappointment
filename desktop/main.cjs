@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'recipe-guidance.js', 'icon.svg']);
+const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'recipe-guidance.js', 'brand-youtube.svg', 'brand-tiktok.svg', 'brand-tiktok-dark.svg', 'brand-douyin.svg', 'brand-douyin-dark.svg', 'brand-bilibili.svg', 'brand-google.svg', 'icon.svg']);
 const { externalGuidanceAllowed } = require('./dist/recipe-guidance.js');
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
 const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
