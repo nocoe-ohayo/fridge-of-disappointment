@@ -108,11 +108,12 @@ const LOCALE_NAMES = Object.freeze({
   "ja-x-sports": "J SPORTS 実況語",
   "en-x-sky": "Sky Sports Commentary",
   "zh-Hant-x-scoot": "機車語",
-  "ja-x-nhk": "NHKニュース語"
+  "ja-x-nhk": "NHKニュース語",
+  "en-x-xqc": "xQc Speak"
 });
 
 const CHINESE_LANGUAGE_IDS = Object.freeze(["wuu-x-wenzhou","nan","hak","nan-x-teochew","wuu-x-shanghai","zh-Hans-x-sichuan","zh-Hans-x-dongbei","yue","zh-Hans","zh-Hant"]);
-const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk"]);
+const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk","en-x-xqc"]);
 function orderedLocaleIds() {
   const all = Object.keys(LOCALE_NAMES);
   const others = all.filter(id=>!CHINESE_LANGUAGE_IDS.includes(id));
@@ -707,7 +708,14 @@ const LOCALE_PACKS = {
     "{n} 件|{name} を削除|下から食材を選択してください。|該当する食材は見つかりませんでした。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材を見る|食材がありません|レシピが見つかりません|食材を追加してください。|絞り込み条件を変更してください。|食材庫を開く|現在の結果：{n} 件のレシピ、このうち一致する食材なしは {m} 件です。",
     "バージョン|このアプリは不足している食材の割合でレシピを並べ替えます。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しいバージョンをダウンロードして更新します。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
     "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
-  ]
+  ],
+  "en-x-xqc": [
+  "AGENT: FRIDGE STATE|RECIPE TASKS|ADD INGREDIENT. NOW.|FIND THE INGREDIENT.|ADD MATCH ONLY. LOCK IN.|CURRENT INVENTORY. CHECK IT.|LOAD SAMPLE. GO GO GO.|CLEAR INVENTORY. CONFIRM STATE.|FILTER CONSTRAINTS|COUNTRY CONSTRAINT|MEAL TYPE|TIME LIMIT|ALL OF IT|ANY. JUST WORK.|{n} min|{n} hours|LOCAL STATE SAVED. GOOD.|SHOW THE DAMN RECIPES.",
+  "RECIPE|MISSING. HOW?|AVAILABLE|MATCHED. GOOD.|REQUIRED|NONE. WHAT THE HELL?|SELECTED RECIPE|INGREDIENT LIST|MORE. KEEP GOING.|DONE. FINALLY.|CHANGE THE THEME. DON'T BREAK IT.|ABOUT THE APP|RANKING TASK|APP SECTIONS|AGENT, there are no matching ingredients. LOCK IN.|ADD IT.|DUDE. THE FRIDGE HAS ZERO INGREDIENTS. WHAT THE HELL?",
+  "{n} ingredients. GOOD.|REMOVE {name}. JUST THAT.|Pick the ingredient below. GO.|Ingredient not found. DAMN.|{a} MISSING · {b} MATCHED|ONLY MATCH INGREDIENT IDS. NO ALLERGY OR NUTRITION CLAIMS.|SHOW THE INGREDIENTS.|ZERO INGREDIENTS.|ZERO RECIPES. DUDE.|ADD INGREDIENTS FIRST. LOCK IN.|FIX THE FILTERS. GO.|OPEN THE FRIDGE.|{n} RESULTS. {m} WITH ZERO MATCHING INGREDIENTS.",
+  "BUILD VERSION|TASK: Rank recipes by missing ingredients. No account or internet. Keep it local. LOCK IN.|DATA|DATASET|DATA LICENSE|CHECK THE LATEST BUILD.|Get the new build from GitHub, update manually. GO.|LANGUAGE.|SYSTEM DEFAULT.|{n} recipes. NICE.|{n} countries or regions.|{a}/{b} MISSING.|{n} min · {m} ingredients|DO NOT CHANGE THE SOURCE RECIPE AND INGREDIENT NAMES.",
+  "MAIN DISH|SOUP|BREAD|SNACK|SALAD|SAUCE|BREAKFAST|DESSERT|SIDE DISH|DRINK"
+]
 };
 
 const INVERTED = Object.freeze(Object.fromEntries([...Object.entries({

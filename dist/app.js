@@ -437,7 +437,10 @@ function showParodyNotice(next) {
   accept.dataset.confirmLocale = 'true';
   const cancel = button('Cancel / 取消', 'text-button', () => showAbout(true));
   cancel.dataset.cancelLocale = 'true';
-  body.replaceChildren(heading, english, chinese, accept, cancel);
+  if(next === 'en-x-xqc') {
+    const warning = element('p','Content notice / 内容提示：This fictional streamer-style parody includes mild profanity and exaggerated, urgent demands. 本语言为虚构主播式戏仿，含轻度粗口和夸张的催工语气。');
+    body.replaceChildren(heading, english, chinese, warning, accept, cancel);
+  } else body.replaceChildren(heading, english, chinese, accept, cancel);
   $('dialog').scrollTop = 0;
   heading.focus({ preventScroll:true });
 }

@@ -57,6 +57,7 @@ async function main(){
       if(PARODY_NOTICE_IDS.includes(locale)) {
         assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
         if(locale==='en-x-american') await page.screenshot({path:'build/qa/parody-disclaimer.png'});
+        if(locale==='en-x-xqc') { assert.match(await page.locator('#dialog-body').innerText(), /mild profanity/); await page.screenshot({path:'build/qa/xqc-disclaimer.png'}); }
         await page.locator('[data-confirm-locale]').click();
       }
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
@@ -89,6 +90,7 @@ async function main(){
       if(locale==='en-x-bard') await page.screenshot({path:'build/qa/shakespearean-locale.png'});
       if(locale==='zh-Hans-x-libai') await page.screenshot({path:'build/qa/poetic-locale.png'});
       if(locale==='en-x-sga') await page.screenshot({path:'build/qa/galactic-locale.png'});
+      if(locale==='en-x-xqc') await page.screenshot({path:'build/qa/xqc-locale.png'});
       for(const [key,name] of [['eu','basque'],['ga','irish'],['zh-Hans-x-brat','brat-chinese'],['en-x-brat','brat-english'],['ja-x-brat','brat-japanese'],['zh-Hans-x-cctv','cctv-news'],['en-x-bbc','bbc-news'],['en-x-cnn','cnn-news'],['en-x-rally','rally'],['zh-Hans-x-sportcn','sport-cn'],['en-x-espn','espn'],['ja-x-sports','jsports'],['en-x-sky','sky-sport'],['zh-Hant-x-scoot','scooter'],['ja-x-nhk','nhk-news']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       for(const [key,name] of [['en-x-token','token-id'],['en-x-hiero','hieroglyphs'],['en-x-ai','ai-protocol'],['en-x-binary','binary'],['zxx-x-silent','silent'],['en-x-python','python'],['en-x-c','c'],['en-x-sql','sql']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       for(const [key,name] of [['en-x-emoji','emoji'],['en-x-morse','morse'],['zh-Hans-x-mars','martian'],['zh-Hans-x-waste','waste']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
@@ -101,7 +103,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('105 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('106 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
