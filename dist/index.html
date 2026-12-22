@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f5f7">
+  
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: app:; script-src 'self' file: app:; style-src 'self' file: app:; img-src 'self' file: app: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Fridge of Disappointment</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="app.css">
   <link rel="icon" href="icon.svg">
 </head>
@@ -35,8 +36,8 @@
       <label for="search" class="field-label">Add ingredient</label>
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/></svg>
-        <input id="search" placeholder="Search ingredients" autocomplete="off" maxlength="100">
-        <button id="add" class="add" aria-label="Add matching ingredient">+</button>
+        <input id="search" aria-describedby="suggestions" placeholder="Search ingredients" autocomplete="off" maxlength="100">
+        <button id="add" class="add" aria-label="Add matching ingredient"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <div id="suggestions" class="suggestions" aria-live="polite"></div>
       <div class="group-header">In your pantry</div>
@@ -52,7 +53,7 @@
         <label class="setting-row" for="max-time"><span>Time</span><select id="max-time"><option value="">Any</option><option value="30">30 min</option><option value="60">60 min</option><option value="120">2 hours</option></select></label>
       </div>
       <div class="sidebar-footer"><span class="local-dot"></span> Stored on this device</div>
-      <button class="primary mobile-only" id="show-recipes">View recipes <span aria-hidden="true">›</span></button>
+      <button class="primary mobile-only" id="show-recipes">View recipes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     </aside>
 
     <section class="results" id="recipes-view" aria-label="Recipes">
@@ -77,9 +78,10 @@
     <button id="tab-recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M9 8h5M9 12h5M8 20a3 3 0 0 1 0-6h10" stroke-linecap="round"/></svg><span>Recipes</span></button>
   </nav>
 
-  <dialog id="dialog"><div id="dialog-body"></div><button id="close-dialog" class="primary">Done</button></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-grabber" aria-hidden="true"></div><div id="dialog-body"></div><button id="close-dialog" class="primary">Done</button></dialog>
   <script src="data.js"></script>
   <script src="engine.js"></script>
+  <script src="design-spec.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

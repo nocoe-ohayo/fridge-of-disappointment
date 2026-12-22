@@ -24,7 +24,10 @@ let pantry = new Set(Array.isArray(saved) ? saved.filter(id => catalog.records.h
 let mode = 'inverse';
 let shown = 12;
 let selectedId = null;
-const compact = matchMedia('(max-width: 760px)');
+// CSS media query boundaries mirror BREAKPOINTS in design-spec.js.
+const compact = matchMedia('(max-width: ' + BREAKPOINTS.mobileMax + 'px)');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let dialogOpener;
 let theme = readLocal('fridge.theme', 'auto');
 let results = [];
 
@@ -42,6 +45,23 @@ function button(text, className, action) {
   return node;
 }
 
+function symbol(name) {
+  const paths = {
+    remove: 'M6 6l12 12M18 6 6 18',
+    chevron: 'm9 6 6 6-6 6',
+    matched: 'm5 12 5 5L19 7',
+    missing: 'M7 12h10'
+  };
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', paths[name]);
+  svg.append(path);
+  return svg;
+}
+
 function link(text, href) {
   const node = element('a', text);
   node.href = href;
@@ -54,7 +74,7 @@ function pct(number) { return engine.percentage(number) + '%'; }
 function activeScore(row) { return mode === 'normal' ? row.compatibility : row.disappointment; }
 
 function applyTheme() {
-  const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const prefersDark = systemTheme.matches;
   document.documentElement.dataset.theme = theme === 'auto' ? (prefersDark ? 'dark' : 'light') : theme;
 }
 
@@ -73,6 +93,7 @@ function populateFilters() {
 
 function renderSuggestions() {
   const query = $('search').value;
+  $('search').removeAttribute('aria-invalid');
   const matches = catalog.search(query, query.trim() ? 12 : 5)
     .filter(item => !pantry.has(item.id));
   const box = $('suggestions');
@@ -98,10 +119,11 @@ function renderPantry() {
   for (const id of pantry) {
     const name = catalog.records.get(id).name;
     const chip = element('span', undefined, 'chip');
-    const remove = button('×', '', () => {
+    const remove = button('', '', () => {
       pantry.delete(id);
       pantryChanged();
     });
+    remove.append(symbol('remove'));
     remove.setAttribute('aria-label', 'Remove ' + name);
     chip.append(element('span', name), remove);
     chips.append(chip);
@@ -135,14 +157,17 @@ function addInput() {
   const matches = catalog.search(query, 12).filter(item => !pantry.has(item.id));
   if (matches.length === 1) { addIngredient(matches[0].id); return; }
   const message = matches.length ? 'Choose an ingredient below.' : 'Ingredient not found.';
-  $('suggestions').prepend(element('span', message, 'empty-small'));
+  $('search').setAttribute('aria-invalid', String(!matches.length));
+  $('suggestions').prepend(element('span', message, 'empty-small validation'));
 }
 
 function openDialog() {
   const dialog = $('dialog');
+  dialogOpener = document.activeElement;
   dialog.showModal();
   const heading = $('dialog-body').querySelector('h2');
   if (heading) {
+    heading.id = 'dialog-title';
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
@@ -205,7 +230,11 @@ function ingredientSection(label, items, matched = false) {
     return section;
   }
   const list = element('ul', undefined, 'ingredient-list' + (matched ? ' matched' : ''));
-  for (const item of items) list.append(element('li', item.name));
+  for (const item of items) {
+    const li = element('li');
+    li.append(symbol(matched ? 'matched' : 'missing'), element('span', item.name));
+    list.append(li);
+  }
   section.append(list);
   return section;
 }
@@ -258,7 +287,9 @@ function recipeCard(row) {
   body.append(element('h3', row.recipe.name), element('p', row.recipe.country + ' · ' + row.recipe.minutes + ' min'));
   const score = element('div', undefined, 'recipe-row-score');
   score.append(element('strong', pct(activeScore(row))), element('small', row.missing.length + '/' + row.total + ' missing'));
-  card.append(body, score, element('span', '›', 'chevron'));
+  const arrow = element('span', undefined, 'chevron');
+  arrow.append(symbol('chevron'));
+  card.append(body, score, arrow);
   return card;
 }
 
@@ -354,6 +385,16 @@ function bindEvents() {
   }
   $('more').onclick = () => { shown += 12; renderResults(); };
   $('close-dialog').onclick = () => $('dialog').close();
+  $('dialog').addEventListener('close', () => {
+    if (dialogOpener?.isConnected) dialogOpener.focus({ preventScroll: true });
+  });
+  systemTheme.addEventListener?.('change', applyTheme);
+  document.addEventListener('keydown', event => {
+    if (!compact.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f' && !$('dialog').open) {
+      event.preventDefault();
+      $('search').focus();
+    }
+  });
   $('about').onclick = showAbout;
 }
 

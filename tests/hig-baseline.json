@@ -1,0 +1,41 @@
+{
+  "ids": [
+    "about",
+    "add",
+    "category",
+    "chips",
+    "clear",
+    "close-dialog",
+    "country",
+    "country-count",
+    "dialog",
+    "dialog-body",
+    "filters",
+    "hero",
+    "max-time",
+    "mode-inverse",
+    "mode-normal",
+    "more",
+    "pantry-count",
+    "pantry-view",
+    "recipes-view",
+    "result-list",
+    "sample",
+    "score-column",
+    "search",
+    "show-recipes",
+    "status",
+    "suggestions",
+    "tab-pantry",
+    "tab-recipes",
+    "theme",
+    "total-dishes",
+    "version"
+  ],
+  "unchanged": {
+    "dist/data.js": "2b20a383f98623d6c3e972407bfa2a2c0f2730b7da94fc4785e74935fb34a105",
+    "dist/engine.js": "643dd849aa0a94aaceab8a051127d1b2048a7036c2e7b09de2d9b0a07192880e",
+    "android/src/main/AndroidManifest.xml": "b32175a6fa7600639d987a762fbbd89c0a5e4df0965cb42f92950cf3142c0776",
+    "android/src/main/java/org/fridgedisappointment/MainActivity.java": "705713d86c8a7e93a3c74e7046d771e8aea107b9eb3d7839ca4db305d413a886"
+  }
+}
