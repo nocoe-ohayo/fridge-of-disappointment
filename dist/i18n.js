@@ -21,7 +21,8 @@ const LOCALE_NAMES = Object.freeze({
   "tr": "Türkçe",
   "vi": "Tiếng Việt",
   "th": "ไทย",
-  "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★"
+  "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★",
+  "zh-Hans-x-jiahao": "嘉豪语"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -156,6 +157,13 @@ const LOCALE_PACKS = {
   "{n} 份材料喵|放走 {name}|诶多，请从下面选择材料哟。|找不到这个材料喵。|缺少 {a} · 匹配 {b}|仅根据材料 ID 施放匹配魔法，不检查过敏或营养哟。|查看材料图鉴|没有材料了喵|没有找到料理|先向冰箱补充材料吧！|调整筛选魔法试试。|打开冰箱★|{n} 份料理 · {m} 份完全没有匹配喵",
   "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
   "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
+],
+  "zh-Hans-x-jiahao": [
+  "孤独の冰箱|命运料理录|收集食材|追寻食材|收下命定食材|尚存的食材|重启序章|斩断羁绊|命运筛选|遥远的国度|料理类别|剩余时间|全部|听凭命运|{n} 分钟|{n} 小时|此世之记忆，仅存于本机|揭开料理序幕",
+  "料理|缺失|尚存|契合|渴求|虚无|命定料理|食材|续写篇章|退下吧|昼夜切换|吾之来历|命运次序|世界入口|呵，竟无一食材与我契合。|收下|这冰箱，终究只剩虚无。",
+  "{n} 份食材|舍弃 {name}|在下方选择你的命定食材。|找不到它，仿佛从未存在。|缺失 {a} · 契合 {b}|仅比较食材 ID，不检查过敏与营养。命运不能取代事实。|揭晓食材|冰箱空无一物|此处无料理|先收集食材，才能踏上旅途。|改变命运的筛选条件吧。|归于冰箱|{n} 道料理 · {m} 道与我毫无羁绊",
+  "版本|世人只问自己能做什么料理，而我偏要寻找命运拿走的一切。此应用按缺少食材的比例排序，无需账号与网络。|记录|命运数据集|数据许可|寻找下一章|从 GitHub 下载新版本以手动更新。|语言之门|遵循系统|{n} 道料理|{n} 个国度|缺失 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名称仍保留数据源原文。",
+  "主料理|汤|面包|零食|沙拉|酱料|晨间料理|甜点|配菜|饮品"
 ]
 };
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
@@ -164,6 +172,7 @@ const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([local
 function resolveLocale(requested) {
   const input = String(requested || '').toLowerCase().replaceAll('_', '-');
   if (input === 'zh-hans-x-ciallo') return 'zh-Hans-x-ciallo';
+  if (input === 'zh-hans-x-jiahao') return 'zh-Hans-x-jiahao';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
   return Object.hasOwn(LOCALE_NAMES, base) ? base : 'en';

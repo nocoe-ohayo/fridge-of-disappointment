@@ -30,7 +30,7 @@ const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let dialogOpener;
 let theme = readLocal('fridge.theme', 'auto');
 let results = [];
-let localeChoice = readLocal('fridge.locale', 'auto');
+let localeChoice = readLocal('fridge.locale', 'en');
 let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
 const tr = (key, values) => translate(locale, key, values);
 const countryName = name => countryLabel(name, locale);
@@ -409,7 +409,11 @@ function showAbout(refresh = false) {
   picker.dataset.localePicker = 'true';
   picker.setAttribute('aria-label',tr('language'));
   picker.append(new Option(tr('system'),'auto'));
-  for (const [id,name] of Object.entries(LOCALE_NAMES)) picker.append(new Option(name,id));
+  // International languages first, then the opt-in novelty locales, then Chinese.
+  const ordinary = Object.entries(LOCALE_NAMES).filter(([id]) => !id.startsWith('zh-'));
+  const specials = Object.entries(LOCALE_NAMES).filter(([id]) => id.includes('-x-'));
+  const chinese = ['zh-Hans','zh-Hant'].map(id => [id,LOCALE_NAMES[id]]);
+  for (const [id,name] of [...ordinary,...specials,...chinese]) picker.append(new Option(name,id));
   picker.value = localeChoice in LOCALE_NAMES ? localeChoice : 'auto';
   picker.addEventListener('change', () => {
     localeChoice = picker.value;

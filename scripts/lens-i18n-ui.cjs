@@ -27,6 +27,13 @@ async function main(){
     const page=await browser.newPage({viewport:{width:430,height:880},hasTouch:true,isMobile:true,locale:'zh-CN'});
     const errors=[]; page.on('pageerror', e=>errors.push(e.message));
     await page.goto(url);
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
+    await page.locator('#about').click();
+    const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
+    assert.deepEqual(order.slice(-4),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','zh-Hans','zh-Hant']);
+    await page.locator('[data-locale-picker]').selectOption('auto');
+    await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     assert.equal(await page.locator('.pane-heading h1').innerText(),'食材库');
     await page.locator('#sample').click();
@@ -52,6 +59,8 @@ async function main(){
       check=await page.evaluate(()=>runSelfTests());
       assert.equal(check.horizontalOverflow,0,locale);
       if(locale==='ar') await page.screenshot({path:'build/qa/arabic-rtl.png'});
+      if(locale==='zh-Hans-x-ciallo') await page.screenshot({path:'build/qa/ciallo-locale.png'});
+      if(locale==='zh-Hans-x-jiahao') await page.screenshot({path:'build/qa/jiahao-locale.png'});
       await page.locator('#tab-pantry').click();
       await page.locator('#about').click();
     }
@@ -60,7 +69,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('18 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('19 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
