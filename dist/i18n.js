@@ -24,7 +24,8 @@ const LOCALE_NAMES = Object.freeze({
   "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★",
   "zh-Hans-x-jiahao": "嘉豪语",
   "tlh-x-lab": "tlhIngan Hol",
-  "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩"
+  "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
+  "lzh-x-classic": "文言"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -173,6 +174,13 @@ const LOCALE_PACKS = {
   "{n} qurme'mey|{name} yIteq|bIngDaq qurme' yIwIv.|qurme' tu'lu'be'.|{a} Hutlh · {b} rap|qurme' IDmey neH rapmoH. pIvghach pojbe'.|qurme'mey tIlegh|qurme' tu'lu'be'|mIw tu'lu'be'|qurme'mey tIchel.|mIwmey wIvmeH mIw yIchoH.|Soj polmeH Daq yIpoSmoH|{n} mIwmey · {m} rapbe'",
   "nIqHom mI'|qurme'mey Dathutlhbogh mI' lo' nIqHom. mab poQbe'; Internet poQbe'.|De'|De' tetlh|De' chaw'|nIqHom chu' yInej|GitHubvo' nIqHom chu' yISuq.|Hol|pat Hol|{n} mIwmey|{n} Sepmey|{a}/{b} Hutlh|{n} tup · {m} qurme'mey|mIw pongmey, qurme' pongmey je choHbe'lu'.",
   "Soj potlh|chatlh|tIr ngogh|Soj mach|naH Soj|chab Hlup|po Soj|Soj 'ey|Soj latlh|tlhutlhmeH Soj"
+],
+  "lzh-x-classic": [
+  "食藏|食方|益食材|索食材|納合式之材|藏中所有|試例藏|悉除|擇選|邦國|膳類|時限|悉|不限|{n} 分|{n} 時|藏於此器|覽食方",
+  "食方|所闕|所有|相合|所需|無|所擇食方|食材|更覽|畢|易明晦|志此器|次第之法|器中諸門|無合式之材。|納之|庖中無食矣。",
+  "凡 {n} 件|除 {name}|請於下擇材。|未得此材。|闕 {a} · 合 {b}|惟驗食材之識號，非辨過敏與養生之法也。|覽食材|藏中無材|未覓食方|請先納材於藏。|更其篩選之法。|啟食藏|得 {n} 方 · {m} 方無一材相合",
+  "版次|此器以所闕之材多寡為食方次序。無須立戶，亦毋須通網。|資料|資料之集|資料許可|察新篇|欲更其版，請自 GitHub 取新版而置之。|語言|從其器之語|食方 {n} 則|邦國 {n} 處|闕 {a}/{b}|{n} 分 · 材 {m} 種|食方與食材之名，悉仍原文。",
+  "主膳|羹|麵包|小食|生菜|醬|朝食|甘饌|佐膳|飲"
 ]
 };
 
@@ -199,6 +207,7 @@ function resolveLocale(requested) {
   if (input === 'zh-hans-x-jiahao') return 'zh-Hans-x-jiahao';
   if (input === 'tlh-x-lab') return 'tlh-x-lab';
   if (input === 'en-x-upside') return 'en-x-upside';
+  if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
   return Object.hasOwn(LOCALE_NAMES, base) ? base : 'en';
@@ -211,6 +220,7 @@ const REGION_ALIASES = Object.freeze({Korea:'KR', Russia:'RU', Taiwan:'TW', Turk
 let regionIndex;
 const regionDisplays = new Map();
 function countryLabel(name, locale) {
+  if (locale === 'lzh-x-classic') locale = 'zh-Hant';
   if (locale === 'en' || typeof Intl.DisplayNames !== 'function') return name;
   if (!regionIndex) {
     regionIndex = new Map(Object.entries(REGION_ALIASES));
