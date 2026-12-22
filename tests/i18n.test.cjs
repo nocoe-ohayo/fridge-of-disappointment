@@ -1,9 +1,9 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText } = require('../dist/i18n.js');
+const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
-test('complete translation keys and placeholders for thirty-eight locales', () => {
-  assert.equal(Object.keys(LOCALE_NAMES).length,38);
+test('complete translation keys and placeholders for 75 locales', () => {
+  assert.equal(Object.keys(LOCALE_NAMES).length,75);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [id, name] of Object.entries(LOCALE_NAMES)) {
     assert.ok(name);
@@ -65,4 +65,17 @@ test('system locale mapping and normalized country label', () => {
   assert.equal(resolveLocale('xx-ZZ'),'en');
   assert.equal(translate('zh-Hans','items',{n:5}),'5 项');
   assert.equal(countryLabel('Japan','ja'),'日本');
+});
+
+test('project token vocabulary is fixed and matches the documented indexed table', () => {
+  const vocabulary=require('../docs/token-vocabulary.json');
+  assert.equal(TOKEN_VOCAB_VERSION,vocabulary.version);
+  assert.deepEqual(TOKEN_VOCABULARY,vocabulary.tokens);
+  assert.equal(tokenIdText('Token ID'),LOCALE_NAMES['en-x-token']);
+  assert.equal(tokenIdText('Pantry'),'['+vocabulary.tokens.indexOf('Pantry')+']');
+  assert.equal(binaryText('AI'),'01000001 01001001');
+  assert.equal(hexText('AI'),'41 49');
+  assert.equal(base64Text('AI'),'QUk=');
+  assert.equal(brailleText('braille'),'⠃⠗⠁⠊⠇⠇⠑');
+  assert.deepEqual(JSON.parse(translate('en-x-ai','items',{n:5})),{count:5});
 });

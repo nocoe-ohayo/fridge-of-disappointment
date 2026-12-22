@@ -41,7 +41,44 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-emoji": "😀🗣️",
   "en-x-morse": "-- --- .-. ... . / -.-. --- -.. .",
   "zh-Hans-x-mars": "吙煋攵",
-  "zh-Hans-x-waste": "废话语（就是废话）"
+  "zh-Hans-x-waste": "废话语（就是废话）",
+  "en-x-corp": "Corporate Speak",
+  "en-x-brainrot": "BRAINROT",
+  "en-x-hiero": "𓀀𓀁𓀂",
+  "en-x-leet": "13375P34K",
+  "en-x-binary": "01000010 01001001 01001110 01000001 01010010 01011001",
+  "en-x-ai": "{\"lang\":\"AI\"}",
+  "en-x-token": "[63, 4, 29]",
+  "grc": "Ἑλληνική",
+  "la": "Lingua Latina",
+  "non": "Norrœnt mál",
+  "sux-x-approx": "𒅴𒂠",
+  "qya-x-lab": "Quenya",
+  "sjn-x-lab": "Sindarin",
+  "art-x-doth": "Dothraki",
+  "art-x-navi": "Lìʼfya leNaʼvi",
+  "en-x-hex": "48 45 58",
+  "en-x-base64": "QmFzZTY0",
+  "en-x-zalgo": "Z̴a̷l̷g̴o̶ T̷e̶x̵t̸",
+  "en-x-braille": "⠃⠗⠁⠊⠇⠇⠑",
+  "zh-Hans-x-service": "客服腔",
+  "zh-Hans-x-read": "已读乱回语",
+  "zh-Hans-x-click": "营销号震惊体",
+  "zxx-x-silent": "🔇",
+  "sco": "Scots",
+  "tpi": "Tok Pisin",
+  "en-x-singlish": "Singlish",
+  "jam": "Patwa",
+  "hwc": "Hawaiian Pidgin",
+  "enm": "Middle English",
+  "en-x-late": "Late Modern English",
+  "en-x-polari": "Polari",
+  "en-x-cockney": "Cockney Rhyming Slang",
+  "en-x-aussie": "Australian Slang",
+  "tok": "toki pona",
+  "en-x-python": "print(\"Python\")",
+  "en-x-c": "puts(\"C\");",
+  "en-x-sql": "SELECT 'SQL';"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -171,124 +208,257 @@ const LOCALE_PACKS = {
     "อาหารจานหลัก|ซุป|ขนมปัง|ของว่าง|สลัด|ซอส|อาหารเช้า|ของหวาน|เครื่องเคียง|เครื่องดื่ม"
   ],
   "zh-Hans-x-ciallo": [
-  "瓦达西の冰箱|料理图鉴|补给材料喵|搜索食材desu|捕捉匹配食材|已有の材料|试试新手礼包★|全部清空|筛选魔法|国度|料理属性|耗时|全部哟|随便喵|{n} 分钟|{n} 小时|已保存在这台设备哟|探索料理",
-  "料理|缺少喵|拥有啦|匹配啦|所需材料|没有呢|选中の料理|材料|再多一点★|完成啦|切换主题魔法|关于瓦达西|料理排序|功能传送门|诶多，没有符合的材料喵。|收下啦|冰箱空空如也desu。",
-  "{n} 份材料喵|放走 {name}|诶多，请从下面选择材料哟。|找不到这个材料喵。|缺少 {a} · 匹配 {b}|仅根据材料 ID 施放匹配魔法，不检查过敏或营养哟。|查看材料图鉴|没有材料了喵|没有找到料理|先向冰箱补充材料吧！|调整筛选魔法试试。|打开冰箱★|{n} 份料理 · {m} 份完全没有匹配喵",
-  "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
-  "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
-],
+    "瓦达西の冰箱|料理图鉴|补给材料喵|搜索食材desu|捕捉匹配食材|已有の材料|试试新手礼包★|全部清空|筛选魔法|国度|料理属性|耗时|全部哟|随便喵|{n} 分钟|{n} 小时|已保存在这台设备哟|探索料理",
+    "料理|缺少喵|拥有啦|匹配啦|所需材料|没有呢|选中の料理|材料|再多一点★|完成啦|切换主题魔法|关于瓦达西|料理排序|功能传送门|诶多，没有符合的材料喵。|收下啦|冰箱空空如也desu。",
+    "{n} 份材料喵|放走 {name}|诶多，请从下面选择材料哟。|找不到这个材料喵。|缺少 {a} · 匹配 {b}|仅根据材料 ID 施放匹配魔法，不检查过敏或营养哟。|查看材料图鉴|没有材料了喵|没有找到料理|先向冰箱补充材料吧！|调整筛选魔法试试。|打开冰箱★|{n} 份料理 · {m} 份完全没有匹配喵",
+    "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
+    "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
+  ],
   "zh-Hans-x-jiahao": [
-  "孤独の冰箱|命运料理录|收集食材|追寻食材|收下命定食材|尚存的食材|重启序章|斩断羁绊|命运筛选|遥远的国度|料理类别|剩余时间|全部|听凭命运|{n} 分钟|{n} 小时|此世之记忆，仅存于本机|揭开料理序幕",
-  "料理|缺失|尚存|契合|渴求|虚无|命定料理|食材|续写篇章|退下吧|昼夜切换|吾之来历|命运次序|世界入口|呵，竟无一食材与我契合。|收下|这冰箱，终究只剩虚无。",
-  "{n} 份食材|舍弃 {name}|在下方选择你的命定食材。|找不到它，仿佛从未存在。|缺失 {a} · 契合 {b}|仅比较食材 ID，不检查过敏与营养。命运不能取代事实。|揭晓食材|冰箱空无一物|此处无料理|先收集食材，才能踏上旅途。|改变命运的筛选条件吧。|归于冰箱|{n} 道料理 · {m} 道与我毫无羁绊",
-  "版本|世人只问自己能做什么料理，而我偏要寻找命运拿走的一切。此应用按缺少食材的比例排序，无需账号与网络。|记录|命运数据集|数据许可|寻找下一章|从 GitHub 下载新版本以手动更新。|语言之门|遵循系统|{n} 道料理|{n} 个国度|缺失 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名称仍保留数据源原文。",
-  "主料理|汤|面包|零食|沙拉|酱料|晨间料理|甜点|配菜|饮品"
-],
+    "孤独の冰箱|命运料理录|收集食材|追寻食材|收下命定食材|尚存的食材|重启序章|斩断羁绊|命运筛选|遥远的国度|料理类别|剩余时间|全部|听凭命运|{n} 分钟|{n} 小时|此世之记忆，仅存于本机|揭开料理序幕",
+    "料理|缺失|尚存|契合|渴求|虚无|命定料理|食材|续写篇章|退下吧|昼夜切换|吾之来历|命运次序|世界入口|呵，竟无一食材与我契合。|收下|这冰箱，终究只剩虚无。",
+    "{n} 份食材|舍弃 {name}|在下方选择你的命定食材。|找不到它，仿佛从未存在。|缺失 {a} · 契合 {b}|仅比较食材 ID，不检查过敏与营养。命运不能取代事实。|揭晓食材|冰箱空无一物|此处无料理|先收集食材，才能踏上旅途。|改变命运的筛选条件吧。|归于冰箱|{n} 道料理 · {m} 道与我毫无羁绊",
+    "版本|世人只问自己能做什么料理，而我偏要寻找命运拿走的一切。此应用按缺少食材的比例排序，无需账号与网络。|记录|命运数据集|数据许可|寻找下一章|从 GitHub 下载新版本以手动更新。|语言之门|遵循系统|{n} 道料理|{n} 个国度|缺失 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名称仍保留数据源原文。",
+    "主料理|汤|面包|零食|沙拉|酱料|晨间料理|甜点|配菜|饮品"
+  ],
   "tlh-x-lab": [
-  "Soj polmeH Daq|vutmeH mIwmey|qurme' yIchel|qurme' yInej|qurme' rap yIchel|qurme'mey Daghajbogh|qurme'mey chovmeH tIwaH|Hoch yIteq|wIvmeH mIwmey|Sep|Soj Segh|poH|Hoch|vay'|{n} tup|{n} rep|De'wI'vamDaq pol|vutmeH mIwmey tIlegh",
-  "vutmeH mIw|Hutlh|ghaj|rap|poQ|pagh|mIw DawIvbogh|qurme'mey|latlh tI'ang|rIn|nguvmey yIchoH|nIqHomvam|patlh cher|nIqHom 'ay'mey|qurme' rap tu'lu'be'.|yIchel|chIm Soj polmeH Daq.",
-  "{n} qurme'mey|{name} yIteq|bIngDaq qurme' yIwIv.|qurme' tu'lu'be'.|{a} Hutlh · {b} rap|qurme' IDmey neH rapmoH. pIvghach pojbe'.|qurme'mey tIlegh|qurme' tu'lu'be'|mIw tu'lu'be'|qurme'mey tIchel.|mIwmey wIvmeH mIw yIchoH.|Soj polmeH Daq yIpoSmoH|{n} mIwmey · {m} rapbe'",
-  "nIqHom mI'|qurme'mey Dathutlhbogh mI' lo' nIqHom. mab poQbe'; Internet poQbe'.|De'|De' tetlh|De' chaw'|nIqHom chu' yInej|GitHubvo' nIqHom chu' yISuq.|Hol|pat Hol|{n} mIwmey|{n} Sepmey|{a}/{b} Hutlh|{n} tup · {m} qurme'mey|mIw pongmey, qurme' pongmey je choHbe'lu'.",
-  "Soj potlh|chatlh|tIr ngogh|Soj mach|naH Soj|chab Hlup|po Soj|Soj 'ey|Soj latlh|tlhutlhmeH Soj"
-],
+    "Soj polmeH Daq|vutmeH mIwmey|qurme' yIchel|qurme' yInej|qurme' rap yIchel|qurme'mey Daghajbogh|qurme'mey chovmeH tIwaH|Hoch yIteq|wIvmeH mIwmey|Sep|Soj Segh|poH|Hoch|vay'|{n} tup|{n} rep|De'wI'vamDaq pol|vutmeH mIwmey tIlegh",
+    "vutmeH mIw|Hutlh|ghaj|rap|poQ|pagh|mIw DawIvbogh|qurme'mey|latlh tI'ang|rIn|nguvmey yIchoH|nIqHomvam|patlh cher|nIqHom 'ay'mey|qurme' rap tu'lu'be'.|yIchel|chIm Soj polmeH Daq.",
+    "{n} qurme'mey|{name} yIteq|bIngDaq qurme' yIwIv.|qurme' tu'lu'be'.|{a} Hutlh · {b} rap|qurme' IDmey neH rapmoH. pIvghach pojbe'.|qurme'mey tIlegh|qurme' tu'lu'be'|mIw tu'lu'be'|qurme'mey tIchel.|mIwmey wIvmeH mIw yIchoH.|Soj polmeH Daq yIpoSmoH|{n} mIwmey · {m} rapbe'",
+    "nIqHom mI'|qurme'mey Dathutlhbogh mI' lo' nIqHom. mab poQbe'; Internet poQbe'.|De'|De' tetlh|De' chaw'|nIqHom chu' yInej|GitHubvo' nIqHom chu' yISuq.|Hol|pat Hol|{n} mIwmey|{n} Sepmey|{a}/{b} Hutlh|{n} tup · {m} qurme'mey|mIw pongmey, qurme' pongmey je choHbe'lu'.",
+    "Soj potlh|chatlh|tIr ngogh|Soj mach|naH Soj|chab Hlup|po Soj|Soj 'ey|Soj latlh|tlhutlhmeH Soj"
+  ],
   "lzh-x-classic": [
-  "食藏|食方|益食材|索食材|納合式之材|藏中所有|試例藏|悉除|擇選|邦國|膳類|時限|悉|不限|{n} 分|{n} 時|藏於此器|覽食方",
-  "食方|所闕|所有|相合|所需|無|所擇食方|食材|更覽|畢|易明晦|志此器|次第之法|器中諸門|無合式之材。|納之|庖中無食矣。",
-  "凡 {n} 件|除 {name}|請於下擇材。|未得此材。|闕 {a} · 合 {b}|惟驗食材之識號，非辨過敏與養生之法也。|覽食材|藏中無材|未覓食方|請先納材於藏。|更其篩選之法。|啟食藏|得 {n} 方 · {m} 方無一材相合",
-  "版次|此器以所闕之材多寡為食方次序。無須立戶，亦毋須通網。|資料|資料之集|資料許可|察新篇|欲更其版，請自 GitHub 取新版而置之。|語言|從其器之語|食方 {n} 則|邦國 {n} 處|闕 {a}/{b}|{n} 分 · 材 {m} 種|食方與食材之名，悉仍原文。",
-  "主膳|羹|麵包|小食|生菜|醬|朝食|甘饌|佐膳|飲"
-],
+    "食藏|食方|益食材|索食材|納合式之材|藏中所有|試例藏|悉除|擇選|邦國|膳類|時限|悉|不限|{n} 分|{n} 時|藏於此器|覽食方",
+    "食方|所闕|所有|相合|所需|無|所擇食方|食材|更覽|畢|易明晦|志此器|次第之法|器中諸門|無合式之材。|納之|庖中無食矣。",
+    "凡 {n} 件|除 {name}|請於下擇材。|未得此材。|闕 {a} · 合 {b}|惟驗食材之識號，非辨過敏與養生之法也。|覽食材|藏中無材|未覓食方|請先納材於藏。|更其篩選之法。|啟食藏|得 {n} 方 · {m} 方無一材相合",
+    "版次|此器以所闕之材多寡為食方次序。無須立戶，亦毋須通網。|資料|資料之集|資料許可|察新篇|欲更其版，請自 GitHub 取新版而置之。|語言|從其器之語|食方 {n} 則|邦國 {n} 處|闕 {a}/{b}|{n} 分 · 材 {m} 種|食方與食材之名，悉仍原文。",
+    "主膳|羹|麵包|小食|生菜|醬|朝食|甘饌|佐膳|飲"
+  ],
   "eo": [
-  "Manĝostoko|Receptoj|Aldoni ingrediencon|Serĉi ingrediencojn|Aldoni kongruan ingrediencon|En via manĝostoko|Provi ekzemplan stokon|Forigi ĉion|Filtriloj|Lando aŭ regiono|Tipo de plado|Tempo|Ĉiuj|Ajna|{n} min|{n} h|Konservita en ĉi tiu aparato|Vidi receptojn",
-  "Recepto|Mankas|Disponeblaj|Kongruas|Bezonataj|Neniu|Elektita recepto|Ingrediencoj|Montri pli|Farita|Ŝanĝi etoson|Pri la aplikaĵo|Ordigmaniero|Sekcioj de la aplikaĵo|Neniu kongrua ingredienco.|Aldoni|Via manĝostoko estas malplena.",
-  "{n} ingrediencoj|Forigi {name}|Elektu ingrediencon sube.|Ingredienco ne trovita.|{a} mankas · {b} kongruas|Komparas nur identigilojn de ingrediencoj. Ne kontrolas alergiojn aŭ nutradon.|Vidi ingrediencojn|Neniu ingredienco|Neniu recepto trovita|Aldonu ingrediencojn al via stoko.|Ĝustigu la receptofiltrilojn.|Malfermi manĝostokon|{n} rezultoj · {m} sen kongruaj ingrediencoj",
-  "Versio|Receptoj estas ordigitaj laŭ la proporcio de mankantaj ingrediencoj. Konto kaj interreto ne necesas.|Datumoj|Datumaro|Permesilo de datumoj|Kontroli ĝisdatigojn|Elŝutu pli novan version de GitHub por permane ĝisdatigi.|Lingvo|Sistema lingvo|{n} receptoj|{n} landoj aŭ regionoj|{a}/{b} mankas|{n} min · {m} ingrediencoj|La nomoj de receptoj kaj ingrediencoj restas en la fonta lingvo.",
-  "Ĉefplado|Supo|Pano|Manĝeto|Salato|Saŭco|Matenmanĝo|Deserto|Garnaĵo|Trinkaĵo"
-],
+    "Manĝostoko|Receptoj|Aldoni ingrediencon|Serĉi ingrediencojn|Aldoni kongruan ingrediencon|En via manĝostoko|Provi ekzemplan stokon|Forigi ĉion|Filtriloj|Lando aŭ regiono|Tipo de plado|Tempo|Ĉiuj|Ajna|{n} min|{n} h|Konservita en ĉi tiu aparato|Vidi receptojn",
+    "Recepto|Mankas|Disponeblaj|Kongruas|Bezonataj|Neniu|Elektita recepto|Ingrediencoj|Montri pli|Farita|Ŝanĝi etoson|Pri la aplikaĵo|Ordigmaniero|Sekcioj de la aplikaĵo|Neniu kongrua ingredienco.|Aldoni|Via manĝostoko estas malplena.",
+    "{n} ingrediencoj|Forigi {name}|Elektu ingrediencon sube.|Ingredienco ne trovita.|{a} mankas · {b} kongruas|Komparas nur identigilojn de ingrediencoj. Ne kontrolas alergiojn aŭ nutradon.|Vidi ingrediencojn|Neniu ingredienco|Neniu recepto trovita|Aldonu ingrediencojn al via stoko.|Ĝustigu la receptofiltrilojn.|Malfermi manĝostokon|{n} rezultoj · {m} sen kongruaj ingrediencoj",
+    "Versio|Receptoj estas ordigitaj laŭ la proporcio de mankantaj ingrediencoj. Konto kaj interreto ne necesas.|Datumoj|Datumaro|Permesilo de datumoj|Kontroli ĝisdatigojn|Elŝutu pli novan version de GitHub por permane ĝisdatigi.|Lingvo|Sistema lingvo|{n} receptoj|{n} landoj aŭ regionoj|{a}/{b} mankas|{n} min · {m} ingrediencoj|La nomoj de receptoj kaj ingrediencoj restas en la fonta lingvo.",
+    "Ĉefplado|Supo|Pano|Manĝeto|Salato|Saŭco|Matenmanĝo|Deserto|Garnaĵo|Trinkaĵo"
+  ],
   "jbo": [
-  "lo cidja sorcu|lo te jukpa|jmina lo cidja pagbu|sisku lo cidja pagbu|jmina lo mintu cidja pagbu|lo cidja pagbu poi do ponse|troci lo mupli sorcu|vimcu ro da|lo cuxna tadji|lo gugde ja tutra|lo cidja klesi|lo temci|ro da|da|{n} mentu|{n} cacra|vreji vi le cabra|catlu lo te jukpa",
-  "lo te jukpa|claxu|ponse|mintu|nitcu|no da|lo te jukpa poi se cuxna|lo cidja pagbu|catlu lo zmadu|mulno|galfi lo skari|lo samselpla|lo porsi tadji|lo samselpla pagbu|no cidja pagbu cu mintu|jmina|lo cidja sorcu cu kunti",
-  "{n} cidja pagbu|vimcu {name}|ko cuxna lo cidja pagbu ne'i lo liste|na facki lo cidja pagbu|{a} claxu · {b} mintu|lo samselpla cu lanli lo cidja sinxa po'o .i na cipra lo ka bilma kei ja lo ka cidja|catlu lo cidja pagbu|no cidja pagbu|no te jukpa se facki|ko jmina lo cidja pagbu lo sorcu|ko galfi lo cuxna tadji|kalri lo cidja sorcu|{n} se facki · {m} no mintu cidja pagbu",
-  "lo farvi namcu|lo te jukpa cu se porsi lo namcu be lo cidja pagbu poi do claxu .i na nitcu lo jaspu .a lo kibro|lo datni|lo datni gunma|lo datni curmi|sisku lo cnino samselpla|ko cpacu lo cnino samselpla la .gitxab.|lo bangu|lo ciste bangu|{n} te jukpa|{n} gugde ja tutra|{a}/{b} claxu|{n} mentu · {m} cidja pagbu|lo cmene be lo te jukpa .e lo cidja pagbu cu stali lo ka bangu lo krasi",
-  "lo ralju cidja|lo stasu|lo nanba|lo cmalu cidja|lo salta|lo jisra cidja|lo cerni sanmi|lo titla cidja|lo sidju cidja|lo se pinxe"
-],
+    "lo cidja sorcu|lo te jukpa|jmina lo cidja pagbu|sisku lo cidja pagbu|jmina lo mintu cidja pagbu|lo cidja pagbu poi do ponse|troci lo mupli sorcu|vimcu ro da|lo cuxna tadji|lo gugde ja tutra|lo cidja klesi|lo temci|ro da|da|{n} mentu|{n} cacra|vreji vi le cabra|catlu lo te jukpa",
+    "lo te jukpa|claxu|ponse|mintu|nitcu|no da|lo te jukpa poi se cuxna|lo cidja pagbu|catlu lo zmadu|mulno|galfi lo skari|lo samselpla|lo porsi tadji|lo samselpla pagbu|no cidja pagbu cu mintu|jmina|lo cidja sorcu cu kunti",
+    "{n} cidja pagbu|vimcu {name}|ko cuxna lo cidja pagbu ne'i lo liste|na facki lo cidja pagbu|{a} claxu · {b} mintu|lo samselpla cu lanli lo cidja sinxa po'o .i na cipra lo ka bilma kei ja lo ka cidja|catlu lo cidja pagbu|no cidja pagbu|no te jukpa se facki|ko jmina lo cidja pagbu lo sorcu|ko galfi lo cuxna tadji|kalri lo cidja sorcu|{n} se facki · {m} no mintu cidja pagbu",
+    "lo farvi namcu|lo te jukpa cu se porsi lo namcu be lo cidja pagbu poi do claxu .i na nitcu lo jaspu .a lo kibro|lo datni|lo datni gunma|lo datni curmi|sisku lo cnino samselpla|ko cpacu lo cnino samselpla la .gitxab.|lo bangu|lo ciste bangu|{n} te jukpa|{n} gugde ja tutra|{a}/{b} claxu|{n} mentu · {m} cidja pagbu|lo cmene be lo te jukpa .e lo cidja pagbu cu stali lo ka bangu lo krasi",
+    "lo ralju cidja|lo stasu|lo nanba|lo cmalu cidja|lo salta|lo jisra cidja|lo cerni sanmi|lo titla cidja|lo sidju cidja|lo se pinxe"
+  ],
   "yue": [
-  "雪櫃|食譜|加食材|搵食材|加符合嘅食材|你有嘅食材|試吓範例食材|清晒|篩選|國家或地區|菜式類型|時間|全部|冇限制|{n} 分鐘|{n} 個鐘|已經儲喺呢部機|睇食譜",
-  "食譜|欠缺|有齊|啱用|需要|冇|揀咗嘅食譜|食材|睇多啲|完成|轉主題|關於呢個 App|排序方式|App 分頁|搵唔到啱嘅食材。|加入|你個雪櫃空晒喇。",
-  "{n} 項|移除 {name}|喺下面揀食材啦。|搵唔到呢種食材。|差 {a} · 啱用 {b}|淨係對照食材 ID，唔係用嚟檢查敏感或營養。|睇食材|仲未有食材|搵唔到食譜|先加啲食材入雪櫃啦。|改吓食譜篩選條件。|打開雪櫃|{n} 個結果 · {m} 個完全冇啱用嘅食材",
-  "版本|按你差幾多食材嚟排列食譜，唔使開帳號，亦唔使上網。|資料|數據集|數據授權|睇吓有冇更新|喺 GitHub 下載新版就可以手動更新。|語言|跟系統|{n} 個食譜|{n} 個國家或地區|差 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜同食材名保留原本資料嘅語言。",
-  "主菜|湯|麵包|小食|沙律|醬汁|早餐|甜品|配菜|飲品"
-],
+    "雪櫃|食譜|加食材|搵食材|加符合嘅食材|你有嘅食材|試吓範例食材|清晒|篩選|國家或地區|菜式類型|時間|全部|冇限制|{n} 分鐘|{n} 個鐘|已經儲喺呢部機|睇食譜",
+    "食譜|欠缺|有齊|啱用|需要|冇|揀咗嘅食譜|食材|睇多啲|完成|轉主題|關於呢個 App|排序方式|App 分頁|搵唔到啱嘅食材。|加入|你個雪櫃空晒喇。",
+    "{n} 項|移除 {name}|喺下面揀食材啦。|搵唔到呢種食材。|差 {a} · 啱用 {b}|淨係對照食材 ID，唔係用嚟檢查敏感或營養。|睇食材|仲未有食材|搵唔到食譜|先加啲食材入雪櫃啦。|改吓食譜篩選條件。|打開雪櫃|{n} 個結果 · {m} 個完全冇啱用嘅食材",
+    "版本|按你差幾多食材嚟排列食譜，唔使開帳號，亦唔使上網。|資料|數據集|數據授權|睇吓有冇更新|喺 GitHub 下載新版就可以手動更新。|語言|跟系統|{n} 個食譜|{n} 個國家或地區|差 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜同食材名保留原本資料嘅語言。",
+    "主菜|湯|麵包|小食|沙律|醬汁|早餐|甜品|配菜|飲品"
+  ],
   "en-x-lolcat": [
-  "Fud stash|Resipeez|Add a fud|Find da fudz|Add matchin fud|Fudz u haz|Try sample fudz|Clear ALL da fudz|Furters|Cuntry or reejun|Type of nom|Timez|All|Anykind|{n} minz|{n} hourz|Saved on dis device|See da resipeez",
-  "Resipee|No haz|Haz|Matchiez|Needz|Nuffin|Pick'd resipee|Fudz|Moar plz|Kthx|Change da colurz|Bout dis app|Rankin mode|App sekshunz|No matching fud, hooman.|Addz|Ur fud stash iz empty!",
-  "{n} fudz|Remuv {name}|Pick a fud down thar.|No can find fud.|{a} no haz · {b} matchiez|Only matchin fud IDs, not alerjee or nutrishun checks.|See da fudz|No fudz in stash|No resipeez found|Put sum fudz in ur stash.|Change da furters.|Open fud stash|{n} resultz · {m} haz no matchin fud",
-  "Vershun|Resipeez sorted by how many fudz u no haz. No akount, no interwebz needed.|Dataz|Data stash|Data lisens|Checkz fur updatez|Get a new vershun frum GitHub to update urself.|Langwidge|Systemz langwidge|{n} resipeez|{n} cuntries or reejunz|{a}/{b} no haz|{n} minz · {m} fudz|Resipee an ingrediant names stay in da original langwidge.",
-  "Main nom|Soop|Bred|Snak|Salad|Saws|Brekkie|Dezert|Side nom|Drinkz"
-],
+    "Fud stash|Resipeez|Add a fud|Find da fudz|Add matchin fud|Fudz u haz|Try sample fudz|Clear ALL da fudz|Furters|Cuntry or reejun|Type of nom|Timez|All|Anykind|{n} minz|{n} hourz|Saved on dis device|See da resipeez",
+    "Resipee|No haz|Haz|Matchiez|Needz|Nuffin|Pick'd resipee|Fudz|Moar plz|Kthx|Change da colurz|Bout dis app|Rankin mode|App sekshunz|No matching fud, hooman.|Addz|Ur fud stash iz empty!",
+    "{n} fudz|Remuv {name}|Pick a fud down thar.|No can find fud.|{a} no haz · {b} matchiez|Only matchin fud IDs, not alerjee or nutrishun checks.|See da fudz|No fudz in stash|No resipeez found|Put sum fudz in ur stash.|Change da furters.|Open fud stash|{n} resultz · {m} haz no matchin fud",
+    "Vershun|Resipeez sorted by how many fudz u no haz. No akount, no interwebz needed.|Dataz|Data stash|Data lisens|Checkz fur updatez|Get a new vershun frum GitHub to update urself.|Langwidge|Systemz langwidge|{n} resipeez|{n} cuntries or reejunz|{a}/{b} no haz|{n} minz · {m} fudz|Resipee an ingrediant names stay in da original langwidge.",
+    "Main nom|Soop|Bred|Snak|Salad|Saws|Brekkie|Dezert|Side nom|Drinkz"
+  ],
   "en-x-pirate": [
-  "Galley stores|Recipes o’ the seas|Stow an ingredient|Seek ye ingredients|Stow a matchin' ingredient|Yer provisions|Try a sample cargo|Clear the hold|Filters|Port or realm|Kind o' grub|Time at sea|All aboard|Any|{n} min|{n} bells|Stowed aboard this vessel|Spy the recipes",
-  "Recipe|Missin'|Aboard|Matchin'|Needed|Naught|Chosen recipe|Provisions|Show more treasure|Aye, done|Change the colours|About this vessel|Order o' the list|Ship's sections|No matchin' provisions, matey.|Stow it|Arrr, yer galley be empty.",
-  "{n} provisions|Cast off {name}|Choose a provision below, matey.|That provision be lost at sea.|{a} missin' · {b} matchin'|Only ingredient IDs be compared, not allergies or nutrition, matey.|Spy the provisions|No provisions aboard|No recipes in sight|Stow some grub in yer hold.|Adjust yer recipe filters.|Open the galley|{n} findings · {m} with no matchin' grub",
-  "Version|Recipes be ranked by the share o' provisions ye be lackin'. No account nor internet be needed.|Records|Data cargo|Data licence|Spy fer updates|Fetch a newer version from GitHub to update by hand.|Tongue|Ship's default tongue|{n} recipes|{n} ports or realms|{a}/{b} missin'|{n} min · {m} provisions|Recipe and ingredient names keep their source tongue.",
-  "Main grub|Stew|Hardtack|Nibble|Salad|Sauce|Mornin' grub|Sweet treasure|Side grub|Grog"
-],
+    "Galley stores|Recipes o’ the seas|Stow an ingredient|Seek ye ingredients|Stow a matchin' ingredient|Yer provisions|Try a sample cargo|Clear the hold|Filters|Port or realm|Kind o' grub|Time at sea|All aboard|Any|{n} min|{n} bells|Stowed aboard this vessel|Spy the recipes",
+    "Recipe|Missin'|Aboard|Matchin'|Needed|Naught|Chosen recipe|Provisions|Show more treasure|Aye, done|Change the colours|About this vessel|Order o' the list|Ship's sections|No matchin' provisions, matey.|Stow it|Arrr, yer galley be empty.",
+    "{n} provisions|Cast off {name}|Choose a provision below, matey.|That provision be lost at sea.|{a} missin' · {b} matchin'|Only ingredient IDs be compared, not allergies or nutrition, matey.|Spy the provisions|No provisions aboard|No recipes in sight|Stow some grub in yer hold.|Adjust yer recipe filters.|Open the galley|{n} findings · {m} with no matchin' grub",
+    "Version|Recipes be ranked by the share o' provisions ye be lackin'. No account nor internet be needed.|Records|Data cargo|Data licence|Spy fer updates|Fetch a newer version from GitHub to update by hand.|Tongue|Ship's default tongue|{n} recipes|{n} ports or realms|{a}/{b} missin'|{n} min · {m} provisions|Recipe and ingredient names keep their source tongue.",
+    "Main grub|Stew|Hardtack|Nibble|Salad|Sauce|Mornin' grub|Sweet treasure|Side grub|Grog"
+  ],
   "en-x-bard": [
-  "Thy pantry|Book of recipes|Add a victual|Seek thy victuals|Add the fitting victual|Victuals thou hast|Essay a sample pantry|Clear all forthwith|Selections|Land or realm|Kind of dish|Time|All|Any|{n} min|{n} hours|Safely kept upon this device|Behold the recipes",
-  "Recipe|Lacking|At hand|Concordant|Requisite|None|Thy chosen recipe|Victuals|Show yet more|It is done|Change the hue|Concerning this instrument|Order of reckoning|Parts of this instrument|No fitting victual is found.|Add it|Alas! Thy pantry standeth empty.",
-  "{n} victuals|Take away {name}|Pray, choose a victual below.|This victual is not found.|{a} lacking · {b} agreeing|Only the marks of ingredients are compared; no trial of allergy or nourishment.|Behold the victuals|No victuals at hand|No recipes are found|Pray, furnish thy pantry with victuals.|Amend thine assortment of recipes.|Open thy pantry|{n} findings · {m} without a fitting victual",
-  "Version|Recipes are ordered by the proportion of victuals thou lackest. No account nor internet is required.|Records|Compendium of data|Licence of data|Seek a newer edition|Fetch a newer edition from GitHub to amend this instrument by hand.|Tongue|Tongue of the system|{n} recipes|{n} lands or realms|{a}/{b} lacking|{n} min · {m} victuals|The names of recipes and victuals remain in their original tongue.",
-  "Chief dish|Pottage|Bread|Morsel|Sallet|Sauce|Morning fare|Sweetmeat|Accompaniment|Draught"
-],
+    "Thy pantry|Book of recipes|Add a victual|Seek thy victuals|Add the fitting victual|Victuals thou hast|Essay a sample pantry|Clear all forthwith|Selections|Land or realm|Kind of dish|Time|All|Any|{n} min|{n} hours|Safely kept upon this device|Behold the recipes",
+    "Recipe|Lacking|At hand|Concordant|Requisite|None|Thy chosen recipe|Victuals|Show yet more|It is done|Change the hue|Concerning this instrument|Order of reckoning|Parts of this instrument|No fitting victual is found.|Add it|Alas! Thy pantry standeth empty.",
+    "{n} victuals|Take away {name}|Pray, choose a victual below.|This victual is not found.|{a} lacking · {b} agreeing|Only the marks of ingredients are compared; no trial of allergy or nourishment.|Behold the victuals|No victuals at hand|No recipes are found|Pray, furnish thy pantry with victuals.|Amend thine assortment of recipes.|Open thy pantry|{n} findings · {m} without a fitting victual",
+    "Version|Recipes are ordered by the proportion of victuals thou lackest. No account nor internet is required.|Records|Compendium of data|Licence of data|Seek a newer edition|Fetch a newer edition from GitHub to amend this instrument by hand.|Tongue|Tongue of the system|{n} recipes|{n} lands or realms|{a}/{b} lacking|{n} min · {m} victuals|The names of recipes and victuals remain in their original tongue.",
+    "Chief dish|Pottage|Bread|Morsel|Sallet|Sauce|Morning fare|Sweetmeat|Accompaniment|Draught"
+  ],
   "ang-x-lab": [
-  "Metehord|Metetǣcinga|Tōdō metes dǣl|Sēc metes dǣlas|Tōdō gerisendne dǣl|Mettas þe þū hæfst|Fanda þǣre bysne|Āweg dō eall|Gecoren þing|Land oþþe rīce|Metes cynn|Tīd|Eall|Ǣnig|{n} min|{n} h|Geheald on þissum tōle|Geseoh metetǣcinga",
-  "Metetǣcing|Wan|On handa|Gelīc|Nēodþearf|Nāwiht|Gecoren metetǣcing|Metes dǣlas|Mā ætīew|Gedōn|Hīw wend|Be þissum tōle|Endebyrdnes|Tōles dǣlas|Nān gelīc metes dǣl ne funden.|Tōdō|Þīn metehord is ǣmtig.",
-  "{n} metes dǣlas|Āweg dō {name}|Ceos metes dǣl her under.|Metes dǣl ne funden.|{a} wan · {b} gelīc|Metes tācna āna beoþ wiðmetene; nā hǣlu ne meteþearf is gescēawod.|Geseoh metes dǣlas|Nān mete|Nān metetǣcing funden|Tōdō mete tō þīnum horde.|Wend þā gecorena þing.|Opena metehord|{n} fundena · {m} būtan gelīcum mete",
-  "Edniwung|Metetǣcinga beoþ gesette be wanum metes dǣlum. Ne þearft þū naman ne webbes bend.|Gewritu|Gewritset|Gewrites lēaf|Sēc nīwe edniwunga|Feta nīwre edniwunge of GitHub and niwa þis tōl.|Sprǣc|Tōles sprǣc|{n} metetǣcinga|{n} land oþþe rīcu|{a}/{b} wan|{n} min · {m} metes dǣlas|Metetǣcinga and metes dǣla naman wuniaþ on þǣre frumlican sprǣce.",
-  "Heafodmete|Briw|Hlāf|Lȳtel mete|Wyrtmete|Sūfel|Undernmete|Swēte mete|Sīdemete|Drinc"
-],
+    "Metehord|Metetǣcinga|Tōdō metes dǣl|Sēc metes dǣlas|Tōdō gerisendne dǣl|Mettas þe þū hæfst|Fanda þǣre bysne|Āweg dō eall|Gecoren þing|Land oþþe rīce|Metes cynn|Tīd|Eall|Ǣnig|{n} min|{n} h|Geheald on þissum tōle|Geseoh metetǣcinga",
+    "Metetǣcing|Wan|On handa|Gelīc|Nēodþearf|Nāwiht|Gecoren metetǣcing|Metes dǣlas|Mā ætīew|Gedōn|Hīw wend|Be þissum tōle|Endebyrdnes|Tōles dǣlas|Nān gelīc metes dǣl ne funden.|Tōdō|Þīn metehord is ǣmtig.",
+    "{n} metes dǣlas|Āweg dō {name}|Ceos metes dǣl her under.|Metes dǣl ne funden.|{a} wan · {b} gelīc|Metes tācna āna beoþ wiðmetene; nā hǣlu ne meteþearf is gescēawod.|Geseoh metes dǣlas|Nān mete|Nān metetǣcing funden|Tōdō mete tō þīnum horde.|Wend þā gecorena þing.|Opena metehord|{n} fundena · {m} būtan gelīcum mete",
+    "Edniwung|Metetǣcinga beoþ gesette be wanum metes dǣlum. Ne þearft þū naman ne webbes bend.|Gewritu|Gewritset|Gewrites lēaf|Sēc nīwe edniwunga|Feta nīwre edniwunge of GitHub and niwa þis tōl.|Sprǣc|Tōles sprǣc|{n} metetǣcinga|{n} land oþþe rīcu|{a}/{b} wan|{n} min · {m} metes dǣlas|Metetǣcinga and metes dǣla naman wuniaþ on þǣre frumlican sprǣce.",
+    "Heafodmete|Briw|Hlāf|Lȳtel mete|Wyrtmete|Sūfel|Undernmete|Swēte mete|Sīdemete|Drinc"
+  ],
   "en-x-anglish": [
-  "Foodhold|Foodcrafts|Add a foodstuff|Look for foodstuffs|Add fitting foodstuff|In your foodhold|Try a byword foodhold|Clear all|Sifters|Land or shire|Kind of meal|Time|All|Any|{n} min|{n} h|Kept on this tool|See foodcrafts",
-  "Foodcraft|Lacking|At hand|Fitting|Needed|None|Chosen foodcraft|Foodstuffs|Show more|Done|Shift the looks|About this tool|Rank by|Tool bays|No fitting foodstuffs.|Add|Your foodhold is empty.",
-  "{n} foodstuffs|Take away {name}|Choose a foodstuff below.|Foodstuff not found.|{a} lacking · {b} fitting|Only foodstuff marks are matched. No sickness or wholesomeness check.|See foodstuffs|No foodstuffs|No foodcrafts found|Add foodstuffs to your hold.|Shift the foodcraft sifters.|Open foodhold|{n} findings · {m} without fitting foodstuffs",
-  "Build|Foodcrafts are ranked by the share of foodstuffs you lack. No sign-in or web link needed.|Writs|Writ hoard|Rights of use|Look for newer builds|Fetch a newer build from GitHub to bring this tool up to date by hand.|Tongue|Tool's own tongue|{n} foodcrafts|{n} lands or shires|{a}/{b} lacking|{n} min · {m} foodstuffs|Foodcraft and foodstuff names stay in their first tongue.",
-  "Main meal|Broth|Bread|Bite|Leaf bowl|Dressing|Morning meal|Sweetmeat|Side dish|Drink"
-],
+    "Foodhold|Foodcrafts|Add a foodstuff|Look for foodstuffs|Add fitting foodstuff|In your foodhold|Try a byword foodhold|Clear all|Sifters|Land or shire|Kind of meal|Time|All|Any|{n} min|{n} h|Kept on this tool|See foodcrafts",
+    "Foodcraft|Lacking|At hand|Fitting|Needed|None|Chosen foodcraft|Foodstuffs|Show more|Done|Shift the looks|About this tool|Rank by|Tool bays|No fitting foodstuffs.|Add|Your foodhold is empty.",
+    "{n} foodstuffs|Take away {name}|Choose a foodstuff below.|Foodstuff not found.|{a} lacking · {b} fitting|Only foodstuff marks are matched. No sickness or wholesomeness check.|See foodstuffs|No foodstuffs|No foodcrafts found|Add foodstuffs to your hold.|Shift the foodcraft sifters.|Open foodhold|{n} findings · {m} without fitting foodstuffs",
+    "Build|Foodcrafts are ranked by the share of foodstuffs you lack. No sign-in or web link needed.|Writs|Writ hoard|Rights of use|Look for newer builds|Fetch a newer build from GitHub to bring this tool up to date by hand.|Tongue|Tool's own tongue|{n} foodcrafts|{n} lands or shires|{a}/{b} lacking|{n} min · {m} foodstuffs|Foodcraft and foodstuff names stay in their first tongue.",
+    "Main meal|Broth|Bread|Bite|Leaf bowl|Dressing|Morning meal|Sweetmeat|Side dish|Drink"
+  ],
   "en-x-american": [
-  "FRIDGE|Recipes, dude|Add some grub|Find your grub|Add the matching stuff|What's in the fridge|Load the demo fridge|Wipe it all|Filters|Country or area|What's cookin'|Time|Everything|Whatever|{n} min|{n} hours|Saved right here, buddy|Check out the recipes",
-  "Recipe|Nope, missing|Got it|Matched|Gotta have|Nada|Your pick|Ingredients|Gimme more|HECK YEAH|Switch the vibe|About this thing|Rank it|App sections|No matching grub, dude.|Throw it in|BRO. This fridge is EMPTY.",
-  "{n} things|Get {name} outta here|Pick some grub down below.|Can't find that grub.|{a} missing · {b} got it|We're just matching ingredient IDs, not checking allergies or nutrition.|Show me the grub|No grub here|No recipes, buddy|Throw some groceries in that fridge!|Tweak your filters.|Open the fridge|{n} results · {m} with ZERO matches",
-  "Version|Rank recipes by what you don't have. NO account. NO internet. Let's go!|Data|Data set|Data rights|Check for updates|Grab a new version from GitHub to update it yourself.|Language|System default|{n} recipes|{n} countries or areas|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names stay in the source language.",
-  "Main event|Soup, dude|Bread|Snack time|Salad|Sauce|BREAKFAST|Dessert|Sides|Drinks"
-],
+    "FRIDGE|Recipes, dude|Add some grub|Find your grub|Add the matching stuff|What's in the fridge|Load the demo fridge|Wipe it all|Filters|Country or area|What's cookin'|Time|Everything|Whatever|{n} min|{n} hours|Saved right here, buddy|Check out the recipes",
+    "Recipe|Nope, missing|Got it|Matched|Gotta have|Nada|Your pick|Ingredients|Gimme more|HECK YEAH|Switch the vibe|About this thing|Rank it|App sections|No matching grub, dude.|Throw it in|BRO. This fridge is EMPTY.",
+    "{n} things|Get {name} outta here|Pick some grub down below.|Can't find that grub.|{a} missing · {b} got it|We're just matching ingredient IDs, not checking allergies or nutrition.|Show me the grub|No grub here|No recipes, buddy|Throw some groceries in that fridge!|Tweak your filters.|Open the fridge|{n} results · {m} with ZERO matches",
+    "Version|Rank recipes by what you don't have. NO account. NO internet. Let's go!|Data|Data set|Data rights|Check for updates|Grab a new version from GitHub to update it yourself.|Language|System default|{n} recipes|{n} countries or areas|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names stay in the source language.",
+    "Main event|Soup, dude|Bread|Snack time|Salad|Sauce|BREAKFAST|Dessert|Sides|Drinks"
+  ],
   "zh-Hans-x-sino": [
-  "熊猫粮仓|八大菜系|添点食材|五湖四海寻食材|把合适的食材放进来|粮仓现有食材|来一份示例菜单|清空粮仓|择菜条件|国家或地区|菜式类别|下厨耗时|全都要|随意|{n} 分钟|{n} 小时|食材账本存于本机|开席看食谱",
-  "菜谱|粮草告急|粮草充足|对上号了|必备食材|空空如也|本次钦点菜式|食材清单|再来一笼|好嘞，收工|切换灯笼明暗|本店介绍|菜谱排列方式|饭馆各区|找了一圈，没找到合适食材。|来一份|斗笠已戴好，粮仓却空空如也。",
-  "{n} 份食材|把 {name} 撤下|请在下面点选食材。|翻遍菜市场也没找到。|尚缺 {a} · 已有 {b}|只按食材编号对照，不做过敏或营养检查。|看食材账本|粮仓空了|未找到菜谱|请先补充粮草，再闯江湖。|换一换择菜条件。|打开熊猫粮仓|{n} 道菜 · {m} 道无一味食材对上",
-  "版本|按缺少食材的比例排列菜谱。戴斗笠、端茶碗、舞功夫都可以，但不用账号和网络。|数据账本|数据清册|数据许可|检查新版|请到 GitHub 取新版，手动更新。|语言选择|跟随系统|{n} 道菜谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 味食材|菜名和食材名沿用原始数据名称。",
-  "主菜|老火汤|包子面包|茶馆小吃|凉拌菜|秘制酱料|早茶|甜点|佐餐小菜|茶饮"
-],
+    "熊猫粮仓|八大菜系|添点食材|五湖四海寻食材|把合适的食材放进来|粮仓现有食材|来一份示例菜单|清空粮仓|择菜条件|国家或地区|菜式类别|下厨耗时|全都要|随意|{n} 分钟|{n} 小时|食材账本存于本机|开席看食谱",
+    "菜谱|粮草告急|粮草充足|对上号了|必备食材|空空如也|本次钦点菜式|食材清单|再来一笼|好嘞，收工|切换灯笼明暗|本店介绍|菜谱排列方式|饭馆各区|找了一圈，没找到合适食材。|来一份|斗笠已戴好，粮仓却空空如也。",
+    "{n} 份食材|把 {name} 撤下|请在下面点选食材。|翻遍菜市场也没找到。|尚缺 {a} · 已有 {b}|只按食材编号对照，不做过敏或营养检查。|看食材账本|粮仓空了|未找到菜谱|请先补充粮草，再闯江湖。|换一换择菜条件。|打开熊猫粮仓|{n} 道菜 · {m} 道无一味食材对上",
+    "版本|按缺少食材的比例排列菜谱。戴斗笠、端茶碗、舞功夫都可以，但不用账号和网络。|数据账本|数据清册|数据许可|检查新版|请到 GitHub 取新版，手动更新。|语言选择|跟随系统|{n} 道菜谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 味食材|菜名和食材名沿用原始数据名称。",
+    "主菜|老火汤|包子面包|茶馆小吃|凉拌菜|秘制酱料|早茶|甜点|佐餐小菜|茶饮"
+  ],
   "zh-Hans-x-libai": [
-  "月下粮仓|天下食方|添一味|寻百味|纳入合味|吾有之味|试一席珍馐|挥袖尽去|择味|山河之国|席间之肴|烹调之时|天地皆纳|任君所择|{n} 分|{n} 时|此间长藏|展卷览食方",
-  "食方|尚缺|已备|相逢|所求|无可觅|今宵所选|百味食材|更览一卷|且罢|明月换星辰|此间何物|列味之序|两处分舟|寻遍山海，未见合味。|添之|举箸欲尝天下味，开厨方觉此间空。",
-  "已有 {n} 味|辞别 {name}|君且于下择一味。|千里寻味，终不可见。|尚缺 {a} · 已逢 {b}|此间惟按食材编号相合，非医者之过敏营养之验。|展览百味|空厨无味|遍寻千方，未有合者|且添百味入吾仓。|另择山河之肴。|开启月下粮仓|寻得 {n} 方 · {m} 方无味相逢",
-  "新卷|循所缺之味多寡，列天下食方。无须开户，无须联网，独坐月下亦可览。|百味之籍|食材籍册|籍册之许可|访新卷|欲见新篇，且向 GitHub 取之，手动更新。|言语流光|随此器之语|{n} 卷食方|{n} 方山河|尚缺 {a}/{b}|{n} 分 · {m} 味食材|食方与食材之名，仍依其原卷。",
-  "席间主肴|一盏热羹|麦香之饼|闲时小食|翠叶凉盘|百味之酱|朝霞之食|甜梦佳肴|佐席佳肴|清泉之饮"
-],
+    "月下粮仓|天下食方|添一味|寻百味|纳入合味|吾有之味|试一席珍馐|挥袖尽去|择味|山河之国|席间之肴|烹调之时|天地皆纳|任君所择|{n} 分|{n} 时|此间长藏|展卷览食方",
+    "食方|尚缺|已备|相逢|所求|无可觅|今宵所选|百味食材|更览一卷|且罢|明月换星辰|此间何物|列味之序|两处分舟|寻遍山海，未见合味。|添之|举箸欲尝天下味，开厨方觉此间空。",
+    "已有 {n} 味|辞别 {name}|君且于下择一味。|千里寻味，终不可见。|尚缺 {a} · 已逢 {b}|此间惟按食材编号相合，非医者之过敏营养之验。|展览百味|空厨无味|遍寻千方，未有合者|且添百味入吾仓。|另择山河之肴。|开启月下粮仓|寻得 {n} 方 · {m} 方无味相逢",
+    "新卷|循所缺之味多寡，列天下食方。无须开户，无须联网，独坐月下亦可览。|百味之籍|食材籍册|籍册之许可|访新卷|欲见新篇，且向 GitHub 取之，手动更新。|言语流光|随此器之语|{n} 卷食方|{n} 方山河|尚缺 {a}/{b}|{n} 分 · {m} 味食材|食方与食材之名，仍依其原卷。",
+    "席间主肴|一盏热羹|麦香之饼|闲时小食|翠叶凉盘|百味之酱|朝霞之食|甜梦佳肴|佐席佳肴|清泉之饮"
+  ],
   "en-x-emoji": [
-  "🧊📦|🍲📖|➕🥕|🔎🥕|➕✅🥕|🧊✅🥕|🧪🧊🥕|🗑️📦|🔎⚙️|🌍|🍽️|⏱️|🌐|🔓|{n} ⏱️|{n} 🕐|💾📱|👀🍲",
-  "🍲|❌|✅|🤝|📋|🚫|🎯🍲|🥕🍅|➕📜|✅|🌗|ℹ️📱|📊↕️|🧭|🔎❌🥕|➕|🧊🈳",
-  "{n} 🥕|➖ {name}|👇🥕👆|🔎❌🥕|❌ {a} · ✅ {b}|🔢🥕✅ · 🚫🩺|👀🥕|🧊🈳|🔎❌🍲|➕🥕🧊|⚙️🔎|🧊📂|🔎 {n} 🍲 · {m} ❌🥕",
-  "🔢|🍲📊❌🥕 · 🚫👤 · 🚫🌐|📊|📚📊|📄🔐|🔎🔄|⬇️ GitHub 🔄|🗣️🌍|⚙️🌍|{n} 🍲|{n} 🌍|❌ {a}/{b}|{n} ⏱️ · {m} 🥕|🍲🥕📛 = 📚📊",
-  "🍽️|🥣|🍞|🍿|🥗|🥫|🌅🍳|🍰|🍚|🥤"
-],
+    "🧊📦|🍲📖|➕🥕|🔎🥕|➕✅🥕|🧊✅🥕|🧪🧊🥕|🗑️📦|🔎⚙️|🌍|🍽️|⏱️|🌐|🔓|{n} ⏱️|{n} 🕐|💾📱|👀🍲",
+    "🍲|❌|✅|🤝|📋|🚫|🎯🍲|🥕🍅|➕📜|✅|🌗|ℹ️📱|📊↕️|🧭|🔎❌🥕|➕|🧊🈳",
+    "{n} 🥕|➖ {name}|👇🥕👆|🔎❌🥕|❌ {a} · ✅ {b}|🔢🥕✅ · 🚫🩺|👀🥕|🧊🈳|🔎❌🍲|➕🥕🧊|⚙️🔎|🧊📂|🔎 {n} 🍲 · {m} ❌🥕",
+    "🔢|🍲📊❌🥕 · 🚫👤 · 🚫🌐|📊|📚📊|📄🔐|🔎🔄|⬇️ GitHub 🔄|🗣️🌍|⚙️🌍|{n} 🍲|{n} 🌍|❌ {a}/{b}|{n} ⏱️ · {m} 🥕|🍲🥕📛 = 📚📊",
+    "🍽️|🥣|🍞|🍿|🥗|🥫|🌅🍳|🍰|🍚|🥤"
+  ],
   "zh-Hans-x-waste": [
-  "冰箱（装东西的箱）|食谱（谱就是食谱）|添加食材进去|搜索要找的食材|加上能加的食材|已经拥有的现有食材|尝试试用示例|全部清空至空|筛选出筛过的选项|国家或国家所在地区|吃的东西的类型|花费的耗时|所有全部|没有限制的不限|耗时 {n} 分钟|耗时 {n} 小时|保存在本机这台机器里|查看可看的食谱",
-  "食谱|缺少还没有的|拥有已经有的|匹配上的匹配|需要所需的|没有任何一个|已选中的选项|作为食材的食材|显示尚未显示的更多|完成已经完成|更换另一主题|关于这个应用本身|排序的排列方式|应用中的应用分区|没找到就是没有找到匹配食材。|添加进去|冰箱为空，说明冰箱里没有东西。",
-  "共有 {n} 项之多|移除不再保留的 {name}|从下方的下面选择食材。|未找到要找的食材。|缺少 {a} · 已匹配 {b}|食材编号对照编号，没有进行未进行的过敏和营养检查。|查看食材的详情|没有任何食材存在|未找得能找到的食谱|请把想添加的食材添加进去。|调整需要调整的筛选。|打开尚未打开的冰箱|共 {n} 个结果 · {m} 个没有匹配的食材",
-  "当前版本号|按照缺少多少食材的比例来排列食谱。无需账号就是不用账号，不联网就是不用联网。|作为数据的数据|包含数据的数据集|数据的许可授权|检查有没有更新出现|下载 GitHub 上的新版本，以新版本替换旧版本，即手动更新。|说话的语言|系统默认的默认值|总计 {n} 道食谱|总计 {n} 个国家或地区|还缺少 {a}/{b}|耗时 {n} 分钟 · 有 {m} 种食材|名称保持原名，所以没有把名称换成新名字。",
-  "主菜|汤类的汤|面包类面包|小吃的小吃|沙拉|酱汁的酱汁|早上吃的早餐|甜的甜点|搭配的配菜|喝的饮品"
-]
+    "冰箱（装东西的箱）|食谱（谱就是食谱）|添加食材进去|搜索要找的食材|加上能加的食材|已经拥有的现有食材|尝试试用示例|全部清空至空|筛选出筛过的选项|国家或国家所在地区|吃的东西的类型|花费的耗时|所有全部|没有限制的不限|耗时 {n} 分钟|耗时 {n} 小时|保存在本机这台机器里|查看可看的食谱",
+    "食谱|缺少还没有的|拥有已经有的|匹配上的匹配|需要所需的|没有任何一个|已选中的选项|作为食材的食材|显示尚未显示的更多|完成已经完成|更换另一主题|关于这个应用本身|排序的排列方式|应用中的应用分区|没找到就是没有找到匹配食材。|添加进去|冰箱为空，说明冰箱里没有东西。",
+    "共有 {n} 项之多|移除不再保留的 {name}|从下方的下面选择食材。|未找到要找的食材。|缺少 {a} · 已匹配 {b}|食材编号对照编号，没有进行未进行的过敏和营养检查。|查看食材的详情|没有任何食材存在|未找得能找到的食谱|请把想添加的食材添加进去。|调整需要调整的筛选。|打开尚未打开的冰箱|共 {n} 个结果 · {m} 个没有匹配的食材",
+    "当前版本号|按照缺少多少食材的比例来排列食谱。无需账号就是不用账号，不联网就是不用联网。|作为数据的数据|包含数据的数据集|数据的许可授权|检查有没有更新出现|下载 GitHub 上的新版本，以新版本替换旧版本，即手动更新。|说话的语言|系统默认的默认值|总计 {n} 道食谱|总计 {n} 个国家或地区|还缺少 {a}/{b}|耗时 {n} 分钟 · 有 {m} 种食材|名称保持原名，所以没有把名称换成新名字。",
+    "主菜|汤类的汤|面包类面包|小吃的小吃|沙拉|酱汁的酱汁|早上吃的早餐|甜的甜点|搭配的配菜|喝的饮品"
+  ],
+  "en-x-corp": [
+    "Inventory Operations|Culinary Portfolio|Initiate ingredient acquisition|Discover ingredient candidates|Onboard matching ingredient|Current inventory assets|Deploy sample inventory|Decommission all inventory|Optimization criteria|Market or region|Meal vertical|Time horizon|Full scope|Unrestricted|{n} min|{n} h|Retained on local infrastructure|Explore culinary opportunities",
+    "Portfolio item|Supply gap|On hand|Aligned|Requirements|No applicable items|Selected opportunity|Input resources|Expand result pipeline|Action completed|Adjust visual strategy|Platform overview|Ranking methodology|Operational areas|No matching resources identified.|Onboard|Inventory throughput is currently zero.",
+    "{n} inventory units|Offboard {name}|Select an input resource below.|Resource lookup yielded no result.|{a} supply gap · {b} aligned|Matching covers ingredient identifiers only; allergy and nutrition assessments are out of scope.|View input requirements|No inventory assets|No culinary opportunities found|Initiate resource acquisition.|Recalibrate the selection criteria.|Open inventory operations|{n} opportunities · {m} with zero resource alignment",
+    "Release version|Opportunities are prioritized by the proportion of input requirements not met by existing inventory. No account or connectivity dependencies.|Data assets|Data portfolio|Data usage terms|Identify available updates|Acquire a newer GitHub release to deploy an update manually.|Language framework|System baseline|{n} opportunities|{n} markets or regions|{a}/{b} unmet|{n} min · {m} requirements|Source names are retained for data lineage.",
+    "Core deliverable|Liquid meal solution|Baked staple|Interim consumption|Fresh-input mix|Flavor enabler|Morning deliverable|Sweet outcome|Supporting deliverable|Hydration solution"
+  ],
+  "en-x-brainrot": [
+    "Fridge check|Recipe rizz|Spawn a food item|Find the grub fr|Add that matching grub|Your food loadout|Load the demo inventory|Delete the whole loadout|Filter the vibe|Country or region|Meal vibe|Time check|Everything fr|Anything, bro|{n} min|{n} hours|Saved on this device, no cap|See the recipes",
+    "Recipe|Missing (L)|Got it (W)|Matched, W|Need this|Nothing, bro|Selected recipe|Food items|More pls|W, done|Change the vibe|About this app|Ranking check|App sections|No matching food, we're cooked.|Add it|Bro, your fridge got negative aura. You're cooked 💀",
+    "{n} items|Yeet {name}|Pick some food below fr.|Food item not found, bruh.|{a} missing · {b} matched|Just matching food IDs, not doing allergy or nutrition checks.|Check the food list|Zero food aura|No recipes, big L|Spawn food in your fridge first.|Fix those filters, bro.|Open the fridge|{n} results · {m} with zero matching food",
+    "Version|Rank recipes by the food you don't have. No account or internet, no cap.|Data|Data stash|Data rights|Check the update drop|Grab the newer GitHub release to update manually.|Language vibe|Default system vibe|{n} recipes|{n} countries or regions|{a}/{b} missing|{n} min · {m} food items|Recipe and food names stay in the original data language.",
+    "Main character meal|Soup arc|Bread meta|Snack check|Salad arc|Sauce buff|Breakfast grind|Dessert W|Side quest|Drink check"
+  ],
+  "en-x-ai": [
+    "{\"view\":\"pantry\"}|{\"view\":\"recipes\"}|{\"op\":\"ingredient.add\"}|{\"op\":\"ingredient.search\"}|{\"op\":\"ingredient.add_match\"}|{\"data\":\"inventory\"}|{\"op\":\"load_sample\"}|{\"op\":\"clear_all\"}|{\"view\":\"filters\"}|{\"field\":\"country\"}|{\"field\":\"meal_type\"}|{\"field\":\"time\"}|{\"filter\":\"all\"}|{\"filter\":\"any\"}|{\"minutes\":{n}}|{\"hours\":{n}}|{\"storage\":\"local\"}|{\"op\":\"recipes.open\"}",
+    "{\"type\":\"recipe\"}|{\"status\":\"missing\"}|{\"status\":\"available\"}|{\"status\":\"matched\"}|{\"status\":\"required\"}|{\"value\":null}|{\"object\":\"selected_recipe\"}|{\"field\":\"ingredients\"}|{\"op\":\"next_page\"}|{\"status\":\"done\"}|{\"op\":\"theme.toggle\"}|{\"view\":\"about\"}|{\"field\":\"ranking_mode\"}|{\"view\":\"sections\"}|{\"status\":\"not_found\",\"type\":\"ingredient\"}|{\"op\":\"add\"}|{\"status\":\"error\",\"reason\":\"PANTRY_EMPTY\"}",
+    "{\"count\":{n}}|{\"op\":\"remove\",\"name\":{name}}|{\"instruction\":\"select_ingredient_below\"}|{\"status\":\"error\",\"reason\":\"INGREDIENT_NOT_FOUND\"}|{\"missing\":{a},\"matched\":{b}}|{\"scope\":\"ingredient_ids_only\",\"allergy_check\":false,\"nutrition_check\":false}|{\"op\":\"ingredients.open\"}|{\"status\":\"empty\",\"resource\":\"pantry\"}|{\"status\":\"not_found\",\"resource\":\"recipes\"}|{\"instruction\":\"add_ingredients\"}|{\"instruction\":\"adjust_filters\"}|{\"op\":\"pantry.open\"}|{\"results\":{n},\"zero_matches\":{m}}",
+    "{\"field\":\"version\"}|{\"task\":\"rank_recipes_by_missing_ingredients\",\"account\":false,\"network\":false}|{\"field\":\"data\"}|{\"field\":\"dataset\"}|{\"field\":\"data_license\"}|{\"op\":\"updates.check\"}|{\"instruction\":\"download_newer_release_from_github\"}|{\"field\":\"language\"}|{\"language\":\"system\"}|{\"recipes\":{n}}|{\"countries\":{n}}|{\"missing\":{a},\"total\":{b}}|{\"minutes\":{n},\"ingredients\":{m}}|{\"catalog_names\":\"source_language\"}",
+    "{\"category\":\"main\"}|{\"category\":\"soup\"}|{\"category\":\"bread\"}|{\"category\":\"snack\"}|{\"category\":\"salad\"}|{\"category\":\"sauce\"}|{\"category\":\"breakfast\"}|{\"category\":\"dessert\"}|{\"category\":\"side\"}|{\"category\":\"drink\"}"
+  ],
+  "grc": [
+    "Ἀποθήκη σίτων|Συντάξεις μαγειρικαί|Πρόσθες σιτίον|Ζήτει τὰ σιτία|Πρόσθες τὸ ἁρμόζον σιτίον|Τὰ σιτία ἃ ἔχεις|Πειρῶ παραδείγματος|Πάντα ἆρον|Ἐκλογαί|Χώρα ἢ τόπος|Εἶδος δείπνου|Χρόνος|Πάντα|Ὁτιοῦν|{n} λεπτά|{n} ὧραι|Ἐν τῷδε τῷ ὀργάνῳ φυλάττεται|Ἴδε τὰς συντάξεις",
+    "Σύνταξις|Ἐνδεῆ|Παρόντα|Σύμφωνα|Χρήσιμα|Οὐδέν|Ἡ ἐκλελεγμένη σύνταξις|Σιτία|Δεῖξον πλείω|Τέλος|Ἄμειψον τὸ χρῶμα|Περὶ τοῦ ὀργάνου|Τάξις|Μέρη τοῦ ὀργάνου|Οὐδὲν ἁρμόζον σιτίον εὑρέθη.|Πρόσθες|Ἡ ἀποθήκη κενή ἐστιν.",
+    "{n} σιτία|Ἆρον {name}|Ἐκλέξαι σιτίον κάτωθεν.|Σιτίον οὐχ εὑρέθη.|{a} λείπει · {b} συμφωνεῖ|Τὰ σημεῖα τῶν σιτίων μόνον συγκρίνει· οὐκ ἰατρικὴ ἐξέτασις.|Ἴδε τὰ σιτία|Οὐδὲν σιτίον|Οὐδεμία σύνταξις εὑρέθη|Πρόσθες σιτία εἰς τὴν ἀποθήκην.|Ἄλλαξον τὰς ἐκλογάς.|Ἄνοιξον τὴν ἀποθήκην|{n} εὑρέματα · {m} ἄνευ συμφώνων σιτίων",
+    "Ἔκδοσις|Αἱ συντάξεις τάττονται κατὰ τὸ μέρος τῶν σιτίων ὧν στερεῖ. Οὐ δεῖ λογαριασμοῦ οὐδὲ δικτύου.|Δεδομένα|Σύνολον δεδομένων|Ἄδεια χρήσεως|Ζήτει νεωτέραν ἔκδοσιν|Λάβε νεωτέραν ἔκδοσιν ἀπὸ GitHub.|Γλῶσσα|Γλῶσσα τοῦ συστήματος|{n} συντάξεις|{n} χῶραι ἢ τόποι|{a}/{b} λείπει|{n} λεπτά · {m} σιτία|Τὰ ὀνόματα τῶν σιτίων καὶ συντάξεων μένει ἐν τῇ πρώτῃ γλώττῃ.",
+    "Κύριον ἔδεσμα|Ζωμός|Ἄρτος|Μικρὸν ἔδεσμα|Λάχανα|Ζωμὸς ἐπιχύματος|Ἀκράτισμα|Γλύκυσμα|Προσφάγιον|Πόμα"
+  ],
+  "la": [
+    "Promptuarium|Praecepta culinaria|Adde materiam cibariam|Quaere materias|Adde materiam congruentem|Quae in promptuario habes|Proba exemplum promptuarii|Omnia remove|Selectio|Regio vel civitas|Genus cibi|Tempus|Omnia|Quodlibet|{n} min|{n} horae|In hoc instrumento servatur|Vide praecepta",
+    "Praeceptum|Desunt|Praesto|Congruunt|Necessaria|Nulla|Praeceptum electum|Materiae cibariae|Plura ostende|Perfectum est|Muta colores|De hoc instrumento|Ordo|Partes instrumenti|Nulla materia congruens inventa est.|Adde|Promptuarium tuum vacuum est.",
+    "{n} materiae|Remove {name}|Elige materiam infra.|Materia non inventa.|{a} desunt · {b} congruunt|Tantum indicia materiarum comparantur; non est examen allergiarum aut nutritionis.|Vide materias|Nullae materiae|Nulla praecepta inventa|Adde materias in promptuarium.|Muta selectiones praeceptorum.|Aperi promptuarium|{n} inventa · {m} sine materiis congruentibus",
+    "Editio|Praecepta ordinantur secundum partem materiarum quae desunt. Neque ratio personalis neque nexus interretialis opus est.|Data|Collectio datorum|Licentia datorum|Quaere editionem novam|Deduc editionem recentiorem e GitHub ut eam manu instituas.|Lingua|Lingua systematis|{n} praecepta|{n} regiones vel civitates|{a}/{b} desunt|{n} min · {m} materiae|Nomina praeceptorum et materiarum in lingua originis manent.",
+    "Ferculum principale|Ius|Panis|Cibus parvus|Herbae|Condimentum|Ientaculum|Dulcia|Ferculum adiunctum|Potus"
+  ],
+  "non": [
+    "Matforði|Matargerðir|Bæt við mat|Leita at mat|Bæt við samsvarandi mat|Matr í forða þínum|Reyn dæmi um forða|Tak allt brott|Val|Land eða hérað|Matar kyn|Tími|Allt|Hvat sem er|{n} min|{n} stundir|Geymt á þessu tæki|Sjá matargerðir",
+    "Matargerð|Vantar|Til staðar|Samræmi|Þörf|Engi|Valin matargerð|Matsefni|Sýn meira|Lokit|Breyt liti|Um þetta tæki|Röð|Hlutar tækis|Engi samsvarandi matr fannst.|Bæt við|Matforði þinn er tómr.",
+    "{n} matsefni|Tak brott {name}|Kjós matsefni hér neðan.|Matsefni fannst eigi.|{a} vantar · {b} samræmi|Einungis merki matsefna eru borin saman; eigi læknispróf um ofnæmi eða næringu.|Sjá matsefni|Engi matr í forða|Engar matargerðir fundust|Bæt mat í forða þinn.|Breyt vali matargerða.|Opna matforða|{n} fundin · {m} án samsvarandi matar",
+    "Gerð|Matargerðir eru settar í röð eftir þeim mat er þik vantar. Eigi þarf nafn né vef.|Vitni|Safn gagna|Leyfi gagna|Leita nýrrar gerðar|Sæk nýrri gerð af GitHub.|Tunga|Tunga tækis|{n} matargerðir|{n} lönd eða héruð|{a}/{b} vantar|{n} min · {m} matsefni|Nöfn matargerða ok matar halda upprunalegri tungu.",
+    "Höfuðmál|Soð|Brauð|Lítill matr|Grœnmeti|Soðning|Morgunverðr|Sætr matr|Meðmatr|Drykkr"
+  ],
+  "tpi": [
+    "Stua bilong kaikai|Ol resipi|Putim kaikai i go insait|Painim kaikai|Putim kaikai i stret|Kaikai yu gat pinis|Traim eksampel stua|Rausim olgeta|Ol filta|Kantri o hap|Kain kaikai|Taim|Olgeta|Wanem kain|{n} minit|{n} aua|I stap long dispela divais|Lukim ol resipi",
+    "Resipi|I sot|I stap|I stret|I mas i stap|Nogat|Resipi yu makim|Ol samting bilong kaikai|Soim sampela moa|Pinis|Senisim kala|Long dispela app|Oda bilong resipi|Ol hap bilong app|Nogat kaikai i stret.|Putim|Stua bilong yu i nating.",
+    "{n} samting|Rausim {name}|Makim wanpela kaikai long daun.|Mipela i no painim dispela kaikai.|{a} i sot · {b} i stret|Mipela i skelim ID bilong kaikai tasol, i no sekim alaji o gutpela kaikai.|Lukim ol samting bilong kaikai|Nogat kaikai|Nogat resipi i kamap|Putim kaikai long stua bilong yu.|Senisim ol filta bilong resipi.|Opim stua|{n} risal · {m} i nogat kaikai i stret",
+    "Vesen|Ol resipi i stap long oda bilong hamas kaikai yu no gat. Yu no nidim akaun o intanet.|Data|Hip data|Laikens bilong data|Sekim ol apdet|Daunlodim nupela vesen long GitHub bilong apdetim.|Tokples|Tokples bilong sistem|{n} resipi|{n} kantri o hap|{a}/{b} i sot|{n} minit · {m} samting bilong kaikai|Nem bilong resipi na kaikai i stap long tokples bilong as bilong data.",
+    "Bikpela kaikai|Sup|Bret|Liklik kaikai|Salet|Sos|Moning kaikai|Swit kaikai|Kaikai bilong sait|Dring"
+  ],
+  "zh-Hans-x-service": [
+    "亲亲的冰箱|为您推荐的食谱|请添加食材哦|请问您想找什么食材呢|为您添加匹配食材|您目前已有的食材|亲亲试用一下示例食材吧|为您清空全部|为您筛选|请选择国家或地区|请选择餐食类型|请选择时间|全部都可以哦|不限哦|{n} 分钟|{n} 小时|已为您保存在此设备|亲亲请查看食谱",
+    "食谱哦|暂时缺少|目前已有|为您匹配|所需食材|暂时没有哦|您当前选中的食谱|所需食材清单|为您查看更多|好的呢|为您切换主题|关于本应用|为您排序|应用分区|亲亲，暂时没有找到匹配食材哦。|为您添加|亲亲，您的冰箱目前暂未检测到食材哦～",
+    "目前有 {n} 项哦|为您移除 {name}|亲亲，请在下方选择食材哦。|抱歉，暂未找到该食材哦。|暂时缺少 {a} · 已为您匹配 {b}|亲亲，目前仅核对食材编号哦，并非过敏或营养检查。|为您展示食材|暂时没有食材哦|抱歉，暂未找到食谱。|亲亲，请先添加食材哦。|建议您调整一下筛选条件哦。|为您打开冰箱|为您找到 {n} 个结果 · {m} 个暂时无匹配食材",
+    "当前版本|亲亲，本应用按缺少食材比例为您排列食谱哦，无需账号或网络。|相关数据|数据集哦|数据授权|为您检查更新|亲亲，可以前往 GitHub 下载新版手动更新哦。|请选择语言|跟随系统哦|为您提供 {n} 道食谱|涵盖 {n} 个国家或地区|暂时缺少 {a}/{b}|约 {n} 分钟 · {m} 种食材|亲亲，食谱和食材名称暂按原始数据语言显示哦。",
+    "主菜哦|汤品哦|面包哦|小吃哦|沙拉哦|酱料哦|早餐哦|甜点哦|配菜哦|饮品哦"
+  ],
+  "zh-Hans-x-click": [
+    "震惊冰箱|食谱真相|万万没想到，添加食材|究竟有哪些食材？搜索|点击添加竟然匹配的食材|冰箱里的惊人食材|试试令人意外的示例|震惊！一次清空全部|真相筛选|竟是这些国家或地区|菜式大揭秘|耗时竟是|居然全部|竟不限时|竟要 {n} 分钟|竟要 {n} 小时|数据竟然只存本机|必看！食谱揭秘",
+    "惊人食谱|竟然缺少|居然已有|匹配内幕|竟需要|竟然没有|本期揭秘食谱|食材大起底|点击查看更多真相|完结！|主题大反转|关于本应用的真相|排名幕后|页面揭秘|万万没想到，食材竟没有匹配！|点击添加|震惊！打开冰箱之后，食材竟全部缺席！",
+    "竟然有 {n} 项|点击移除 {name}|下一步竟是选择食材！|搜索结果令人意外：未找到食材。|竟缺 {a} · 居然匹配 {b}|食材匹配的真相：仅对照 ID，不检查过敏或营养。|揭秘食材列表|竟然没有食材|惊人结果：未找到食谱|下一步竟是添加食材！|筛选条件可以这样调整！|揭开冰箱的真相|竟有 {n} 个结果 · {m} 个无匹配",
+    "版本大揭秘|真相来了！食谱按缺少食材比例排名，无需账号或联网。|数据揭秘|数据集大起底|数据授权真相|震惊，检查更新|竟然可以从 GitHub 下载新版手动更新！|语言揭秘|居然跟随系统|竟收录 {n} 道食谱|竟涵盖 {n} 个国家或地区|竟缺 {a}/{b}|耗时竟 {n} 分钟 · {m} 种食材|菜谱和食材的名字竟然保留原始语言！",
+    "主菜大揭秘|汤品的真相|面包大起底|竟是小吃|沙拉内幕|酱料大揭秘|早餐令人意外|甜点真相|配菜揭秘|饮品大起底"
+  ],
+  "en-x-singlish": [
+    "Fridge stock|Recipes|Add ingredient|Find ingredient|Add the matching one|What you got|Try sample stock|Clear everything|Filters|Country or region|Meal type|Time|All|Anything also can|{n} min|{n} hours|Saved on this device|See recipes",
+    "Recipe|Don't have|Got|Match|Need|Don't have any|Selected recipe|Ingredients|Show more lah|Done already|Change theme|About this app|Rank by|App sections|Cannot find matching ingredient.|Add|Fridge empty already lah.",
+    "{n} ingredients|Remove {name}|Choose the ingredient below.|Cannot find ingredient leh.|{a} missing · {b} got|Match ingredient ID only, not allergy or nutrition check, ah.|See ingredients|No ingredients yet|No recipe found|Add some ingredients first lor.|Change the filters can.|Open fridge stock|{n} results · {m} got no matching ingredient",
+    "Version|Recipes ranked by how many ingredients you don't have. No account, no internet also can.|Data|Dataset|Data licence|Check update|Download newer version from GitHub, then update yourself.|Language|System default|{n} recipes|{n} countries or regions|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names still in the original language.",
+    "Main dish|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side dish|Drink"
+  ],
+  "jam": [
+    "Food store|Resipi dem|Put in ingredient|Luk fi ingredient|Put in di matching ingredient|Weh yuh gat|Try di sample food store|Tek out everyting|Filtas|Country or region|Kain a food|Time|Everyting|Any one|{n} min|{n} hour|Save pon dis device|Luk pon di resipi dem",
+    "Resipi|Short|Deh yah|Match|Need|Nuttin|Resipi weh yuh pick|Ingredient dem|Show more|Done|Change di theme|Bout dis app|Order|App part dem|Nuh ingredient nuh match.|Put in|Yuh food store empty.",
+    "{n} ingredient|Tek out {name}|Pick one ingredient down yah.|Wi nuh find di ingredient.|{a} short · {b} match|A jus ingredient ID wi match. Wi nuh check food allergy or nutrition.|Luk pon di ingredient dem|Nuh ingredient|Wi nuh find no resipi|Put some ingredient eena yuh food store.|Change di resipi filta dem.|Open di food store|{n} result · {m} wid no matching ingredient",
+    "Version|Wi rank di resipi dem by di amount a ingredient yuh nuh gat. Yuh nuh need account or internet.|Data|Dataset|Data licence|Check fi update|Download di new version from GitHub fi update it yuhself.|Language|System language|{n} resipi|{n} country or region|{a}/{b} short|{n} min · {m} ingredient|Di resipi an ingredient name dem stay eena di original language.",
+    "Main food|Soup|Bread|Snack|Salad|Sauce|Breakfast|Sweet ting|Side dish|Drink"
+  ],
+  "hwc": [
+    "Food stash|Recipes|Add one ingredient|Look for ingredients|Add da matching ingredient|What you get|Try da sample stash|Clear everyting|Filters|Country or area|Kine dish|Time|All|Any kine|{n} min|{n} hours|Stay saved on dis device|Check da recipes",
+    "Recipe|No mo|Get um|Match|Need|None|Recipe you picked|Ingredients|Show moa|Pau|Change da theme|About dis app|Ranking order|App sections|No mo matching ingredients.|Add um|Your food stash stay empty.",
+    "{n} ingredients|Take out {name}|Pick one ingredient down dea.|No can find da ingredient.|{a} missing · {b} get um|Only match ingredient IDs. Dis no check allergies or nutrition.|Check da ingredients|No mo ingredients|No can find recipes|Put some ingredients in your stash.|Change da recipe filters.|Open da stash|{n} results · {m} no mo matching ingredients",
+    "Version|Recipes stay ranked by how much ingredients you no get. No need account or internet.|Data|Dataset|Data license|Check fo updates|Get one newer release from GitHub fo update um yourself.|Language|System language|{n} recipes|{n} countries or areas|{a}/{b} missing|{n} min · {m} ingredients|Recipe an ingredient names stay in da original language.",
+    "Main dish|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side dish|Drink"
+  ],
+  "enm": [
+    "Thy mete-stoor|Receytes|Putte an ingredient|Seke ingredients|Putte the fittinge ingredient|Mete that thou hast|Assaye a sample stoor|Do awey alle|Choysis|Lond or regioun|Manere of mete|Tyme|Alle|Any|{n} min|{n} houres|Ykept in this instrument|Loke on receytes",
+    "Receyte|Lacking|At honde|According|Nedful|Noon|Receyte ychosen|Ingredients|Shewe mo|Ydoon|Chaunge the colour|Of this instrument|Ordeyning|Partes of this instrument|No fitting ingredient is yfound.|Putte in|Thy mete-stoor is voyd.",
+    "{n} ingredients|Do awey {name}|Chese an ingredient beneath.|Ingredient is nat yfound.|{a} lacking · {b} according|The marks of ingredients oonly been compared; no assay of allergie or norisshinge.|Loke on ingredients|No ingredients|No receytes yfound|Putte ingredients in thy mete-stoor.|Chaunge the choysis of receytes.|Opene thy mete-stoor|{n} thinges yfound · {m} noon according ingredient",
+    "Versioun|Receytes been ordeyned by the part of ingredients that thou lackest. No account ne web is nedeful.|Data|Gathering of data|Licence of data|Seke a newe versioun|Fetche a newe versioun from GitHub to renew by honde.|Langage|Langage of the instrument|{n} receytes|{n} londes or regiouns|{a}/{b} lacking|{n} min · {m} ingredients|Names of receytes and ingredients dwelle in hir first langage.",
+    "Chief mete|Pottage|Breed|Morsel|Sallet|Sauce|Morwe mete|Swete mete|By-mete|Drink"
+  ],
+  "en-x-late": [
+    "Larder|Culinary receipts|Add an ingredient|Search for ingredients|Add the corresponding ingredient|Provisions in your larder|Try a specimen larder|Remove the entirety|Selection criteria|Country or territory|Description of dish|Duration|All|Indifferent|{n} min|{n} hours|Retained upon this device|Examine the receipts",
+    "Receipt|Deficient|In stock|Corresponding|Requisite|None|Receipt selected|Ingredients|Display further particulars|Concluded|Alter the appearance|Concerning this application|Order of arrangement|Divisions of the application|No corresponding ingredient has been found.|Add|Your larder is entirely empty.",
+    "{n} ingredients|Remove {name}|Pray select an ingredient below.|The ingredient could not be found.|{a} deficient · {b} corresponding|Ingredient identifiers alone are compared; this is no examination of allergies or nutrition.|Inspect the ingredients|No provisions|No receipts found|Please furnish your larder with ingredients.|Adjust the selection criteria.|Open the larder|{n} results · {m} without corresponding ingredients",
+    "Edition|Receipts are arranged according to the proportion of ingredients deficient in one's larder. Neither an account nor internet connection is required.|Data|Collection of data|Licence of the data|Ascertain whether updates exist|Obtain a more recent edition from GitHub to update by hand.|Language|Language of the system|{n} receipts|{n} countries or territories|{a}/{b} deficient|{n} min · {m} ingredients|The names of receipts and ingredients retain their original language.",
+    "Principal dish|Soup|Bread|Light refreshment|Salad|Sauce|Breakfast|Dessert|Accompanying dish|Beverage"
+  ],
+  "sco": [
+    "Food press|Receipts|Eik an ingredient|Seek ingredients|Eik the richt ingredient|In yer food press|Try a sample food press|Clear aa|Filters|Kintra or airt|Kind o meal|Time|Aa|Ony|{n} min|{n} oors|Keepit on this device|See the receipts",
+    "Receipt|Wantin|At haun|Matchin|Needit|Nane|Chosen receipt|Ingredients|Shaw mair|Dune|Chynge the theme|Aboot this app|Orderin mode|App pairts|Nae matchin ingredients.|Eik|Yer food press is tuim.",
+    "{n} ingredients|Tak awa {name}|Wale an ingredient doon here.|Ingredient no fund.|{a} wantin · {b} matchin|It juist matches ingredient IDs. It disna check allergies or nutrition.|See ingredients|Nae ingredients|Nae receipts fund|Eik ingredients tae yer food press.|Chynge the receipt filters.|Appen the food press|{n} results · {m} wi nae matchin ingredients",
+    "Version|Receipts are ranked by the share o ingredients ye dinna hae. Nae accoont or internet needit.|Data|Dataset|Data licence|Check for updates|Doonload a newer version frae GitHub tae update by haun.|Leid|System leid|{n} receipts|{n} kintras or airts|{a}/{b} wantin|{n} min · {m} ingredients|Receipt and ingredient names bide in their source leid.",
+    "Main dish|Broo|Breid|Snack|Salat|Sauce|Mornin meal|Sweet|Side dish|Drink"
+  ],
+  "en-x-polari": [
+    "Nosh stash|Bona recipes|Add some nosh|Vada for ingredients|Add the matching nosh|Nosh you've got|Vada the sample stash|Nanti all nosh|Filters|Country or patch|Kind o' nosh|Time|All|Any|{n} min|{n} hours|Kept on this device|Vada the recipes",
+    "Recipe|Nanti|Got it|Bona match|Need|Nanti|Chosen recipe|Nosh bits|Vada some more|Bona, done|Change the look|About this app|Ranking|App parts|Nanti matching ingredients.|Add|Nanti nosh in your stash, dear.",
+    "{n} ingredients|Take away {name}|Vada below and pick an ingredient.|Nanti, ingredient not found.|{a} nanti · {b} matching|Only ingredient IDs are matched, not allergies or nutrition.|Vada the ingredients|Nanti ingredients|Nanti recipes found|Add some bona nosh to your stash.|Adjust the recipe filters.|Open the nosh stash|{n} results · {m} with nanti matching ingredients",
+    "Version|Vada recipes ranked by the ingredients you haven't got. Nanti account, nanti internet required.|Data|Dataset|Data licence|Vada for updates|Fetch a newer release from GitHub to update by hand.|Parly|System parly|{n} recipes|{n} countries or regions|{a}/{b} nanti|{n} min · {m} ingredients|Recipe and ingredient names keep their source language.",
+    "Main nosh|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dolly dessert|Side dish|Drink"
+  ],
+  "en-x-cockney": [
+    "Food cupboard|Recipes|Add a bit of grub|Have a butcher's for ingredients|Add the matching grub|Grub in your cupboard|Try the sample cupboard|Clear the lot|Filters|Country or region|Kind of nosh|Time|The whole lot|Any old one|{n} min|{n} hours|Saved on this device|Have a butcher's at recipes",
+    "Recipe|Missing|Got it|Matches|Need|None|Your chosen recipe|Ingredients|Have a butcher's at more|Sorted|Change the look|About this app|Ranking|App sections|No matching grub, guv.|Add it|Blimey, your cupboard's bare.",
+    "{n} ingredients|Take {name} out|Pick an ingredient down below.|Can't find that one.|{a} missing · {b} matching|Only checking ingredient IDs, not allergies or nutrition.|Have a butcher's at ingredients|No grub here|No recipes found|Put some grub in the cupboard.|Tweak the filters.|Open the cupboard|{n} results · {m} with no matching grub",
+    "Version|Recipes ranked by how much grub you ain't got. No account or internet needed.|Data|Dataset|Data licence|Have a butcher's for updates|Get a newer GitHub release to update it yourself.|Lingo|System lingo|{n} recipes|{n} countries or regions|{a}/{b} missing|{n} min · {m} ingredients|Names stay in the source lingo.",
+    "Main grub|Soup|Bread|Snack|Salad|Sauce|Breakfast|Pudding|Side dish|Drink"
+  ],
+  "en-x-aussie": [
+    "Tucker stash|Recipes|Add some tucker|Find ingredients|Add the matching ingredient|Tucker you've got|Give the sample stash a go|Clear the lot|Filters|Country or region|Meal type|Time|All|Whatever suits|{n} min|{n} hours|Saved right here, mate|Check out the recipes",
+    "Recipe|Missing|Got it|Matched|Needed|None|Your pick|Ingredients|Show a bit more|No worries|Switch theme|About this app|Ranking|App sections|No matching ingredient, mate.|Add it|Crikey, the fridge is empty.",
+    "{n} ingredients|Chuck out {name}|Pick an ingredient below, mate.|Can't find that ingredient.|{a} missing · {b} matched|Just matching ingredient IDs, not allergy or nutrition checks.|See the ingredients|No tucker|No recipes found|Chuck a few ingredients in the stash.|Adjust those filters.|Open the tucker stash|{n} results · {m} with no matching ingredients",
+    "Version|Recipes ranked by the proportion of tucker you're missing. No account or internet needed, no worries.|Data|Dataset|Data licence|Check for updates|Grab a newer version from GitHub to update it yourself.|Language|System default|{n} recipes|{n} countries or regions|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names stay in their original language.",
+    "Main dish|Soup|Bread|Snack|Salad|Sauce|Brekkie|Dessert|Side dish|Drink"
+  ],
+  "tok": [
+    "poki moku|nasin pi pali moku|o pana e ijo moku|o alasa e ijo moku|o pana e ijo moku pi sama|ijo moku sina|o lukin e poki moku sitelen|o weka e ale|nasin pi luka wile|ma|kulupu moku|tenpo|ale|ale li pona|{n} min|{n} h|awen lon ilo ni|o lukin e nasin moku",
+    "nasin moku|ala|lon|sama|wile|ala|nasin moku ni|ijo moku|o lukin e sin|pini|o ante e kule|ijo pi ilo ni|nasin pi nanpa|kipisi ilo|ijo moku pi sama li lon ala.|o pana|poki moku sina li jo ala e moku.",
+    "{n} ijo moku|o weka e {name}|o wile e ijo moku lon anpa.|mi alasa ala e ijo moku.|{a} ala · {b} sama|ilo li lukin e nimi nanpa pi ijo moku taso. ona li lukin ala e sijelo.|o lukin e ijo moku|ijo moku ala|nasin moku ala|o pana e ijo moku lon poki sina.|o ante e nasin wile.|o open e poki moku|{n} ijo · {m} li sama ala e ijo moku",
+    "nanpa sin|ilo li nanpa e nasin moku tan mute pi ijo moku ala. sina wile ala e nimi anu linja sona.|sona|kulupu sona|ken pi sona|o alasa e sin|o kama jo e ilo sin tan GitHub.|toki|toki pi ilo|{n} nasin moku|{n} ma|{a}/{b} ala|{n} min · {m} ijo moku|nimi pi nasin moku en ijo moku li awen lon toki open.",
+    "moku suli|telo moku|pan|moku lili|kili laso|telo moku|moku pi open suno|moku suwi|moku poka|telo"
+  ]
 };
 
 const INVERTED = Object.freeze(Object.fromEntries([...Object.entries({
@@ -327,11 +497,62 @@ function martianText(text) {
 }
 LOCALE_PACKS['en-x-morse'] = LOCALE_PACKS.en.map(group => group.split('|').map(morse).join('|'));
 LOCALE_PACKS['zh-Hans-x-mars'] = LOCALE_PACKS['zh-Hans'].map(group => group.split('|').map(martianText).join('|'));
+
+/* Reproducible project-local token vocabulary. The JSON copy is checked
+   against this constant in the repository tests; never reorder existing IDs. */
+const TOKEN_VOCABULARY = Object.freeze(["<pad>","<unk>","<bos>","<eos>"," ",",",".","/","About","Add","Adjust","All","Any","Application","Available","Bread","Breakfast","Check","Choose","Clear","Country","Data","Dataset","Dessert","Done","Download","Drink","Filters","GitHub","ID","IDs","In","Ingredient","Ingredients","Language","Main","Matched","Matches","Meal","Missing","No","None","Not","Open","Pantry","Ranking","Recipe","Recipes","Remove","Required","Salad","Sauce","Search","See","Selected","Show","Side","Snack","Soup","Stored","Switch","System","Time","Token","Try","Version","View","Your","a","account","all","allergy","an","and","app","below","by","check","color","countries","default","device","do","empty","filters","for","found","from","have","hours","how","ingredient","ingredients","internet","is","items","language","license","manually","many","matched","matching","min","missing","mode","more","names","newer","no","not","nutrition","on","only","or","pantry","ranked","recipe","recipes","release","required","results","retain","sample","sections","source","the","their","theme","this","to","type","update","updates","with","you","your","·"]);
+const TOKEN_VOCAB_VERSION = 1;
+const TOKEN_INDEX = new Map(TOKEN_VOCABULARY.map((token,id)=>[token,id]));
+function tokenIdText(text) {
+  const tokens=String(text).match(/\{\w+\}|[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:\.\d+)?|\s+|[^\s]/gu)||[];
+  return '['+tokens.map(token=>token.startsWith('{') ? token : (TOKEN_INDEX.get(token) ?? 1)).join(', ')+']';
+}
+const HIERO = Object.freeze({"a":"𓄿","b":"𓃀","c":"𓎡","d":"𓂧","e":"𓇋","f":"𓆑","g":"𓎼","h":"𓉔","i":"𓇋","j":"𓆓","k":"𓎡","l":"𓃭","m":"𓅓","n":"𓈖","o":"𓅱","p":"𓊪","q":"𓈎","r":"𓂋","s":"𓋴","t":"𓏏","u":"𓅱","v":"𓆑","w":"𓅱","x":"𓎡𓋴","y":"𓇌","z":"𓊃"});
+const CUNEIFORM = Object.freeze({"a":"𒀀","b":"𒁀","c":"𒅗","d":"𒁕","e":"𒂊","f":"𒉺","g":"𒂵","h":"𒄩","i":"𒄿","j":"𒍝","k":"𒅗","l":"𒆷","m":"𒈠","n":"𒈾","o":"𒌑","p":"𒉺","q":"𒅗","r":"𒊏","s":"𒊓","t":"𒋫","u":"𒌋","v":"𒁀","w":"𒌋","x":"𒅗𒊓","y":"𒄿","z":"𒍝"});
+const LEET = Object.freeze({a:'4',b:'8',e:'3',g:'6',i:'1',l:'1',o:'0',s:'5',t:'7',z:'2'});
+const BRAILLE = Object.freeze({"a":"⠁","b":"⠃","c":"⠉","d":"⠙","e":"⠑","f":"⠋","g":"⠛","h":"⠓","i":"⠊","j":"⠚","k":"⠅","l":"⠇","m":"⠍","n":"⠝","o":"⠕","p":"⠏","q":"⠟","r":"⠗","s":"⠎","t":"⠞","u":"⠥","v":"⠧","w":"⠺","x":"⠭","y":"⠽","z":"⠵"});
+const replaceLetters = (text,map) => String(text).replace(/\{\w+\}|[a-z]/gi, c=>c.startsWith('{')?c:map[c.toLowerCase()]??c);
+function utf8Chunks(text,convert) { return String(text).split(/(\{\w+\})/g).filter(Boolean).map(chunk=>chunk.startsWith('{')?chunk:convert(new TextEncoder().encode(chunk))).join(' '); }
+const binaryText = text=>utf8Chunks(text,b=>Array.from(b,x=>x.toString(2).padStart(8,'0')).join(' '));
+const hexText = text=>utf8Chunks(text,b=>Array.from(b,x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' '));
+const base64Text = text=>utf8Chunks(text,b=>btoa(String.fromCharCode(...b)));
+function zalgoText(text) {
+  let pos=0; const marks=['\u0334','\u0335','\u0336','\u0337','\u0338'];
+  return String(text).replace(/\{\w+\}|[a-z]/gi, c=>c.startsWith('{')?c:c+marks[pos++%marks.length]);
+}
+const BRAILLE_PUNCT = {'.':'⠲',',':'⠂','?':'⠦','!':'⠖',':':'⠒',';':'⠆'};
+function brailleText(text) {
+  return String(text).replace(/\{\w+\}|[A-Za-z]|[.,?!:;]/g,c=>c.startsWith('{')?c:(BRAILLE[c.toLowerCase()] ? (c===c.toUpperCase()?'⠠':'')+BRAILLE[c.toLowerCase()] : BRAILLE_PUNCT[c]??c));
+}
+const makeEnglish = (id,fn) => { LOCALE_PACKS[id]=LOCALE_PACKS.en.map(group=>group.split('|').map(fn).join('|')); };
+makeEnglish('en-x-hiero',s=>replaceLetters(s,HIERO));
+makeEnglish('en-x-leet',s=>replaceLetters(s,LEET));
+makeEnglish('en-x-binary',binaryText);
+makeEnglish('en-x-token',tokenIdText);
+makeEnglish('sux-x-approx',s=>replaceLetters(s,CUNEIFORM));
+makeEnglish('en-x-hex',hexText);
+makeEnglish('en-x-base64',base64Text);
+makeEnglish('en-x-zalgo',zalgoText);
+makeEnglish('en-x-braille',brailleText);
+makeEnglish('zxx-x-silent',s=>(s.match(/\{\w+\}/g)||[]).join(' ')||'\u200B');
+const NON_SEQUITURS=['收到，月亮今天也上班。','了解，电梯已经到二楼。','好的，窗外那只鸟还在飞。','明白，茶水刚泡好。','嗯嗯，外面的云挺圆。','在的，隔壁桌有人。'];
+let replyIndex=0;
+LOCALE_PACKS['zh-Hans-x-read']=LOCALE_PACKS['zh-Hans'].map(group=>group.split('|').map(s=>NON_SEQUITURS[replyIndex++%NON_SEQUITURS.length]+'（'+s+'）').join('|'));
+const GLOSSES={"qya-x-lab":{"pantry":"mastasan","recipes":"maxa-","addIngredient":"matta","search":"hir- matta","addMatching":"matta","inPantry":"matta","recipe":"maxa-","ingredients":"matta","required":"maurë","meal":"mat","country":"nórë","time":"lúmë","done":"telya","language":"lambë","seeIngredients":"cen- matta","view":"cen- maxa-","emptyPantry":"ú-matta","openPantry":"mastasan","main":"mat","bread":"massa","salad":"quëa","drink":"yulda"},"sjn-x-lab":{"pantry":"math","recipes":"mad-","addIngredient":"math","search":"hir- math","inPantry":"math","recipe":"mad-","ingredients":"math","country":"dôr","time":"lû","all":"pân","language":"lam","view":"tir-","seeIngredients":"tir- math","emptyPantry":"math","openPantry":"math","main":"math","bread":"bas","drink":"sog-"},"art-x-doth":{"pantry":"jolinikh","recipes":"jolinat","addIngredient":"jolinikh","search":"jolinikh","inPantry":"jolinikh","recipe":"jolinat","ingredients":"jolinikh","meal":"adakhat","time":"affin","language":"Dothraki","seeIngredients":"jolinikh","view":"jolinat","emptyPantry":"jolinikh","openPantry":"jolinikh","main":"jolinikh","breakfast":"aena","drink":"adakhat"},"art-x-navi":{"pantry":"syuve","recipes":"yom","addIngredient":"syuve","search":"fwew syuveti","inPantry":"syuve","recipe":"yom","ingredients":"syuve","language":"lìʼfya","time":"trr","view":"nìn","seeIngredients":"nìn syuveti","noMatching":"ke run","notFound":"ke run","emptyPantry":"ke syuve","openPantry":"syuve","main":"syuve","salad":"fkxen","drink":"pay"}};
+for(const [id,words] of Object.entries(GLOSSES)){
+  LOCALE_PACKS[id]=LOCALE_PACKS.en.map((group,g)=>group.split('|').map((s,k)=>words[LOCALE_KEYS[g][k]]?words[LOCALE_KEYS[g][k]]+' · '+s:s).join('|'));
+}
+makeEnglish('en-x-python',s=>'print('+JSON.stringify(s)+')');
+makeEnglish('en-x-c',s=>'puts('+JSON.stringify(s)+');');
+makeEnglish('en-x-sql',s=>"SELECT '"+s.replaceAll("'","''")+"' AS message;");
+
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
 function resolveLocale(requested) {
   const input = String(requested || '').toLowerCase().replaceAll('_', '-');
+  const exact = Object.keys(LOCALE_NAMES).find(id=>id.toLowerCase()===input);
+  if(exact) return exact;
   if (input === 'zh-hans-x-ciallo') return 'zh-Hans-x-ciallo';
   if (input === 'zh-hans-x-jiahao') return 'zh-Hans-x-jiahao';
   if (input === 'tlh-x-lab') return 'tlh-x-lab';
@@ -353,7 +574,7 @@ function resolveLocale(requested) {
 }
 function translate(locale, key, values = {}) {
   const message = DICTIONARIES[locale]?.[key] ?? DICTIONARIES.en[key] ?? key;
-  return message.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+  return message.replace(/\{(\w+)\}/g, (_, name) => locale === 'en-x-ai' ? JSON.stringify(values[name] ?? '') : String(values[name] ?? ''));
 }
 const REGION_ALIASES = Object.freeze({Korea:'KR', Russia:'RU', Taiwan:'TW', Turkey:'TR', Iran:'IR', Syria:'SY', Laos:'LA', Vietnam:'VN', Bolivia:'BO', Venezuela:'VE', Tanzania:'TZ', 'Ivory Coast':'CI', 'DR Congo':'CD', Kosovo:'XK', Moldova:'MD', 'United States':'US', 'United Kingdom':'GB'});
 let regionIndex;
@@ -374,4 +595,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText };

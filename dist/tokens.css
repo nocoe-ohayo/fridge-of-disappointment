@@ -1,7 +1,7 @@
 /* Design tokens for both installed shells. No packaged Apple assets. */
 :root {
   color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Segoe UI Historic", "Unicode", sans-serif;
   --window: #f2f2f7;
   --side: #f2f2f7;
   --surface: #ffffff;

@@ -386,3 +386,10 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
   .glass-switch::before { background: var(--lens-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .glass-switch::after { display: none; }
 }
+
+.language-caption { display: flex; min-width: 0; flex: 1; align-items: center; gap: var(--space-8); overflow-wrap: anywhere; }
+.language-caption svg, .token-guide svg { flex: none; width: var(--icon-size); height: var(--icon-size); }
+.language-row select { max-width: 65%; }
+.token-guide { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); padding: var(--space-8) var(--space-16); background: var(--surface); border-bottom: var(--hairline) solid var(--separator); color: var(--text); font-size: var(--type-12); }
+:root[data-symbolic='true'] { --mobile-bottom-space: var(--metric-160); }
+:root[data-symbolic='true'] .tab-bar button span { font-size: var(--type-11); overflow-wrap: anywhere; }

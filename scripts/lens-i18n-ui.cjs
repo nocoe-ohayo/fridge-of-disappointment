@@ -31,7 +31,10 @@ async function main(){
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
-    assert.deepEqual(order.slice(-21),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','lzh-x-classic','en-x-lolcat','en-x-pirate','en-x-bard','ang-x-lab','en-x-anglish','en-x-american','zh-Hans-x-sino','zh-Hans-x-libai','en-x-sga','en-x-emoji','en-x-morse','zh-Hans-x-mars','zh-Hans-x-waste','yue','zh-Hans','zh-Hant']);
+    const keys=Object.keys(LOCALE_NAMES);
+    assert.deepEqual(order,['auto',...keys.filter(id=>!id.startsWith('zh-')&&!id.includes('-x-')&&id!=='yue'),...keys.filter(id=>id.includes('-x-')),'yue','zh-Hans','zh-Hant']);
+    assert.deepEqual(order.slice(-3),['yue','zh-Hans','zh-Hant']);
+    assert.deepEqual(order.slice(0,2),['auto','en']);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -50,6 +53,7 @@ async function main(){
     await page.locator('[data-cancel-locale]').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     for(const locale of Object.keys(LOCALE_NAMES)) {
+      assert.ok(await page.locator('.language-caption svg').isVisible());
       await page.locator('[data-locale-picker]').selectOption(locale);
       if(['en-x-american','zh-Hans-x-sino'].includes(locale)) {
         assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
@@ -57,6 +61,10 @@ async function main(){
         await page.locator('[data-confirm-locale]').click();
       }
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
+      if(locale==='en-x-token') {
+        assert.ok(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).isVisible());
+        assert.equal(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json');
+      }
       assert.equal(await page.locator('html').getAttribute('dir'),locale==='ar'?'rtl':'ltr');
       assert.equal(await page.locator('#close-dialog').innerText(),translate(locale,'done'));
       await page.locator('#close-dialog').click();
@@ -82,6 +90,7 @@ async function main(){
       if(locale==='en-x-bard') await page.screenshot({path:'build/qa/shakespearean-locale.png'});
       if(locale==='zh-Hans-x-libai') await page.screenshot({path:'build/qa/poetic-locale.png'});
       if(locale==='en-x-sga') await page.screenshot({path:'build/qa/galactic-locale.png'});
+      for(const [key,name] of [['en-x-token','token-id'],['en-x-hiero','hieroglyphs'],['en-x-ai','ai-protocol'],['en-x-binary','binary'],['zxx-x-silent','silent'],['en-x-python','python'],['en-x-c','c'],['en-x-sql','sql']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       for(const [key,name] of [['en-x-emoji','emoji'],['en-x-morse','morse'],['zh-Hans-x-mars','martian'],['zh-Hans-x-waste','waste']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       for(const [key,name] of [['ang-x-lab','old-english'],['en-x-anglish','anglish'],['en-x-american','super-american'],['zh-Hans-x-sino','super-chinese']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       await page.locator('#tab-pantry').click();
@@ -92,7 +101,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('38 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('75 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }

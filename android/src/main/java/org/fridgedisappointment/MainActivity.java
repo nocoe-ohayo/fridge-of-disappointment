@@ -16,6 +16,7 @@ import android.widget.FrameLayout;
 
 public final class MainActivity extends Activity {
     private static final String RELEASES = "https://github.com/nocoe-ohayo/fridge-of-disappointment/releases";
+    private static final String VOCABULARY = "https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json";
     private WebView web;
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -55,7 +56,7 @@ public final class MainActivity extends Activity {
                 String host = u.getHost();
                 boolean credits = ("theunitools.com".equals(host) || "creativecommons.org".equals(host));
                 if ("https".equals(u.getScheme()) && u.getUserInfo() == null && u.getPort() == -1
-                        && (credits || RELEASES.equals(u.toString()))) {
+                        && (credits || RELEASES.equals(u.toString()) || VOCABULARY.equals(u.toString()))) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
                 }
                 return true;

@@ -7,6 +7,7 @@ const { pathToFileURL } = require('node:url');
 
 const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'engine.js', 'data.js', 'icon.svg']);
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
+const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/workspace-layout/docs/token-vocabulary.json';
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'fridge',
@@ -22,7 +23,7 @@ function externalAllowed(value) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-    return url.href === RELEASES || ['theunitools.com', 'creativecommons.org'].includes(url.hostname);
+    return url.href === RELEASES || url.href === TOKEN_VOCAB_URL || ['theunitools.com', 'creativecommons.org'].includes(url.hostname);
   } catch {
     return false;
   }
