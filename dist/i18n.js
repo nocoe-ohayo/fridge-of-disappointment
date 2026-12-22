@@ -28,7 +28,8 @@ const LOCALE_NAMES = Object.freeze({
   "lzh-x-classic": "文言",
   "eo": "Esperanto",
   "jbo": "la lojban",
-  "yue": "粵語"
+  "yue": "粵語",
+  "en-x-lolcat": "LOLCAT"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -205,6 +206,13 @@ const LOCALE_PACKS = {
   "{n} 項|移除 {name}|喺下面揀食材啦。|搵唔到呢種食材。|差 {a} · 啱用 {b}|淨係對照食材 ID，唔係用嚟檢查敏感或營養。|睇食材|仲未有食材|搵唔到食譜|先加啲食材入雪櫃啦。|改吓食譜篩選條件。|打開雪櫃|{n} 個結果 · {m} 個完全冇啱用嘅食材",
   "版本|按你差幾多食材嚟排列食譜，唔使開帳號，亦唔使上網。|資料|數據集|數據授權|睇吓有冇更新|喺 GitHub 下載新版就可以手動更新。|語言|跟系統|{n} 個食譜|{n} 個國家或地區|差 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜同食材名保留原本資料嘅語言。",
   "主菜|湯|麵包|小食|沙律|醬汁|早餐|甜品|配菜|飲品"
+],
+  "en-x-lolcat": [
+  "Fud stash|Resipeez|Add a fud|Find da fudz|Add matchin fud|Fudz u haz|Try sample fudz|Clear ALL da fudz|Furters|Cuntry or reejun|Type of nom|Timez|All|Anykind|{n} minz|{n} hourz|Saved on dis device|See da resipeez",
+  "Resipee|No haz|Haz|Matchiez|Needz|Nuffin|Pick'd resipee|Fudz|Moar plz|Kthx|Change da colurz|Bout dis app|Rankin mode|App sekshunz|No matching fud, hooman.|Addz|Ur fud stash iz empty!",
+  "{n} fudz|Remuv {name}|Pick a fud down thar.|No can find fud.|{a} no haz · {b} matchiez|Only matchin fud IDs, not alerjee or nutrishun checks.|See da fudz|No fudz in stash|No resipeez found|Put sum fudz in ur stash.|Change da furters.|Open fud stash|{n} resultz · {m} haz no matchin fud",
+  "Vershun|Resipeez sorted by how many fudz u no haz. No akount, no interwebz needed.|Dataz|Data stash|Data lisens|Checkz fur updatez|Get a new vershun frum GitHub to update urself.|Langwidge|Systemz langwidge|{n} resipeez|{n} cuntries or reejunz|{a}/{b} no haz|{n} minz · {m} fudz|Resipee an ingrediant names stay in da original langwidge.",
+  "Main nom|Soop|Bred|Snak|Salad|Saws|Brekkie|Dezert|Side nom|Drinkz"
 ]
 };
 
@@ -231,6 +239,7 @@ function resolveLocale(requested) {
   if (input === 'zh-hans-x-jiahao') return 'zh-Hans-x-jiahao';
   if (input === 'tlh-x-lab') return 'tlh-x-lab';
   if (input === 'en-x-upside') return 'en-x-upside';
+  if (input === 'en-x-lolcat') return 'en-x-lolcat';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
