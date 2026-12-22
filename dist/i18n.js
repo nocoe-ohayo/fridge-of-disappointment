@@ -29,7 +29,8 @@ const LOCALE_NAMES = Object.freeze({
   "eo": "Esperanto",
   "jbo": "la lojban",
   "yue": "粵語",
-  "en-x-lolcat": "LOLCAT"
+  "en-x-lolcat": "LOLCAT",
+  "en-x-pirate": "Pirate Speak (Th’ Seven Seas)"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -213,6 +214,13 @@ const LOCALE_PACKS = {
   "{n} fudz|Remuv {name}|Pick a fud down thar.|No can find fud.|{a} no haz · {b} matchiez|Only matchin fud IDs, not alerjee or nutrishun checks.|See da fudz|No fudz in stash|No resipeez found|Put sum fudz in ur stash.|Change da furters.|Open fud stash|{n} resultz · {m} haz no matchin fud",
   "Vershun|Resipeez sorted by how many fudz u no haz. No akount, no interwebz needed.|Dataz|Data stash|Data lisens|Checkz fur updatez|Get a new vershun frum GitHub to update urself.|Langwidge|Systemz langwidge|{n} resipeez|{n} cuntries or reejunz|{a}/{b} no haz|{n} minz · {m} fudz|Resipee an ingrediant names stay in da original langwidge.",
   "Main nom|Soop|Bred|Snak|Salad|Saws|Brekkie|Dezert|Side nom|Drinkz"
+],
+  "en-x-pirate": [
+  "Galley stores|Recipes o’ the seas|Stow an ingredient|Seek ye ingredients|Stow a matchin' ingredient|Yer provisions|Try a sample cargo|Clear the hold|Filters|Port or realm|Kind o' grub|Time at sea|All aboard|Any|{n} min|{n} bells|Stowed aboard this vessel|Spy the recipes",
+  "Recipe|Missin'|Aboard|Matchin'|Needed|Naught|Chosen recipe|Provisions|Show more treasure|Aye, done|Change the colours|About this vessel|Order o' the list|Ship's sections|No matchin' provisions, matey.|Stow it|Arrr, yer galley be empty.",
+  "{n} provisions|Cast off {name}|Choose a provision below, matey.|That provision be lost at sea.|{a} missin' · {b} matchin'|Only ingredient IDs be compared, not allergies or nutrition, matey.|Spy the provisions|No provisions aboard|No recipes in sight|Stow some grub in yer hold.|Adjust yer recipe filters.|Open the galley|{n} findings · {m} with no matchin' grub",
+  "Version|Recipes be ranked by the share o' provisions ye be lackin'. No account nor internet be needed.|Records|Data cargo|Data licence|Spy fer updates|Fetch a newer version from GitHub to update by hand.|Tongue|Ship's default tongue|{n} recipes|{n} ports or realms|{a}/{b} missin'|{n} min · {m} provisions|Recipe and ingredient names keep their source tongue.",
+  "Main grub|Stew|Hardtack|Nibble|Salad|Sauce|Mornin' grub|Sweet treasure|Side grub|Grog"
 ]
 };
 
@@ -240,6 +248,7 @@ function resolveLocale(requested) {
   if (input === 'tlh-x-lab') return 'tlh-x-lab';
   if (input === 'en-x-upside') return 'en-x-upside';
   if (input === 'en-x-lolcat') return 'en-x-lolcat';
+  if (input === 'en-x-pirate') return 'en-x-pirate';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];

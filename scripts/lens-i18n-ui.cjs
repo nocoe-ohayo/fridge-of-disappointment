@@ -31,7 +31,7 @@ async function main(){
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
-    assert.deepEqual(order.slice(-9),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','lzh-x-classic','en-x-lolcat','yue','zh-Hans','zh-Hant']);
+    assert.deepEqual(order.slice(-10),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','lzh-x-classic','en-x-lolcat','en-x-pirate','yue','zh-Hans','zh-Hant']);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -68,6 +68,7 @@ async function main(){
       if(locale==='jbo') await page.screenshot({path:'build/qa/lojban-locale.png'});
       if(locale==='yue') await page.screenshot({path:'build/qa/cantonese-locale.png'});
       if(locale==='en-x-lolcat') await page.screenshot({path:'build/qa/lolcat-locale.png'});
+      if(locale==='en-x-pirate') await page.screenshot({path:'build/qa/pirate-locale.png'});
       await page.locator('#tab-pantry').click();
       await page.locator('#about').click();
     }
@@ -76,7 +77,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('26 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('27 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
