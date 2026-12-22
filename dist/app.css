@@ -404,7 +404,8 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .language-search { flex: 1; min-width: 0; min-height: var(--target-touch); padding-block: var(--space-8); background: transparent; color: var(--text); font: inherit; border: 0; outline: none; }
 .language-search::-webkit-search-cancel-button { appearance: none; }
 .language-search::placeholder { color: var(--secondary); }
-.language-search-field:focus-within { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.language-search-field:focus-within { box-shadow: var(--lens-edge-shadow); }
+@media (pointer: fine) { .language-search-field:focus-within { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); } }
 .language-search:focus-visible { outline: none; }
 .language-clear, .language-cancel { flex: none; min-height: var(--target-touch); width: var(--target-touch); padding: 0; display: grid; place-items: center; border-radius: var(--radius-pill); }
 .language-clear { background: transparent; border: 0; box-shadow: none; }

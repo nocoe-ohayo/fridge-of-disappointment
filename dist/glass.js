@@ -18,9 +18,9 @@ function createLensOptics() {
   filter.append(node('feImage', { href:'data:image/svg+xml,'+encodeURIComponent(vectorMap), x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens-vector' }));
   // Slightly different refraction per color channel creates a prismatic rim.
   const channels = [
-    ['red', '.080', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['green', '.055', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
-    ['blue', '.030', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']
+    ['red', '.065', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['green', '.048', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['blue', '.034', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']
   ];
   for (const [channel, scale, values] of channels) {
     filter.append(node('feDisplacementMap', {in:'SourceGraphic',in2:'lens-vector',scale,xChannelSelector:'R',yChannelSelector:'G',result:channel+'-lens'}));
