@@ -138,6 +138,17 @@ function addInput() {
   $('suggestions').prepend(element('span', message, 'empty-small'));
 }
 
+function openDialog() {
+  const dialog = $('dialog');
+  dialog.showModal();
+  const heading = $('dialog-body').querySelector('h2');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  dialog.scrollTop = 0;
+}
+
 function showDetails(row) {
   const recipe = row.recipe;
   const body = $('dialog-body');
@@ -155,7 +166,7 @@ function showDetails(row) {
     body.append(list);
   }
   body.append(element('p', 'Matches ingredient IDs only. Not an allergy or nutrition check.'));
-  $('dialog').showModal();
+  openDialog();
 }
 
 function renderEmpty(heading, description) {
@@ -229,6 +240,7 @@ function selectRecipe(row) {
     return;
   }
   $('hero').replaceChildren(heroCard(row));
+  $('hero').scrollTop = 0;
   for (const item of $('result-list').children) {
     const selected = item.dataset.recipe === selectedId;
     item.classList.toggle('is-selected', selected);
@@ -289,6 +301,7 @@ function renderResults() {
   const selected = visible.find(row => row.recipe.id === selectedId) || visible[0];
   selectedId = selected.recipe.id;
   $('hero').append(heroCard(selected));
+  $('hero').scrollTop = 0;
   for (const row of visible) $('result-list').append(recipeCard(row));
   $('more').hidden = results.length <= shown;
 }
@@ -304,7 +317,7 @@ function showAbout() {
   const links = element('div', undefined, 'links');
   links.append(link('Dataset', data.source.url), link('Data license', data.source.licenseUrl), link('Check for updates', RELEASES));
   body.append(links, element('p', 'Download a newer release from GitHub to update manually.'));
-  $('dialog').showModal();
+  openDialog();
 }
 
 function bindEvents() {

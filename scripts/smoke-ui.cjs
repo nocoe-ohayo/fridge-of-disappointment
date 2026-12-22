@@ -63,6 +63,7 @@ async function main() {
     await screenshot(page, 'mobile-recipes-light');
     await page.locator('#result-list .recipe-card').first().click();
     assert.match(await page.locator('#dialog-body').innerText(), /Katong laksa/);
+    assert.equal(await page.locator('#dialog').evaluate(node => node.scrollTop), 0);
     await screenshot(page, 'mobile-details-light');
     await page.locator('#close-dialog').click();
     await page.locator('#theme').click();

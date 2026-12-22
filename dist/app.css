@@ -150,6 +150,7 @@ h1 { font-size: 23px; font-weight: 680; letter-spacing: -.04em; margin: 0; line-
 .primary.mobile-only { display: none; }
 dialog { width: min(480px, calc(100% - 34px)); max-height: 84vh; overflow: auto; padding: 25px; border: 1px solid var(--separator); border-radius: 19px; background: var(--surface); color: var(--text); box-shadow: 0 16px 60px rgba(0,0,0,.25); }
 dialog::backdrop { background: rgba(0,0,0,.24); backdrop-filter: blur(4px); }
+dialog h2:focus { outline: none; }
 dialog h2 { margin: 6px 0 12px; font-size: 23px; letter-spacing: -.035em; }
 dialog h3 { font-size: 14px; margin: 20px 0 8px; }
 dialog p { font-size: 13px; color: var(--secondary); }
@@ -158,6 +159,15 @@ dialog .primary { margin-top: 17px; }
 .detail-score { padding: 11px 12px; border-radius: 9px; background: var(--control); font-size: 13px; font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
 button { transition: background-color .15s ease, color .15s ease; }
+@media (min-width: 761px) {
+  body { height: 100vh; overflow: hidden; }
+  .workspace { height: calc(100vh - 53px); min-height: 0; overflow: hidden; }
+  .pantry { overflow-y: auto; }
+  .results { display: flex; flex-direction: column; min-height: 0; }
+  .results-body { flex: 1; min-height: 0; overflow: hidden; }
+  .recipe-list-pane, .inspector { overflow-y: auto; }
+  .list-heading { top: 0; }
+}
 @media(max-width: 980px) and (min-width: 761px) {
   .workspace { grid-template-columns: 225px minmax(0,1fr); }
   .pantry { padding-inline: 12px; }
