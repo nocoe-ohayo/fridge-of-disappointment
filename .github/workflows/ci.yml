@@ -22,6 +22,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/smoke-ui.cjs
       - run: node scripts/hig-ui.cjs
+      - run: node scripts/lens-i18n-ui.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

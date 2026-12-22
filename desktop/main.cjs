@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'engine.js', 'data.js', 'icon.svg']);
+const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'engine.js', 'data.js', 'icon.svg']);
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
 
 protocol.registerSchemesAsPrivileged([{

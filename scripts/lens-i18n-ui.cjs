@@ -1,0 +1,67 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { LOCALE_NAMES, translate } = require('../dist/i18n.js');
+
+async function drag(page, from, to, screenshot) {
+  const a = await page.locator(from).boundingBox(), b = await page.locator(to).boundingBox();
+  const x = a.x + a.width/2, y = a.y + a.height/2, end = b.x + b.width/2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move((x+end)/2,y,{steps:8});
+  const group = page.locator(from).locator('..');
+  assert.equal(await group.getAttribute('data-lens-dragging'),'true');
+  if(screenshot) await page.screenshot({path:screenshot});
+  await page.mouse.move(end,y,{steps:8});
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+}
+
+async function main(){
+  const browser = await chromium.launch({headless:true});
+  fs.mkdirSync('build/qa',{recursive:true});
+  const url = pathToFileURL(path.resolve('dist/index.html')).href + '?debug=1';
+  try {
+    const page=await browser.newPage({viewport:{width:430,height:880},hasTouch:true,isMobile:true,locale:'zh-CN'});
+    const errors=[]; page.on('pageerror', e=>errors.push(e.message));
+    await page.goto(url);
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.equal(await page.locator('.pane-heading h1').innerText(),'食材库');
+    await page.locator('#sample').click();
+    await drag(page,'#mode-inverse','#mode-normal','build/qa/segment-lens-drag.png');
+    assert.equal(await page.locator('#mode-normal').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.seg').getAttribute('data-lens-index'),'1');
+    await drag(page,'#tab-recipes','#tab-pantry','build/qa/tab-lens-drag.png');
+    assert.equal(await page.locator('#tab-pantry').getAttribute('aria-current'),'page');
+    assert.equal(await page.locator('#pantry-count').innerText(),'5 项');
+    await page.locator('#about').click();
+    for(const locale of Object.keys(LOCALE_NAMES)) {
+      await page.locator('[data-locale-picker]').selectOption(locale);
+      assert.equal(await page.locator('html').getAttribute('lang'),locale);
+      assert.equal(await page.locator('html').getAttribute('dir'),locale==='ar'?'rtl':'ltr');
+      assert.equal(await page.locator('#close-dialog').innerText(),translate(locale,'done'));
+      await page.locator('#close-dialog').click();
+      assert.equal(await page.locator('.pane-heading h1').innerText(),translate(locale,'pantry'));
+      assert.equal(await page.locator('#tab-recipes span').innerText(),translate(locale,'recipes'));
+      let check=await page.evaluate(()=>runSelfTests());
+      assert.equal(check.horizontalOverflow,0,locale);
+      await page.locator('#tab-recipes').click();
+      assert.equal(await page.locator('.results-toolbar h1').innerText(),translate(locale,'recipes'));
+      check=await page.evaluate(()=>runSelfTests());
+      assert.equal(check.horizontalOverflow,0,locale);
+      if(locale==='ar') await page.screenshot({path:'build/qa/arabic-rtl.png'});
+      await page.locator('#tab-pantry').click();
+      await page.locator('#about').click();
+    }
+    await page.locator('[data-locale-picker]').selectOption('zh-Hant');
+    await page.locator('#close-dialog').click();
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
+    assert.deepEqual(errors,[]);
+    console.log('17 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    await page.close();
+  } finally {await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1});

@@ -30,6 +30,12 @@ const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let dialogOpener;
 let theme = readLocal('fridge.theme', 'auto');
 let results = [];
+let localeChoice = readLocal('fridge.locale', 'auto');
+let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
+const tr = (key, values) => translate(locale, key, values);
+const countryName = name => countryLabel(name, locale);
+const mealName = name => tr(name);
+const minutes = n => tr('min', { n });
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -78,6 +84,56 @@ function applyTheme() {
   document.documentElement.dataset.theme = theme === 'auto' ? (prefersDark ? 'dark' : 'light') : theme;
 }
 
+function replaceText(node, value) {
+  for (const child of [...node.childNodes]) if (child.nodeType === Node.TEXT_NODE) child.remove();
+  node.prepend(document.createTextNode(value + (node.children.length ? ' ' : '')));
+}
+
+function applyLocale() {
+  locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+  const set = (selector, key) => document.querySelector(selector).textContent = tr(key);
+  const attr = (selector, name, key) => document.querySelector(selector).setAttribute(name, tr(key));
+  const controls = {
+    '.pane-heading h1':'pantry', '.results-toolbar h1':'recipes',
+    '.field-label':'addIngredient', '.group-header:nth-of-type(1)':'inPantry',
+    '#sample':'sample', '#clear':'clear', '#mode-inverse':'missing', '#mode-normal':'available',
+    '.list-heading span:first-child':'recipe', '#more':'more', '#close-dialog':'done',
+    '#tab-pantry span':'pantry', '#tab-recipes span':'recipes'
+  };
+  // Group heading ordinal is defined by the two explicit groups, not DOM type order.
+  delete controls['.group-header:nth-of-type(1)'];
+  for (const [selector, key] of Object.entries(controls)) set(selector, key);
+  const group = document.querySelectorAll('.group-header');
+  group[0].textContent = tr('inPantry');
+  group[1].textContent = tr('filters');
+  for (const [id, key] of [['country','country'], ['category','meal'], ['max-time','time']]) {
+    document.querySelector('label[for="' + id + '"] span').textContent = tr(key);
+  }
+  for (const [selector, key] of [['#pantry-view','pantry'], ['#recipes-view','recipes'],
+    ['#add','addMatching'], ['#theme','theme'], ['#about','about'], ['.seg','ranking'],
+    ['.tab-bar','sections'], ['#hero','selected']]) attr(selector,'aria-label',key);
+  attr('#theme','title','theme');
+  attr('#about','title','about');
+  attr('#search','placeholder','search');
+  replaceText($('show-recipes'),tr('view'));
+  const footer = document.querySelector('.sidebar-footer');
+  for (const child of [...footer.childNodes]) if (child.nodeType === Node.TEXT_NODE) child.remove();
+  footer.append(document.createTextNode(' ' + tr('stored')));
+
+  const countryOptions = [...$('country').options];
+  const categoryOptions = [...$('category').options];
+  for (const option of countryOptions) option.textContent = option.value ? countryName(option.value) : tr('all');
+  for (const option of categoryOptions) option.textContent = option.value ? mealName(option.value) : tr('all');
+  for (const option of $('max-time').options) option.textContent = !option.value ? tr('any') :
+    Number(option.value) < 120 ? minutes(option.value) : tr('hour',{n:2});
+  $('total-dishes').textContent = tr('recipeCount',{n:data.recipes.length});
+  $('country-count').textContent = tr('countryCount',{n:countryOptions.length - 1});
+  const meta = document.querySelector('.catalog-meta');
+  for (const child of [...meta.childNodes]) if (child.nodeType === Node.TEXT_NODE) child.textContent = ' · ';
+}
+
 function populateFilters() {
   const countries = [...new Set(data.recipes.map(recipe => recipe.country))].sort();
   const categories = [...new Set(data.recipes.map(recipe => recipe.category))].sort();
@@ -101,12 +157,12 @@ function renderSuggestions() {
   box.replaceChildren();
 
   if (!matches.length) {
-    box.append(element('span', 'No matching ingredients.', 'empty-small'));
+    box.append(element('span', tr('noMatching'), 'empty-small'));
     return;
   }
   for (const item of matches) {
     const row = button('', 'suggestion', () => addIngredient(item.id));
-    row.append(element('span', item.name), element('small', '+ Add'));
+    row.append(element('span', item.name), element('small', tr('add')));
     box.append(row);
   }
 }
@@ -114,7 +170,7 @@ function renderSuggestions() {
 function renderPantry() {
   const chips = $('chips');
   chips.replaceChildren();
-  $('pantry-count').textContent = pantry.size + (pantry.size === 1 ? ' item' : ' items');
+  $('pantry-count').textContent = locale === 'en' && pantry.size === 1 ? '1 item' : tr('items', { n: pantry.size });
 
   for (const id of pantry) {
     const name = catalog.records.get(id).name;
@@ -124,11 +180,11 @@ function renderPantry() {
       pantryChanged();
     });
     remove.append(symbol('remove'));
-    remove.setAttribute('aria-label', 'Remove ' + name);
+    remove.setAttribute('aria-label', tr('remove', { name }));
     chip.append(element('span', name), remove);
     chips.append(chip);
   }
-  if (!pantry.size) chips.append(element('span', 'Your pantry is empty.', 'empty-small'));
+  if (!pantry.size) chips.append(element('span', tr('emptyPantry'), 'empty-small'));
   $('clear').disabled = !pantry.size;
   renderSuggestions();
 }
@@ -156,7 +212,7 @@ function addInput() {
 
   const matches = catalog.search(query, 12).filter(item => !pantry.has(item.id));
   if (matches.length === 1) { addIngredient(matches[0].id); return; }
-  const message = matches.length ? 'Choose an ingredient below.' : 'Ingredient not found.';
+  const message = matches.length ? tr('choose') : tr('notFound');
   $('search').setAttribute('aria-invalid', String(!matches.length));
   $('suggestions').prepend(element('span', message, 'empty-small validation'));
 }
@@ -178,19 +234,19 @@ function showDetails(row) {
   const recipe = row.recipe;
   const body = $('dialog-body');
   body.replaceChildren(
-    element('div', recipe.country + ' / ' + recipe.category.toUpperCase(), 'inspector-label'),
+    element('div', countryName(recipe.country) + ' / ' + mealName(recipe.category), 'inspector-label'),
     element('h2', recipe.name),
-    element('p', recipe.minutes + ' min · ' + row.total + ' ingredients'),
-    element('div', pct(row.disappointment) + ' missing · ' + pct(row.compatibility) + ' matched', 'detail-score')
+    element('p', tr('detailsMeta', { n: recipe.minutes, m: row.total })),
+    element('div', tr('detailScore', {a:pct(row.disappointment), b:pct(row.compatibility)}), 'detail-score')
   );
-  for (const [title, items] of [['Missing', row.missing], ['Matched', row.have]]) {
+  for (const [title, items] of [[tr('missing'), row.missing], [tr('matched'), row.have]]) {
     body.append(element('h3', title + ' (' + items.length + ')'));
-    if (!items.length) { body.append(element('p', 'None.')); continue; }
+    if (!items.length) { body.append(element('p', tr('none'))); continue; }
     const list = element('ul');
     for (const ingredient of items) list.append(element('li', ingredient.name));
     body.append(list);
   }
-  body.append(element('p', 'Matches ingredient IDs only. Not an allergy or nutrition check.'));
+  body.append(element('p', tr('nutrition')));
   openDialog();
 }
 
@@ -226,7 +282,7 @@ function ingredientSection(label, items, matched = false) {
   const section = element('section', undefined, 'ingredient-section');
   section.append(element('h4', label + ' (' + items.length + ')'));
   if (!items.length) {
-    section.append(element('p', 'None', 'empty-small'));
+    section.append(element('p', tr('none'), 'empty-small'));
     return section;
   }
   const list = element('ul', undefined, 'ingredient-list' + (matched ? ' matched' : ''));
@@ -243,22 +299,22 @@ function heroCard(row) {
   const recipe = row.recipe;
   const node = element('article', undefined, 'hero');
   node.append(
-    element('div', 'Selected recipe', 'inspector-label'),
+    element('div', tr('selected'), 'inspector-label'),
     element('h3', recipe.name),
-    element('p', recipe.country + ' · ' + recipe.minutes + ' min', 'meta')
+    element('p', countryName(recipe.country) + ' · ' + minutes(recipe.minutes), 'meta')
   );
   const summary = element('div', undefined, 'summary-row');
   const gauge = element('div', undefined, 'gauge');
-  gauge.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))), element('span', mode === 'inverse' ? 'missing' : 'matched'));
+  gauge.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))), element('span', mode === 'inverse' ? tr('missing') : tr('matched')));
   const counts = element('div', undefined, 'summary-counts');
-  for (const [title, value] of [['Required', row.total], ['Missing', row.missing.length], ['Available', row.matched]]) {
+  for (const [title, value] of [[tr('required'), row.total], [tr('missing'), row.missing.length], [tr('available'), row.matched]]) {
     const line = element('span', title + '  ');
     line.append(element('strong', value));
     counts.append(line);
   }
   summary.append(gauge, counts);
-  node.append(summary, ingredientSection('Missing', row.missing), ingredientSection('Available', row.have, true));
-  node.append(button('See ingredients', 'hero-action', () => showDetails(row)));
+  node.append(summary, ingredientSection(tr('missing'), row.missing), ingredientSection(tr('available'), row.have, true));
+  node.append(button(tr('seeIngredients'), 'hero-action', () => showDetails(row)));
   return node;
 }
 
@@ -284,9 +340,9 @@ function recipeCard(row) {
   card.classList.toggle('is-selected', selected);
   card.setAttribute('aria-pressed', String(selected));
   const body = element('div', undefined, 'recipe-row-main');
-  body.append(element('h3', row.recipe.name), element('p', row.recipe.country + ' · ' + row.recipe.minutes + ' min'));
+  body.append(element('h3', row.recipe.name), element('p', countryName(row.recipe.country) + ' · ' + minutes(row.recipe.minutes)));
   const score = element('div', undefined, 'recipe-row-score');
-  score.append(element('strong', pct(activeScore(row))), element('small', row.missing.length + '/' + row.total + ' missing'));
+  score.append(element('strong', pct(activeScore(row))), element('small', tr('missingCount', {a:row.missing.length,b:row.total})));
   const arrow = element('span', undefined, 'chevron');
   arrow.append(symbol('chevron'));
   card.append(body, score, arrow);
@@ -312,22 +368,22 @@ function renderResults() {
   $('hero').replaceChildren();
   $('result-list').replaceChildren();
   $('more').hidden = true;
-  $('score-column').textContent = mode === 'inverse' ? 'Missing' : 'Available';
+  $('score-column').textContent = mode === 'inverse' ? tr('missing') : tr('available');
 
   if (!pantry.size || !results.length) {
-    const heading = !pantry.size ? 'No pantry items' : 'No recipes found';
-    const description = !pantry.size ? 'Add ingredients to your pantry.' : 'Adjust the recipe filters.';
+    const heading = !pantry.size ? tr('noPantry') : tr('noRecipes');
+    const description = !pantry.size ? tr('addToPantry') : tr('adjust');
     $('status').textContent = description;
     renderEmpty(heading, description);
     const empty = element('div', undefined, 'empty');
     empty.append(element('h3', heading), element('p', description));
-    if (!pantry.size) empty.append(button('Open pantry', 'text-button', () => setView('pantry')));
+    if (!pantry.size) empty.append(button(tr('openPantry'), 'text-button', () => setView('pantry')));
     $('result-list').append(empty);
     return;
   }
 
   const zero = results.filter(row => row.matched === 0).length;
-  $('status').textContent = `${results.length} results · ${zero} with no matching ingredients`;
+  $('status').textContent = tr('results', {n:results.length,m:zero});
   const visible = results.slice(0, shown);
   const selected = visible.find(row => row.recipe.id === selectedId) || visible[0];
   selectedId = selected.recipe.id;
@@ -337,18 +393,38 @@ function renderResults() {
   $('more').hidden = results.length <= shown;
 }
 
-function showAbout() {
+function showAbout(refresh = false) {
   const body = $('dialog-body');
   body.replaceChildren(
     element('h2', 'Fridge of Disappointment'),
-    element('p', 'Version ' + VERSION),
-    element('p', 'Recipes ranked by how many ingredients you do not have. No account, no internet required.'),
-    element('p', 'Data: ' + data.source.name + ' ' + data.source.version + '. ' + data.source.attribution + '. ' + data.source.license + '.')
+    element('p', tr('version') + ' ' + VERSION),
+    element('p', tr('aboutText')),
+    element('p', tr('data') + ': ' + data.source.name + ' ' + data.source.version + '. ' + data.source.attribution + '. ' + data.source.license + '.')
   );
   const links = element('div', undefined, 'links');
-  links.append(link('Dataset', data.source.url), link('Data license', data.source.licenseUrl), link('Check for updates', RELEASES));
-  body.append(links, element('p', 'Download a newer release from GitHub to update manually.'));
-  openDialog();
+  links.append(link(tr('dataset'), data.source.url), link(tr('license'), data.source.licenseUrl), link(tr('updates'), RELEASES));
+  const languageRow = element('label', undefined, 'setting-row language-row');
+  languageRow.append(element('span', tr('language')));
+  const picker = document.createElement('select');
+  picker.dataset.localePicker = 'true';
+  picker.setAttribute('aria-label',tr('language'));
+  picker.append(new Option(tr('system'),'auto'));
+  for (const [id,name] of Object.entries(LOCALE_NAMES)) picker.append(new Option(name,id));
+  picker.value = localeChoice in LOCALE_NAMES ? localeChoice : 'auto';
+  picker.addEventListener('change', () => {
+    localeChoice = picker.value;
+    writeLocal('fridge.locale', localeChoice);
+    applyLocale();
+    renderPantry();
+    renderResults();
+    showAbout(true);
+  });
+  languageRow.append(picker);
+  body.append(languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
+  if (refresh === true) {
+    body.querySelector('h2').id = 'dialog-title';
+    picker.focus({ preventScroll:true });
+  } else openDialog();
 }
 
 function bindEvents() {
@@ -400,6 +476,8 @@ function bindEvents() {
 
 applyTheme();
 populateFilters();
+applyLocale();
 bindEvents();
+initializeGlassSwitches();
 renderPantry();
 renderResults();

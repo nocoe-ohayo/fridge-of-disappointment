@@ -18,6 +18,13 @@ async function record(browser, mobile) {
   const video = page.video();
   const pause = ms => page.waitForTimeout(ms);
   const click = async selector => { await page.locator(selector).click(); await pause(900); };
+  const drag = async (from,to) => {
+    const a=await page.locator(from).boundingBox(), b=await page.locator(to).boundingBox();
+    const x=a.x+a.width/2, y=a.y+a.height/2, end=b.x+b.width/2;
+    await page.mouse.move(x,y); await page.mouse.down();
+    for(let i=1;i<=12;i++){await page.mouse.move(x+(end-x)*i/12,y); await pause(40);}
+    await pause(300); await page.mouse.up(); await pause(900);
+  };
   try {
     await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
     await pause(900);
@@ -42,7 +49,7 @@ async function record(browser, mobile) {
       await pause(700);
       await click('#close-dialog');
     }
-    await click('#mode-normal');
+    await drag('#mode-inverse','#mode-normal');
     assert.match(await page.locator('#result-list .recipe-card').first().innerText(), /Karelian pies/);
     await click('#mode-inverse');
     await click('#theme');
@@ -50,7 +57,7 @@ async function record(browser, mobile) {
     await click('#about');
     await pause(1200);
     await click('#close-dialog');
-    if (mobile) await click('#tab-pantry');
+    if (mobile) await drag('#tab-recipes','#tab-pantry');
     await pause(1000);
   } finally { await context.close(); }
   const source = await video.path();
