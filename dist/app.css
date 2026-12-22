@@ -377,12 +377,13 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 @supports (backdrop-filter: blur(1px)) {
   .glass-dock-material { background: var(--glass-dock); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); }
 }
-.glass-ink-layer { --ink-width: calc(var(--lens-width) * var(--lens-press-scale-x)); --ink-left: calc(var(--lens-left) - (var(--ink-width) - var(--lens-width)) / 2); --ink-top: calc(var(--lens-inset) - (100% - 2 * var(--lens-inset)) * (var(--lens-press-scale-y) - 1) / 2); position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; clip-path: inset(var(--ink-top) calc(100% - var(--ink-left) - var(--ink-width)) var(--ink-top) var(--ink-left) round var(--radius-pill)); }
-.glass-ink-field { position: absolute; inset: 0; transform-origin: calc(var(--lens-left) + var(--lens-width) / 2) 50%; transform: scale(var(--lens-ink-magnification)); }
+.glass-ink-layer { --ink-width: calc(var(--lens-width) * var(--lens-press-scale-x)); --ink-left: calc(var(--lens-left) - (var(--ink-width) - var(--lens-width)) / 2); --ink-top: calc(var(--lens-inset) - (100% - 2 * var(--lens-inset)) * (var(--lens-press-scale-y) - 1) / 2); position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; visibility: hidden; overflow: hidden; contain: paint; clip-path: inset(var(--ink-top) calc(100% - var(--ink-left) - var(--ink-width)) var(--ink-top) var(--ink-left) round var(--radius-pill)); }
+.glass-ink-field { position: absolute; inset: 0; transform-origin: calc(var(--lens-left) + var(--lens-width) / 2) 50%; transform: none; }
+.glass-switch[data-lens-dragging='true'] .glass-ink-field { transform: scale(var(--lens-ink-magnification)); }
 :root[dir="rtl"] .glass-ink-field { transform-origin: calc(100% - var(--lens-left) - var(--lens-width) / 2) 50%; }
 .glass-ink-item { position: absolute; display: flex; box-sizing: border-box; align-items: center; justify-content: center; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
 .seg.glass-switch[data-lens-dragging="true"] > button[aria-pressed], .tab-bar.glass-switch[data-lens-dragging="true"] > button[aria-current], .glass-switch[data-lens-dragging="true"] > button { color: var(--secondary); }
-.glass-switch[data-lens-dragging="true"] .glass-ink-layer { opacity: 1; }
+.glass-switch[data-lens-dragging="true"] .glass-ink-layer { opacity: 1; visibility: visible; }
 @supports (mask-composite: exclude) {
   .glass-switch[data-lens-dragging="true"] > button {
     mask-image: linear-gradient(var(--lens-mask-opaque), var(--lens-mask-opaque)), var(--lens-segment-mask);
