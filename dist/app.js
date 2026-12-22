@@ -431,8 +431,8 @@ function showParodyNotice(next) {
   const heading = element('h2', 'Language notice / 语言免责声明');
   heading.id = 'dialog-title';
   heading.tabIndex = -1;
-  const english = element('p', 'This optional language is fictional cultural parody. Its exaggerated references are not statements about any people, nationality, or culture, and are not intended to demean or offend anyone. You can switch back at any time.');
-  const chinese = element('p', '本语言为虚构的文化戏仿，夸张的文化符号不代表任何真实个人、国籍或群体，也无意贬低或冒犯任何人。你可以随时切回其他语言。');
+  const english = element('p', 'This optional language is fictional stylistic parody. It is not affiliated with, endorsed by, or a statement about any person, organisation, nationality, or culture. It is not real news or commentary and is not intended to demean or offend anyone. You can switch back at any time.');
+  const chinese = element('p', '本语言为原创虚构风格戏仿，不代表任何真实个人、机构、国籍或群体，与相关主体无官方关联或背书，也不是真实新闻或赛事报道。无意贬低或冒犯任何人。你可以随时切回其他语言。');
   const accept = button('Continue / 继续', 'primary', () => changeLocale(next));
   accept.dataset.confirmLocale = 'true';
   const cancel = button('Cancel / 取消', 'text-button', () => showAbout(true));
@@ -462,14 +462,11 @@ function showAbout(refresh = false) {
   picker.title='Language';
   picker.append(new Option(tr('system'),'auto'));
   // International languages first, then the opt-in novelty locales, then Chinese.
-  const ordinary = Object.entries(LOCALE_NAMES).filter(([id]) => !id.startsWith('zh-') && !id.includes('-x-') && id !== 'yue');
-  const specials = Object.entries(LOCALE_NAMES).filter(([id]) => id.includes('-x-'));
-  const chinese = ['yue','zh-Hans','zh-Hant'].map(id => [id,LOCALE_NAMES[id]]);
-  for (const [id,name] of [...ordinary,...specials,...chinese]) picker.append(new Option(name,id));
+  for (const id of orderedLocaleIds()) picker.append(new Option(LOCALE_NAMES[id],id));
   picker.value = localeChoice in LOCALE_NAMES ? localeChoice : 'auto';
   picker.addEventListener('change', () => {
     const next = picker.value;
-    if (['en-x-american','zh-Hans-x-sino'].includes(next)) showParodyNotice(next);
+    if (PARODY_NOTICE_IDS.includes(next)) showParodyNotice(next);
     else changeLocale(next);
   });
   languageRow.append(picker);

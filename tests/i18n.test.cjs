@@ -2,8 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText } = require('../dist/i18n.js');
 const keys = LOCALE_KEYS.flat();
-test('complete translation keys and placeholders for 75 locales', () => {
-  assert.equal(Object.keys(LOCALE_NAMES).length,75);
+test('complete translation keys and placeholders for 105 locales', () => {
+  assert.equal(Object.keys(LOCALE_NAMES).length,105);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [id, name] of Object.entries(LOCALE_NAMES)) {
     assert.ok(name);
@@ -79,3 +79,5 @@ test('project token vocabulary is fixed and matches the documented indexed table
   assert.equal(brailleText('braille'),'⠃⠗⠁⠊⠇⠇⠑');
   assert.deepEqual(JSON.parse(translate('en-x-ai','items',{n:5})),{count:5});
 });
+
+test('single language ordering and opt-in style notices', () => { const ids=orderedLocaleIds(); assert.equal(new Set(ids).size,105); assert.equal(ids[0],'en'); assert.deepEqual(ids.slice(-CHINESE_LANGUAGE_IDS.length),CHINESE_LANGUAGE_IDS); assert.ok(PARODY_NOTICE_IDS.includes('en-x-rally')); assert.ok(PARODY_NOTICE_IDS.includes('ja-x-nhk')); });

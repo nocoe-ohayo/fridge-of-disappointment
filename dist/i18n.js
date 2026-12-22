@@ -78,8 +78,47 @@ const LOCALE_NAMES = Object.freeze({
   "tok": "toki pona",
   "en-x-python": "print(\"Python\")",
   "en-x-c": "puts(\"C\");",
-  "en-x-sql": "SELECT 'SQL';"
+  "en-x-sql": "SELECT 'SQL';",
+  "ja-x-tsugaru": "津軽弁",
+  "ja-x-kansai": "関西弁",
+  "ryu-x-lab": "うちなーぐち",
+  "wuu-x-wenzhou": "温州话",
+  "nan": "閩南語",
+  "hak": "客家話",
+  "nan-x-teochew": "潮汕話",
+  "wuu-x-shanghai": "上海話",
+  "zh-Hans-x-sichuan": "四川话",
+  "zh-Hans-x-dongbei": "东北话",
+  "gsw": "Schwiizerdütsch",
+  "bar": "Boarisch",
+  "fr-x-quebec": "Français québécois",
+  "es-x-lunfardo": "Lunfardo",
+  "eu": "Euskara",
+  "ga": "Gaeilge",
+  "zh-Hans-x-brat": "雌小鬼语",
+  "en-x-brat": "Bratty English",
+  "ja-x-brat": "メスガキ語",
+  "zh-Hans-x-cctv": "央视语",
+  "en-x-bbc": "BBC Speak",
+  "en-x-cnn": "CNN Speak",
+  "zh-Hans-x-novel": "番茄小说语",
+  "en-x-rally": "Trump Speak",
+  "zh-Hans-x-sportcn": "CCTV 体育解说",
+  "en-x-espn": "ESPN Commentary",
+  "ja-x-sports": "J SPORTS 実況語",
+  "en-x-sky": "Sky Sports Commentary",
+  "zh-Hant-x-scoot": "機車語",
+  "ja-x-nhk": "NHKニュース語"
 });
+
+const CHINESE_LANGUAGE_IDS = Object.freeze(["wuu-x-wenzhou","nan","hak","nan-x-teochew","wuu-x-shanghai","zh-Hans-x-sichuan","zh-Hans-x-dongbei","yue","zh-Hans","zh-Hant"]);
+const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk"]);
+function orderedLocaleIds() {
+  const all = Object.keys(LOCALE_NAMES);
+  const others = all.filter(id=>!CHINESE_LANGUAGE_IDS.includes(id));
+  return [...others.filter(id=>!id.includes('-x-')),...others.filter(id=>id.includes('-x-')),...CHINESE_LANGUAGE_IDS];
+}
+
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
   "recipe missing available matched required none selected ingredients more done theme about ranking sections noMatching add emptyPantry",
@@ -458,6 +497,216 @@ const LOCALE_PACKS = {
     "{n} ijo moku|o weka e {name}|o wile e ijo moku lon anpa.|mi alasa ala e ijo moku.|{a} ala · {b} sama|ilo li lukin e nimi nanpa pi ijo moku taso. ona li lukin ala e sijelo.|o lukin e ijo moku|ijo moku ala|nasin moku ala|o pana e ijo moku lon poki sina.|o ante e nasin wile.|o open e poki moku|{n} ijo · {m} li sama ala e ijo moku",
     "nanpa sin|ilo li nanpa e nasin moku tan mute pi ijo moku ala. sina wile ala e nimi anu linja sona.|sona|kulupu sona|ken pi sona|o alasa e sin|o kama jo e ilo sin tan GitHub.|toki|toki pi ilo|{n} nasin moku|{n} ma|{a}/{b} ala|{n} min · {m} ijo moku|nimi pi nasin moku en ijo moku li awen lon toki open.",
     "moku suli|telo moku|pan|moku lili|kili laso|telo moku|moku pi open suno|moku suwi|moku poka|telo"
+  ],
+  "eu": [
+    "Jakitegia|Errezetak|Osagaia gehitu|Osagaiak bilatu|Bat datorren osagaia gehitu|Zure jakitegian|Probatu adibideko jakitegia|Hustu dena|Iragazkiak|Herrialdea edo eskualdea|Plater mota|Denbora|Guztiak|Edozein|{n} min|{n} ordu|Gailu honetan gordeta|Ikusi errezetak",
+    "Errezeta|Falta dira|Eskuragarri|Bat datoz|Beharrezkoak|Bat ere ez|Hautatutako errezeta|Osagaiak|Erakutsi gehiago|Eginda|Aldatu gaia|Aplikazioari buruz|Sailkapen modua|Aplikazioaren atalak|Ez dago bat datorren osagairik.|Gehitu|Zure jakitegia hutsik dago.",
+    "{n} osagai|Kendu {name}|Aukeratu osagai bat behean.|Osagaia ez da aurkitu.|{a} falta dira · {b} bat datoz|Osagaien identifikatzaileak soilik alderatzen ditu; ez ditu alergiak edo nutrizioa aztertzen.|Ikusi osagaiak|Ez dago osagairik|Ez da errezetarik aurkitu|Gehitu osagaiak jakitegian.|Aldatu errezeten iragazkiak.|Ireki jakitegia|{n} emaitza · {m} bat datorren osagairik gabe",
+    "Bertsioa|Errezetak falta diren osagaien proportzioaren arabera ordenatzen dira. Ez da konturik edo Internetik behar.|Datuak|Datu multzoa|Datuen lizentzia|Bilatu eguneraketak|Deskargatu bertsio berriagoa GitHubetik eskuz eguneratzeko.|Hizkuntza|Sistemaren hizkuntza|{n} errezeta|{n} herrialde edo eskualde|{a}/{b} falta dira|{n} min · {m} osagai|Errezeten eta osagaien izenak jatorrizko hizkuntzan mantentzen dira.",
+    "Plater nagusia|Zopa|Ogia|Mokadua|Entsalada|Saltsa|Gosaria|Postrea|Hornigaia|Edaria"
+  ],
+  "ga": [
+    "Pantraí|Oidis|Cuir comhábhar leis|Cuardaigh comhábhair|Cuir comhábhar meaitseála leis|I do phantraí|Bain triail as pantraí samplach|Glan gach rud|Scagairí|Tír nó réigiún|Cineál béile|Am|Gach ceann|Ar bith|{n} nóim|{n} uair|Sábháilte ar an ngléas seo|Féach ar oidis",
+    "Oideas|Ar iarraidh|Ar fáil|Meaitseáilte|Riachtanach|Faic|Oideas roghnaithe|Comhábhair|Taispeáin tuilleadh|Déanta|Athraigh an téama|Maidir leis an aip|Modh rangaithe|Rannóga na haipe|Níl aon chomhábhar meaitseála ann.|Cuir leis|Tá do phantraí folamh.",
+    "{n} comhábhar|Bain {name}|Roghnaigh comhábhar thíos.|Níor aimsíodh an comhábhar.|{a} ar iarraidh · {b} meaitseáilte|Ní chuirtear i gcomparáid ach aitheantóirí comhábhar; ní seiceáil ailléirge nó cothaithe í.|Féach ar chomhábhair|Gan comhábhair|Níor aimsíodh aon oidis|Cuir comhábhair le do phantraí.|Coigeartaigh scagairí na n-oidis.|Oscail an pantraí|{n} toradh · {m} gan chomhábhar meaitseála",
+    "Leagan|Cuirtear oidis in ord de réir chomhréir na gcomhábhar atá ar iarraidh. Ní gá cuntas ná Idirlíon.|Sonraí|Tacar sonraí|Ceadúnas sonraí|Seiceáil nuashonruithe|Íoslódáil leagan níos nuaí ó GitHub chun nuashonrú de láimh.|Teanga|Teanga an chórais|{n} oideas|{n} tír nó réigiún|{a}/{b} ar iarraidh|{n} nóim · {m} comhábhar|Fanann ainmneacha oidis agus comhábhar sa bhunteanga.",
+    "Príomh-mhias|Anraith|Arán|Sneaic|Sailéad|Anlann|Bricfeasta|Milseog|Taobh-mhias|Deoch"
+  ],
+  "zh-Hans-x-brat": [
+    "杂鱼的冰箱～|料理图鉴啦|快加食材嘛|给我找食材～|添加匹配的食材|你居然还有这些食材|试试示例，笨蛋～|清空全部啦|乖乖筛选|国家或地区|菜式类别|耗时|全部喔|随便啦|{n} 分钟|{n} 小时|给你保存在本机了哦|看食谱啦",
+    "食谱喔|缺少呢～|居然有|还算匹配|需要啦|没有哦|选中的食谱|食材们|还要看更多？|完成啦|切换主题哦|关于这个 App|排序方式|应用分区|嘿，没找到匹配食材呢。|快添加|杂鱼～冰箱里连食材都没有呢？",
+    "{n} 项食材哦|移除 {name} 吧|快在下面选食材啦。|嘿，没找到这种食材。|缺少 {a} · 匹配 {b}|只对照食材编号啦，不负责过敏或营养检查哦。|给你看食材|没有食材喔|连食谱都找不到呢|快去添加食材啦。|调整一下筛选嘛。|打开你的冰箱|{n} 个结果 · {m} 个完全没匹配哦",
+    "版本|按你没有多少食材来排食谱啦。不要账号，也不用联网哦。|数据|数据集|数据许可|看看有没更新|去 GitHub 下载新版手动更新啦。|语言|跟随系统哦|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱和食材名字还是原数据的啦。",
+    "主菜|汤汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "en-x-brat": [
+    "Your little pantry|Recipes, duh|Add an ingredient already|Find some ingredients|Add the matching one|What you actually have|Try the sample, silly|Clear everything|Filters|Country or region|Meal type|Time|All, obviously|Whatever|{n} min|{n} hours|Saved right here, okay?|Look at the recipes",
+    "Recipe|Missing, oops|Actually available|Matched, nice|Needed, duh|None at all|The recipe you picked|Ingredients|Want more?|Done, finally|Change the theme already|About this app|Ranking mode|App sections|Couldn't find matching ingredients. Hah.|Add it|Oh wow, your pantry is EMPTY. Silly!",
+    "{n} items|Remove {name} already|Pick an ingredient below, silly.|Couldn't find that one.|{a} missing · {b} matched|It's only checking ingredient IDs, not allergies or nutrition, okay?|Look at the ingredients|No ingredients at all|No recipes, whoops|Add some ingredients already.|Fix the filters, genius.|Open your pantry|{n} results · {m} with zero matching ingredients",
+    "Version|Recipes sorted by how many ingredients you DON'T have. No account, no internet, obviously.|Data|Dataset|Data license|Go check for updates|Get a new release from GitHub to update it yourself.|Language|System default|{n} recipes|{n} countries or regions|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names are still in their original language, obviously.",
+    "Main dish|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side dish|Drink"
+  ],
+  "ja-x-brat": [
+    "ざこさんの食材庫|レシピだよ|食材を追加しなよ|食材を探してよ|一致する食材を追加|持ってる食材|サンプルを試してみな|全部消すよ|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|ちゃんと端末に保存したよ|レシピを見なよ",
+    "レシピ|足りないね|持ってるじゃん|一致|必要だよ|ないね|選んだレシピ|食材|もっと見る？|終わったよ|テーマを変える|アプリについて|並べ替え|アプリのセクション|あれぇ、一致する食材がないね。|追加しなよ|ざぁこ～、食材庫が空っぽじゃん！",
+    "{n} 件だよ|{name} を削除しなよ|下から食材を選びなよ。|食材が見つからないね。|不足 {a} · 一致 {b}|食材 ID だけ照合するよ。アレルギーや栄養の確認じゃないからね。|食材を見なよ|食材がないじゃん|レシピが見つからないね|先に食材を追加しなよ。|絞り込み条件を変えてみな。|食材庫を開きなよ|{n} 件 · 一致する食材なし {m} 件",
+    "バージョン|足りない食材の割合でレシピを並べ替えるよ。アカウントも通信もいらないからね。|データ|データセット|データライセンス|更新を確認してよ|GitHub から新しいバージョンをダウンロードして更新しなよ。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称は元のデータの言語だよ。",
+    "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
+  ],
+  "ja-x-tsugaru": [
+    "食材庫|レシピ|食材さ足してけろ|食材を探してけろ|一致する食材を追加|手持ちの食材|見本を試してみへ|みんな消してけろ|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|この端末に保存|レシピ見でみへ",
+    "レシピ|不足|手持ち|一致|必要|ねえ|選択中のレシピ|食材|もっと見でみへ|終わったじゃ|テーマを切り替え|このアプリのこと|並べ替え|アプリのセクション|合う食材ねえじゃ。|足してけろ|食材、ねえじゃ。",
+    "{n} 件|{name} を削除|下から食材選んでけろ。|食材見つかんねえ。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材見でみへ|食材がありません|レシピが見つかりません|まず食材足してけろ。|絞り込み変えでみへ。|食材庫を開く|{n} 件 · 一致する食材なし {m} 件",
+    "バージョン|不足している食材の割合でレシピを並べ替えます。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しいバージョンをダウンロードして更新します。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
+    "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
+  ],
+  "ja-x-kansai": [
+    "食材庫|レシピ|食材を足すで|食材探してや|一致する食材を追加|手持ちの食材|サンプル試してみ|全部消すで|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|この端末に保存してるで|レシピ見よか",
+    "レシピ|不足|手持ち|一致|必要|あらへん|選択中のレシピ|食材|もっと見せて|できたで|テーマを切り替え|アプリについて|並べ替え|アプリのセクション|合う食材あらへんで。|足すで|食材庫、空っぽやで。",
+    "{n} 件あるで|{name} を削除|下から食材選んでな。|食材見つからへん。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材を見る|食材あらへん|レシピ見つからへん|まず食材足してな。|絞り込み変えてみてな。|食材庫を開く|{n} 件 · 一致する食材なし {m} 件",
+    "バージョン|不足している食材の割合でレシピを並べ替えます。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しい版を落として更新してな。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
+    "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
+  ],
+  "ryu-x-lab": [
+    "かみむん（食材庫）|くゎっちー（料理）|かみむん（食材を追加）|かみむん（食材を検索）|一致する食材を追加|かみむん（手持ちの食材）|サンプルを試す|すべて削除|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|この端末に保存|くゎっちー（レシピを見る）",
+    "くゎっちー（レシピ）|不足|手持ち|一致|必要|ねーらん（なし）|選択中のレシピ|かみむん（食材）|もっと見る|にふぇーでーびる（完了）|テーマを切り替え|アプリについて|並べ替え|アプリのセクション|一致する食材がありません。|追加|かみむん ねーらん（食材庫は空です）",
+    "{n} 件|{name} を削除|下から食材を選択してください。|食材が見つかりません。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材を見る|かみむん ねーらん（食材なし）|レシピが見つかりません|食材を追加してください。|絞り込み条件を変更してください。|食材庫を開く|{n} 件 · 一致する食材なし {m} 件",
+    "バージョン|不足している食材の割合でレシピを並べ替えます。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しいバージョンをダウンロードして更新します。|うちなーぐち（言語）|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
+    "くゎっちー（主菜）|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
+  ],
+  "wuu-x-wenzhou": [
+    "食材库|食谱|加食材先|食材寻一寻|添加匹配的食材|已有食材|试用示例食材|全部清掉|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|保存在此设备|食谱看看先",
+    "食谱|缺少|已有|匹配|需要|没有|已选食谱|食材|再看添|做完罢|切换主题|关于应用|排序方式|应用栏目|合适的食材寻勿到。|加添|冰箱里没食材，先寻点吃的。",
+    "{n} 项|移除 {name}|下头选食材先。|这食材寻勿到。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|食材看看先|暂无食材|未找到食谱|冰箱里加点食材先。|调整食谱筛选条件。|打开食材库|{n} 个结果 · {m} 个无匹配食材",
+    "版本|根据缺少的食材比例对食谱排序，无需账号和网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "nan": [
+    "食材櫃|食譜|加添食材|揣食材|新增符合的食材|你所有的食材|試看覓範例食材|攏總清掉|篩選|國家或地區|餐點類型|時間|全部|不限|{n} 分鐘|{n} 小時|囥佇這台機仔|看食譜",
+    "食譜|缺少|已有|符合|需要|無|所選食譜|食材|閣看較濟|完成矣|切換主題|關於應用程式|排序方式|應用程式區塊|揣無合適的食材。|新增|你个食材櫃內底無食材矣。",
+    "{n} 項|移除 {name}|請佇下面揀食材。|揣無彼種食材。|缺少 {a} · 符合 {b}|僅依食材 ID 比對，不用於過敏或營養判斷。|查看食材|無食材|揣無食譜|先加添食材入去。|閣調整篩選看覓。|開啟食材庫|{n} 筆結果 · {m} 筆無符合食材",
+    "版本|依缺少的食材比例排序食譜，不需帳號或網路。|資料|資料集|資料授權|檢查更新|從 GitHub 下載新版本以手動更新。|語言|跟隨系統|{n} 道食譜|{n} 個國家或地區|缺少 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜及食材名稱保留資料來源原文。",
+    "主菜|湯|麵包|小吃|沙拉|醬料|早餐|甜點|配菜|飲品"
+  ],
+  "hak": [
+    "食材櫃|食譜|加食材|尋食材|新增符合的食材|你个食材|試下範例食材|總下清忒|篩選|國家或地區|餐點類型|時間|全部|不限|{n} 分鐘|{n} 小時|存在這台機仔|看食譜",
+    "食譜|缺少|已有|符合|需要|無|所選食譜|食材|過看多兜|好哩|切換主題|關於應用程式|排序方式|應用程式區塊|尋無合適个食材。|加|你个食材櫃無食材哩。",
+    "{n} 項|移除 {name}|在下背揀食材。|尋無這種食材。|缺少 {a} · 符合 {b}|僅依食材 ID 比對，不用於過敏或營養判斷。|查看食材|無食材|尋無食譜|先加兜食材。|過調整篩選。|開啟食材庫|{n} 筆結果 · {m} 筆無符合食材",
+    "版本|依缺少的食材比例排序食譜，不需帳號或網路。|資料|資料集|資料授權|檢查更新|從 GitHub 下載新版本以手動更新。|語言|跟隨系統|{n} 道食譜|{n} 個國家或地區|缺少 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜及食材名稱保留資料來源原文。",
+    "主菜|湯|麵包|小吃|沙拉|醬料|早餐|甜點|配菜|飲品"
+  ],
+  "nan-x-teochew": [
+    "食材柜|食谱|加食材|寻食材|添加匹配的食材|汝个食材|试睇样本食材|全部清掉|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|存在只设备|睇食谱",
+    "食谱|缺少|已有|匹配|需要|无|已选食谱|食材|再睇多些|好咯|切换主题|关于应用|排序方式|应用栏目|寻无合适个食材。|加|汝个食材柜内无食材。",
+    "{n} 项|移除 {name}|在下底拣食材。|寻无该食材。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|无食材|寻无食谱|先加些食材入来。|再调一下筛选。|打开食材库|{n} 个结果 · {m} 个无匹配食材",
+    "版本|根据缺少的食材比例对食谱排序，无需账号和网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|话语|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "wuu-x-shanghai": [
+    "冰箱|菜单|加点食材|寻寻食材|添加匹配的食材|侬有额食材|试试看样本|侪清脱|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|存在搿台设备里|看看菜单",
+    "食谱|缺少|已有|匹配|需要|呒没|已选食谱|食材|再看看|好哩|切换主题|关于应用|排序方式|应用栏目|寻勿着合适额食材。|添加|侬个冰箱里呒没食材个。",
+    "{n} 项|移除 {name}|下头拣食材。|搿种食材寻勿着。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|呒没食材|寻勿着菜谱|先加点食材进去。|筛选条件再改改。|打开食材库|{n} 个结果 · {m} 个无匹配食材",
+    "版本|根据缺少的食材比例对食谱排序，无需账号和网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|闲话|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "zh-Hans-x-sichuan": [
+    "冰箱|菜谱|整点食材|找哈食材|添加匹配的食材|你有的食材|试哈示例食材|全部清完|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|存到这台机子头|瞧哈菜谱",
+    "食谱|缺少|已有|匹配|需要|莫得|已选食谱|食材|再看哈|要得|切换主题|关于应用|排序方式|应用栏目|莫得合适的食材哟。|整进去|冰箱头莫得食材咯。",
+    "{n} 项|移除 {name}|下面选哈食材嘛。|这食材找不到哦。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|莫得食材|莫得菜谱|先整点食材进冰箱嘛。|筛选条件改哈嘛。|打开食材库|{n} 个结果 · {m} 个无匹配食材",
+    "版本|根据缺少的食材比例对食谱排序，无需账号和网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "zh-Hans-x-dongbei": [
+    "冰箱|菜谱|整点食材|找找食材|添加匹配的食材|咱有的食材|试试样例呗|全整没|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|搁这台机子里存着|瞅瞅菜谱",
+    "食谱|缺少|已有|匹配|需要|啥也没有|已选食谱|食材|再瞅点|完事儿|切换主题|关于应用|排序方式|应用栏目|合适的食材一个没有。|加上呗|哎呀，冰箱里啥食材也没有啊！",
+    "{n} 项|移除 {name}|搁下面挑点食材。|没找着这食材。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|啥食材也没有|没找着菜谱|先整点食材进去呗。|筛选条件改改呗。|打开食材库|{n} 个结果 · {m} 个无匹配食材",
+    "版本|根据缺少的食材比例对食谱排序，无需账号和网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "gsw": [
+    "Vorrat|Rezäpt|Zutaat dezue tue|Zutaate sueche|Passende Zutat hinzufügen|Was du hesch|Bispielvorrat probiere|Alles lösche|Filter|Land oder Region|Gerichtstyp|Zeit|Alle|Beliebig|{n} Min.|{n} Std.|Uf däm Grät gspeicheret|Rezäpt aluege",
+    "Rezäpt|Fehlend|Vorhanden|Übereinstimmung|Benötigt|Kei|Ausgewähltes Rezept|Zutaate|Meh azeige|Fertig|Farbschema wechseln|Über diese App|Sortierung|App-Bereiche|Kei passendi Zutaate.|Dezue tue|Din Vorrat isch leer.",
+    "{n} Zutaate|{name} entfernen|Wähl unde e Zutaat.|Zutaat nöd gfunde.|{a} fehlend · {b} passend|Nur Zutaten-IDs werden verglichen. Keine Allergie- oder Nährwertprüfung.|Zutaten ansehen|Kei Zutaate|Kei Rezäpt gfunde|Tue Zutaate dezue.|Pass d’Filter a.|Vorrat öffnen|{n} Ergebnisse · {m} ohne Übereinstimmung",
+    "Version|Rezepte werden nach dem Anteil fehlender Zutaten sortiert. Kein Konto und kein Internet nötig.|Daten|Datensatz|Datenlizenz|Nach Updates suchen|Lade eine neuere Version von GitHub für ein manuelles Update herunter.|Sproch|Systemstandard|{n} Rezepte|{n} Länder oder Regionen|{a}/{b} fehlen|{n} Min. · {m} Zutaten|Rezept- und Zutatennamen bleiben in der Originalsprache.",
+    "Hauptgericht|Suppe|Brot|Snack|Salat|Soße|Frühstück|Dessert|Beilage|Getränk"
+  ],
+  "bar": [
+    "Vorrat|Rezepte|A Zuatat dazua doa|Zuatat suacha|Passende Zutat hinzufügen|Deine Zuatatn|Muster vorrat probiern|Ois wegtoa|Filter|Land oder Region|Gerichtstyp|Zeit|Alle|Beliebig|{n} Min.|{n} Std.|Auf dem Gerät gspeichert|Rezepte oschaun",
+    "Rezept|Fehlend|Vorhanden|Übereinstimmung|Benötigt|Koa|Ausgewähltes Rezept|Zuatatn|Mehra zoagn|Fertig|Farbschema wechseln|Über diese App|Sortierung|App-Bereiche|Koa passende Zuatat.|Dazua doa|Dei Vorrat is laar.",
+    "{n} Zuatatn|{name} entfernen|Suach da unt a Zuatat aus.|Zuatat ned gfundn.|{a} fehlend · {b} passend|Nur Zutaten-IDs werden verglichen. Keine Allergie- oder Nährwertprüfung.|Zutaten ansehen|Koa Zuatatn|Koa Rezept gfundn|Doa a poa Zuatatn dazua.|Stell de Filter um.|Vorrat öffnen|{n} Ergebnisse · {m} ohne Übereinstimmung",
+    "Version|Rezepte werden nach dem Anteil fehlender Zutaten sortiert. Kein Konto und kein Internet nötig.|Daten|Datensatz|Datenlizenz|Nach Updates suchen|Lade eine neuere Version von GitHub für ein manuelles Update herunter.|Sproch|Systemstandard|{n} Rezepte|{n} Länder oder Regionen|{a}/{b} fehlen|{n} Min. · {m} Zutaten|Rezept- und Zutatennamen bleiben in der Originalsprache.",
+    "Hauptgericht|Suppe|Brot|Snack|Salat|Soße|Frühstück|Dessert|Beilage|Getränk"
+  ],
+  "fr-x-quebec": [
+    "Garde-manger|Recettes|Ajouter un ingrédient|Chercher des ingrédients|Ajouter l’ingrédient correspondant|Vos ingrédients|Essayer un garde-manger d’exemple|Vider le garde-manger|Filtres|Pays ou région|Type de plat|Durée|Tous|Indifférent|{n} min|{n} h|Enregistré sur cet appareil|Voir les recettes",
+    "Recette|Manquants|Disponibles|Correspondants|Requis|Aucun|Recette sélectionnée|Ingrédients|Afficher plus|C’est fait|Changer de thème|À propos|Mode de classement|Sections de l’application|On ne trouve aucun ingrédient correspondant.|Ajouter|Votre garde-manger est vide, là.",
+    "{n} ingrédients|Retirer {name}|Choisissez un ingrédient ici-bas.|On n’a pas trouvé cet ingrédient.|{a} manquants · {b} correspondants|Seuls les identifiants sont comparés. Aucun contrôle allergique ou nutritionnel.|Voir les ingrédients|Aucun ingrédient|Aucune recette trouvée|Ajoutez donc des ingrédients.|Modifiez les filtres de recettes.|Ouvrir le garde-manger|{n} résultats · {m} sans correspondance",
+    "Version|Les recettes sont classées selon la proportion d’ingrédients manquants. Aucun compte ni Internet requis.|Données|Jeu de données|Licence des données|Rechercher des mises à jour|Téléchargez la nouvelle version sur GitHub pour faire la mise à jour.|Langue|Par défaut du système|{n} recettes|{n} pays ou régions|{a}/{b} manquants|{n} min · {m} ingrédients|Les noms des recettes et des ingrédients restent dans la langue source.",
+    "Plat principal|Soupe|Pain|Collation|Salade|Sauce|Déjeuner|Dessert|Accompagnement|Boisson"
+  ],
+  "es-x-lunfardo": [
+    "La despensa|Recetas de morfi|Agregá un ingrediente|Buscá ingredientes|Añadir ingrediente coincidente|En tu despensa|Probá la despensa de muestra|Borrá todo|Filtros|País o región|Tipo de plato|Tiempo|Todos|Cualquiera|{n} min|{n} h|Guardado en este dispositivo|Mirá las recetas",
+    "Receta|Faltan|Disponibles|Coinciden|Necesarios|Ninguno|Receta seleccionada|Ingredientes|Mostrá más|Dale, listo|Cambiar tema|Acerca de la app|Modo de ordenación|Secciones de la app|No hay ingredientes que coincidan, che.|Agregá|Che, no hay nada de morfi en la despensa.",
+    "{n} ingredientes|Quitar {name}|Elegí un ingrediente de abajo.|No se encontró ese ingrediente.|{a} faltan · {b} coinciden|Solo compara identificadores de ingredientes. No comprueba alergias ni nutrición.|Mirá los ingredientes|Sin ingredientes|No se encontraron recetas|Agregá un poco de morfi a la despensa.|Ajustá los filtros.|Abrir despensa|{n} resultados · {m} sin coincidencias",
+    "Versión|Recetas ordenadas por la proporción de ingredientes que faltan. No requiere cuenta ni internet.|Datos|Conjunto de datos|Licencia de datos|Buscar actualizaciones|Bajá una versión nueva de GitHub para actualizar a mano.|Idioma|Predeterminado del sistema|{n} recetas|{n} países o regiones|Faltan {a}/{b}|{n} min · {m} ingredientes|Los nombres de recetas e ingredientes conservan el idioma de origen.",
+    "Principal|Sopa|Pan|Tentempié|Ensalada|Salsa|Desayuno|Postre|Guarnición|Bebida"
+  ],
+  "zh-Hans-x-cctv": [
+    "冰箱食材情况|菜谱资讯|新增食材|查询相关食材|添加匹配的食材|现有食材情况|查看示例食材情况|清空全部食材|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|相关数据已存储于本地设备|请关注菜谱资讯",
+    "食谱|缺少|已有|匹配|需要|无|已选食谱|食材|继续关注|本次操作完成|切换主题|关于本应用|排序方式|应用栏目|截至目前，未发现匹配食材。|添加|各位观众好，下面关注冰箱食材情况。目前，本冰箱暂无食材。",
+    "{n} 项|移除 {name}|请在下方选择食材。|经查询，暂未发现该食材。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|暂无食材|未找到食谱|请先添加食材。|调整食谱筛选条件。|打开食材库|最新食材匹配情况：共 {n} 个结果，其中 {m} 个无匹配食材。",
+    "版本|本应用依据食材缺少比例对食谱进行排序，全程无需账号或网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "en-x-bbc": [
+    "Larder: at a glance|Recipe briefing|Add ingredient|Ingredient search|Add matching ingredient|Current provisions|View the sample inventory|Clear the inventory|Filters|Country|Meal type|Time|All|Any|{n} min|{n} hours|Stored on your device|Read the recipe briefing",
+    "Recipe|Missing|Available|Matched|Required|None|Selected recipe|Ingredients|Further details|Complete|Switch color theme|About this service|Ranking mode|Application sections|No matching ingredient has been identified.|Add|The latest from the larder: there are currently no ingredients available.",
+    "{n} items|Remove {name}|Choose an ingredient below.|The ingredient was not found.|{a} missing · {b} matched|Matches ingredient IDs only. Not an allergy or nutrition check.|See ingredients|No pantry items|No recipes found|Add ingredients to your pantry.|Adjust the recipe filters.|Open pantry|Analysis: {n} results, of which {m} have no matching ingredients.",
+    "Version|This application ranks recipes by their missing ingredients. It does not require an account or an internet connection.|Data|Dataset|Data license|Check for updates|Download a newer release from GitHub to update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain their source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+  ],
+  "en-x-cnn": [
+    "FRIDGE: LIVE|RECIPE REPORT|Add ingredient|Search the inventory|Add matching ingredient|Current inventory report|Load sample inventory|Clear the inventory|Filters|Country|Meal type|Time|All|Any|{n} min|{n} hours|Inventory data saved locally|See the latest recipes",
+    "Recipe|Missing|Available|Matched|Required|None|Selected recipe|Ingredients|More developments|Update complete|Switch color theme|About this app|Ranking mode|Application sections|UPDATE: No matching ingredient has been identified.|Add|BREAKING: The refrigerator inventory has reached zero.",
+    "{n} items|Remove {name}|Choose an ingredient below.|DEVELOPING: Ingredient not found.|{a} missing · {b} matched|Matches ingredient IDs only. Not an allergy or nutrition check.|See ingredients|No pantry items|No recipes found|Add ingredients to your pantry.|Adjust the recipe filters.|Open pantry|JUST IN: {n} results, including {m} with zero matching ingredients.",
+    "Version|An analysis ranks recipes by missing ingredients. No account or internet needed.|Data|Dataset|Data license|Check for updates|Download a newer release from GitHub to update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain their source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+  ],
+  "zh-Hans-x-novel": [
+    "宿主冰箱|反向食谱图鉴|收入食材|扫描食材|添加匹配的食材|宿主现有资源|领取新手礼包|清空资源栏|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|【资源已存入本机。】|开启料理图鉴",
+    "食谱|缺少|已有|匹配|需要|无|已选食谱|食材|解锁更多图鉴|叮！操作完成|切换主题|系统说明|排序方式|应用栏目|【系统提示：未检测到匹配食材。】|添加|【叮！检测到宿主冰箱空无一物，反向食谱系统已激活！】",
+    "【资源栏：{n} 项】|移除 {name}|请在下方选择食材。|【检测失败：未找到该食材。】|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|暂无食材|未找到食谱|【任务提示：请宿主先补充资源。】|调整食谱筛选条件。|打开食材库|【叮！发现 {n} 道食谱，其中 {m} 道完全无匹配食材。】",
+    "版本|本系统按宿主缺少食材的比例排列食谱，无需账号或网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "en-x-rally": [
+    "The tremendous fridge|Incredible recipes|Add an ingredient. Fantastic.|Find the ingredients|Add matching ingredient|Our incredible inventory|Try the tremendous sample|Clear all of it|Filters|Country|Meal type|Time|All|Any|{n} min|{n} hours|Saved on this device. Fantastic.|Look at those recipes",
+    "Recipe|Missing|Available|Matched|Required|None|Selected recipe|Ingredients|More, tremendous|Fantastic. Done.|Switch color theme|About this app|Ranking mode|Application sections|Not a single matching ingredient. Incredible.|Add|A tremendous fridge. Zero ingredients. Absolutely incredible.",
+    "{n} items|Remove {name}|Choose an ingredient below.|We didn't find that ingredient.|{a} missing · {b} matched|Matches ingredient IDs only. Not an allergy or nutrition check.|See ingredients|No pantry items|No recipes found|Add ingredients to your pantry.|Adjust the recipe filters.|Open pantry|A tremendous {n} results. {m} with zero matching ingredients.",
+    "Version|A very impressive ranking of recipes by missing ingredients. No account, no internet. Incredible.|Data|Dataset|Data license|Check for updates|Download a newer release from GitHub to update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain their source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+  ],
+  "zh-Hans-x-sportcn": [
+    "冰箱赛场|食谱联赛|食材入场！|搜寻下一位食材选手|添加匹配的食材|现有出场阵容|试用首发阵容|清空阵容|筛选|国家或地区|餐食类型|时间|全部|不限|{n} 分钟|{n} 小时|保存在此设备|来看食谱比赛",
+    "食谱|缺少|已有|匹配|需要|无|已选食谱|食材|继续关注比赛|漂亮！操作完成|切换主题|关于应用|排序方式|应用栏目|这一次食材匹配未能得分。|添加|各位观众，比赛即将开始，但冰箱队目前没有一名食材出场！",
+    "{n} 项|移除 {name}|请在下方选择食材。|该食材未能找到出场机会。|缺少 {a} · 匹配 {b}|仅按食材 ID 匹配，不用于过敏或营养判断。|查看食材|暂无食材|未找到食谱|请先添加食材。|调整食谱筛选条件。|打开食材库|实时赛况：{n} 道食谱，{m} 道零匹配！",
+    "版本|比赛规则：按缺少食材的比例排列食谱，无需账号或网络。|数据|数据集|数据许可|检查更新|从 GitHub 下载新版本以手动更新。|语言|跟随系统|{n} 道食谱|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|食谱与食材名称保留数据源原文。",
+    "主菜|汤|面包|小吃|沙拉|酱料|早餐|甜点|配菜|饮品"
+  ],
+  "en-x-espn": [
+    "The fridge arena|Recipe league|SWISH! Add an ingredient|Scout the next ingredient|Add matching ingredient|Starting lineup|Load the exhibition roster|Clear the roster|Filters|Country|Meal type|Time|All|Any|{n} min|{n} hours|Stored on this device|Check the standings",
+    "Recipe|Missing|Available|Matched|Required|None|Selected recipe|Ingredients|More highlights|AND THAT'S GOOD!|Switch color theme|About this app|Ranking mode|Application sections|That ingredient matchup misses the shot!|Add|Look at the scoreboard, folks. The fridge has ZERO players on the floor!",
+    "{n} items|Remove {name}|Choose an ingredient below.|The scouting report found no ingredient.|{a} missing · {b} matched|Matches ingredient IDs only. Not an allergy or nutrition check.|See ingredients|No pantry items|No recipes found|Add ingredients to your pantry.|Adjust the recipe filters.|Open pantry|LIVE STATS: {n} recipes, {m} with zero matching ingredients.",
+    "Version|The game plan: rank recipes by the share of ingredients missing. No account or internet needed.|Data|Dataset|Data license|Check for updates|Download a newer release from GitHub to update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain their source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+  ],
+  "ja-x-sports": [
+    "食材スタジアム|レシピリーグ|食材、投入です！|次の食材を探します|一致する食材を追加|現在のラインアップ|サンプルの先発メンバー|ラインアップをリセット|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|この端末に保存|レシピの順位を見てみましょう",
+    "レシピ|不足|手持ち|一致|必要|なし|選択中のレシピ|食材|続いてのハイライト|決まりました！|テーマを切り替え|アプリについて|並べ替え|アプリのセクション|おっと、一致する食材が見つかりません！|追加|さあ試合開始！しかし冷蔵庫の食材はゼロです！",
+    "{n} 件|{name} を削除|下から食材を選択してください。|この食材は見つかりませんでした。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材を見る|食材がありません|レシピが見つかりません|食材を追加してください。|絞り込み条件を変更してください。|食材庫を開く|試合経過：{n} 件のレシピ、一致する食材なし {m} 件。",
+    "バージョン|不足している食材の割合でレシピを並べ替えるルールです。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しいバージョンをダウンロードして更新します。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
+    "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
+  ],
+  "en-x-sky": [
+    "Fridge FC|Recipe league table|Make a signing|Scout an ingredient|Add matching ingredient|The squad|Field the sample XI|Release the whole squad|Filters|Country|Meal type|Time|All|Any|{n} min|{n} hours|Stored on this device|View the league table",
+    "Recipe|Missing|Available|Matched|Required|None|Selected recipe|Ingredients|Further highlights|Full-time! Job done.|Switch color theme|About this app|Ranking mode|Application sections|No matching ingredient. That's a missed chance.|Add|We're live from the fridge, and goodness me, there's not a single ingredient in the squad.",
+    "{n} items|Remove {name}|Choose an ingredient below.|No sign of that ingredient in the squad.|{a} missing · {b} matched|Matches ingredient IDs only. Not an allergy or nutrition check.|See ingredients|No pantry items|No recipes found|Add ingredients to your pantry.|Adjust the recipe filters.|Open pantry|The standings: {n} recipes, {m} without a matching ingredient.",
+    "Version|Recipes are ranked by missing ingredient share. No account or internet connection is required.|Data|Dataset|Data license|Check for updates|Download a newer release from GitHub to update manually.|Language|System default|{n} recipes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Recipe and ingredient names retain their source language.",
+    "Main|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side|Drink"
+  ],
+  "zh-Hant-x-scoot": [
+    "我家的冰箱|食譜啦|加個食材啦|找一下食材嘛|新增符合的食材|你已經有的食材|試一下範例嘛|全部清掉啦|篩選|國家或地區|餐點類型|時間|全部|不限|{n} 分鐘|{n} 小時|就存在這台裝置喔|看一下食譜",
+    "食譜|缺少|已有|符合|需要|沒有欸|所選食譜|食材|再看一下嘛|好啦|切換主題|關於應用程式|排序方式|應用程式區塊|蛤，居然沒有合的食材欸。|加進去啦|厚～冰箱居然什麼都沒有，真的有夠機車欸。",
+    "{n} 項|移除 {name}|下面選一下嘛。|找不到這食材啦。|缺少 {a} · 符合 {b}|僅依食材 ID 比對，不用於過敏或營養判斷。|查看食材|沒食材啦|蛤，找不到食譜喔|拜託先放個食材進去啦。|篩選改一下嘛。|開啟食材庫|{n} 筆結果 · {m} 筆無符合食材",
+    "版本|依缺少的食材比例排序食譜，不需帳號或網路。|資料|資料集|資料授權|檢查更新|從 GitHub 下載新版本以手動更新。|語言|跟隨系統|{n} 道食譜|{n} 個國家或地區|缺少 {a}/{b}|{n} 分鐘 · {m} 種食材|食譜及食材名稱保留資料來源原文。",
+    "主菜|湯|麵包|小吃|沙拉|醬料|早餐|甜點|配菜|飲品"
+  ],
+  "ja-x-nhk": [
+    "冷蔵庫の状況|レシピ情報|食材の追加|食材の検索|一致する食材を追加|現在の食材|サンプルの食材|すべて削除|絞り込み|国・地域|料理の種類|時間|すべて|指定なし|{n} 分|{n} 時間|この端末に保存されています|レシピの情報を見る",
+    "レシピ|不足|手持ち|一致|必要|なし|選択中のレシピ|食材|続報を見る|操作が完了しました|テーマを切り替え|アプリについて|並べ替え|アプリのセクション|一致する食材は確認されていません。|追加|続いて、冷蔵庫の状況です。現在、食材は確認されていません。",
+    "{n} 件|{name} を削除|下から食材を選択してください。|該当する食材は見つかりませんでした。|不足 {a} · 一致 {b}|食材 ID のみで照合します。アレルギーや栄養の確認には使えません。|食材を見る|食材がありません|レシピが見つかりません|食材を追加してください。|絞り込み条件を変更してください。|食材庫を開く|現在の結果：{n} 件のレシピ、このうち一致する食材なしは {m} 件です。",
+    "バージョン|このアプリは不足している食材の割合でレシピを並べ替えます。アカウントや通信は不要です。|データ|データセット|データライセンス|更新を確認|GitHub から新しいバージョンをダウンロードして更新します。|言語|システム設定|{n} 件のレシピ|{n} の国・地域|{a}/{b} 不足|{n} 分 · 食材 {m} 種|レシピと食材の名称はデータ元の言語で表示されます。",
+    "主菜|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|飲み物"
   ]
 };
 
@@ -595,4 +844,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS };
