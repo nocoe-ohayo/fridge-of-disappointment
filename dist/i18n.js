@@ -1026,4 +1026,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale, replaceLetters, HIERO, CUNEIFORM, LEET };

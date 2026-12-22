@@ -25,6 +25,7 @@ jobs:
       - run: node scripts/smoke-ui.cjs
       - run: node scripts/hig-ui.cjs
       - run: node scripts/lens-i18n-ui.cjs
+      - run: node scripts/content-localization-ui.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,14 +60,14 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/prepare-data.cjs
-      - run: node scripts/record-recipe-features.cjs
+      - run: node scripts/record-recipe-features-zh.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recipe-feature-recordings
+          name: recipe-feature-recordings-zh
           path: |
-            build/recordings/*.webm
-            build/recordings/*.mp4
-            build/recordings/*.png
+            build/recordings-zh/*.webm
+            build/recordings-zh/*.mp4
+            build/recordings-zh/*.png
           if-no-files-found: error
           retention-days: 14

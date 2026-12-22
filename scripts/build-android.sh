@@ -13,7 +13,7 @@ export KEYSTORE_PASSWORD KEY_PASSWORD
 OUT="${OUTPUT_DIR:-build/android}"; mkdir -p "$OUT"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/classes" "$TMP/dex" "$TMP/assets"
-cp dist/* "$TMP/assets/"
+cp -R dist/. "$TMP/assets/"
 if command -v javac >/dev/null; then
  javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$TMP/classes" android/src/main/java/org/fridgedisappointment/MainActivity.java
 else

@@ -90,9 +90,9 @@ jobs:
           python3 - <<'PY'
           import pathlib, zipfile
           with zipfile.ZipFile('build/android/Fridge-of-Disappointment.apk') as apk:
-              for source in pathlib.Path('dist').iterdir():
+              for source in pathlib.Path('dist').rglob('*'):
                   if source.is_file():
-                      assert apk.read('assets/' + source.name) == source.read_bytes(), source
+                      assert apk.read('assets/' + source.relative_to('dist').as_posix()) == source.read_bytes(), source
           PY
           python3 scripts/release_manifest.py --version "$VERSION_NAME" --version-code "$VERSION_CODE" build/android/Fridge-of-Disappointment.apk -o build/android/android-release.json
       - uses: actions/upload-artifact@v4

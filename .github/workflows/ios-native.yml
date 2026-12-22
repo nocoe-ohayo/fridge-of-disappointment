@@ -1,7 +1,7 @@
 name: Native iOS
 on:
   push:
-    branches: [ios-native]
+    branches: [ios-native, catalog-i18n]
     paths:
       - 'ios/**'
       - 'scripts/prepare-ios.cjs'
@@ -35,6 +35,10 @@ jobs:
           mkdir -p build/ios
           swiftc ios/Sources/Models.swift ios/Tests/ParityCheck.swift -o build/ios/parity
           build/ios/parity
+      - name: Content localization parity and source fallback
+        run: |
+          swiftc ios/Sources/ContentLocalization.swift ios/Tests/ContentLocalizationCheck.swift -o build/ios/content-check
+          build/ios/content-check ios/Generated/content-locales ios/Generated/languages.json
       - name: Build native iOS simulator app
         run: |
           set -o pipefail
@@ -72,6 +76,10 @@ jobs:
           xcrun simctl launch "$device" org.fridgedisappointment --qa-sample
           sleep 20
           xcrun simctl io "$device" screenshot build/ios/ios-sample-recipes.png
+          xcrun simctl terminate "$device" org.fridgedisappointment
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh
+          sleep 15
+          xcrun simctl io "$device" screenshot build/ios/ios-zh-recipes.png
           xcrun simctl shutdown "$device"
       - uses: actions/upload-artifact@v4
         with:
@@ -79,5 +87,6 @@ jobs:
           path: |
             build/ios/ios-startup.png
             build/ios/ios-sample-recipes.png
+            build/ios/ios-zh-recipes.png
           if-no-files-found: error
           retention-days: 14

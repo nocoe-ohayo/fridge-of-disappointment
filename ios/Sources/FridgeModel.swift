@@ -22,6 +22,9 @@ final class FridgeModel: ObservableObject {
     @Published var searchError:String? = nil
     @Published var showAbout=false
     private let defaults=UserDefaults.standard
+    private var localizedSearchCacheKey=""
+    private var localizedSearchCache:[String:[String]]=[:]
+    private let content=ContentLocalizer(directory:Bundle.main.resourceURL?.appendingPathComponent("content-locales",isDirectory:true))
     private static func read<T:Decodable>(_ name:String,as type:T.Type)->T? {
         guard let url=Bundle.main.url(forResource:name,withExtension:"json"),let bytes=try? Data(contentsOf:url) else{return nil}
         return try? JSONDecoder().decode(type,from:bytes)
@@ -46,6 +49,10 @@ final class FridgeModel: ObservableObject {
         if ProcessInfo.processInfo.arguments.contains("--qa-sample") {
             pantry=Set(["egg","rice","tomato","milk","bread"])
             tab = .recipes
+        }
+        if ProcessInfo.processInfo.arguments.contains("--qa-zh") {
+            localeChoice = "zh-Hans"
+            kun = false
         }
         #endif
     }
@@ -75,14 +82,22 @@ final class FridgeModel: ObservableObject {
     }
     func accessible(_ key:String,_ values:[String:Any]=[:])->String{string(key,values,in:symbolic ? "en":nil)}
     func display(_ text:String)->String {locale=="zh-Hans" && kun ? text.replacingOccurrences(of:"鸡",with:"坤"):text}
-    func ingredientName(_ id:String,_ fallback:String)->String {
-        if locale=="zh-Hans",let name=localization.chineseIngredients[id]{return display(name)}
-        return fallback
+    var contentLanguageSummary:String { content.summary(locale) }
+    func contentText(_ value:String, curated:String?=nil, kind:String="name")->LocalizedRecipeText {
+        content.render(value,locale:locale,curated:curated,kind:kind)
     }
-    func recipeName(_ recipe:Recipe)->String {
-        if locale=="zh-Hans",let name=localization.chineseRecipes[recipe.id]{return display(name)}
-        return recipe.name
+    func ingredientText(_ id:String,_ original:String)->LocalizedRecipeText {
+        let curated=locale=="zh-Hans" ? localization.chineseIngredients[id]:nil
+        let result=contentText(original,curated:curated)
+        return LocalizedRecipeText(original:result.original,text:display(result.text),status:result.status)
     }
+    func recipeText(_ recipe:Recipe)->LocalizedRecipeText {
+        let curated=locale=="zh-Hans" ? localization.chineseRecipes[recipe.id]:nil
+        let result=contentText(recipe.name,curated:curated)
+        return LocalizedRecipeText(original:result.original,text:display(result.text),status:result.status)
+    }
+    func ingredientName(_ id:String,_ fallback:String)->String { ingredientText(id,fallback).text }
+    func recipeName(_ recipe:Recipe)->String { recipeText(recipe).text }
     func countryName(_ name:String)->String{localization.countryLabels[locale]?[name] ?? name}
     func selectLanguage(_ id:String){localeChoice=id;defaults.set(id,forKey:"fridge.locale")}
     func selectKun(_ value:Bool){kun=value;defaults.set(value,forKey:"fridge.kun");selectLanguage("zh-Hans")}
@@ -93,22 +108,41 @@ final class FridgeModel: ObservableObject {
     func clear(){pantry.removeAll();savePantry()}
     func sample(){pantry=Set(["egg","rice","tomato","milk","bread"]);savePantry();tab = .recipes}
     var pantryRows:[CatalogItem]{pantry.sorted().compactMap{index.byID[$0]}}
+    private func contentSearchKey(_ value:String)->String {
+        value.precomposedStringWithCompatibilityMapping.lowercased().trimmingCharacters(in:.whitespacesAndNewlines).replacingOccurrences(of:"\\s+",with:" ",options:.regularExpression)
+    }
+    private func localizedHits(_ query:String)->[(item:CatalogItem,score:Int)] {
+        let q=contentSearchKey(query)
+        guard !q.isEmpty,locale != "en" else{return []}
+        let cacheKey=locale+":"+String(kun)
+        if localizedSearchCacheKey != cacheKey {
+            localizedSearchCacheKey=cacheKey
+            localizedSearchCache=Dictionary(uniqueKeysWithValues:data.catalog.map { item in
+                let curated=locale=="zh-Hans" ? localization.chineseIngredients[item.id]:nil
+                let base=contentText(item.name,curated:curated,kind:"base")
+                let labels=[ingredientName(item.id,item.name),display(base.text),item.name].map(contentSearchKey)
+                return (item.id,labels)
+            })
+        }
+        return data.catalog.compactMap { item in
+            let score=(localizedSearchCache[item.id] ?? []).map { text in
+                text==q ? 4:text.hasPrefix(q) ? 3:text.contains(q) ? 1:0
+            }.max() ?? 0
+            return score>0 ? (item,score):nil
+        }.sorted { a,b in
+            if a.score != b.score{return a.score>b.score}
+            if a.item.count != b.item.count{return a.item.count>b.item.count}
+            return a.item.id<b.item.id
+        }
+    }
     func suggestions(_ query:String)->[CatalogItem]{
         let limit=query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty ? 5:12
-        let q=query.precomposedStringWithCompatibilityMapping.trimmingCharacters(in:.whitespacesAndNewlines).replacingOccurrences(of:"坤",with:"鸡")
-        var ordered=index.search(query,limit:limit)
-        if locale=="zh-Hans" && !q.isEmpty {
-            let localized=localization.chineseIngredients.filter{$0.value.contains(q) && index.byID[$0.key] != nil}.sorted{ a,b in
-                let exactA=a.value==q,exactB=b.value==q
-                if exactA != exactB {return exactA}
-                let prefixA=a.value.hasPrefix(q),prefixB=b.value.hasPrefix(q)
-                if prefixA != prefixB{return prefixA}
-                return (index.byID[a.key]?.count ?? 0)>(index.byID[b.key]?.count ?? 0)
-            }.compactMap{index.byID[$0.key]}
-            var seen:Set<String>=[]
-            ordered=Array((localized+ordered).filter{seen.insert($0.id).inserted}.prefix(limit))
-        }
-        return ordered.filter{!pantry.contains($0.id)}
+        // Localized labels are lookup keys only. They never replace canonical
+        // IDs, quantities or the original English/alias lookup path.
+        let original=index.search(query,limit:limit)
+        let localized=localizedHits(query).map(\.item)
+        var seen:Set<String>=[]
+        return Array((localized+original).filter{!pantry.contains($0.id) && seen.insert($0.id).inserted}.prefix(limit))
     }
     func submitIngredient(){
         let q=query.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -120,6 +154,9 @@ final class FridgeModel: ObservableObject {
             if hits.count==1,let id=hits.first?.key{add(id);return}
         }
         if let id=index.exact(q){add(id);return}
+        let localExact=localizedHits(q).filter{$0.score==4}
+        if localExact.count==1{add(localExact[0].item.id);return}
+        if localExact.count>1{searchError=string("choose");return}
         let hits=suggestions(q)
         if hits.count==1{add(hits[0].id);return}
         searchError=string(hits.isEmpty ? "notFound":"choose")

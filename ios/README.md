@@ -16,3 +16,21 @@ Choose your own permitted signing team in Xcode to run on a physical iPhone. The
 Recipe ranking, source catalog license and indicator limitations are shared with the desktop/Android application. Historical, fictional and symbolic localization modes remain experimental.
 
 The simulator smoke test attempts to capture both a clean startup and a debug-only sample-pantry recipe view. The sample fixture is never persisted and is excluded from release builds.
+
+## Offline recipe text localization
+
+Native recipe names, ingredient labels and preparation steps use the generated
+`content-locales` bundle resources. The selected locale resolves through the
+shared 120-option mapping. Only its base pack is loaded; the original catalog
+and canonical ingredient identifiers are unchanged. Stylistic and symbolic
+modes are experimental, not verified translations. Unsupported or absent
+translations retain source text. The readable original is displayed alongside
+changed names and steps; source measurements and cooking-time metadata are
+never altered. Machine translations are not reviewed cooking instructions.
+
+To check the pure Swift localization helper on macOS, after preparing resources:
+
+```sh
+swiftc ios/Sources/ContentLocalization.swift ios/Tests/ContentLocalizationCheck.swift -o /tmp/recipe-content-check
+/tmp/recipe-content-check ios/Generated/content-locales ios/Generated/languages.json
+```

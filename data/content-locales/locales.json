@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "locales": {
+    "en": {
+      "base": "en",
+      "mode": "source"
+    },
+    "zh-Hans": {
+      "base": "zh-Hans",
+      "mode": "translation"
+    },
+    "zh-Hant": {
+      "base": "zh-Hant",
+      "mode": "translation"
+    },
+    "ja": {
+      "base": "ja",
+      "mode": "translation"
+    },
+    "ko": {
+      "base": "ko",
+      "mode": "translation"
+    },
+    "es": {
+      "base": "es",
+      "mode": "translation"
+    },
+    "fr": {
+      "base": "fr",
+      "mode": "translation"
+    },
+    "de": {
+      "base": "de",
+      "mode": "translation"
+    },
+    "pt": {
+      "base": "pt",
+      "mode": "translation"
+    },
+    "ru": {
+      "base": "ru",
+      "mode": "translation"
+    },
+    "ar": {
+      "base": "ar",
+      "mode": "translation"
+    },
+    "hi": {
+      "base": "hi",
+      "mode": "translation"
+    },
+    "id": {
+      "base": "id",
+      "mode": "translation"
+    },
+    "it": {
+      "base": "it",
+      "mode": "translation"
+    },
+    "tr": {
+      "base": "tr",
+      "mode": "translation"
+    },
+    "vi": {
+      "base": "vi",
+      "mode": "translation"
+    },
+    "th": {
+      "base": "th",
+      "mode": "translation"
+    },
+    "zh-Hans-x-ciallo": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "ciallo",
+      "suffix": "だよ☆"
+    },
+    "zh-Hans-x-jiahao": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "jiahao",
+      "suffix": "（这便是答案。）"
+    },
+    "zh-Hans-x-chuuni": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "chuuni",
+      "suffix": "「秘仪」"
+    },
+    "ja-x-chuuni": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "chuuni",
+      "suffix": "†禁断の秘伝†"
+    },
+    "zh-Hans-x-memes": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "memes",
+      "suffix": "（狠狠拿捏）"
+    },
+    "en-x-memes": {
+      "base": "en",
+      "mode": "style",
+      "transform": "memes",
+      "suffix": "(absolute cinema)"
+    },
+    "zh-Hans-x-maid": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "maid",
+      "suffix": "，主人♪"
+    },
+    "en-x-maid": {
+      "base": "en",
+      "mode": "style",
+      "transform": "maid",
+      "suffix": ", Master♪"
+    },
+    "ja-x-maid": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "maid",
+      "suffix": "、ご主人様♪"
+    },
+    "zh-Hans-x-nacho": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "nacho",
+      "suffix": "喵♡"
+    },
+    "en-x-nacho": {
+      "base": "en",
+      "mode": "style",
+      "transform": "nacho",
+      "suffix": " nyan♡"
+    },
+    "ja-x-nacho": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "nacho",
+      "suffix": "にゃ♡"
+    },
+    "tlh-x-lab": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-upside": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "upside"
+    },
+    "lzh-x-classic": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "eo": {
+      "base": "eo",
+      "mode": "translation"
+    },
+    "jbo": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "yue": {
+      "base": "yue",
+      "mode": "translation"
+    },
+    "en-x-lolcat": {
+      "base": "en",
+      "mode": "style",
+      "transform": "lolcat",
+      "suffix": " meow"
+    },
+    "en-x-pirate": {
+      "base": "en",
+      "mode": "style",
+      "transform": "pirate",
+      "suffix": ", arr!"
+    },
+    "en-x-bard": {
+      "base": "en",
+      "mode": "style",
+      "transform": "bard",
+      "suffix": ", good fellow"
+    },
+    "ang-x-lab": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-anglish": {
+      "base": "en",
+      "mode": "style",
+      "transform": "anglish",
+      "suffix": " (Anglish gloss)"
+    },
+    "en-x-american": {
+      "base": "en",
+      "mode": "style",
+      "transform": "american",
+      "suffix": " — LET’S GO!"
+    },
+    "zh-Hans-x-sino": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "sino",
+      "suffix": "（江湖风味）"
+    },
+    "zh-Hans-x-libai": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "libai",
+      "suffix": "，且与君尝。"
+    },
+    "en-x-sga": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "sga"
+    },
+    "en-x-emoji": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "emoji"
+    },
+    "en-x-morse": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "morse"
+    },
+    "zh-Hans-x-mars": {
+      "base": "zh-Hans",
+      "mode": "symbolic",
+      "transform": "martian"
+    },
+    "zh-Hans-x-waste": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "waste",
+      "suffix": "（就是这道菜本身）"
+    },
+    "en-x-corp": {
+      "base": "en",
+      "mode": "style",
+      "transform": "corp",
+      "suffix": " (strategic culinary initiative)"
+    },
+    "en-x-brainrot": {
+      "base": "en",
+      "mode": "style",
+      "transform": "brainrot",
+      "suffix": " (peak)"
+    },
+    "en-x-hiero": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "hiero"
+    },
+    "en-x-leet": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "leet"
+    },
+    "en-x-binary": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "binary"
+    },
+    "en-x-ai": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "ai"
+    },
+    "en-x-token": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "token"
+    },
+    "grc": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "la": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "non": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "sux-x-approx": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "cuneiform"
+    },
+    "qya-x-lab": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "sjn-x-lab": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "art-x-doth": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "art-x-navi": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-hex": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "hex"
+    },
+    "en-x-base64": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "base64"
+    },
+    "en-x-zalgo": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "zalgo"
+    },
+    "en-x-braille": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "braille"
+    },
+    "zh-Hans-x-service": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "service",
+      "suffix": "，亲～"
+    },
+    "zh-Hans-x-read": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "read",
+      "suffix": "（收到。）"
+    },
+    "zh-Hans-x-click": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "click",
+      "suffix": "！竟然是它！"
+    },
+    "zxx-x-silent": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "silent"
+    },
+    "sco": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "tpi": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-singlish": {
+      "base": "en",
+      "mode": "style",
+      "transform": "singlish",
+      "suffix": " lah"
+    },
+    "jam": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "hwc": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "enm": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-late": {
+      "base": "en",
+      "mode": "style",
+      "transform": "late",
+      "suffix": " (indeed)"
+    },
+    "en-x-polari": {
+      "base": "en",
+      "mode": "style",
+      "transform": "polari",
+      "suffix": " (bona)"
+    },
+    "en-x-cockney": {
+      "base": "en",
+      "mode": "style",
+      "transform": "cockney",
+      "suffix": ", mate"
+    },
+    "en-x-aussie": {
+      "base": "en",
+      "mode": "style",
+      "transform": "aussie",
+      "suffix": ", mate"
+    },
+    "tok": {
+      "base": "en",
+      "mode": "unsupported",
+      "transform": "original"
+    },
+    "en-x-python": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "python"
+    },
+    "en-x-c": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "c"
+    },
+    "en-x-sql": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "sql"
+    },
+    "ja-x-tsugaru": {
+      "base": "ja",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "ja-x-kansai": {
+      "base": "ja",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "ryu-x-lab": {
+      "base": "ja",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "wuu-x-wenzhou": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "nan": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "hak": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "nan-x-teochew": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "wuu-x-shanghai": {
+      "base": "zh-Hant",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "zh-Hans-x-sichuan": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "sichuan",
+      "suffix": "嘛"
+    },
+    "zh-Hans-x-dongbei": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "dongbei",
+      "suffix": "嗷"
+    },
+    "gsw": {
+      "base": "de",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "bar": {
+      "base": "de",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "fr-x-quebec": {
+      "base": "fr",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "es-x-lunfardo": {
+      "base": "es",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "eu": {
+      "base": "eu",
+      "mode": "translation"
+    },
+    "ga": {
+      "base": "ga",
+      "mode": "translation"
+    },
+    "zh-Hans-x-brat": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "brat",
+      "suffix": "，就这个呀～"
+    },
+    "en-x-brat": {
+      "base": "en",
+      "mode": "style",
+      "transform": "brat",
+      "suffix": ", obviously~"
+    },
+    "ja-x-brat": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "brat",
+      "suffix": "、これでしょ～"
+    },
+    "zh-Hans-x-cctv": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "cctv",
+      "suffix": "（本次报道）"
+    },
+    "en-x-bbc": {
+      "base": "en",
+      "mode": "style",
+      "transform": "bbc",
+      "suffix": " — in focus"
+    },
+    "en-x-cnn": {
+      "base": "en",
+      "mode": "style",
+      "transform": "cnn",
+      "suffix": " — breaking"
+    },
+    "zh-Hans-x-novel": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "novel",
+      "suffix": "（故事由此展开）"
+    },
+    "en-x-rally": {
+      "base": "en",
+      "mode": "style",
+      "transform": "rally",
+      "suffix": " — tremendous!"
+    },
+    "zh-Hans-x-sportcn": {
+      "base": "zh-Hans",
+      "mode": "style",
+      "transform": "sportcn",
+      "suffix": "！漂亮！"
+    },
+    "en-x-espn": {
+      "base": "en",
+      "mode": "style",
+      "transform": "espn",
+      "suffix": " — what a play!"
+    },
+    "ja-x-sports": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "sports",
+      "suffix": "！決まった！"
+    },
+    "en-x-sky": {
+      "base": "en",
+      "mode": "style",
+      "transform": "sky",
+      "suffix": " — what a finish!"
+    },
+    "zh-Hant-x-scoot": {
+      "base": "zh-Hant",
+      "mode": "style",
+      "transform": "scoot",
+      "suffix": "啦！"
+    },
+    "ja-x-nhk": {
+      "base": "ja",
+      "mode": "style",
+      "transform": "nhk",
+      "suffix": "についてお伝えします。"
+    },
+    "en-x-xqc": {
+      "base": "en",
+      "mode": "style",
+      "transform": "xqc",
+      "suffix": " — dude!"
+    },
+    "zh-Latn-x-pinyin": {
+      "base": "zh-Hans",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "ja-x-kana": {
+      "base": "ja",
+      "mode": "approximate",
+      "transform": "original"
+    },
+    "en-GB-x-ipa": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "ipa-uk"
+    },
+    "en-US-x-ipa": {
+      "base": "en",
+      "mode": "symbolic",
+      "transform": "ipa-us"
+    }
+  }
+}
