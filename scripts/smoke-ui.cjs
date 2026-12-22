@@ -4,6 +4,11 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
+require('../dist/data.js');
+const D=globalThis.FR_DATA, E=require('../dist/engine.js');
+const SAMPLE=['egg','rice','tomato','milk','bread'];
+const inverse=E.rankRecipes(D.recipes,SAMPLE), forward=E.rankRecipes(D.recipes,SAMPLE,{mode:'normal'});
+const expectText = async (locator, value) => assert.ok((await locator.innerText()).includes(value), value);
 
 async function screenshot(page, name) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -20,23 +25,28 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
     await page.locator('#sample').click();
-    assert.match(await page.locator('#result-list .recipe-card').first().innerText(), /Katong laksa/);
-    assert.match(await page.locator('#hero').innerText(), /Missing\s+17/);
+    await expectText(page.locator('#result-list .recipe-card').first(), inverse[0].recipe.name);
+    assert.match(await page.locator('#hero').innerText(), new RegExp('Missing\\s+'+inverse[0].missing.length));
     await screenshot(page, 'desktop-light');
 
     await page.locator('#result-list .recipe-card').nth(1).click();
-    assert.match(await page.locator('#hero').innerText(), /Bigos/);
+    await expectText(page.locator('#hero'), inverse[1].recipe.name);
     assert.equal(await page.locator('#result-list .is-selected').count(), 1);
     await page.locator('#result-list .recipe-card').first().click();
     await page.locator('.hero-action').click();
-    assert.match(await page.locator('#dialog-body').innerText(), /Missing \(17\)/);
+    await expectText(page.locator('#dialog-body'), 'Missing ('+inverse[0].missing.length+')');
+    await expectText(page.locator('#dialog-body'), 'Method');
+    assert.equal(await page.locator('.recipe-steps li').count(), inverse[0].recipe.steps.length);
+    assert.ok(await page.locator('.recipe-measure').count()>0);
+    await page.locator('.recipe-method').scrollIntoViewIfNeeded();
+    await screenshot(page, 'desktop-method');
     await page.locator('#close-dialog').click();
 
     await page.locator('#mode-normal').click();
-    assert.match(await page.locator('#hero').innerText(), /Karelian pies/);
+    await expectText(page.locator('#hero'), forward[0].recipe.name);
     await page.locator('#mode-inverse').click();
     await page.locator('#country').selectOption('Japan');
-    assert.match(await page.locator('#status').innerText(), /8 results/);
+    await expectText(page.locator('#status'), E.rankRecipes(D.recipes,SAMPLE,{country:'Japan'}).length+' results');
     await page.locator('#search').fill('garlic');
     await page.locator('#add').click();
     assert.equal(await page.locator('#pantry-count').innerText(), '6 items');
@@ -62,9 +72,11 @@ async function main() {
     assert.equal(await page.locator('#tab-recipes').getAttribute('aria-current'), 'page');
     await screenshot(page, 'mobile-recipes-light');
     await page.locator('#result-list .recipe-card').first().click();
-    assert.match(await page.locator('#dialog-body').innerText(), /Katong laksa/);
+    await expectText(page.locator('#dialog-body'), inverse[0].recipe.name);
     assert.equal(await page.locator('#dialog').evaluate(node => node.scrollTop), 0);
     await screenshot(page, 'mobile-details-light');
+    await page.locator('.recipe-method h3').scrollIntoViewIfNeeded();
+    await screenshot(page, 'mobile-method-light');
     await page.locator('#close-dialog').click();
     await page.locator('#theme').click();
     await screenshot(page, 'mobile-recipes-dark');

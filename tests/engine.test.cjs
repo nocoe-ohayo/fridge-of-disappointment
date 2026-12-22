@@ -12,12 +12,17 @@ function recipe(id, ids) {
 }
 
 test('source corpus integrity', () => {
-  assert.equal(data.recipes.length, 501);
+  assert.equal(data.recipes.length, 3332);
+  assert.equal(data.recipes.filter(r=>r.source?.name==='UniTools World Recipes').length,501);
+  assert.equal(data.recipes.reduce((n,r)=>n+r.steps.length,0),21239);
   assert.equal(new Set(data.recipes.map(row => row.id)).size, data.recipes.length);
   assert.equal(data.source.license, 'CC BY-SA 4.0');
   const ids = new Set(data.catalog.map(item => item.id));
   for (const row of data.recipes) {
     assert.ok(row.ingredients.length);
+    assert.ok(row.steps.length && row.steps.every(step=>typeof step.text==='string' && step.text.trim()));
+    assert.ok(row.measurements.length && row.source.license==='CC BY-SA 4.0');
+    assert.deepEqual(new Set(row.measurements.map(i=>i.id)),new Set(row.ingredients.map(i=>i.id)));
     assert.equal(new Set(row.ingredients.map(item => item.id)).size, row.ingredients.length);
     assert.ok(row.ingredients.every(item => ids.has(item.id)));
   }
@@ -80,8 +85,19 @@ test('ranking invariants across sampled inventories', () => {
 
 test('sample pantry still gets all 17 ingredients wrong', () => {
   const pantry = ['egg', 'rice', 'tomato', 'milk', 'bread'];
-  const row = engine.rankRecipes(data.recipes, pantry)[0];
+  const row = engine.rankRecipes(data.recipes.filter(r=>r.source.name==='UniTools World Recipes'), pantry)[0];
   assert.equal(row.recipe.name, 'Katong laksa');
   assert.equal(row.missing.length, 17);
   assert.equal(row.matched, 0);
+});
+
+test('expanded catalog preserves the original example and supports actual inverse ranking',()=>{
+  const pantry=['egg','rice','tomato','milk','bread'];
+  const ranks=engine.rankRecipes(data.recipes,pantry);
+  assert.equal(ranks.length,data.recipes.length);
+  assert.equal(ranks[0].matched,0);
+  const original=ranks.find(r=>r.recipe.id==='laksa-singapore');
+  assert.equal(original.matched,0);
+  assert.equal(original.missing.length,17);
+  assert.ok(original.recipe.steps.length);
 });

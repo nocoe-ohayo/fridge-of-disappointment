@@ -9,7 +9,8 @@ struct Fixture:Decodable {
         let data=try JSONDecoder().decode(CatalogData.self,from:Data(contentsOf:root.appendingPathComponent("catalog.json")))
         let language=try JSONDecoder().decode(Localizations.self,from:Data(contentsOf:root.appendingPathComponent("languages.json")))
         let fixtures=try JSONDecoder().decode([Fixture].self,from:Data(contentsOf:root.appendingPathComponent("ranking-fixtures.json")))
-        precondition(data.recipes.count==501 && data.catalog.count==755 && language.options.count==120)
+        precondition(data.recipes.count==3332 && data.catalog.count==6086 && language.options.count==120)
+        precondition(data.recipes.allSatisfy { !($0.steps ?? []).isEmpty && $0.guidanceEn?.videoLinks.count==5 && $0.guidanceZh?.videoLinks.count==5 })
         for f in fixtures {
             let rows=Ranker.rank(data.recipes,pantry:Set(f.pantry),mode:f.mode,filter:f.filter)
             precondition(rows.map(\.id)==f.ids,"Ranking mismatch: \(f.mode) \(f.pantry)")

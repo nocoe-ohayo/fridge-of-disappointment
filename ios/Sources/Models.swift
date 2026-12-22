@@ -1,15 +1,32 @@
 import Foundation
 
-struct Ingredient: Codable, Hashable, Identifiable { let id: String; let name: String }
+struct Ingredient: Codable, Hashable, Identifiable {
+    let id: String; let name: String
+    let quantity: String?; let unit: String?; let note: String?; let raw:String?
+    var amount: String { raw ?? [quantity, unit, note].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " ") }
+}
+struct CookingStep: Codable, Hashable { let text: String; let minutes: Int? }
+struct RecipeSource: Codable, Hashable {
+    let name: String?; let url: String?; let license: String?; let attribution: String?
+    let historyUrl:String?; let machineTranslated:Bool?
+}
 struct CatalogItem: Codable, Hashable, Identifiable {
     let id: String; let name: String; let aliases: [String]; let count: Int
+}
+struct GuidanceLink:Codable, Hashable {let name:String;let url:String}
+struct RecipeGuidance:Codable,Hashable {
+    let videoTitle:String;let videoNote:String;let videoLinks:[GuidanceLink];let curated:GuidanceLink?
+    let safetyTitle:String;let allergyText:String;let safetyNotes:[String];let sourceTitle:String;let sources:[GuidanceLink]
 }
 struct Recipe: Codable, Hashable, Identifiable {
     let id: String; let name: String; let country: String; let category: String
     let minutes: Int?; let diets: [String]; let ingredients: [Ingredient]
+    let measurements: [Ingredient]?; let servings: String?
+    let steps: [CookingStep]?; let source: RecipeSource?
+    let guidanceEn:RecipeGuidance?;let guidanceZh:RecipeGuidance?
 }
 struct SourceInfo: Codable { let name: String; let version: String; let license: String; let licenseUrl: String; let attribution: String; let url: String }
-struct CatalogData: Codable { let source: SourceInfo; let recipes: [Recipe]; let catalog: [CatalogItem] }
+struct CatalogData: Codable { let source: SourceInfo; let sources: [SourceInfo]?; let recipes: [Recipe]; let catalog: [CatalogItem] }
 struct LanguageOption: Codable, Hashable, Identifiable {
     let id: String; let name: String; let search: String; let notice: Bool; let symbolic: Bool; let featured: Bool
     static let system = LanguageOption(id:"auto", name:"System default", search:"system auto default", notice:false,symbolic:false,featured:false)

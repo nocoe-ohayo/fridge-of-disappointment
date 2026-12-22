@@ -4,9 +4,11 @@ English | [简体中文](README.zh-CN.md)
 
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 
-The application ships with 501 recipe profiles from 127 countries and a catalog of 755 normalized ingredients. All ranking and storage operations are performed locally. The interface offers **120 language and display options**.
+The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. Only opening an external video search or guidance link requires an internet connection. The interface offers **120 language and display options**.
 
 ## Downloads
+
+This source tree targets v1.3.0. The currently published v1.2.0 binaries do not contain the expanded catalog.
 
 [Latest release](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -34,6 +36,9 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 ## Implementation
 
 - Ingredient search, aliases, inventory persistence and recipe filters.
+- Recipe quantities and numbered cooking instructions, with per-recipe attribution and source-language/translation notices.
+- User-initiated video searches on YouTube, TikTok, Douyin, Bilibili and Google; selected curated video links.
+- Food handling, cooking-temperature and possible-allergen guidance from U.S. government sources. Ingredient-name screening is incomplete and is not an allergy assessment.
 - Windows desktop application using Electron and an Android application using a native Java WebView.
 - Shared recommendation engine without runtime npm dependencies.
 - Responsive translucent interface with draggable glass selection controls, light/dark themes and accessibility fallbacks.
@@ -48,6 +53,7 @@ The application includes modern and historical languages, regional varieties, co
 Requires Node.js 20 or later. Python 3 is required for the development preview.
 
 ```sh
+npm run prepare-data
 npm test
 npm run benchmark
 npm start
@@ -57,4 +63,4 @@ Release builds and signing are documented in [docs/RELEASING.md](docs/RELEASING.
 
 ## License
 
-Source code: MIT. Recipe data: CC BY-SA 4.0, derived from UniTools World Recipes 2.0.0. See [DATA-LICENSE.md](DATA-LICENSE.md) for attribution and reproduction instructions.
+Source code: MIT. Recipe data: CC BY-SA 4.0, derived from UniTools World Recipes, the English Wikibooks Cookbook and the Open recipe corpus subset from Polish Wikibooks. See [DATA-LICENSE.md](DATA-LICENSE.md) for attribution and reproduction instructions.

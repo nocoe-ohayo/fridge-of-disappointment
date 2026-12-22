@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'icon.svg']);
+const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'recipe-guidance.js', 'icon.svg']);
+const { externalGuidanceAllowed } = require('./dist/recipe-guidance.js');
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
 const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
 
@@ -23,7 +24,7 @@ function externalAllowed(value) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-    return url.href === RELEASES || url.href === TOKEN_VOCAB_URL || ['theunitools.com', 'creativecommons.org'].includes(url.hostname);
+    return externalGuidanceAllowed(url.href) || url.href === RELEASES || url.href === TOKEN_VOCAB_URL || ['theunitools.com', 'creativecommons.org'].includes(url.hostname);
   } catch {
     return false;
   }

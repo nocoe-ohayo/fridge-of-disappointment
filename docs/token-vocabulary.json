@@ -1,6 +1,6 @@
 {
   "schema": "fridge-ui-token-vocabulary",
-  "version": 1,
+  "version": 2,
   "description": "Fixed project-local lexical token IDs; index in tokens array is the ID.",
   "algorithm": "Case-sensitive tokenization into ASCII words/apostrophes, integer/decimal runs, whitespace runs, punctuation. Reserved IDs 0–3. Unknown token ID 1. Interpolation token values remain plain data. Existing IDs never reorder.",
   "reserved": {
@@ -146,6 +146,17 @@
     "with",
     "you",
     "your",
-    "·"
+    "·",
+    "details",
+    "Method",
+    "Servings",
+    "cooking",
+    "instructions",
+    "available",
+    "Directions",
+    "are",
+    "shown",
+    "in",
+    "specified"
   ]
 }

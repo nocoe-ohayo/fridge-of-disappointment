@@ -5,3 +5,6 @@ build/
 *.keystore
 *.env
 node_modules/
+
+/dist/data.js
+/dist/data.js.tmp

@@ -176,7 +176,7 @@ struct RecipesView: View {
                             HStack(alignment:.center,spacing:12) {
                                 VStack(alignment:.leading,spacing:4) {
                                     Text(verbatim:model.recipeName(row.recipe)).font(.headline).foregroundStyle(.primary)
-                                    Text(verbatim:model.countryName(row.recipe.country)+" · "+model.string("min",["n":row.recipe.minutes ?? 0])).font(.subheadline).foregroundStyle(.secondary)
+                                    Text(verbatim:model.countryName(row.recipe.country)+" · "+((row.recipe.minutes ?? 0)>0 ? model.string("min",["n":row.recipe.minutes ?? 0]) : model.string("unknownTime"))).font(.subheadline).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                                 VStack(alignment:.trailing,spacing:4) {
@@ -207,21 +207,98 @@ struct RecipeDetailView:View {
     var body:some View {
         List {
             Section {
-                Text(verbatim:model.string("detailsMeta",["n":row.recipe.minutes ?? 0,"m":row.total])).foregroundStyle(.secondary)
+                Text(verbatim: detailMeta).foregroundStyle(.secondary)
+                if let servings=row.recipe.servings, !servings.isEmpty {
+                    LabeledContent { Text(verbatim:servings) } label: { Text(verbatim:model.string("servings")) }
+                }
                 Text(verbatim:model.countryName(row.recipe.country)+" / "+model.string(row.recipe.category)).font(.subheadline)
                 LabeledContent {Text(verbatim:Ranker.percentage(row.disappointment)).font(.title2.monospacedDigit()).foregroundStyle(Color.accentColor)} label:{Text(verbatim:model.string("missing"))}
                 LabeledContent {Text(verbatim:Ranker.percentage(row.compatibility))} label:{Text(verbatim:model.string("matched"))}
             }
+            if let guide=guidance {
+                Section { Text(verbatim:guide.allergyText).font(.caption).foregroundStyle(.secondary) }
+            }
             ingredientSection(model.string("missing"),row.missing)
             ingredientSection(model.string("matched"),row.have)
+            methodSection
+            guidanceSections
             Section{Text(verbatim:model.string("nutrition")).font(.footnote).foregroundStyle(.secondary)}
         }.navigationTitle(Text(verbatim:model.recipeName(row.recipe))).navigationBarTitleDisplayMode(.inline)
         .toolbar{ToolbarItem(placement:.confirmationAction){Button{dismiss()}label:{Text(verbatim:model.string("done"))}}}
     }
+    private var detailMeta:String {
+        if let n=row.recipe.minutes, n>0 {
+            return model.string("detailsMeta",["n":n,"m":row.total])
+        }
+        return model.string("unknownTime")+" · "+model.string("ingredients")+" ("+String(row.total)+")"
+    }
+    private func amount(for item:Ingredient)->String {
+        let entries = row.recipe.measurements ?? row.recipe.ingredients
+        return entries.filter { $0.id==item.id }.map { $0.amount }.filter { !$0.isEmpty }.joined(separator:" / ")
+    }
+    private var sourceCredit:String {
+        if let source=row.recipe.source {
+            let name=source.name ?? source.attribution ?? ""
+            let parts:[String?]=[name, source.attribution == name ? nil : source.attribution, source.license, source.url, source.historyUrl]
+            return parts.compactMap { $0 }.filter { !$0.isEmpty }.joined(separator:" · ")
+        }
+        let source=model.data.source
+        return [source.name,source.attribution,source.license,source.url].joined(separator:" · ")
+    }
+    private var methodSection:some View {
+        Section {
+            if let steps=row.recipe.steps, !steps.isEmpty {
+                Text(verbatim:row.recipe.source?.machineTranslated == true
+                     ? (model.locale.hasPrefix("zh") ? "此食谱为第三方机器翻译，请核对原始食谱。" : "These directions are a third-party machine translation; compare with the original.")
+                     : model.string("sourceInstructions")).font(.footnote).foregroundStyle(.secondary)
+                ForEach(Array(steps.enumerated()),id:\.offset) { index, step in
+                    HStack(alignment:.top,spacing:12) {
+                        Text(verbatim:String(index+1)).font(.headline.monospacedDigit()).foregroundStyle(Color.accentColor)
+                        VStack(alignment:.leading,spacing:6) {
+                            Text(verbatim:step.text)
+                            if let minutes=step.minutes,minutes>0 {
+                                Text(verbatim:model.string("min",["n":minutes])).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }.accessibilityElement(children:.combine)
+                }
+            } else { Text(verbatim:model.string("methodUnavailable")).foregroundStyle(.secondary) }
+        } header: { Text(verbatim:model.string("cookingMethod")) }
+          footer: { Text(verbatim:model.string("recipeSource")+": "+sourceCredit) }
+    }
+    private var guidance:RecipeGuidance? { model.locale.hasPrefix("zh") ? row.recipe.guidanceZh : row.recipe.guidanceEn }
+    @ViewBuilder private var guidanceSections:some View {
+        if let guide=guidance {
+            Section {
+                Text(verbatim:guide.videoNote).font(.footnote).foregroundStyle(.secondary)
+                if let item=guide.curated,let url=URL(string:item.url) {
+                    Link(destination:url){Text(verbatim:item.name)}
+                }
+                ForEach(guide.videoLinks,id:\.url) { item in
+                    if let url=URL(string:item.url) {
+                        Link(destination:url) { Label { Text(verbatim:item.name) } icon: { Image(systemName:"play.rectangle") } }
+                    }
+                }
+            } header: {Text(verbatim:guide.videoTitle)}
+            Section {
+                Text(verbatim:guide.allergyText).font(.headline)
+                ForEach(guide.safetyNotes,id:\.self) { note in Text(verbatim:note) }
+                ForEach(guide.sources,id:\.url) { item in
+                    if let url=URL(string:item.url) { Link(destination:url) { Text(verbatim:item.name) } }
+                }
+            } header:{Text(verbatim:guide.safetyTitle)} footer:{Text(verbatim:guide.sourceTitle)}
+        }
+    }
     private func ingredientSection(_ title:String,_ ingredients:[Ingredient])->some View {
         Section {
             if ingredients.isEmpty{Text(verbatim:model.string("none")).foregroundStyle(.secondary)}
-            else{ForEach(ingredients){item in Text(verbatim:model.ingredientName(item.id,item.name))}}
+            else{ForEach(ingredients){item in
+                VStack(alignment:.leading,spacing:4) {
+                    Text(verbatim:model.ingredientName(item.id,item.name))
+                    let measure=amount(for:item)
+                    if !measure.isEmpty { Text(verbatim:measure).font(.caption).foregroundStyle(.secondary) }
+                }
+            }}
         } header:{Text(verbatim:title+" ("+String(ingredients.count)+")")}
     }
 }
@@ -232,19 +309,22 @@ struct AboutView:View {
     var body:some View {
         List {
             Section {
-                Text(verbatim:model.string("version")+" 1.2.0").foregroundStyle(.secondary)
+                Text(verbatim:model.string("version")+" 1.3.0").foregroundStyle(.secondary)
                 Text(verbatim:model.string("aboutText"))
                 NavigationLink {LanguagePickerView(model:model)} label:{
                     Label{Text(verbatim:model.string("language").isEmpty ? "Language":model.string("language"))}icon:{Image(systemName:"globe")}
                 }.accessibilityLabel("Language").accessibilityIdentifier("language-picker")
                 if model.locale=="en-x-token" {
                     Text("Token ID mode uses the fixed, project-local vocabulary. Numbers and interpolated values are data, not executable instructions.").font(.footnote)
-                    Link("Token vocabulary v1 (GitHub)",destination:URL(string:"https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json")!)
+                    Link("Token vocabulary v2 (GitHub)",destination:URL(string:"https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json")!)
                 }
                 Text(verbatim:model.string("catalogNote")).font(.footnote).foregroundStyle(.secondary)
             }
             Section {
                 Text(verbatim:model.data.source.name+" "+model.data.source.version+". "+model.data.source.attribution+". "+model.data.source.license)
+                ForEach((model.data.sources ?? []).filter{$0.url != model.data.source.url}, id:\.url) { source in
+                    Text(verbatim:[source.name,source.attribution,source.license,source.url].joined(separator:" · ")).font(.footnote)
+                }
                 if let url=URL(string:model.data.source.url){Link(destination:url){Text(verbatim:model.string("dataset"))}}
                 if let url=URL(string:model.data.source.licenseUrl){Link(destination:url){Text(verbatim:model.string("license"))}}
             } header:{Text(verbatim:model.string("data"))}

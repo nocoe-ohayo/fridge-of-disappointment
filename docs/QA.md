@@ -33,3 +33,10 @@ Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pa
 - Candidate CI run [51117908593](https://github.com/nocoe-ohayo/fridge-of-disappointment/actions/runs/51117908593) passed 16 unit tests, 48 layout cases, 110 interface options, both movable glass controls and Simplified Chinese chicken/Kun settings. Actual renderer interaction recordings were generated. The release workflow repeats renderer and engine QA, validates both application packages against source bytes, verifies the existing Android signing certificate and publishes checksums with release assets. Physical device checks remain outstanding.
 
 Latest candidate CI [51129602682](https://github.com/nocoe-ohayo/fridge-of-disappointment/actions/runs/51129602682) passed 20 unit checks, 48 layout cases, all 120 UI locales and real pointer interactions. The runtime reported WebGL as the optical vector-field backend; all three recordings decoded successfully. These tests do not claim Apple-native equivalence, GPU frame rates, or physical Windows/Android device results. The candidate is not a published release.
+
+## v1.3.0 development checks
+
+- Dataset: 3,332 recipes, 21,239 source steps, all original 501 IDs and original ingredient mappings preserved; 31,588 measurement rows. 2,054 recipe origins unspecified; 793 machine-translated Polish Wikibooks recipes explicitly identified.
+- 25 Node unit tests passed on the cloud runner, including the 5-platform URL allowlist, ingredient screening limitations, and 120 language dictionaries. Video links are external, user-initiated searches; no claim that all results are reviewed.
+- JavaScript/Swift generated ranking fixtures: 222 cases prepared; Swift compilation and actual device execution pending CI.
+- New desktop/mobile visual layout, new iOS screen, signed Android upgrade and Windows native packaging must pass CI/device validation before release.

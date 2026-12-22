@@ -2,6 +2,7 @@
 # Requires Android SDK platform 35, build-tools 35.0.0, Java and either javac or ECJ_JAR.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+node scripts/prepare-data.cjs
 : "${ANDROID_JAR:?Set ANDROID_JAR to Android 35 android.jar}"
 : "${BUILD_TOOLS:?Set BUILD_TOOLS to Android SDK build-tools/35.0.0}"
 : "${KEYSTORE:?Set KEYSTORE to your Android signing keystore}"

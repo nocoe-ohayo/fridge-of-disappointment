@@ -9,6 +9,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: python scripts/validate_recipe_data.py dist/data.js
       - run: npm run benchmark
       - run: node --check dist/app.js
   renderer:
@@ -20,6 +21,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
+      - run: node scripts/prepare-data.cjs
       - run: node scripts/smoke-ui.cjs
       - run: node scripts/hig-ui.cjs
       - run: node scripts/lens-i18n-ui.cjs

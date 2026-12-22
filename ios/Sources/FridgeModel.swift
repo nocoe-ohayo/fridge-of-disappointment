@@ -30,7 +30,7 @@ final class FridgeModel: ObservableObject {
         let catalog=Self.read("catalog",as:CatalogData.self)
         let locales=Self.read("languages",as:Localizations.self)
         initializationError=catalog == nil || locales == nil ? "The bundled recipe and language data could not be loaded." : nil
-        let d=catalog ?? CatalogData(source:SourceInfo(name:"UniTools World Recipes",version:"2.0.0",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",attribution:"UniTools",url:"https://theunitools.com/en/data"),recipes:[],catalog:[])
+        let d=catalog ?? CatalogData(source:SourceInfo(name:"UniTools World Recipes",version:"2.0.0",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",attribution:"UniTools",url:"https://theunitools.com/en/data"),sources:nil,recipes:[],catalog:[])
         let l=locales ?? Localizations(options:[],dictionaries:[:],countryLabels:[:],chineseIngredients:[:],chineseRecipes:[:],inputAliases:[:])
         data=d;localization=l;index=CatalogIndex(d.catalog,aliases:l.inputAliases)
         var middle=l.options.filter{!["en","zh-Hans","zh-Hant"].contains($0.id)};middle.shuffle()

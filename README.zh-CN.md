@@ -4,9 +4,11 @@
 
 Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推荐软件。系统根据用户提供的现有食材清单，计算各菜谱的食材缺失比例，并优先推荐与当前库存匹配度最低的菜谱。
 
-软件内置来自 127 个国家的 501 道菜谱，以及 755 种标准化食材。排序、检索和数据存储均在本地完成。软件提供 **120 种界面语言及显示方式**。
+软件内置 3,332 道菜谱和 6,086 种标准化食材。数据库覆盖 130 个已明确来源的国家或地区，另有 2,054 道菜谱未注明来源地区。排序、检索和数据存储均在本地完成。软件提供 **120 种界面语言及显示方式**。
 
 ## 下载
+
+本源码对应 v1.3.0 开发版本；目前已公开发布的 v1.2.0 安装包不含扩充后的菜谱。
 
 [最新正式版本](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -43,11 +45,18 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 
 支持现代语言、历史语言、地区方言、人造语言、语音标注及实验性文本编码。可在关于页面切换语言，首次启动默认为英文。语言列表支持搜索，每次启动随机排列，英文固定在首位，简体中文和繁体中文固定在末尾。界面已进行本地化，菜谱及食材名称保留源数据语言；部分实验性语言使用近似表达或不完整词表。详见[本地化说明](docs/GLASS-I18N.md)。
 
+## 食谱详情
+
+- 提供 21,239 条来源可追溯的制作步骤及食材用量；未注明的时间、份数和用量保留未知状态，机器翻译内容单独标记。
+- 支持从菜名直接在 YouTube、TikTok、抖音、哔哩哔哩和 Google 视频搜索教学内容。外部链接需要联网，不在应用中加载第三方网页。
+- 根据美国官方食品安全指南展示食材可能涉及的过敏原、烹饪温度及处理和保存提示。名称筛查并不全面，也不能判定食物是否适合过敏人群。
+
 ## 开发
 
 需要 Node.js 20 或以上版本；本地开发预览需要 Python 3。
 
 ```sh
+npm run prepare-data
 npm test
 npm run benchmark
 npm start
@@ -57,4 +66,4 @@ npm start
 
 ## 许可证
 
-源代码采用 MIT 许可证；菜谱数据来自 UniTools World Recipes 2.0.0，采用 CC BY-SA 4.0 许可证。来源声明及数据复现说明见 [DATA-LICENSE.md](DATA-LICENSE.md)。
+源代码采用 MIT 许可证；菜谱数据来自 UniTools World Recipes、英文 Wikibooks Cookbook 与 Polish Wikibooks 来源的 Open recipe corpus 子集，采用 CC BY-SA 4.0 许可证。来源声明及数据复现说明见 [DATA-LICENSE.md](DATA-LICENSE.md)。

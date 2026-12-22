@@ -166,7 +166,8 @@ const LOCALE_KEYS = [
   "recipe missing available matched required none selected ingredients more done theme about ranking sections noMatching add emptyPantry",
   "items remove choose notFound detailScore nutrition seeIngredients noPantry noRecipes addToPantry adjust openPantry results",
   "version aboutText data dataset license updates manualUpdate language system recipeCount countryCount missingCount detailsMeta catalogNote",
-  "main soup bread snack salad sauce breakfast dessert side drink"
+  "main soup bread snack salad sauce breakfast dessert side drink",
+  "recipeDetails cookingMethod servings recipeSource methodUnavailable sourceInstructions unknownTime"
 ].map(group => group.split(' '));
 const LOCALE_PACKS = {
   "en": [
@@ -843,6 +844,42 @@ const LOCALE_PACKS = {
   ]
 };
 
+// Cooking instructions are kept in their attributed source language. The
+// section headings follow the selected display language.
+const METHOD_LABELS = {
+  en: "Recipe details|Method|Servings|Recipe source|No cooking instructions available.|Directions are shown in the source language.|Time not specified",
+  "zh-Hans": "查看食谱|制作方法|份数|食谱来源|暂无制作步骤。|制作步骤保留数据来源的原文。|时间未注明",
+  "zh-Hant": "查看食譜|製作方法|份數|食譜來源|暫無製作步驟。|製作步驟保留資料來源原文。|時間未註明",
+  ja: "レシピの詳細|作り方|分量|レシピの出典|作り方は未掲載です。|手順は出典の言語で表示されます。|所要時間は未記載",
+  ko: "레시피 상세|조리 방법|인분|레시피 출처|조리 방법이 없습니다.|조리 방법은 출처의 언어로 표시됩니다.|시간 미기재",
+  es: "Detalles de la receta|Preparación|Raciones|Fuente de la receta|No hay instrucciones disponibles.|Las instrucciones se muestran en el idioma de origen.|Tiempo no especificado",
+  fr: "Détails de la recette|Préparation|Portions|Source de la recette|Aucune instruction disponible.|Les instructions sont affichées dans la langue source.|Durée non précisée",
+  de: "Rezeptdetails|Zubereitung|Portionen|Rezeptquelle|Keine Anleitung verfügbar.|Die Anleitung erscheint in der Originalsprache.|Zeit nicht angegeben",
+  pt: "Detalhes da receita|Modo de preparo|Porções|Fonte da receita|Nenhuma instrução disponível.|As instruções são exibidas no idioma original.|Tempo não especificado",
+  ru: "Подробнее о рецепте|Приготовление|Порции|Источник рецепта|Инструкции отсутствуют.|Инструкции показаны на языке источника.|Время не указано",
+  ar: "تفاصيل الوصفة|طريقة التحضير|الحصص|مصدر الوصفة|لا توجد تعليمات متاحة.|تُعرض التعليمات بلغة المصدر.|الوقت غير محدد",
+  hi: "रेसिपी विवरण|बनाने की विधि|परोसने की संख्या|रेसिपी का स्रोत|निर्देश उपलब्ध नहीं हैं।|निर्देश मूल भाषा में दिखाए गए हैं।|समय निर्दिष्ट नहीं है",
+  id: "Rincian resep|Cara membuat|Porsi|Sumber resep|Petunjuk belum tersedia.|Petunjuk ditampilkan dalam bahasa sumber.|Waktu tidak disebutkan",
+  it: "Dettagli della ricetta|Preparazione|Porzioni|Fonte della ricetta|Istruzioni non disponibili.|Le istruzioni sono nella lingua originale.|Tempo non specificato",
+  tr: "Tarif ayrıntıları|Hazırlanışı|Porsiyon|Tarif kaynağı|Hazırlama talimatı yok.|Talimatlar kaynak dilde gösterilir.|Süre belirtilmemiş",
+  vi: "Chi tiết công thức|Cách chế biến|Khẩu phần|Nguồn công thức|Chưa có hướng dẫn chế biến.|Hướng dẫn được hiển thị bằng ngôn ngữ nguồn.|Chưa ghi thời gian",
+  th: "รายละเอียดสูตร|วิธีทำ|จำนวนเสิร์ฟ|ที่มาของสูตร|ไม่มีวิธีทำ|แสดงวิธีทำในภาษาต้นฉบับ|ไม่ระบุเวลา",
+  yue: "睇食譜|煮法|份量|食譜來源|暫時冇煮法。|煮法保留來源原文。|冇寫時間",
+  "lzh-x-classic": "覽方|烹法|人數|方源|烹法未載。|仍其原文。|時未詳",
+  "zh-Hans-x-maid": "主人请看食谱|制作方法|份数|食谱来源|主人，暂无做法。|步骤保留原文。|时间未注明",
+  "zh-Hans-x-brat": "看看食谱吧|制作方法|份数|食谱来源|没写做法哦。|原文步骤自己看。|时间未注明",
+  "zh-Hans-x-chuuni": "开启食谱卷轴|烹饪仪式|份数|食谱来源|仪式尚未记载。|步骤保留原文。|时长未知",
+  "ja-x-kana": "れしぴのしょうさい|つくりかた|ぶんりょう|でんきょ|つくりかたはみけいさいです。|てじゅんはもとのげんごでひょうじされます。|じかんはみきさい",
+  "zh-Latn-x-pinyin": "chá kàn shí pǔ|zhì zuò fāng fǎ|fèn shù|shí pǔ lái yuán|zàn wú zhì zuò bù zhòu|bù zhòu bǎo liú yuán wén|shí jiān wèi zhù míng",
+  "eo": "Detaloj de recepto|Preparado|Porcioj|Fonto de recepto|Neniuj instrukcioj haveblaj.|Instrukcioj estas en la fontlingvo.|Tempo ne specifita",
+  "en-x-pirate": "Recipe particulars|How to cook, matey|Servings|Recipe source|No cookin' instructions, arr.|Directions be in the original tongue.|Time not marked",
+  "en-x-bard": "Behold the recipe|Method of preparation|Portions|Whence the recipe came|Alas, no directions are recorded.|The directions retain their original tongue.|No time is given"
+};
+for (const [id, groups] of Object.entries(LOCALE_PACKS)) {
+  const base = id.startsWith('zh-Hant') ? 'zh-Hant' : id.startsWith('zh-Hans') ? 'zh-Hans' : id.split('-')[0];
+  groups.push(METHOD_LABELS[id] || METHOD_LABELS[base] || METHOD_LABELS.en);
+}
+
 const INVERTED = Object.freeze(Object.fromEntries([...Object.entries({
   a:"ɐ", b:"q", c:"ɔ", d:"p", e:"ǝ", f:"ɟ", g:"ƃ", h:"ɥ", i:"ᴉ", j:"ɾ", k:"ʞ", l:"l", m:"ɯ", n:"u",
   o:"o", p:"d", q:"b", r:"ɹ", s:"s", t:"ʇ", u:"n", v:"ʌ", w:"ʍ", x:"x", y:"ʎ", z:"z",
@@ -882,8 +919,8 @@ LOCALE_PACKS['zh-Hans-x-mars'] = LOCALE_PACKS['zh-Hans'].map(group => group.spli
 
 /* Reproducible project-local token vocabulary. The JSON copy is checked
    against this constant in the repository tests; never reorder existing IDs. */
-const TOKEN_VOCABULARY = Object.freeze(["<pad>","<unk>","<bos>","<eos>"," ",",",".","/","About","Add","Adjust","All","Any","Application","Available","Bread","Breakfast","Check","Choose","Clear","Country","Data","Dataset","Dessert","Done","Download","Drink","Filters","GitHub","ID","IDs","In","Ingredient","Ingredients","Language","Main","Matched","Matches","Meal","Missing","No","None","Not","Open","Pantry","Ranking","Recipe","Recipes","Remove","Required","Salad","Sauce","Search","See","Selected","Show","Side","Snack","Soup","Stored","Switch","System","Time","Token","Try","Version","View","Your","a","account","all","allergy","an","and","app","below","by","check","color","countries","default","device","do","empty","filters","for","found","from","have","hours","how","ingredient","ingredients","internet","is","items","language","license","manually","many","matched","matching","min","missing","mode","more","names","newer","no","not","nutrition","on","only","or","pantry","ranked","recipe","recipes","release","required","results","retain","sample","sections","source","the","their","theme","this","to","type","update","updates","with","you","your","·"]);
-const TOKEN_VOCAB_VERSION = 1;
+const TOKEN_VOCABULARY = Object.freeze(["<pad>","<unk>","<bos>","<eos>"," ",",",".","/","About","Add","Adjust","All","Any","Application","Available","Bread","Breakfast","Check","Choose","Clear","Country","Data","Dataset","Dessert","Done","Download","Drink","Filters","GitHub","ID","IDs","In","Ingredient","Ingredients","Language","Main","Matched","Matches","Meal","Missing","No","None","Not","Open","Pantry","Ranking","Recipe","Recipes","Remove","Required","Salad","Sauce","Search","See","Selected","Show","Side","Snack","Soup","Stored","Switch","System","Time","Token","Try","Version","View","Your","a","account","all","allergy","an","and","app","below","by","check","color","countries","default","device","do","empty","filters","for","found","from","have","hours","how","ingredient","ingredients","internet","is","items","language","license","manually","many","matched","matching","min","missing","mode","more","names","newer","no","not","nutrition","on","only","or","pantry","ranked","recipe","recipes","release","required","results","retain","sample","sections","source","the","their","theme","this","to","type","update","updates","with","you","your","·","details","Method","Servings","cooking","instructions","available","Directions","are","shown","in","specified"]);
+const TOKEN_VOCAB_VERSION = 2;
 const TOKEN_INDEX = new Map(TOKEN_VOCABULARY.map((token,id)=>[token,id]));
 function tokenIdText(text) {
   const tokens=String(text).match(/\{\w+\}|[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:\.\d+)?|\s+|[^\s]/gu)||[];

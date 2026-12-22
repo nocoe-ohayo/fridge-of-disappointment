@@ -7,7 +7,8 @@
     'white pepper': 'white-pepper', 'tomato paste': 'tomatopaste',
     'bell pepper': 'bell-pepper', 'bell peppers': 'bell-pepper',
     scallions: 'greenonion', 'spring onions': 'greenonion',
-    scallion: 'greenonion', 'plain flour': 'flour'
+    scallion: 'greenonion', 'plain flour': 'flour', 'olive oil':'oliveoil',
+    'soy sauce':'soysauce', 'brown sugar':'brownsugar', 'bay leaf':'bayleaf', 'bay leaves':'bayleaf'
   };
 
   function normalize(value) {

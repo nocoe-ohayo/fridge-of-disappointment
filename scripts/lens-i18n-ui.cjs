@@ -95,8 +95,8 @@ async function main(){
       }
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
       if(locale==='en-x-token') {
-        assert.ok(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).isVisible());
-        assert.equal(await page.getByRole('link',{name:'Token vocabulary v1 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json');
+        assert.ok(await page.getByRole('link',{name:'Token vocabulary v2 (GitHub)'}).isVisible());
+        assert.equal(await page.getByRole('link',{name:'Token vocabulary v2 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json');
       }
       assert.equal(await page.locator('html').getAttribute('dir'),locale==='ar'?'rtl':'ltr');
       assert.equal(await page.locator('#close-dialog').innerText(),translate(locale,'done'));

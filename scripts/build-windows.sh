@@ -2,6 +2,7 @@
 # Accepts a checksum-verified official Electron Windows x64 runtime zip.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+node scripts/prepare-data.cjs
 : "${ELECTRON_ZIP:?Set path to official Electron Windows x64 zip}"
 OUT="${OUTPUT_DIR:-build/windows}"; mkdir -p "$OUT"; OUT="$(realpath "$OUT")"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
