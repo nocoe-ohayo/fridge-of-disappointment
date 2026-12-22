@@ -27,6 +27,9 @@ const LOCALE_NAMES = Object.freeze({
   "ja-x-chuuni": "厨二病語",
   "zh-Hans-x-memes": "中国梗语",
   "en-x-memes": "Internet Meme English",
+  "zh-Hans-x-maid": "女仆语",
+  "en-x-maid": "Maid Cafe English",
+  "ja-x-maid": "メイド語",
   "tlh-x-lab": "tlhIngan Hol",
   "en-x-upside": "ɥsᴉlƃuƎ uʍop-ǝpᴉsd∩",
   "lzh-x-classic": "文言",
@@ -131,6 +134,7 @@ function orderedLocaleIds(random = Math.random) {
   return ['en', ...middle, ...CHINESE_LANGUAGE_IDS];
 }
 const LOCALE_SEARCH_ALIASES = Object.freeze({
+  'zh-Hans-x-maid':'Maid Cafe Chinese 女仆', 'en-x-maid':'Maid Cafe English', 'ja-x-maid':'Maid Cafe Japanese メイド',
   'zh-Hans-x-memes':'Chinese Internet Memes 中国网络梗', 'en-x-memes':'English Internet Memes 外国梗',
   'zh-Hans-x-chuuni':'Chuunibyou Chinese 中二病', 'ja-x-chuuni':'Chuunibyou Japanese 厨二病',
   'zh-Hans':'Simplified Chinese Mandarin 简体中文', 'zh-Hant':'Traditional Chinese Mandarin 繁體中文',
@@ -287,6 +291,27 @@ const LOCALE_PACKS = {
     "版本|Ciallo~（∠・ω< ）⌒★ 这里是瓦达西の冰箱！根据缺少的材料排列料理，无需账号或网络desu。愿米娜桑天★天★开★心★喵！|数据结界|材料数据集|数据许可|检查更新魔法|诶多，从 GitHub 下载新版本就能手动更新哟。|语言魔法|跟随系统|{n} 份料理|{n} 个国度|缺少 {a}/{b}|{n} 分钟 · {m} 种材料|料理和材料名称保留原始数据的语言哟。",
     "主料理|汤汤|面包|小点心|沙拉|酱汁|早餐|甜品★|配菜|饮料"
   ],
+  "zh-Hans-x-maid": [
+    "主人の食材库|料理菜单|添置食材|请寻找食材|添加匹配食材|现有食材|准备示例食材|清理食材库|筛选菜单|国家与地区|料理类别|准备时间|全部|随意|{n} 分钟|{n} 小时|已经在本机保存好啦|请查看菜单",
+    "料理|缺少的食材|已有食材|匹配度|需要准备的食材|没有呢|主人选中的料理|食材|还想看更多吗|完成啦|切换主题|关于本店|菜单排序|导航|抱歉，没找到匹配的食材呢。|添加好啦|欢迎回来，主人♪ 冰箱里还没有食材呢。",
+    "{n} 种食材|移除 {name}|请从下方选择您喜欢的食材。|抱歉，没有找到这种食材。|缺少 {a} · 匹配 {b}|本店仅按食材 ID 匹配，不评估过敏或营养哦。|请查看食材单|食材都还没准备好呢|暂时没有符合条件的料理|请先准备一些食材吧。|请试试调整筛选条件。|回到食材库|{n} 道料理 · {m} 道完全未匹配",
+    "版本|欢迎光临♪ 本店按照缺少食材的比例排列料理，不需账号，也无需联网。|数据|数据集|数据许可|检查更新|请从 GitHub 下载新版并手动更新。|语言|跟随系统|{n} 道料理|{n} 个国家或地区|缺少 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名称仍保留原始数据语言。",
+    "主餐|汤品|面包|小点心|沙拉|酱汁|早餐|甜点|配菜|饮品"
+],
+  "en-x-maid": [
+    "Your pantry, dear guest|Café menu|Add an ingredient|Find an ingredient|Add the matching ingredient|Ingredients on hand|Prepare a sample pantry|Clear the pantry|Menu filters|Country|Dish type|Preparation time|Everything|As you wish|{n} min|{n} hr|Saved on this device, of course|Please view the menu",
+    "Dish|Ingredients missing|Available|Matching|Required ingredients|None|Your chosen dish|Ingredients|More dishes, perhaps?|All done ♡|Change the theme|About our café|Menu order|Navigation|My apologies, no matching ingredient.|Add, please|Welcome back, dear guest! Your pantry is empty.",
+    "{n} ingredients|Remove {name}|Please choose an ingredient below.|I'm afraid we couldn't find that ingredient.|Missing {a} · matched {b}|We compare ingredient IDs only, not allergens or nutrition.|View the ingredient list|No ingredients prepared yet|No matching dishes at present|Please add some ingredients first.|May I suggest adjusting the filters?|Return to the pantry|{n} dishes · {m} with no matches",
+    "Version|Welcome to our little café! Recipes are ranked by the share of ingredients missing. No account or connection is required.|Data|Dataset|Data license|Check for an update|Please download a newer GitHub release and update manually.|Language|System default|{n} dishes|{n} countries|{a}/{b} missing|{n} min · {m} ingredients|Original dish and ingredient names retain their source language.",
+    "Main dish|Soup|Bread|Snack|Salad|Sauce|Breakfast|Dessert|Side dish|Drink"
+],
+  "ja-x-maid": [
+    "ご主人様の食材庫|お料理メニュー|食材を追加いたします|食材をお探しください|一致する食材を追加|お手元の食材|お試し食材をご用意|食材庫をお片付け|メニューの絞り込み|国・地域|お料理の種類|ご用意のお時間|すべて|おまかせ|{n} 分|{n} 時間|この端末に保存いたしました|メニューをご覧ください",
+    "お料理|不足の食材|お手元にございます|一致率|必要な食材|ございません|お選びのお料理|食材|もっとご覧になりますか？|かしこまりました|テーマを変更|当店について|メニューの順番|ご案内|申し訳ございません。一致する食材がありません。|追加いたします|お帰りなさいませ、ご主人様♪ 食材庫はまだ空でございます。",
+    "{n} 種の食材|{name} を取り除きます|下からお好きな食材をお選びください。|申し訳ございません。その食材は見つかりませんでした。|不足 {a} · 一致 {b}|食材 ID のみを照合し、栄養やアレルギーは判定いたしません。|食材一覧をご覧ください|まだ食材がございません|該当のお料理がございません|まず食材をご用意くださいませ。|絞り込み条件を変更してみてくださいませ。|食材庫へ戻る|{n} 件のお料理 · 一致なし {m} 件",
+    "バージョン|ようこそ♪ 当店では不足食材の割合でお料理を並べております。アカウントも通信も不要でございます。|データ|データセット|データライセンス|更新を確認|GitHub から新版をダウンロードして、手動で更新してくださいませ。|言語|システムに従う|{n} 件のお料理|{n} の国|不足 {a}/{b}|{n} 分 · {m} 種の食材|お料理と食材の名称は元データの言語を保ちます。",
+    "メイン料理|スープ|パン|軽食|サラダ|ソース|朝食|デザート|副菜|お飲み物"
+],
   "zh-Hans-x-memes": [
     "冰箱这块|逆天菜谱|加点料|搜一搜家人们|对上了就加|咱就是说现有食材|一键来点狠活|全部重开|条件这块|哪国的|什么类型|多久啊|全部拿下|随便整|{n} 分钟|{n} 小时|本地存着呢|来点菜谱",
     "菜谱|寄了的食材|手里有的|对上了|需要的食材|无|就它了|食材|还有狠活|搞定|换个皮肤|这啥玩意|排序这块|传送门|不是哥们，这食材都没有？|安排|绷不住了，冰箱空的。",

@@ -95,7 +95,7 @@ async function main(){
       assert.equal(check.horizontalOverflow,0,locale);
       if(locale==='ar') await page.screenshot({path:'build/qa/arabic-rtl.png'});
       if(locale==='zh-Hans-x-ciallo') await page.screenshot({path:'build/qa/ciallo-locale.png'});
-      if(['zh-Hans-x-chuuni','ja-x-chuuni','zh-Hans-x-memes','en-x-memes'].includes(locale)) await page.screenshot({path:'build/qa/'+locale+'.png'});
+      if(['zh-Hans-x-chuuni','ja-x-chuuni','zh-Hans-x-memes','en-x-memes','zh-Hans-x-maid','en-x-maid','ja-x-maid'].includes(locale)) await page.screenshot({path:'build/qa/'+locale+'.png'});
       if(locale==='zh-Hans-x-jiahao') await page.screenshot({path:'build/qa/jiahao-locale.png'});
       if(locale==='tlh-x-lab') await page.screenshot({path:'build/qa/klingon-locale.png'});
       if(locale==='en-x-upside') await page.screenshot({path:'build/qa/upside-down-locale.png'});
@@ -150,7 +150,7 @@ async function main(){
     await page.locator('#close-dialog').click();
     assert.match(await page.locator('#chips').innerText(),/Chicken/);
     assert.deepEqual(errors,[]);
-    console.log('114 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('117 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
