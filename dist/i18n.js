@@ -36,7 +36,8 @@ const LOCALE_NAMES = Object.freeze({
   "en-x-anglish": "Anglish",
   "en-x-american": "SUPER AMERICAN ENGLISH",
   "zh-Hans-x-sino": "超级中式中文",
-  "zh-Hans-x-libai": "李白语"
+  "zh-Hans-x-libai": "李白语",
+  "en-x-sga": "ᓭℸᔑリ↸ᔑ∷↸ ⊣ᔑꖎᔑᓵℸ╎ᓵ ᔑꖎ!¡⍑ᔑʖᒷℸ"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -286,6 +287,14 @@ function upsideDown(text) {
   return tokens.reverse().map(token => INVERTED[token] || INVERTED[token.toLowerCase()] || token).join('');
 }
 LOCALE_PACKS['en-x-upside'] = LOCALE_PACKS.en.map(group => group.split('|').map(upsideDown).join('|'));
+const GALACTIC = Object.freeze({"a":"ᔑ","b":"ʖ","c":"ᓵ","d":"↸","e":"ᒷ","f":"⎓","g":"⊣","h":"⍑","i":"╎","j":"⋮","k":"ꖌ","l":"ꖎ","m":"ᒲ","n":"リ","o":"𝙹","p":"!¡","q":"ᑑ","r":"∷","s":"ᓭ","t":"ℸ","u":"⚍","v":"⍊","w":"∴","x":"˙/","y":"ǁ","z":"⨅"});
+function galactic(text) {
+  // Unicode lookalikes for each A–Z glyph; preserve template tokens,
+  // numbers, punctuation and actual data. No game font is distributed.
+  return String(text).replace(/\{\w+\}|[a-z]/gi, token =>
+    token.startsWith('{') ? token : (GALACTIC[token.toLowerCase()] || token));
+}
+LOCALE_PACKS['en-x-sga'] = LOCALE_PACKS.en.map(group => group.split('|').map(galactic).join('|'));
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
@@ -301,6 +310,7 @@ function resolveLocale(requested) {
   if (['ang-x-lab','en-x-anglish','en-x-american'].includes(input)) return input;
   if (input === 'zh-hans-x-sino') return 'zh-Hans-x-sino';
   if (input === 'zh-hans-x-libai') return 'zh-Hans-x-libai';
+  if (input === 'en-x-sga') return 'en-x-sga';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
@@ -329,4 +339,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic };
