@@ -6,6 +6,14 @@ Fridge of Disappointment is a cross-platform recipe recommendation application b
 
 The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. Only opening an external video search or guidance link requires an internet connection. The interface offers **120 language and display options**.
 
+## Supported platforms
+
+- **Windows x64** — Electron desktop application.
+- **Android 6.0+** — Android application distributed as a signed APK.
+- **iOS 17+** — native SwiftUI application; Liquid Glass on iOS 26 and later. See [iOS build instructions](ios/README.md).
+
+All three editions share the same catalog, ranking rules and interface vocabulary.
+
 ## Downloads
 
 This source tree targets v1.3.0. The currently published v1.2.0 binaries do not contain the expanded catalog.
@@ -16,9 +24,10 @@ This source tree targets v1.3.0. The currently published v1.2.0 binaries do not 
 | --- | --- |
 | Windows x64 | Portable ZIP; extract and run `Fridge of Disappointment.exe` |
 | Android 6.0+ | Signed APK |
+| iOS 17+ | Xcode project; CI produces a simulator build and an unsigned device build. App Store/TestFlight distribution is not yet available. |
 | Verification | `release.json` containing SHA-256 checksums |
 
-The Windows application is not Authenticode-signed. Android releases use a consistent signing certificate and incrementing version codes to support in-place updates. Updates are installed manually from GitHub Releases.
+The Windows application is not Authenticode-signed. Android releases use a consistent signing certificate and incrementing version codes to support in-place updates. Windows and Android updates are installed manually from GitHub Releases. iOS device installation requires signing by an authorized Apple development team.
 
 ## Recommendation model
 
@@ -39,7 +48,7 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 - Recipe quantities and numbered cooking instructions, with per-recipe attribution and source-language/translation notices.
 - User-initiated video searches on YouTube, TikTok, Douyin, Bilibili and Google; selected curated video links.
 - Food handling, cooking-temperature and possible-allergen guidance from U.S. government sources. Ingredient-name screening is incomplete and is not an allergy assessment.
-- Windows desktop application using Electron and an Android application using a native Java WebView.
+- Windows desktop application using Electron, Android using a native Java WebView, and iOS using SwiftUI (not a WebView).
 - Shared recommendation engine without runtime npm dependencies.
 - Responsive translucent interface with draggable glass selection controls, light/dark themes and accessibility fallbacks.
 - Local storage for inventory and display preferences; no accounts, backend services or telemetry.

@@ -6,6 +6,14 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 
 软件内置 3,332 道菜谱和 6,086 种标准化食材。数据库覆盖 130 个已明确来源的国家或地区，另有 2,054 道菜谱未注明来源地区。排序、检索和数据存储均在本地完成。软件提供 **120 种界面语言及显示方式**。
 
+## 支持平台
+
+- **Windows x64**：Electron 桌面应用。
+- **Android 6.0 及以上**：原生 Android 应用，提供签名 APK。
+- **iOS 17 及以上**：SwiftUI 原生应用，iOS 26 及以上支持原生 Liquid Glass。参见 [iOS 构建说明](ios/README.md)。
+
+三端共用菜谱库、推荐规则及界面词表。
+
 ## 下载
 
 本源码对应 v1.3.0 开发版本；目前已公开发布的 v1.2.0 安装包不含扩充后的菜谱。
@@ -16,9 +24,10 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 | --- | --- |
 | Windows x64 | 免安装 ZIP，解压后运行 `Fridge of Disappointment.exe` |
 | Android 6.0 及以上 | 已签名 APK |
+| iOS 17 及以上 | Xcode 工程；CI 构建模拟器包及未签名真机包。暂未上架 App Store 或 TestFlight。 |
 | 文件校验 | `release.json`，包含 SHA-256 校验值 |
 
-Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采用固定签名证书及递增版本号，支持覆盖升级。目前通过 GitHub Releases 手动下载更新。
+Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采用固定签名证书及递增版本号，支持覆盖升级。Windows 和 Android 目前通过 GitHub Releases 手动下载更新；iOS 真机安装需要具备授权的 Apple 开发团队签名。
 
 ## 推荐模型
 
@@ -36,8 +45,8 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 ## 技术实现
 
 - 支持食材检索、别名匹配、库存持久化及菜谱筛选。
-- Windows 桌面端基于 Electron，Android 端基于 Java 原生 WebView。
-- 两个平台共用推荐引擎，无运行时 npm 依赖。
+- Windows 桌面端基于 Electron，Android 端基于 Java 原生 WebView，iOS 端基于 SwiftUI（非 WebView）。
+- 三端共用推荐规则和菜谱数据；SwiftUI 版使用等价的 Swift 排序实现。
 - 响应式半透明界面，支持可拖动的玻璃选中滑块、亮色及暗色主题与无障碍降级效果。
 - 库存及界面偏好保存在设备本地，无需账号、后端服务或遥测。
 
