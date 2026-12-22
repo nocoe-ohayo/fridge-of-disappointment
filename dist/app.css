@@ -488,16 +488,36 @@ dialog[open] { animation: sheet-in var(--motion-sheet) var(--motion-ease); }
 .recipe-steps li:last-child { border-bottom: 0; }
 .recipe-steps li::marker { color: var(--accent); font-weight: 600; }
 .recipe-step-time { display: block; color: var(--secondary); font-size: var(--type-12); margin-top: var(--space-4); }
-.recipe-video-links { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-12); }
-.recipe-video-links a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-primary); padding: var(--space-8) var(--space-12); border-radius: var(--radius-10); background: var(--control); color: var(--accent); text-decoration: none; font-size: var(--type-13); font-weight: 600; }
-.recipe-video-links a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-.recipe-video-links a:hover { color: var(--text); }
+/* Platform shortcuts use a grouped settings list rather than packed pills. */
+.recipe-video-links {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+  margin-top: var(--space-12); border: var(--hairline) solid var(--separator);
+  border-radius: var(--radius-10); background: var(--surface);
+}
+.recipe-video-links a {
+  display: flex; align-items: center; gap: var(--space-12);
+  min-height: var(--platform-row-height); padding: var(--space-8) var(--space-12);
+  border-bottom: var(--hairline) solid var(--separator); color: var(--text);
+  font-size: var(--type-15); font-weight: 500; text-decoration: none;
+}
+.recipe-video-links a:first-child { border-radius: var(--radius-10) var(--radius-10) 0 0; }
+.recipe-video-links a:last-child { border-bottom: 0; border-radius: 0 0 var(--radius-10) var(--radius-10); }
+.recipe-video-links a:hover, .recipe-video-links a:active { background: var(--control); }
+.recipe-video-links a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+.recipe-brand-tile {
+  display: grid; place-items: center; width: var(--brand-tile-size); height: var(--brand-tile-size);
+  flex: none; border-radius: var(--radius-8); background: var(--brand-tile-light);
+  border: var(--hairline) solid var(--separator);
+}
+.recipe-brand-tile[data-brand="tiktok"] { background: var(--brand-tile-tiktok); border-color: var(--brand-tile-tiktok); }
+.recipe-brand-tile[data-brand="bilibili"] { background: var(--brand-tile-bilibili); border-color: var(--brand-tile-bilibili); }
+.recipe-platform-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.recipe-link-indicator { width: var(--metric-18); height: var(--metric-18); flex: none; color: var(--secondary); }
 .recipe-safety-note, .recipe-allergy { overflow-wrap: anywhere; line-height: 1.6; }
 .recipe-allergy { font-weight: 600; }
 @media (max-width: 599px) { .recipe-video-links a { min-height: var(--target-touch); } }
 
-.recipe-video-links a { gap: var(--space-4); }
-.recipe-brand-icon { display: inline-block; width: var(--metric-18); height: var(--metric-18); flex: none; }
+.recipe-brand-icon { display: inline-block; width: var(--brand-mark-size); height: var(--brand-mark-size); flex: none; }
 .recipe-dark-brand { display: none; }
 [data-theme="dark"] .recipe-light-brand { display: none; }
 [data-theme="dark"] .recipe-dark-brand { display: inline-block; }

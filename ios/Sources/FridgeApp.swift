@@ -267,6 +267,11 @@ struct RecipeDetailView:View {
           footer: { Text(verbatim:model.string("recipeSource")+": "+sourceCredit) }
     }
     private var guidance:RecipeGuidance? { model.locale.hasPrefix("zh") ? row.recipe.guidanceZh : row.recipe.guidanceEn }
+    private func platformTile(_ icon:String)->Color {
+        if icon=="tiktok" { return Color(red:17.0/255,green:17.0/255,blue:17.0/255) }
+        if icon=="bilibili" { return Color(red:230.0/255,green:80.0/255,blue:128.0/255) }
+        return .white
+    }
     @ViewBuilder private var guidanceSections:some View {
         if let guide=guidance {
             Section {
@@ -277,11 +282,17 @@ struct RecipeDetailView:View {
                 ForEach(guide.videoLinks,id:\.url) { item in
                     if let url=URL(string:item.url) {
                         Link(destination:url) {
-                            Label { Text(verbatim:item.name) } icon: {
+                            HStack(spacing:12) {
                                 if let icon=item.icon {
-                                    Image("Brand-"+icon).resizable().renderingMode(.original).scaledToFit().frame(width:20,height:20)
-                                } else { Image(systemName:"play.rectangle") }
-                            }
+                                    Image("Brand-"+icon).resizable().renderingMode(.original).scaledToFit().frame(width:25,height:25)
+                                        .frame(width:36,height:36)
+                                        .background(platformTile(icon),in:RoundedRectangle(cornerRadius:8))
+                                        .overlay(RoundedRectangle(cornerRadius:8).strokeBorder(.primary.opacity(0.09),lineWidth:0.5))
+                                } else { Image(systemName:"play.rectangle").frame(width:36,height:36) }
+                                Text(verbatim:item.name).foregroundStyle(.primary)
+                                Spacer()
+                                Image(systemName:"chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            }.frame(minHeight:44).contentShape(Rectangle())
                         }
                     }
                 }

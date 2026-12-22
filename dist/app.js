@@ -399,7 +399,9 @@ function showDetails(row) {
   if (guide.curated) video.append(link(guide.curated.name,guide.curated.url));
   const videoLinks = element('div',undefined,'recipe-video-links');
   for (const item of guide.videoLinks) {
-    const platform = link(item.name,item.url);
+    const platform = link('',item.url);
+    const tile = element('span',undefined,'recipe-brand-tile');
+    tile.dataset.brand=item.icon;
     const badge = element('img', undefined, 'recipe-brand-icon');
     badge.src = 'brand-' + item.icon + '.svg';
     badge.alt = '';
@@ -410,9 +412,12 @@ function showDetails(row) {
       darkBadge.src = 'brand-' + item.icon + '-dark.svg';
       darkBadge.classList.remove('recipe-light-brand');
       darkBadge.classList.add('recipe-dark-brand');
-      platform.prepend(darkBadge);
+      tile.append(darkBadge);
     }
-    platform.prepend(badge);
+    tile.prepend(badge);
+    const indicator=symbol('chevron');
+    indicator.setAttribute('class','recipe-link-indicator');
+    platform.append(tile,element('span',item.name,'recipe-platform-name'),indicator);
     videoLinks.append(platform);
   }
   video.append(videoLinks);
