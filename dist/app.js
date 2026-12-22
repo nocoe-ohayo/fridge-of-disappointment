@@ -410,7 +410,7 @@ function showAbout(refresh = false) {
   picker.setAttribute('aria-label',tr('language'));
   picker.append(new Option(tr('system'),'auto'));
   // International languages first, then the opt-in novelty locales, then Chinese.
-  const ordinary = Object.entries(LOCALE_NAMES).filter(([id]) => !id.startsWith('zh-'));
+  const ordinary = Object.entries(LOCALE_NAMES).filter(([id]) => !id.startsWith('zh-') && !id.includes('-x-'));
   const specials = Object.entries(LOCALE_NAMES).filter(([id]) => id.includes('-x-'));
   const chinese = ['zh-Hans','zh-Hant'].map(id => [id,LOCALE_NAMES[id]]);
   for (const [id,name] of [...ordinary,...specials,...chinese]) picker.append(new Option(name,id));

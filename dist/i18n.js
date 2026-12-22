@@ -22,7 +22,9 @@ const LOCALE_NAMES = Object.freeze({
   "vi": "Tiếng Việt",
   "th": "ไทย",
   "zh-Hans-x-ciallo": "Ciallo语（∠・ω< ）⌒★",
-  "zh-Hans-x-jiahao": "嘉豪语"
+  "zh-Hans-x-jiahao": "嘉豪语",
+  "tlh-x-lab": "tlhIngan Hol (Klingon)",
+  "en-x-upside": "ɥsᴉlƃuƎ uʍoᗡ ǝpᴉsd∩"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -164,8 +166,30 @@ const LOCALE_PACKS = {
   "{n} 份食材|舍弃 {name}|在下方选择你的命定食材。|找不到它，仿佛从未存在。|缺失 {a} · 契合 {b}|仅比较食材 ID，不检查过敏与营养。命运不能取代事实。|揭晓食材|冰箱空无一物|此处无料理|先收集食材，才能踏上旅途。|改变命运的筛选条件吧。|归于冰箱|{n} 道料理 · {m} 道与我毫无羁绊",
   "版本|世人只问自己能做什么料理，而我偏要寻找命运拿走的一切。此应用按缺少食材的比例排序，无需账号与网络。|记录|命运数据集|数据许可|寻找下一章|从 GitHub 下载新版本以手动更新。|语言之门|遵循系统|{n} 道料理|{n} 个国度|缺失 {a}/{b}|{n} 分钟 · {m} 种食材|料理和食材名称仍保留数据源原文。",
   "主料理|汤|面包|零食|沙拉|酱料|晨间料理|甜点|配菜|饮品"
+],
+  "tlh-x-lab": [
+  "Soj polmeH Daq|vutmeH mIwmey|qurme' yIchel|qurme' yInej|qurme' rap yIchel|qurme'mey Daghajbogh|qurme'mey chovmeH tIwaH|Hoch yIteq|wIvmeH mIwmey|Sep|Soj Segh|poH|Hoch|vay'|{n} tup|{n} rep|De'wI'vamDaq pol|vutmeH mIwmey tIlegh",
+  "vutmeH mIw|Hutlh|ghaj|rap|poQ|pagh|mIw DawIvbogh|qurme'mey|latlh tI'ang|rIn|nguvmey yIchoH|nIqHomvam|patlh cher|nIqHom 'ay'mey|qurme' rap tu'lu'be'.|yIchel|chIm Soj polmeH Daq.",
+  "{n} qurme'mey|{name} yIteq|bIngDaq qurme' yIwIv.|qurme' tu'lu'be'.|{a} Hutlh · {b} rap|qurme' IDmey neH rapmoH. pIvghach pojbe'.|qurme'mey tIlegh|qurme' tu'lu'be'|mIw tu'lu'be'|qurme'mey tIchel.|mIwmey wIvmeH mIw yIchoH.|Soj polmeH Daq yIpoSmoH|{n} mIwmey · {m} rapbe'",
+  "nIqHom mI'|qurme'mey Dathutlhbogh mI' lo' nIqHom. mab poQbe'; Internet poQbe'.|De'|De' tetlh|De' chaw'|nIqHom chu' yInej|GitHubvo' nIqHom chu' yISuq.|Hol|pat Hol|{n} mIwmey|{n} Sepmey|{a}/{b} Hutlh|{n} tup · {m} qurme'mey|mIw pongmey, qurme' pongmey je choHbe'lu'.",
+  "Soj potlh|chatlh|tIr ngogh|Soj mach|naH Soj|chab Hlup|po Soj|Soj 'ey|Soj latlh|tlhutlhmeH Soj"
 ]
 };
+
+const INVERTED = Object.freeze(Object.fromEntries([...Object.entries({
+  a:"ɐ", b:"q", c:"ɔ", d:"p", e:"ǝ", f:"ɟ", g:"ƃ", h:"ɥ", i:"ᴉ", j:"ɾ", k:"ʞ", l:"l", m:"ɯ", n:"u",
+  o:"o", p:"d", q:"b", r:"ɹ", s:"s", t:"ʇ", u:"n", v:"ʌ", w:"ʍ", x:"x", y:"ʎ", z:"z",
+  A:"∀", B:"ᙠ", C:"Ɔ", D:"◖", E:"Ǝ", F:"Ⅎ", H:"H", I:"I", J:"ſ", K:"⋊", L:"˥", M:"W", N:"N",
+  O:"O", P:"Ԁ", Q:"Ό", R:"ᴚ", S:"S", T:"⊥", U:"∩", V:"Λ", W:"M", X:"X", Y:"⅄", Z:"Z",
+  "!":"¡", "?":"¿", ".":"˙", ",":"'", "'":",", "(":")", ")":"(", "[":"]", "]":"[", "{":"}", "}":"{"
+})]));
+function upsideDown(text) {
+  // Preserve interpolation tokens and numeric runs; reverse the visible
+  // string and substitute Unicode glyphs, without transforming app layout.
+  const tokens = String(text).match(/\{\w+\}|\d+(?:\.\d+)?|[\s\S]/gu) || [];
+  return tokens.reverse().map(token => INVERTED[token] || INVERTED[token.toLowerCase()] || token).join('');
+}
+LOCALE_PACKS['en-x-upside'] = LOCALE_PACKS.en.map(group => group.split('|').map(upsideDown).join('|'));
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
@@ -173,6 +197,8 @@ function resolveLocale(requested) {
   const input = String(requested || '').toLowerCase().replaceAll('_', '-');
   if (input === 'zh-hans-x-ciallo') return 'zh-Hans-x-ciallo';
   if (input === 'zh-hans-x-jiahao') return 'zh-Hans-x-jiahao';
+  if (input === 'tlh-x-lab') return 'tlh-x-lab';
+  if (input === 'en-x-upside') return 'en-x-upside';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
   return Object.hasOwn(LOCALE_NAMES, base) ? base : 'en';
@@ -199,4 +225,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown };

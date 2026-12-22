@@ -31,7 +31,7 @@ async function main(){
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
     await page.locator('#about').click();
     const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
-    assert.deepEqual(order.slice(-4),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','zh-Hans','zh-Hant']);
+    assert.deepEqual(order.slice(-6),['zh-Hans-x-ciallo','zh-Hans-x-jiahao','tlh-x-lab','en-x-upside','zh-Hans','zh-Hant']);
     await page.locator('[data-locale-picker]').selectOption('auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
@@ -61,6 +61,8 @@ async function main(){
       if(locale==='ar') await page.screenshot({path:'build/qa/arabic-rtl.png'});
       if(locale==='zh-Hans-x-ciallo') await page.screenshot({path:'build/qa/ciallo-locale.png'});
       if(locale==='zh-Hans-x-jiahao') await page.screenshot({path:'build/qa/jiahao-locale.png'});
+      if(locale==='tlh-x-lab') await page.screenshot({path:'build/qa/klingon-locale.png'});
+      if(locale==='en-x-upside') await page.screenshot({path:'build/qa/upside-down-locale.png'});
       await page.locator('#tab-pantry').click();
       await page.locator('#about').click();
     }
@@ -69,7 +71,7 @@ async function main(){
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.deepEqual(errors,[]);
-    console.log('19 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    console.log('21 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
