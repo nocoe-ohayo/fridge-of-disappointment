@@ -36,7 +36,7 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.62.1 @ffmpeg-installer/ffmpeg@1.1.0
           node scripts/record-use.cjs
       - uses: actions/upload-artifact@v4
-        if: always() && github.ref == 'refs/heads/workspace-layout'
+        if: success() && github.ref == 'refs/heads/workspace-layout'
         with:
           name: actual-use-recordings
           path: |

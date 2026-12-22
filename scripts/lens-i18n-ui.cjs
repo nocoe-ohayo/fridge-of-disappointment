@@ -123,7 +123,7 @@ async function main(){
     assert.ok(await page.locator('[data-kun-choice="yes"]').isVisible());
     await page.locator('[data-kun-choice="yes"]').click();
     assert.match(await page.locator('#dialog-body h2').innerText(),/恭迎宗门/);
-    assert.ok(await page.locator('.kun-meme').evaluate(node=>node.complete && node.naturalWidth>0));
+    assert.ok(await page.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
     await page.screenshot({path:'build/qa/kun-welcome.png'});
     await page.locator('[data-kun-continue]').click();
     await page.locator('#close-dialog').click();
@@ -137,7 +137,7 @@ async function main(){
     await page.locator('[data-kun-settings]').click();
     await page.locator('[data-kun-choice="no"]').click();
     assert.match(await page.locator('#dialog-body h2').innerText(),/逐出宗门/);
-    assert.ok(await page.locator('.kun-meme').evaluate(node=>node.complete && node.naturalWidth>0));
+    assert.ok(await page.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
     await page.screenshot({path:'build/qa/kun-exile.png'});
     await page.locator('[data-kun-continue]').click();
     await page.locator('#close-dialog').click();
