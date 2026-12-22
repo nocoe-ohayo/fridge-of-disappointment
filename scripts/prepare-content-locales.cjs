@@ -19,6 +19,7 @@ function sourceTexts(data){
     add(r.name);add(r.servings);
     for(const x of [...(r.ingredients||[]),...(r.measurements||[])]){
       add(x.name);add(x.note);add(x.unit);add(x.raw);
+      add(x.raw||[x.quantity,x.unit,x.note].filter(v=>v!=null&&v!=='').join(' '));
     }
     for(const s of r.steps||[])add(typeof s==='string'?s:s.text);
   }
