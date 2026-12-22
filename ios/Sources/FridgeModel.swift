@@ -47,6 +47,10 @@ final class FridgeModel: ObservableObject {
             pantry=Set(["egg","rice","tomato","milk","bread"])
             tab = .recipes
         }
+        if ProcessInfo.processInfo.arguments.contains("--qa-zh") {
+            localeChoice = "zh-Hans"
+            kun = false
+        }
         #endif
     }
     var locale:String {

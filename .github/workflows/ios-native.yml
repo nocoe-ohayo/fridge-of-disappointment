@@ -72,6 +72,10 @@ jobs:
           xcrun simctl launch "$device" org.fridgedisappointment --qa-sample
           sleep 20
           xcrun simctl io "$device" screenshot build/ios/ios-sample-recipes.png
+          xcrun simctl terminate "$device" org.fridgedisappointment
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh
+          sleep 15
+          xcrun simctl io "$device" screenshot build/ios/ios-zh-recipes.png
           xcrun simctl shutdown "$device"
       - uses: actions/upload-artifact@v4
         with:
@@ -79,5 +83,6 @@ jobs:
           path: |
             build/ios/ios-startup.png
             build/ios/ios-sample-recipes.png
+            build/ios/ios-zh-recipes.png
           if-no-files-found: error
           retention-days: 14
