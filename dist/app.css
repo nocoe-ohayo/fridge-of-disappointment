@@ -106,7 +106,7 @@ h1 { font-size: var(--type-22); font-weight: 700; letter-spacing: -.04em; margin
 .tab-bar, .mobile-only { display: none; }
 .primary { display: block; width: 100%; border: 0; background: var(--button-fill); color: var(--button-label); font-weight: 600; font-size: var(--type-13); padding: var(--metric-11) var(--metric-15); border-radius: var(--radius-10); }
 .primary.mobile-only { display: none; }
-dialog { width: min(var(--metric-480), calc(100% - var(--metric-34))); max-height: 84vh; overflow: auto; padding: var(--metric-25); border: var(--metric-1) solid var(--separator); border-radius: var(--radius-19); background: var(--surface); color: var(--text); box-shadow: var(--shadow-modal); }
+dialog { width: min(var(--metric-480), calc(100% - var(--metric-34))); max-height: 84vh; overflow: hidden; padding: var(--metric-25); border: var(--metric-1) solid var(--separator); border-radius: var(--radius-19); background: var(--surface); color: var(--text); box-shadow: var(--shadow-modal); }
 dialog::backdrop { background: var(--scrim); }
 dialog h2:focus { outline: none; }
 dialog h2 { margin: var(--metric-6) 0 var(--space-12); font-size: var(--type-22); letter-spacing: -.035em; }
@@ -114,6 +114,10 @@ dialog h3 { font-size: var(--type-13); margin: var(--space-20) 0 var(--space-8);
 dialog p { font-size: var(--type-13); color: var(--secondary); }
 dialog ul { padding-left: var(--space-20); font-size: var(--type-13); line-height: 1.75; }
 dialog .primary { margin-top: var(--metric-17); }
+dialog[open] { display: flex; flex-direction: column; }
+.dialog-header { display: flex; justify-content: flex-end; flex: none; padding-bottom: var(--space-8); }
+.dialog-header .primary { width: auto; min-height: var(--target-touch); min-width: var(--target-touch); margin-top: 0; border-radius: var(--radius-pill); }
+#dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .detail-score { padding: var(--metric-11) var(--space-12); border-radius: var(--radius-9); background: var(--control); font-size: var(--type-13); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; gap: var(--space-12); font-size: var(--type-13); }
 button { transition: background-color var(--motion-standard) ease, color var(--motion-standard) ease; }

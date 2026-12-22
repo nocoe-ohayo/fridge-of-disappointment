@@ -401,7 +401,7 @@ function openDialog() {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
-  dialog.scrollTop = 0;
+  $('dialog-body').scrollTop = 0;
 }
 
 function showDetails(row, refresh=false) {
@@ -688,7 +688,7 @@ function showKunChoice() {
   const no=button('否','text-button',()=>chooseKun(false));
   no.dataset.kunChoice='no';
   body.replaceChildren(heading, detail, yes, no);
-  $('dialog').scrollTop=0;
+  $('dialog-body').scrollTop=0;
   heading.focus({preventScroll:true});
 }
 function chooseKun(value) {
@@ -707,7 +707,7 @@ function chooseKun(value) {
   const proceed=button('继续','primary',()=>showAbout(true));
   proceed.dataset.kunContinue='true';
   body.replaceChildren(heading,illustration,caption,proceed);
-  $('dialog').scrollTop=0;
+  $('dialog-body').scrollTop=0;
   heading.focus({preventScroll:true});
 }
 
@@ -726,7 +726,7 @@ function showParodyNotice(next) {
     const warning = element('p','Content notice / 内容提示：This fictional streamer-style parody includes mild profanity and exaggerated, urgent demands. 本语言为虚构主播式戏仿，含轻度粗口和夸张的催工语气。');
     body.replaceChildren(heading, english, chinese, warning, accept, cancel);
   } else body.replaceChildren(heading, english, chinese, accept, cancel);
-  $('dialog').scrollTop = 0;
+  $('dialog-body').scrollTop = 0;
   heading.focus({ preventScroll:true });
 }
 
