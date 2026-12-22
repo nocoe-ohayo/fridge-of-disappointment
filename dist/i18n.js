@@ -30,7 +30,8 @@ const LOCALE_NAMES = Object.freeze({
   "jbo": "la lojban",
   "yue": "粵語",
   "en-x-lolcat": "LOLCAT",
-  "en-x-pirate": "Pirate Speak (Th’ Seven Seas)"
+  "en-x-pirate": "Pirate Speak (Th’ Seven Seas)",
+  "en-x-bard": "Shakespearean English"
 });
 const LOCALE_KEYS = [
   "pantry recipes addIngredient search addMatching inPantry sample clear filters country meal time all any min hour stored view",
@@ -221,6 +222,13 @@ const LOCALE_PACKS = {
   "{n} provisions|Cast off {name}|Choose a provision below, matey.|That provision be lost at sea.|{a} missin' · {b} matchin'|Only ingredient IDs be compared, not allergies or nutrition, matey.|Spy the provisions|No provisions aboard|No recipes in sight|Stow some grub in yer hold.|Adjust yer recipe filters.|Open the galley|{n} findings · {m} with no matchin' grub",
   "Version|Recipes be ranked by the share o' provisions ye be lackin'. No account nor internet be needed.|Records|Data cargo|Data licence|Spy fer updates|Fetch a newer version from GitHub to update by hand.|Tongue|Ship's default tongue|{n} recipes|{n} ports or realms|{a}/{b} missin'|{n} min · {m} provisions|Recipe and ingredient names keep their source tongue.",
   "Main grub|Stew|Hardtack|Nibble|Salad|Sauce|Mornin' grub|Sweet treasure|Side grub|Grog"
+],
+  "en-x-bard": [
+  "Thy pantry|Book of recipes|Add a victual|Seek thy victuals|Add the fitting victual|Victuals thou hast|Essay a sample pantry|Clear all forthwith|Selections|Land or realm|Kind of dish|Time|All|Any|{n} min|{n} hours|Safely kept upon this device|Behold the recipes",
+  "Recipe|Lacking|At hand|Concordant|Requisite|None|Thy chosen recipe|Victuals|Show yet more|It is done|Change the hue|Concerning this instrument|Order of reckoning|Parts of this instrument|No fitting victual is found.|Add it|Alas! Thy pantry standeth empty.",
+  "{n} victuals|Take away {name}|Pray, choose a victual below.|This victual is not found.|{a} lacking · {b} agreeing|Only the marks of ingredients are compared; no trial of allergy or nourishment.|Behold the victuals|No victuals at hand|No recipes are found|Pray, furnish thy pantry with victuals.|Amend thine assortment of recipes.|Open thy pantry|{n} findings · {m} without a fitting victual",
+  "Version|Recipes are ordered by the proportion of victuals thou lackest. No account nor internet is required.|Records|Compendium of data|Licence of data|Seek a newer edition|Fetch a newer edition from GitHub to amend this instrument by hand.|Tongue|Tongue of the system|{n} recipes|{n} lands or realms|{a}/{b} lacking|{n} min · {m} victuals|The names of recipes and victuals remain in their original tongue.",
+  "Chief dish|Pottage|Bread|Morsel|Sallet|Sauce|Morning fare|Sweetmeat|Accompaniment|Draught"
 ]
 };
 
@@ -249,6 +257,7 @@ function resolveLocale(requested) {
   if (input === 'en-x-upside') return 'en-x-upside';
   if (input === 'en-x-lolcat') return 'en-x-lolcat';
   if (input === 'en-x-pirate') return 'en-x-pirate';
+  if (input === 'en-x-bard') return 'en-x-bard';
   if (input === 'lzh-x-classic') return 'lzh-x-classic';
   if (input.startsWith('zh')) return /hant|tw|hk|mo/.test(input) ? 'zh-Hant' : 'zh-Hans';
   const base = input.split('-')[0];
