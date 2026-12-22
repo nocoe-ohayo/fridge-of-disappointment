@@ -20,3 +20,10 @@ Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pa
 - Android release build 51083730688 succeeded. Package ID `org.fridgedisappointment`, version name 1.0.1, version code 2. The signing certificate is identical to v1.0.0; v1/v2/v3 signatures passed and archive assets match source bytes.
 - Windows portable archive retained the previously checksum-verified Electron runtime; updated application files were verified byte for byte. ZIP integrity passed. Fresh release checksums are in `docs/release.json`.
 - Physical Android installation/upgrade and native Windows runtime tests remain outstanding. The Chromium test exercises the renderer, not either OS-specific application shell.
+
+## Version 1.1.0
+
+- Introduces a translucent cross-platform interface with layered surfaces, backdrop blur on selected containers, redesigned icons, light/dark themes and reduced-motion/transparency fallbacks. The mobile pantry's filters collapse at narrow widths.
+- Ranking engine and nine unit tests are unchanged. CI run 51088453125 passed engine tests and desktop/mobile renderer checks, including the mobile filter interaction and layout width. Screenshots are produced as `renderer-preview` workflow artifacts.
+- Android build 51088527335 passed v1/v2/v3 signature verification and retained the same release certificate. Package ID unchanged, version code 3. APK assets matched source bytes.
+- Windows archive integrity and updated files verified byte-for-byte. The application remains a Windows portable distribution and Android APK; effects are CSS-based rather than the native Apple Liquid Glass API. Physical native-device installation and runtime QA remain outstanding.

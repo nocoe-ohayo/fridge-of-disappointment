@@ -36,6 +36,7 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 - Ingredient search, aliases, inventory persistence and recipe filters.
 - Windows desktop application using Electron and an Android application using a native Java WebView.
 - Shared recommendation engine without runtime npm dependencies.
+- Responsive translucent interface with light/dark themes and accessibility fallbacks.
 - Local storage for inventory and display preferences; no accounts, backend services or telemetry.
 
 ## Development

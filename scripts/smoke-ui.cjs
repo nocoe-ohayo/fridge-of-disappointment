@@ -53,6 +53,8 @@ async function main() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({path: 'build/qa/mobile-dark.png', animations: 'disabled'});
     await page.locator('#hero').scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await page.waitForTimeout(250);
     assert.equal(await page.locator('.recipe-card').count(), 8);
     assert.equal(await page.locator('.recipe-card').first().evaluate(node => getComputedStyle(node).opacity), '1');
     await page.screenshot({path: 'build/qa/mobile-result-dark.png', animations: 'disabled'});
@@ -60,6 +62,9 @@ async function main() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({path: 'build/qa/mobile-light.png', animations: 'disabled'});
     await page.locator('#hero').scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await page.waitForTimeout(250);
+    assert.equal(await page.locator('#hero .hero').evaluate(node => getComputedStyle(node).opacity), '1');
     await page.screenshot({path: 'build/qa/mobile-result-light.png', animations: 'disabled'});
     assert.equal(await page.locator('#filters').evaluate(node => node.open), false);
     await page.locator('#filters summary').click();

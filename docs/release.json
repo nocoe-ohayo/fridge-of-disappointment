@@ -1,16 +1,16 @@
 {
-  "version": "1.0.1",
-  "androidVersionCode": 2,
+  "version": "1.1.0",
+  "androidVersionCode": 3,
   "artifacts": [
     {
       "file": "Fridge-of-Disappointment.apk",
-      "bytes": 74593,
-      "sha256": "da3d48485dea9d3fa0fe98274b6d2a33bec7ea0fd349f75f91a35db74e913648"
+      "bytes": 78689,
+      "sha256": "c68ade6bccbd9ecfa0e8667e7e53aacf74f249daa44c3810143ef9c14b9f6aff"
     },
     {
       "file": "Fridge-of-Disappointment-Windows-x64.zip",
-      "bytes": 158827272,
-      "sha256": "65f7b59293085474dae52381feb84e61f064bed5461e931521338f8d150ffbb7"
+      "bytes": 158850405,
+      "sha256": "acdd390b7ce525bb86a70777b901c552738ad6c3502692fe6541d27f11f47555"
     }
   ]
 }
