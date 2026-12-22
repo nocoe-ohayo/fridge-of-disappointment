@@ -1,50 +1,46 @@
-# fridge-of-disappointment
+# Fridge of Disappointment
 
 [English](README.md) | 简体中文
 
-正常的菜谱软件：告诉它你冰箱里有什么，它告诉你能做什么菜。
+Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推荐软件。系统根据用户提供的现有食材清单，计算各菜谱的食材缺失比例，并优先推荐与当前库存匹配度最低的菜谱。
 
-这个是反过来的。
-
-我点了一下示例食材，它给我推荐 Katong laksa，需要 17 种食材，
-我缺 17 种。匹配度 0%。算法正常运行。
-
-501 道菜，127 个国家。用的是真实食材列表，不是 AI 编的。
-当然，如果你真的饿了，也可以切到正常推荐模式。
+软件内置来自 127 个国家的 501 道菜谱，以及 755 种标准化食材。排序、检索和数据存储均在本地完成。
 
 ## 下载
 
-[正式版 v1.0.0](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/tag/v1.0.0)
+[最新正式版本](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
-- Windows x64：解压 zip，运行 `Fridge of Disappointment.exe`。
-- Android 6.0+：安装 apk。
-- `release.json`：两个安装包的 SHA-256 校验值。
+| 平台 | 安装方式 |
+| --- | --- |
+| Windows x64 | 免安装 ZIP，解压后运行 `Fridge of Disappointment.exe` |
+| Android 6.0 及以上 | 已签名 APK |
+| 文件校验 | `release.json`，包含 SHA-256 校验值 |
 
-不用注册，不用服务器，断网也能用。冰箱列表和主题都存在本地。
-Windows 是免安装版，没做代码签名，SmartScreen 可能会提醒。
+Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采用固定签名证书及递增版本号，支持覆盖升级。目前通过 GitHub Releases 手动下载更新。
 
-后续 Android 版本使用同一签名密钥，直接覆盖安装。
-Windows 换掉程序文件夹就行。目前手动更新。
+## 推荐模型
 
-## 排序
+设 P 为现有食材 ID 集合，R 为单道菜谱所需食材 ID 集合。
 
+```text
+匹配度(P, R)   = |P ∩ R| / |R|
+不相容度(P, R) = 1 - 匹配度(P, R)
 ```
-匹配度 = 已有的食材数 / 菜谱需要的食材数
-失望度 = 1 - 匹配度
-```
 
-先排匹配度最低的。同分就排缺少食材更多的，再按菜谱 ID 排。
-比较的时候用整数分数，不会因为百分比四舍五入把顺序排错。
-正常模式反着排。
+默认推荐模式以最大化不相容度为目标。分值相同时，按照缺失食材数量降序排列，再按菜谱 ID 升序排列；常规推荐模式以最大化匹配度为目标。排序采用整数交叉相乘比较分数，仅在界面展示时进行舍入。
 
-匹配的是食材 ID，不管数量和替代品，也别拿它判断过敏。
+模型以食材 ID 为匹配单位，不评估食材用量、替代关系、营养成分或过敏原。
 
-755 个食材 ID。可以搜索、用别名添加、按国家/餐别/用时筛选，
-每道菜缺什么都会列出来。数据来自 UniTools World Recipes 2.0.0。
+## 技术实现
 
-## 从源码运行
+- 支持食材检索、别名匹配、库存持久化及菜谱筛选。
+- Windows 桌面端基于 Electron，Android 端基于 Java 原生 WebView。
+- 两个平台共用推荐引擎，无运行时 npm 依赖。
+- 库存及界面偏好保存在设备本地，无需账号、后端服务或遥测。
 
-Node 20+，本地预览需要 Python 3。不需要额外 npm 依赖。
+## 开发
+
+需要 Node.js 20 或以上版本；本地开发预览需要 Python 3。
 
 ```sh
 npm test
@@ -52,12 +48,8 @@ npm run benchmark
 npm start
 ```
 
-预览是开发用的，下载版是 Windows Electron 程序和 Android Java WebView 应用。
-
-8 项核心测试通过。Android 正式 APK 在 GitHub Actions 构建，
-v1/v2/v3 签名通过验证。Windows 的压缩包和校验值也检查过。
-暂时还没有做实机测试，具体看 [QA](docs/QA.md) 和[发布文档](docs/RELEASING.md)。
+发行构建及签名流程见 [docs/RELEASING.md](docs/RELEASING.md)。已完成的验证及仍需开展的实机测试见 [QA 报告](docs/QA.md)。性能基准采用合成食材库存。
 
 ## 许可证
 
-代码 MIT，菜谱数据 CC BY-SA 4.0，详见 [DATA-LICENSE.md](DATA-LICENSE.md)。
+源代码采用 MIT 许可证；菜谱数据来自 UniTools World Recipes 2.0.0，采用 CC BY-SA 4.0 许可证。来源声明及数据复现说明见 [DATA-LICENSE.md](DATA-LICENSE.md)。

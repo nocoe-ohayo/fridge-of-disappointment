@@ -1,52 +1,46 @@
-# fridge-of-disappointment
+# Fridge of Disappointment
 
 English | [简体中文](README.zh-CN.md)
 
-most recipe apps ask what you have in your fridge and find something you can cook.
+Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 
-this one asks the same question and does the exact opposite.
+The application ships with 501 recipe profiles from 127 countries and a catalog of 755 normalized ingredients. All ranking and storage operations are performed locally.
 
-i put in the sample pantry. it recommends Katong laksa, 17 ingredients
-required, 17 missing. 0% match. the algorithm is working as intended.
+## Downloads
 
-501 recipes from 127 countries. real ingredient lists, no AI making up
-recipes. also has a normal mode if you actually want to eat.
+[Latest release](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
-## download
+| Platform | Distribution |
+| --- | --- |
+| Windows x64 | Portable ZIP; extract and run `Fridge of Disappointment.exe` |
+| Android 6.0+ | Signed APK |
+| Verification | `release.json` containing SHA-256 checksums |
 
-[v1.0.0](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/tag/v1.0.0)
+The Windows application is not Authenticode-signed. Android releases use a consistent signing certificate and incrementing version codes to support in-place updates. Updates are installed manually from GitHub Releases.
 
-- Windows x64: extract the zip, run `Fridge of Disappointment.exe`.
-- Android 6.0+: install the apk.
-- `release.json`: SHA-256 hashes for both files.
+## Recommendation model
 
-no account, no server, no internet needed. pantry and theme settings stay
-on your device. windows is portable and unsigned, so SmartScreen may warn.
+Let P denote the set of available ingredient IDs and R the set required by a recipe.
 
-new Android releases use the same signing key. install the new apk over the
-old one. on Windows replace the app folder. updates are manual for now.
-
-## how the ranking works
-
-```
-match = number of required ingredients in pantry / number required
-disappointment = 1 - match
+```text
+compatibility(P, R)   = |P ∩ R| / |R|
+incompatibility(P, R) = 1 - compatibility(P, R)
 ```
 
-sort by lowest match first. ties: more missing ingredients first, then recipe
-id. i compare fractions as integers so rounding cant change the order.
-normal mode does the opposite.
+The default ranking maximizes incompatibility. Ties are resolved by descending missing-ingredient count and then ascending recipe ID. Conventional mode maximizes compatibility instead. Ratios are compared by integer cross-multiplication; rounding is only applied when displaying scores.
 
-ingredients are matched by catalog id, not by quantity or substitutions.
-dont use this to check allergies.
+Ingredients are matched by catalog ID. The model does not evaluate quantities, substitutions, nutritional adequacy or allergens.
 
-there are 755 ingredient ids. the app has search, aliases, country/meal/time
-filters and the actual list of missing ingredients. sample data is from
-UniTools World Recipes 2.0.0.
+## Implementation
 
-## run from source
+- Ingredient search, aliases, inventory persistence and recipe filters.
+- Windows desktop application using Electron and an Android application using a native Java WebView.
+- Shared recommendation engine without runtime npm dependencies.
+- Local storage for inventory and display preferences; no accounts, backend services or telemetry.
 
-Node 20+, Python 3 for the local preview. zero npm dependencies.
+## Development
+
+Requires Node.js 20 or later. Python 3 is required for the development preview.
 
 ```sh
 npm test
@@ -54,15 +48,8 @@ npm run benchmark
 npm start
 ```
 
-the preview is for development. the downloadable apps are Electron on
-Windows and a Java WebView shell on Android.
+Release builds and signing are documented in [docs/RELEASING.md](docs/RELEASING.md). The [QA report](docs/QA.md) records completed checks and remaining device-validation requirements. Benchmark results are based on synthetic inventories.
 
-8 engine tests passed. the Android release APK was built by GitHub Actions
-and its v1/v2/v3 signatures verified. Windows archive checksum and integrity
-checked. physical device tests havent been done yet.
-see [QA](docs/QA.md), [build/release notes](docs/RELEASING.md).
+## License
 
-## license
-
-MIT for the code, CC BY-SA 4.0 for the recipe data. see
-[DATA-LICENSE.md](DATA-LICENSE.md).
+Source code: MIT. Recipe data: CC BY-SA 4.0, derived from UniTools World Recipes 2.0.0. See [DATA-LICENSE.md](DATA-LICENSE.md) for attribution and reproduction instructions.
