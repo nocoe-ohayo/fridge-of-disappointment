@@ -29,3 +29,11 @@ test('radial sampling remains monotone across a capsule, preventing folds',()=>{
     previous=sampledV;
   }
 });
+
+test('jelly spring converges with a bounded rebound',()=>{
+  let value=1,velocity=0,peak=1;
+  for(let k=0;k<100;k++) { [value,velocity]=advanceElastic(value,velocity,1.35,1/60); peak=Math.max(peak,value); }
+  assert.ok(peak>1.35 && peak<1.5);
+  for(let k=0;k<100;k++) [value,velocity]=advanceElastic(value,velocity,1,1/60);
+  assert.ok(Math.abs(value-1)<.001);
+});

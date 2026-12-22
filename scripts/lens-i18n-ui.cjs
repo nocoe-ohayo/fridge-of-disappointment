@@ -10,11 +10,13 @@ async function drag(page, from, to, screenshot) {
   const x = a.x + a.width/2, y = a.y + a.height/2, end = b.x + b.width/2;
   await page.mouse.move(x,y);
   await page.mouse.down();
+  await page.waitForTimeout(100);
   await page.mouse.move(x+(end-x)*.30,y,{steps:6});
   if(screenshot) await page.screenshot({path:screenshot.replace('-drag.png','-overlap.png')});
   await page.mouse.move((x+end)/2,y,{steps:6});
   const group = page.locator(from).locator('..');
   assert.equal(await group.getAttribute('data-lens-dragging'),'true');
+  assert.ok(await group.evaluate(node=>Number(getComputedStyle(node).getPropertyValue('--jelly-x'))>1));
   if(await group.evaluate(node=>node.classList.contains('tab-bar'))) {
     assert.match(await group.evaluate(node=>getComputedStyle(node,'::before').backdropFilter),/blur\(18px\)/);
   }
@@ -23,7 +25,8 @@ async function drag(page, from, to, screenshot) {
   if(screenshot) await page.screenshot({path:screenshot});
   await page.mouse.move(end,y,{steps:8});
   await page.mouse.up();
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(750);
+  assert.ok(await group.evaluate(node=>Math.abs(Number(getComputedStyle(node).getPropertyValue('--jelly-x'))-1)<.025));
 }
 
 async function main(){

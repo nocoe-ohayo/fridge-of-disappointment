@@ -139,6 +139,12 @@ function createLensOptics() {
   }};
 }
 
+// Semi-implicit spring integration. A velocity-dependent target deforms the
+// optical surface while its position responds independently to the finger.
+function advanceElastic(value,velocity,target,dt) {
+  const speed=velocity+(320*(target-value)-22*velocity)*dt;
+  return [value+speed*dt,speed];
+}
 function bindGlassSwitch(group, selected, optics) {
   const choices = [...group.querySelectorAll('button')];
   const kind=group.classList.contains('tab-bar')?'dock':'segment';
@@ -148,11 +154,13 @@ function bindGlassSwitch(group, selected, optics) {
   const threshold = 6; // pointer movement threshold, physical CSS pixels
   let pointer = null;
   let ignoreClickUntil = 0;
+  const jelly={x:1,y:1,vx:0,vy:0,frame:0,lastTime:0,visual:0};
   const index = () => Math.max(0, choices.findIndex(selected));
   const position = value => {
     group.style.setProperty('--lens-position', String(value));
     if (!pointer?.geometry) return;
-    const {width,height,rects} = pointer.geometry;
+    const {baseWidth,baseHeight,rects} = pointer.geometry;
+    const width=baseWidth*jelly.x, height=baseHeight*jelly.y;
     const [first,last] = pointer.centers;
     const cx = first+(last-first)*value;
     for (let index=0;index<choices.length;index++) {
@@ -163,9 +171,48 @@ function bindGlassSwitch(group, selected, optics) {
       choice.style.setProperty('--lens-mask-y',((rect.height-height)/2)+'px');
     }
   };
+  const paintJelly=()=>{
+    group.style.setProperty('--jelly-x',String(jelly.x));
+    group.style.setProperty('--jelly-y',String(jelly.y));
+  };
+  const animateJelly = now => {
+    jelly.frame=0;
+    const dt=Math.min(.032,Math.max(.002,jelly.lastTime?(now-jelly.lastTime)/1000:.016));
+    jelly.lastTime=now;
+    if(reduce.matches) {
+      jelly.x=jelly.y=1; jelly.vx=jelly.vy=0;paintJelly();
+      if(pointer?.dragging) position(pointer.fraction);
+      delete group.dataset.lensSettling;
+      return;
+    }
+    let targetX=1,targetY=1;
+    if(pointer) {
+      pointer.speed*=Math.exp(-dt*8);
+      const pull=Math.min(.19,Math.abs(pointer.speed)*.14);
+      targetX=pointer.geometry.pressX*(1+pull);
+      targetY=pointer.geometry.pressY*(1-pull*.60);
+    }
+    [jelly.x,jelly.vx]=advanceElastic(jelly.x,jelly.vx,targetX,dt);
+    [jelly.y,jelly.vy]=advanceElastic(jelly.y,jelly.vy,targetY,dt);
+    jelly.x=clampOptical(jelly.x,.88,1.70);jelly.y=clampOptical(jelly.y,.85,1.55);
+    paintJelly();
+    if(pointer) {
+      if(pointer.dragging) {
+        // A short inertia tail follows the actual pointer continuously.
+        jelly.visual+=(pointer.fraction-jelly.visual)*(1-Math.exp(-dt*38));
+        position(jelly.visual);
+      } else position(index());
+    }
+    const moving=pointer || Math.abs(jelly.x-1)+Math.abs(jelly.y-1)+Math.abs(jelly.vx)+Math.abs(jelly.vy)>.005;
+    if(moving) jelly.frame=requestAnimationFrame(animateJelly);
+    else {jelly.x=jelly.y=1;jelly.vx=jelly.vy=0;paintJelly();delete group.dataset.lensSettling;jelly.lastTime=0;}
+  };
+  const startJelly=()=>{
+    if(!jelly.frame){jelly.lastTime=0;jelly.frame=requestAnimationFrame(animateJelly);}
+  };
   const sync = () => {
     group.dataset.lensIndex = String(index());
-    if (!pointer?.dragging) position(index());
+    if (!pointer?.dragging) { jelly.visual=index(); position(index()); }
   };
   group.classList.add('glass-switch');
   if (group.classList.contains('tab-bar')) {
@@ -221,15 +268,19 @@ function bindGlassSwitch(group, selected, optics) {
     });
     const lens=getComputedStyle(group,'::before'), groupStyle=getComputedStyle(group);
     const geometry={
-      width:parseFloat(lens.width)*Number(groupStyle.getPropertyValue('--lens-press-scale-x')),
-      height:parseFloat(lens.height)*Number(groupStyle.getPropertyValue('--lens-press-scale-y')),
+      baseWidth:parseFloat(lens.width), baseHeight:parseFloat(lens.height),
+      pressX:Number(groupStyle.getPropertyValue('--lens-press-scale-x')),
+      pressY:Number(groupStyle.getPropertyValue('--lens-press-scale-y')),
       rects:choices.map(choice=>choice.getBoundingClientRect())
     };
-    pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, geometry, dragging:false };
-    optics.update(kind,geometry.width,geometry.height);
+    pointer = { id:event.pointerId, x:event.clientX, y:event.clientY, centers, geometry, dragging:false, fraction:index(), speed:0, lastX:event.clientX,lastTime:performance.now() };
+    jelly.visual=index();
+    optics.update(kind,geometry.baseWidth*geometry.pressX,geometry.baseHeight*geometry.pressY);
     position(index());
     group.dataset.lensActive = 'true';
+    delete group.dataset.lensSettling;
     syncInk();
+    startJelly();
   });
   group.addEventListener('pointermove', event => {
     if (!pointer || event.pointerId !== pointer.id) return;
@@ -243,8 +294,11 @@ function bindGlassSwitch(group, selected, optics) {
     const [first,last] = pointer.centers;
     if (first === last) return;
     const fraction = Math.max(0, Math.min(1, (event.clientX - first) / (last - first)));
+    const now=performance.now();
+    pointer.speed=clampOptical((event.clientX-pointer.lastX)/Math.max(8,now-pointer.lastTime),-2.5,2.5);
+    pointer.lastX=event.clientX;pointer.lastTime=now;
     pointer.fraction = fraction;
-    if (!reduce.matches) position(fraction);
+    if(reduce.matches) position(fraction); else startJelly();
   });
   const finish = (event, cancelled = false) => {
     if (!pointer || event.pointerId !== pointer.id) return;
@@ -252,6 +306,7 @@ function bindGlassSwitch(group, selected, optics) {
     pointer = null;
     delete group.dataset.lensActive;
     delete group.dataset.lensDragging;
+    if(!reduce.matches) { group.dataset.lensSettling='true'; startJelly(); }
     if (group.hasPointerCapture(event.pointerId)) group.releasePointerCapture(event.pointerId);
     if (state.dragging && !cancelled && Number.isFinite(state.fraction)) {
       ignoreClickUntil = performance.now() + 300;
@@ -287,4 +342,4 @@ function initializeGlassSwitches() {
   bindGlassSwitch(document.querySelector('.tab-bar'), choice => choice.getAttribute('aria-current') === 'page',optics);
 }
 
-if(typeof module!=='undefined')module.exports={traceLensSample,OPTICAL_SCALE};
+if(typeof module!=='undefined')module.exports={traceLensSample,OPTICAL_SCALE,advanceElastic};
