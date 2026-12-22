@@ -1,4 +1,4 @@
-# Release candidate QA — 1.0.0
+# Build and QA record — 1.0.0
 
 ## Verified on the build host
 - Eight Node test cases, all passed. Tests include corpus integrity, normalization, exact rational ordering, ties, duplicate IDs, no artificial 0%, empty/filter states and seeded ranking invariants.
@@ -8,7 +8,7 @@
 - Windows x64 portable ZIP packaged from Electron v45.8.2 official binary release (SHA-256 verified against that release's SHASUMS256.txt); zip archive integrity checked. Desktop app has a sandboxed renderer and stable internal origin; native Windows launch has not been tested here.
 
 ## Not verified
-No physical Android or Windows device currently connected; Android installation, native WebView rendering, Windows native launch/SmartScreen and device-specific mobile layout require on-device testing. No claims of Store approval, signed Windows installer or native iOS build. No GitHub release or site published. Online updates not connected; subsequent same-signature Android versions and portable Windows builds support manual upgrades. Versioned release manifest provides hashes.
+No physical Android or Windows device currently connected; Android installation, native WebView rendering, Windows native launch/SmartScreen and device-specific mobile layout require on-device testing. No claims of Store approval, signed Windows installer or native iOS build. Source and CI are published on GitHub. Initial local test signing is distinct from the official release certificate; see the Android release build workflow for repeatable production signing and verification. Subsequent same-signature Android versions and portable Windows builds support manual upgrades. Versioned release manifests provide hashes.
 
 ## Reproducibility
 Run npm test and npm run benchmark. Benchmark comprises 100 seeded artificial pantry sets, not an independent real-world validation or user study. Source and build commands in README. Do not mistake ingredient-ID matching for nutritional or allergy certainty.

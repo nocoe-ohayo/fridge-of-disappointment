@@ -1,0 +1,7 @@
+# Release maintenance
+
+The Android release build is started manually from GitHub Actions on `main`. Enter a version name matching `package.json` and an increasing Android version code. The build requires the existing encrypted `FRIDGE_ANDROID_SIGNING_BUNDLE` repository secret. The workflow verifies the APK's signing certificate SHA-256 and emits the signed APK, signature report, and checksum manifest. Do not regenerate or delete the release key for ordinary updates. Keep access to the repository restricted to trusted maintainers; keep a secure independent backup of the key.
+
+Before publishing, verify the artifact signature and checksum and test installation, app startup, data persistence, and in-place package upgrade on physical Android hardware. On Windows verify extraction and launching the executable, and test replacing the application folder with the new release while preserving the user data directory. The Windows portable package is not Authenticode signed. Never publish private signing material or workflow logs containing secret data.
+
+Update the version in `package.json`, `desktop/package.json`, and `dist/index.html`/`dist/app.js` wherever shown, verify the Android version code increases, run tests and the benchmark, and build both packages. Publish the tagged source and hashes with GitHub Releases. Users manually install updates from the Releases page; no background update service is needed.

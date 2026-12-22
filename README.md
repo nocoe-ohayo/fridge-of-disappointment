@@ -20,10 +20,12 @@ Reproduce the data: download the versioned JSON linked in DATA-LICENSE.md, run `
 Tests cover dataset integrity, aliases, exact fraction ranking, no phantom zero matches, empty/filter behavior, duplicate IDs and monotonicity. Benchmark uses seeded synthetic pantries, not human satisfaction data; output in docs/benchmark.json.
 
 ## Releases
+Get versioned distributions from [GitHub Releases](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases).
+
 - Windows: get the official Windows x64 Electron runtime for the selected version, verify its published SHA-256, set ELECTRON_ZIP, then run `scripts/build-windows.sh`. Extract the portable folder before running the executable. The app uses a stable local data directory and stable internal origin so subsequent packaged versions preserve saved data.
 - Android: install SDK platform 35, build-tools 35.0.0, JDK (or ECJ), configure ANDROID_JAR, BUILD_TOOLS, KEYSTORE, KEY_ALIAS, KEYSTORE_PASSWORD and KEY_PASSWORD, and run `scripts/build-android.sh`. Set VERSION_CODE and VERSION_NAME for new releases; retain package ID and signing key for in-place upgrades.
-- A distributable preview may be signed with a local test key. It is not a Store release. For lasting public releases, use a maintainer-controlled release key. Android cannot update an installed APK signed with a different key; uninstalling it would remove pantry state.
-- Bump package/version UI, build versions, and rerun tests for each release. Online updater intentionally disabled until a verified release repository is configured. Replace the portable folder to update Windows; install a correctly signed newer APK to update Android.
+- Official Android packages use the repository-maintained release key via the manually triggered Android release build workflow. The key is stored as an encrypted Actions secret; only trusted main-branch builds may use it. Retain the same package ID and signing certificate for updates. A locally signed development build cannot be upgraded to a differently signed distribution.
+- Bump package/version UI, build versions, and rerun tests for each release. Manual updates are supported: download the next release from GitHub Releases, replace the portable folder on Windows or install a correctly signed higher-version APK on Android. Saved app data stays local. Automatic background updates are not implemented.
 - Windows portable builds are unsigned at the app-distribution level; SmartScreen may warn. Native Android and Windows runtime testing requires appropriate devices; see QA report for actual verification.
 
 ## Privacy & licenses
