@@ -284,6 +284,7 @@
   --studio-rim: 1px;
   --studio-pane-width: 19rem;
   --studio-control-height: 3.25rem;
+  --results-min-readable-height: 10rem;
   --studio-radius: var(--radius-18);
   --studio-wide-radius: var(--radius-24);
   --studio-art-width: 10.25rem;

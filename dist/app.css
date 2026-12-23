@@ -1164,3 +1164,21 @@ dialog.settings-screen .settings-title {font-weight:700;letter-spacing:-.04em;}
   .brand img {display:none;}
   .detail-extra-actions {grid-template-columns:1fr;}
 }
+
+/* Tablet results need one scroll owner. On desktop constrain the split
+   grid's row, and allow its parent to scroll if zoomed chrome fills the
+   window, rather than clipping the inspector's primary action. */
+@media (min-width:600px) {
+  .results {overflow-y:auto;min-height:0;}
+  .results-toolbar,.challenge-actions,.challenge-status,.status {flex:none;}
+}
+@media (min-width:600px) and (max-width:1023px) {
+  .results {display:block;}
+  .results-body {overflow:visible;min-height:0;}
+  .recipe-list-pane,.inspector {overflow:visible;}
+  .list-heading {position:static;height:auto;min-height:var(--metric-33);}
+}
+@media (min-width:1024px) {
+  .results-body {grid-template-rows:minmax(0,1fr);flex:1 0 var(--results-min-readable-height);min-height:var(--results-min-readable-height);}
+  .recipe-list-pane,.inspector {min-height:0;}
+}

@@ -86,12 +86,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Install pinned Android SDK command-line tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/android-tools.zip" 'https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip'
+          echo "4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583  $RUNNER_TEMP/android-tools.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$ANDROID_HOME/cmdline-tools"
+          mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" --version
+          set +o pipefail
+          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          set -o pipefail
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$ANDROID_HOME" "$ANDROID_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
       - name: Build QA APK with disposable (not publisher) certificate
         shell: bash
         run: |
           set -euo pipefail
-          export ANDROID_HOME="$ANDROID_SDK_ROOT"
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
           export KEYSTORE="$RUNNER_TEMP/fridge-qa.p12"
           export KEY_ALIAS=qa
           export KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
@@ -109,11 +130,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export ANDROID_HOME="$ANDROID_SDK_ROOT"
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
-          sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd -n FridgeQA -k 'system-images;android-35;google_apis;x86_64' --force
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "emulator" "system-images;android-35;google_apis;x86_64"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n FridgeQA -k 'system-images;android-35;google_apis;x86_64' --force <<< no
           "$ANDROID_HOME/emulator/emulator" -avd FridgeQA -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect >/tmp/fridge-emulator.log 2>&1 &
           trap 'adb emu kill || true' EXIT
           timeout 180 adb wait-for-device
