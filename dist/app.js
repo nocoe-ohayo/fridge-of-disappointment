@@ -401,7 +401,7 @@ function syncAppliance(feedback=''){
   if(!frame?.contentWindow)return;
   frame.title=accessibleText('pantry');
   const items=[...pantry].map(id=>{const name=ingredientName(catalog.records.get(id));return {id,name,remove:accessibleText('remove',{name})};});
-  frame.contentWindow.postMessage({type:'fridge-scene-state',items,revision:++applianceRevision,feedback,labels:{pantry:tr('pantry'),fridge:tr('fridgeDefault'),view:tr('openPantry'),done:tr('done'),none:tr('none'),add:accessibleText('addIngredient'),cancel:accessibleText('cancelAction')},locale,dark:document.documentElement.dataset.theme==='dark'},'*');
+  frame.contentWindow.postMessage({type:'fridge-scene-state',items,revision:++applianceRevision,feedback,holiday:globalThis.FridgeHoliday.store.state(new Date(),locale),labels:{pantry:tr('pantry'),fridge:tr('fridgeDefault'),view:tr('openPantry'),done:tr('done'),none:tr('none'),add:accessibleText('addIngredient'),cancel:accessibleText('cancelAction')},locale,dark:document.documentElement.dataset.theme==='dark'},'*');
 }
 window.addEventListener('message',event=>{
   const frame=document.querySelector('[data-appliance-scene]');
@@ -409,6 +409,7 @@ window.addEventListener('message',event=>{
   const message=event.data;
   if(message?.type==='fridge-scene-ready'){syncAppliance();return;}
   if(message?.type!=='fridge-scene-action'||message.revision!==applianceRevision)return;
+  if(message.action==='christmas-turkey'){if(globalThis.FridgeHoliday.store.claim())syncAppliance();return;}
   if(message.action==='add'){
     setView('pantry');const search=$('search');search.scrollIntoView({block:'center',behavior:'auto'});search.focus({preventScroll:true});return;
   }
@@ -828,7 +829,7 @@ function extraNavigate(title){
 }
 function extraContext(){
   return {
-    navigate:extraNavigate,t:tr,a:accessibleText,accessibleText,
+    navigate:extraNavigate,t:tr,a:accessibleText,accessibleText,holiday:globalThis.FridgeHoliday.store.state(new Date(),locale),
     el:element,button,symbol,recipes:data.recipes,countryName,recipeName,
     ingredientName:id=>catalog.records.has(id)?ingredientName(catalog.records.get(id)):String(id),
     pantry:()=>new Set(pantry),

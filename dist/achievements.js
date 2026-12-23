@@ -228,6 +228,14 @@
       awards.append(awardCard);
     }
     area.append(awards);
+    if(ctx.holiday?.earned){
+      const card=ctx.el('div',undefined,'achievement-award');
+      card.dataset.unlocked='true';
+      const icon=ctx.el('span','✦','achievement-medallion');icon.setAttribute('aria-hidden','true');
+      const main=ctx.el('div',undefined,'achievement-award-main');
+      main.append(ctx.el('strong',ctx.holiday.title+' · '+ctx.holiday.earned),ctx.el('span',ctx.holiday.unlocked));
+      card.append(icon,main);area.append(card);
+    }
     if (state.first) {
       const title=ctx.el('h3',ctx.t('unlockedCountries'),'achievement-section-title');
       const chips=ctx.el('ul',undefined,'achievement-countries');

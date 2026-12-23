@@ -113,3 +113,16 @@ body.dark .scene-app .stage-footer .status {color:#c4cbd1}
    implementations that replace transparent document pixels with white. */
 html[data-embedded="true"][data-theme="light"],html[data-embedded="true"][data-theme="light"] body {background:#f6f5f1!important}
 html[data-embedded="true"][data-theme="dark"],html[data-embedded="true"][data-theme="dark"] body {background:#16191b!important}
+
+/* An original seasonal visitor, not a pantry item or a food collider. */
+.christmas-turkey{position:absolute;top:8%;left:8%;width:40%;height:23%;z-index:4;display:grid;place-items:center;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 3px 2px #26342b42);transform:translateY(0);transition:transform .24s ease}
+.christmas-turkey[data-side="right"]{left:auto;right:8%}
+.christmas-turkey[hidden],.christmas-greeting[hidden]{display:none!important}
+.christmas-turkey img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.christmas-turkey:active{transform:translateY(-4px)}
+.christmas-turkey:focus-visible{outline:2px solid #a93639;outline-offset:2px;border-radius:8px}
+.christmas-greeting{position:absolute;z-index:12;top:8px;inset-inline:12px;margin:0 auto;max-width:280px;padding:8px 12px;border:1px solid #e2c59e;border-radius:12px;background:#fff7e9f5;color:#553830;font-size:12px;line-height:1.35;text-align:center;pointer-events:none;box-shadow:0 3px 12px #38271922}
+.dark .christmas-greeting{background:#3b2823f5;color:#fff4db;border-color:#8a6143}
+@media(prefers-reduced-motion:reduce){.christmas-turkey{transition:none;transform:none!important}}
+
+.comp.holiday-visitor .chilled-food{top:32%}

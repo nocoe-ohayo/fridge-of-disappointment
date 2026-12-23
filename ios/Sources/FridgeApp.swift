@@ -791,7 +791,8 @@ private struct NativeApplianceScene:UIViewRepresentable {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private var payload:[String:Any] {
-        ["items":model.pantryRows.map { item in
+        let seasonal=ChristmasTurkey.copy(model.locale)
+        return ["holiday":["title":seasonal.title,"greeting":seasonal.greeting,"unlocked":seasonal.unlocked,"earned":model.christmasTurkeyYear ?? 0],"items":model.pantryRows.map { item in
             let name=model.ingredientName(item.id,item.name)
             return ["id":item.id,"name":name,"remove":model.accessible("remove",["name":name])]
          },
@@ -869,6 +870,7 @@ private struct NativeApplianceScene:UIViewRepresentable {
                   body["revision"] as? Int==revision,let action=body["action"] as? String,let model,
                   let collections,state["fridgeID"] as? String==collections.state.activeID else{return}
             switch action {
+            case "christmas-turkey": model.claimChristmasTurkey()
             case "haptic": UISelectionFeedbackGenerator().selectionChanged()
             case "add": UISelectionFeedbackGenerator().selectionChanged();onAdd()
             case "remove":
@@ -1655,6 +1657,17 @@ private struct AchievementView:View {
                     badge(award.key,criterion:award.criterion,value:award.value,target:award.target)
                 }
             } header:{Text(verbatim:model.string("achievementCompletion",["n":awards.filter{$0.value >= $0.target}.count,"total":awards.count]))}
+            if let holidayYear=model.christmasTurkeyYear {
+                let seasonal=ChristmasTurkey.copy(model.locale)
+                Section {
+                    Label {
+                        VStack(alignment:.leading,spacing:4) {
+                            Text(verbatim:seasonal.title+" · "+String(holidayYear))
+                            Text(verbatim:seasonal.unlocked).font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon:{Image(systemName:"sparkles").foregroundStyle(.orange)}
+                }
+            }
 
             Section {
                 if collections.state.origins.isEmpty {

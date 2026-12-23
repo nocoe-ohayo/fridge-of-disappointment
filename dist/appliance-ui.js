@@ -4,6 +4,21 @@ const by=id=>document.getElementById(id),camera=by('camera'),stage=by('cold'),ba
 let inventory=[],labels={pantry:'Pantry',fridge:'My fridge',view:'View',done:'Done',none:'None',add:'Add ingredients',cancel:'Cancel'},locale='en',revision=null,selectedFood=null,foodDrag=null,doorDrag=null,feedbackTimer=0,arriving=new Set();
 const flow=by('foodGestureUI'),removeButton=by('foodRemove'),addButton=by('foodAdd'),cancelButton=by('foodCancel'),feedback=by('foodFeedback');
 const clamp01=x=>Math.max(0,Math.min(1,x));
+let holiday=null,holidayTimer=0;
+const turkey=by('christmasTurkey'),greeting=by('christmasGreeting');
+function refreshHoliday(){
+ const leaves=opened.fridge,now=new Date(),active=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()>=24&&now.getDate()<=30;
+ const visible=!!holiday&&active&&leaves.size>0;
+ turkey.hidden=!visible;turkey.closest('.comp').classList.toggle('holiday-visitor',visible);turkey.dataset.side=leaves.has('right')?'right':'left';
+ if(visible){turkey.setAttribute('aria-label',holiday.title);turkey.title=holiday.title;}
+ else{greeting.hidden=true;clearTimeout(holidayTimer);}
+}
+turkey.addEventListener('click',e=>{
+ if(!e.isTrusted)return;refreshHoliday();if(turkey.hidden||!holiday)return;
+ requestHost('christmas-turkey');haptic();
+ greeting.textContent=holiday.greeting;greeting.hidden=false;
+ clearTimeout(holidayTimer);holidayTimer=setTimeout(()=>{greeting.hidden=true;},4500);
+});
 function requestHost(action,id){if(revision===null)return;const msg={type:'fridge-scene-action',action,revision};if(typeof id==='string')msg.id=id;if(parent!==window)parent.postMessage(msg,'*');else window.webkit?.messageHandlers?.fridgeScene?.postMessage(msg);}
 function haptic(){if(parent===window&&window.webkit?.messageHandlers?.fridgeScene){requestHost('haptic');return;}if(typeof navigator.vibrate==='function')navigator.vibrate(8);}
 function status(text){clearTimeout(feedbackTimer);feedback.textContent=text;feedbackTimer=setTimeout(()=>{feedback.textContent='';},1600);}
@@ -57,7 +72,7 @@ function refresh(room){
  c.dataset.leaf=leaves.size===2?'both':[...leaves][0]||'';
  doorButtons(room).forEach(d=>{const isOpen=leaves.has(d.dataset.leaf);d.classList.toggle('open',isOpen);d.setAttribute('aria-expanded',String(isOpen));d.setAttribute('aria-label',label(room,isOpen,d.dataset.leaf));});
  const closeBtn=c.querySelector('[data-close]');closeBtn.textContent='✓';closeBtn.setAttribute('aria-label',labels.done+' · '+(room==='freezer'?'−18°C':'4°C'));
- stage.dataset.open=['fridge','freezer'].filter(r=>opened[r].size).join(' ');if(!opened.fridge.size&&!opened.freezer.size)selectedFood=null;syncFoodControls();
+ stage.dataset.open=['fridge','freezer'].filter(r=>opened[r].size).join(' ');refreshHoliday();if(!opened.fridge.size&&!opened.freezer.size)selectedFood=null;syncFoodControls();
 }
 function reset(){
  selectedFood=null;
@@ -102,8 +117,9 @@ function syncCamera(){if(pendingCamera)return;pendingCamera=requestAnimationFram
 if('ResizeObserver' in window)new ResizeObserver(syncCamera).observe(stage);else window.addEventListener('resize',syncCamera);
 refresh('fridge');refresh('freezer');
 
-function update(data){if(!data||!Array.isArray(data.items)||typeof data.labels!=='object')return;const previous=new Set(inventory.map(x=>x.id));const initial=revision===null;inventory=data.items.filter(x=>typeof x.id==='string'&&typeof x.name==='string').slice(0,10000).map(x=>({id:x.id.slice(0,200),name:x.name.slice(0,240),remove:typeof x.remove==='string'?x.remove.slice(0,400):x.name.slice(0,240)}));arriving=new Set(initial?[]:inventory.filter(x=>!previous.has(x.id)).map(x=>x.id));revision=typeof data.revision==='number'?data.revision:null;if(data.feedback&&typeof data.feedback==='string')status(data.feedback.slice(0,400));if(selectedFood&&!inventory.some(x=>x.id===selectedFood))selectedFood=null;labels={...labels,...data.labels};locale=typeof data.locale==='string'?data.locale:'en';document.documentElement.lang=locale;if(typeof data.reduceMotion==='boolean')window.dispatchEvent(new CustomEvent('fridge-reduced-motion',{detail:{reduced:data.reduceMotion}}));document.documentElement.dataset.theme=data.dark===true?'dark':'light';document.documentElement.dataset.embedded=String(parent!==window);document.body.classList.toggle('dark',data.dark===true);stage.setAttribute('aria-label',labels.pantry);back.setAttribute('aria-label',labels.pantry);by('motion').setAttribute('aria-label',labels.pantry+' · ⏯');refresh('fridge');refresh('freezer');title.textContent=focus?sceneCopy()[focus]:labels.fridge;if(focus)updateHint(focus);else hint.textContent=sceneCopy().overview;render();}
+function update(data){if(!data||!Array.isArray(data.items)||typeof data.labels!=='object')return;const previous=new Set(inventory.map(x=>x.id));const initial=revision===null;inventory=data.items.filter(x=>typeof x.id==='string'&&typeof x.name==='string').slice(0,10000).map(x=>({id:x.id.slice(0,200),name:x.name.slice(0,240),remove:typeof x.remove==='string'?x.remove.slice(0,400):x.name.slice(0,240)}));arriving=new Set(initial?[]:inventory.filter(x=>!previous.has(x.id)).map(x=>x.id));revision=typeof data.revision==='number'?data.revision:null;if(data.feedback&&typeof data.feedback==='string')status(data.feedback.slice(0,400));if(selectedFood&&!inventory.some(x=>x.id===selectedFood))selectedFood=null;labels={...labels,...data.labels};locale=typeof data.locale==='string'?data.locale:'en';holiday=data.holiday&&typeof data.holiday.title==='string'&&typeof data.holiday.greeting==='string'?data.holiday:null;document.documentElement.lang=locale;if(typeof data.reduceMotion==='boolean')window.dispatchEvent(new CustomEvent('fridge-reduced-motion',{detail:{reduced:data.reduceMotion}}));document.documentElement.dataset.theme=data.dark===true?'dark':'light';document.documentElement.dataset.embedded=String(parent!==window);document.body.classList.toggle('dark',data.dark===true);stage.setAttribute('aria-label',labels.pantry);back.setAttribute('aria-label',labels.pantry);by('motion').setAttribute('aria-label',labels.pantry+' · ⏯');refresh('fridge');refresh('freezer');title.textContent=focus?sceneCopy()[focus]:labels.fridge;if(focus)updateHint(focus);else hint.textContent=sceneCopy().overview;render();}
 window.FridgeScene={update};
+setInterval(refreshHoliday,1000);document.addEventListener('visibilitychange',refreshHoliday);
 window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='fridge-scene-state')update(e.data);});
 if(parent!==window)parent.postMessage({type:'fridge-scene-ready'},'*');
 render();

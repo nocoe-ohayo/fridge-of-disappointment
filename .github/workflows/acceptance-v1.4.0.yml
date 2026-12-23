@@ -21,6 +21,17 @@ jobs:
       - run: node scripts/prepare-ios.cjs
       - run: node scripts/native-logic-mirror-test.cjs "$PWD/dist"
       - run: cd server && python3 -m unittest -v test_server
+      - name: Test the Christmas visitor in an installed browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          FRIDGE_CHRISTMAS_SCREENSHOT="${RUNNER_TEMP}/christmas.png" node scripts/smoke-christmas.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: christmas-browser-evidence
+          path: ${{ runner.temp }}/christmas.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify production localization gate rejects incomplete catalog
         shell: bash
         run: |

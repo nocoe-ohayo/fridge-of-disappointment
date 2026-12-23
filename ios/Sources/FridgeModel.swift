@@ -2,6 +2,21 @@ import Foundation
 import SwiftUI
 
 enum AppSection: Hashable { case pantry, recipes }
+enum ChristmasTurkey {
+    static func active(_ now:Date=Date())->Bool {
+        var calendar=Calendar(identifier:.gregorian);calendar.timeZone = .current
+        let c=calendar.dateComponents([.year,.month,.day],from:now)
+        guard let day=c.day else{return false}
+        return c.year==2026 && c.month==12 && (24...30).contains(day)
+    }
+    static func copy(_ locale:String)->(title:String,greeting:String,unlocked:String) {
+        if locale=="zh-Hant" || locale=="yue" {return ("聖誕火雞","聖誕快樂！這隻火雞不是食材。","已解鎖 · 聖誕訪客")}
+        if locale.hasPrefix("zh") {return ("圣诞火鸡","圣诞快乐！这只火鸡不是食材。","已解锁 · 圣诞访客")}
+        if locale.hasPrefix("ja") {return ("クリスマスの七面鳥","メリークリスマス！この七面鳥は食材ではありません。","解除済み · クリスマスの来客")}
+        if locale.hasPrefix("ko") {return ("크리스마스 칠면조","메리 크리스마스! 이 칠면조는 식재료가 아닙니다.","해금 · 크리스마스 손님")}
+        return ("Christmas Turkey","Merry Christmas! This turkey is not an ingredient.","Unlocked · Christmas visitor")
+    }
+}
 @MainActor
 final class FridgeModel: ObservableObject {
     let data: CatalogData
@@ -21,6 +36,12 @@ final class FridgeModel: ObservableObject {
     @Published var query=""
     @Published var searchError:String? = nil
     @Published var showAbout=false
+    @Published private(set) var christmasTurkeyYear: Int? = UserDefaults.standard.integer(forKey:"fridge.christmasTurkey.v1") == 2026 ? 2026 : nil
+    func claimChristmasTurkey(now:Date=Date()) {
+        guard ChristmasTurkey.active(now), christmasTurkeyYear != 2026 else{return}
+        christmasTurkeyYear=2026
+        defaults.set(2026,forKey:"fridge.christmasTurkey.v1")
+    }
     private let defaults=UserDefaults.standard
     private var localizedSearchCacheKey=""
     private var localizedSearchCache:[String:[String]]=[:]
