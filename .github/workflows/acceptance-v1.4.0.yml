@@ -143,13 +143,22 @@ jobs:
           done
           [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]
           adb install build/android/Fridge-of-Disappointment.apk
+          adb shell input keyevent 82
+          adb logcat -c
           adb shell am start -W -n org.fridgedisappointment/.MainActivity
-          sleep 12
           adb shell pidof org.fridgedisappointment
-          adb shell uiautomator dump /sdcard/fridge-qa.xml
-          adb pull /sdcard/fridge-qa.xml build/android/ui.xml
-          grep -F 'Fridge of Disappointment' build/android/ui.xml
-          adb exec-out screencap -p > build/android/startup.png
+          passed=0
+          for attempt in $(seq 1 15); do
+            adb exec-out screencap -p > build/android/startup.png
+            if adb shell uiautomator dump /sdcard/fridge-qa.xml && adb pull /sdcard/fridge-qa.xml build/android/ui.xml; then
+              if grep -Fq 'Fridge of Disappointment' build/android/ui.xml && grep -Fq 'Pantry' build/android/ui.xml && grep -Fq 'Add ingredient' build/android/ui.xml; then passed=1; break; fi
+            fi
+            sleep 4
+          done
+          adb logcat -d -v threadtime > build/android/logcat.txt
+          adb shell dumpsys webviewupdate > build/android/webview.txt
+          adb shell dumpsys activity activities > build/android/activity.txt
+          test "$passed" = 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -157,6 +166,9 @@ jobs:
           path: |
             build/android/startup.png
             build/android/ui.xml
+            build/android/logcat.txt
+            build/android/webview.txt
+            build/android/activity.txt
           if-no-files-found: warn
           retention-days: 2
   ios:
@@ -194,11 +206,22 @@ jobs:
           xcrun simctl launch "$device" org.fridgedisappointment
           sleep 12
           xcrun simctl io "$device" screenshot build/ios/startup.png
+          xcrun simctl terminate "$device" org.fridgedisappointment
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh
+          sleep 12
+          xcrun simctl io "$device" screenshot build/ios/recipes-zh.png
+          xcrun simctl terminate "$device" org.fridgedisappointment
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh --qa-score
+          sleep 12
+          xcrun simctl io "$device" screenshot build/ios/recipes-score-zh.png
           xcrun simctl shutdown "$device"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ios-qa-startup
-          path: build/ios/startup.png
+          path: |
+            build/ios/startup.png
+            build/ios/recipes-zh.png
+            build/ios/recipes-score-zh.png
           retention-days: 2
           if-no-files-found: warn

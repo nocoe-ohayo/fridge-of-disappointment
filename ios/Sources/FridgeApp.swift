@@ -218,6 +218,7 @@ struct RecipesView: View {
                 maxMinutes:model.maxMinutes==0 ? nil:model.maxMinutes
             ))
             : results.filter{$0.total>0 && $0.matched==0}
+        ScrollViewReader { proxy in
         List {
             Section {
                 RankingModeBar(model:model)
@@ -318,10 +319,20 @@ struct RecipesView: View {
                             .padding(.vertical,leading ? 8 : 4)
                             .listRowBackground(Color(uiColor:.secondarySystemGroupedBackground))
                             .accessibilityIdentifier("recipe-"+row.id)
+                            .id(row.id)
                     }
                     if shown<results.count {Button {shown+=12} label:{Text(verbatim:model.string("more"))}.frame(maxWidth:.infinity)}
                 } header:{Text(verbatim:model.string("recipe"))}
             }
+        }
+        #if DEBUG
+        .task {
+            if ProcessInfo.processInfo.arguments.contains("--qa-score"), let firstID=results.first?.id {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                proxy.scrollTo(firstID,anchor:.top)
+            }
+        }
+        #endif
         }
         .navigationTitle(Text(verbatim:model.string("recipes")))
         .toolbar{AppControls(model:model)}
