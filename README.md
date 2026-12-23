@@ -14,6 +14,10 @@ The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps a
 
 All three editions share the same catalog, ranking rules and interface vocabulary.
 
+## Mainland China availability
+
+> The online features planned for v1.4.0, including global disappointment statistics, are not currently supported reliably on mainland Chinese networks. We will work to improve mainland China connectivity as soon as possible. Offline recipe browsing, ingredient management and local recommendations are unaffected.
+
 ## Downloads
 
 Source version: v1.3.0. Release packages and checksums are available from GitHub Releases.
