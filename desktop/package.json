@@ -1,9 +1,0 @@
-{
-  "name": "fridge-of-disappointment",
-  "productName": "Fridge of Disappointment",
-  "version": "1.3.0",
-  "main": "main.cjs",
-  "description": "Offline inverse recipe discovery",
-  "private": true,
-  "license": "MIT"
-}
