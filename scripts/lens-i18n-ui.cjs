@@ -26,7 +26,7 @@ async function drag(page, from, to, screenshot) {
     const dock=node.classList.contains('tab-bar'),key=dock?'dock':'segment';
     const canvas=node.querySelector('.glass-live-optics');
     const labels=[...node.querySelectorAll(dock?'button>span':'button>.segment-label')];
-    return {backend:node.dataset[key+'Optics'],frames:Number(node.dataset[key+'Frames']||0),
+    return {dock,backend:node.dataset[key+'Optics'],frames:Number(node.dataset[key+'Frames']||0),
       canvas:canvas&&{aria:canvas.getAttribute('aria-hidden'),events:getComputedStyle(canvas).pointerEvents},
       labels:labels.map(label=>({transform:getComputedStyle(label).transform,opacity:getComputedStyle(label).opacity}))};
   });
@@ -34,12 +34,13 @@ async function drag(page, from, to, screenshot) {
   assert.ok(optical.frames>0,'no real optical frame was rendered');
   assert.deepEqual(optical.canvas,{aria:'true',events:'none'});
   assert.equal(optical.labels.length,2);
-  assert.ok(optical.labels.every(label=>label.transform==='none'&&label.opacity==='1'),'labels must not move or disappear while dragging');
+  assert.ok(optical.labels.every(label=>label.transform==='none'&&label.opacity===(optical.dock?'1':'0')), 'the dock retains DOM labels; the segment uses its live rendered label texture: '+JSON.stringify(optical));
   if(screenshot) await page.screenshot({path:screenshot});
   await page.mouse.move(end,y,{steps:8});
   await page.mouse.up();
   await page.waitForTimeout(750);
   assert.ok(await group.evaluate(node=>Math.abs(Number(getComputedStyle(node).getPropertyValue('--jelly-x'))-1)<.025));
+  assert.ok(await group.evaluate(node=>[...node.querySelectorAll(node.classList.contains('tab-bar')?'button>span':'button>.segment-label')].every(label=>getComputedStyle(label).opacity==='1')),'real DOM labels must return after the live lens ends');
 }
 
 async function openLanguage(page) {
