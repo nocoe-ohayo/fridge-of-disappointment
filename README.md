@@ -6,7 +6,7 @@ English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Españo
 
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 
-The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. Only opening an external video search or guidance link requires an internet connection. The interface offers **120 language and display options**.
+The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. External video searches, guidance links and optional global disappointment statistics require an internet connection. The interface offers **120 language and display options**.
 
 ## Supported platforms
 
@@ -15,6 +15,10 @@ The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps a
 - **iOS 17+** — native SwiftUI application; Liquid Glass on iOS 26 and later. See [iOS build instructions](ios/README.md).
 
 All three editions share the same catalog, ranking rules and interface vocabulary.
+
+## Mainland China availability
+
+> The online features planned for v1.4.0, including global disappointment statistics, are not currently supported reliably on mainland Chinese networks. We will work to improve mainland China connectivity as soon as possible. Offline recipe browsing, ingredient management and local recommendations are unaffected.
 
 ## Downloads
 
@@ -53,7 +57,7 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 - Windows desktop application using Electron, Android using a native Java WebView, and iOS using SwiftUI (not a WebView).
 - Shared recommendation engine without runtime npm dependencies.
 - Responsive translucent interface with draggable glass selection controls, light/dark themes and accessibility fallbacks.
-- Local storage for inventory and display preferences; no accounts, backend services or telemetry.
+- Local storage for inventory and display preferences; no account required. Optional global disappointment statistics use an online service.
 
 ## Languages
 
