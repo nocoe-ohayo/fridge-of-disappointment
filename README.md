@@ -57,6 +57,10 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 
 The application includes modern and historical languages, regional varieties, constructed languages, phonetic transcriptions and experimental text encodings. Choose a language in About; English is the initial default. A searchable list keeps English first and Simplified and Traditional Chinese last, shuffling the remaining languages at launch. Interface strings are localized; recipe and ingredient names retain the source catalog language. Some experimental options use partial dictionaries or approximations rather than complete translations. See [localization notes](docs/GLASS-I18N.md).
 
+## Help with translations
+
+Translation contributions are very welcome! In particular, native speakers can help review interface text, dish and ingredient names, measurements, and cooking instructions. Please open an [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) or pull request with the language, original text, and proposed translation. Preserve the original quantities, temperatures, cooking times, and allergen information.
+
 ## Development
 
 Requires Node.js 20 or later. Python 3 is required for the development preview.

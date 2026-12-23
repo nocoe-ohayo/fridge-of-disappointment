@@ -60,6 +60,10 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 - 支持从菜名直接在 YouTube、TikTok、抖音、哔哩哔哩和 Google 视频搜索教学内容。外部链接需要联网，不在应用中加载第三方网页。
 - 根据美国官方食品安全指南展示食材可能涉及的过敏原、烹饪温度及处理和保存提示。名称筛查并不全面，也不能判定食物是否适合过敏人群。
 
+## 欢迎贡献翻译
+
+欢迎大家多多贡献翻译！尤其欢迎母语者帮忙校对界面文案、菜名、食材、用量和制作方法。可以提交 [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) 或 Pull Request，附上语言、原文及建议译文；请确保用量、温度、烹饪时间和过敏原信息与原文一致。
+
 ## 开发
 
 需要 Node.js 20 或以上版本；本地开发预览需要 Python 3。

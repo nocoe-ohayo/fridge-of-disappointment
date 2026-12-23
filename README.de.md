@@ -51,6 +51,10 @@ P ist die Menge der vorhandenen Zutaten-IDs und R die für ein Rezept erforderli
 
 Beim ersten Start Englisch. Die durchsuchbare Liste hält Englisch oben und vereinfachtes sowie traditionelles Chinesisch unten; übrige Einträge werden beim Start gemischt. Namen und Zubereitungsschritte bleiben in der Regel in der Quellsprache. Experimentelle Modi können Annäherungen verwenden. Siehe [Lokalisierung](docs/GLASS-I18N.md).
 
+## Übersetzungen beitragen
+
+Beiträge zu den Übersetzungen sind sehr willkommen! Besonders Muttersprachlerinnen und Muttersprachler können die Oberfläche, Gerichte, Zutaten, Mengenangaben und Zubereitungsschritte überprüfen. Erstellt ein [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) oder einen Pull Request mit Sprache, Originaltext und Übersetzungsvorschlag. Mengen, Temperaturen, Garzeiten und Allergeninformationen müssen korrekt erhalten bleiben.
+
 ## Entwicklung
 
 Node.js 20+ und Python 3 für die Entwicklungsvorschau. Für iOS ist ein Mac mit Xcode 26+ erforderlich. Siehe [Build und Signierung](docs/RELEASING.md) sowie [QA-Bericht](docs/QA.md). Benchmarks verwenden synthetische Vorräte.

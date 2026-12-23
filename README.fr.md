@@ -51,6 +51,10 @@ P désigne l’ensemble des identifiants disponibles et R ceux requis par la rec
 
 Anglais au premier lancement. La liste permet la recherche ; anglais en tête, chinois simplifié et traditionnel en fin, autres entrées mélangées au lancement. Les noms et étapes conservent généralement leur langue d’origine. Certains modes expérimentaux utilisent des approximations. Voir les [notes de localisation](docs/GLASS-I18N.md).
 
+## Contribuer aux traductions
+
+Vos contributions aux traductions sont les bienvenues ! Nous invitons notamment les locuteurs natifs à relire l’interface, les noms de plats et d’ingrédients, les quantités et les instructions de préparation. Ouvrez une [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) ou une pull request avec la langue, le texte original et votre proposition. Respectez les quantités, températures, temps de cuisson et informations sur les allergènes.
+
 ## Développement
 
 Node.js 20+ et Python 3 pour l’aperçu de développement. Pour iOS, Mac avec Xcode 26+. Voir [compilation et signature](docs/RELEASING.md) et le [rapport QA](docs/QA.md). Les mesures de performance utilisent des inventaires synthétiques.
