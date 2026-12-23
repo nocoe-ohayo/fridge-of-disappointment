@@ -134,8 +134,10 @@ jobs:
           sudo chmod 666 /dev/kvm
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "emulator" "system-images;android-35;google_apis;x86_64"
           "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n FridgeQA -k 'system-images;android-35;google_apis;x86_64' --force <<< no
-          "$ANDROID_HOME/emulator/emulator" -avd FridgeQA -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect >/tmp/fridge-emulator.log 2>&1 &
-          trap 'adb emu kill || true' EXIT
+          # Use the supported software renderer; swiftshader_indirect is deprecated.
+          "$ANDROID_HOME/emulator/emulator" -avd FridgeQA -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >/tmp/fridge-emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'status=$?; cp /tmp/fridge-emulator.log build/android/emulator.log || true; adb logcat -d -v threadtime > build/android/last-logcat.txt || true; adb emu kill || true; exit "$status"' EXIT
           timeout 180 adb wait-for-device
           for _ in $(seq 1 120); do
             [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]] && break
@@ -149,6 +151,7 @@ jobs:
           adb shell pidof org.fridgedisappointment
           passed=0
           for attempt in $(seq 1 15); do
+            kill -0 "$emulator_pid" || { echo 'Android emulator process exited during installed-app smoke'; exit 1; }
             adb exec-out screencap -p > build/android/startup.png
             if adb shell uiautomator dump /sdcard/fridge-qa.xml && adb pull /sdcard/fridge-qa.xml build/android/ui.xml; then
               if grep -Fq 'Fridge of Disappointment' build/android/ui.xml && grep -Fq 'Pantry' build/android/ui.xml && grep -Fq 'Add ingredient' build/android/ui.xml; then passed=1; break; fi
@@ -169,6 +172,8 @@ jobs:
             build/android/logcat.txt
             build/android/webview.txt
             build/android/activity.txt
+            build/android/emulator.log
+            build/android/last-logcat.txt
           if-no-files-found: warn
           retention-days: 2
   ios:
