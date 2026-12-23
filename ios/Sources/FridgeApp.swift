@@ -76,11 +76,13 @@ struct PantryView: View {
                     .listRowInsets(EdgeInsets(top:0,leading:0,bottom:0,trailing:0))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
-                HStack(alignment:.firstTextBaseline) {
-                    Text(verbatim:model.string("pantry")).font(.title2.weight(.semibold))
-                    Spacer()
-                    Text(verbatim:model.string("items",["n":model.pantry.count])).font(.subheadline).foregroundStyle(.secondary)
-                }.listRowBackground(Color.clear).listRowSeparator(.hidden)
+                HStack {
+                    Text(verbatim:model.string("items",["n":model.pantry.count]))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Spacer(minLength:0)
+                }
+                .listRowInsets(EdgeInsets(top:4,leading:16,bottom:4,trailing:16))
+                .listRowBackground(Color.clear).listRowSeparator(.hidden)
             }
             Section {
                 NavigationLink { FridgeManagerView(model:model) } label:{

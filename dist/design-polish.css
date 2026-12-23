@@ -216,3 +216,18 @@ dialog.settings-screen::after{
 :root[data-theme="dark"] dialog.settings-screen::after{background:radial-gradient(ellipse at var(--sheet-light-x) 0%,rgba(210,238,255,.72),transparent 46%) top/100% 17px no-repeat,linear-gradient(90deg,rgba(181,224,255,.20),transparent 2%,transparent 98%,rgba(181,224,255,.20))}
 dialog.settings-screen[data-sheet-settling]::after{transition:opacity 200ms ease-out}
 @media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(forced-colors:active){dialog.settings-screen::after{display:none}}
+
+/* Compact Android/phone chrome must not break the brand inside a word.
+   Keep the complete title readable on two lines whenever space allows. */
+@media(max-width:599px){.brand-text strong{word-break:normal;overflow-wrap:normal}}
+@media(max-width:380px){
+  .toolbar{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .brand{flex:1;min-width:0;gap:6px}
+  .brand img{width:22px;height:22px}
+  .brand-text{min-width:0}
+  .brand-text strong{display:block;min-width:0;line-height:1.15;font-size:clamp(13px,4.2vw,15px);white-space:normal;word-break:normal;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:299px){
+  .brand img{display:none!important}
+  .brand-text strong{white-space:nowrap;text-overflow:ellipsis}
+}

@@ -19,6 +19,19 @@ async function check(browser,base,opts){
   const page=await browser.newPage(opts),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
+  if(opts.viewport.width<600){
+    const brand=await page.evaluate(()=>{
+      const title=document.querySelector('.brand-text strong'),node=title.firstChild;
+      const word='Disappointment',start=node.textContent.indexOf(word),range=document.createRange();
+      range.setStart(node,start);range.setEnd(node,start+word.length);
+      const rects=Array.from(range.getClientRects());
+      const bounds=title.getBoundingClientRect();
+      return {segments:rects.length,visible:rects.every(r=>r.right<=bounds.right+1),minAction:Math.min(...Array.from(document.querySelectorAll('.toolbar-actions button'),b=>b.getBoundingClientRect().width))};
+    });
+    assert.equal(brand.segments,1,'do not break brand mid-word');
+    assert.ok(brand.visible,'complete brand word fits');
+    assert.ok(brand.minAction>=43.5,'compact toolbar retains 44px touch targets');
+  }
   await page.locator('#sample').click();
   if(opts.viewport.width<600) await page.locator('#tab-pantry').click();
   const scene=page.frameLocator('[data-appliance-scene]');
