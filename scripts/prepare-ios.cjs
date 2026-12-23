@@ -10,11 +10,19 @@ require('./prepare-data.cjs').prepareData();
 const read = p => fs.readFileSync(path.join(root,p),'utf8');
 const out = path.join(root,'ios','Generated');
 fs.mkdirSync(out,{recursive:true});
+const sceneOut=path.join(out,'ApplianceScene');
+fs.mkdirSync(sceneOut,{recursive:true});
+for(const name of ['appliance-scene.html','christmas-turkey.svg','appliance-scene.css','appliance-ui.js','appliance-fluid.js','appliance-volume.js','appliance-vapor.js'])fs.copyFileSync(path.join(root,'dist',name),path.join(sceneOut,name));
+
 const data = JSON.parse(read('dist/data.js').replace(/^globalThis\.FR_DATA\s*=\s*/,'').replace(/;\s*$/,''));
 const engine = require('../dist/engine.js');
 const guidance = require('../dist/recipe-guidance.js');
 const localeSource = read('dist/i18n.js');
-const sandbox = { module:{exports:{}}, Intl, TextEncoder, btoa, atob, console };
+// The shared dictionaries extend themselves through these two CommonJS
+// lookups. A bare VM without require silently drops all feature labels.
+const featureModules=new Set(['./feature-strings.js','./extra-strings.js']);
+const sandbox = { module:{exports:{}}, Intl, TextEncoder, btoa, atob, console,
+  require:name=>{if(!featureModules.has(name))throw Error('Unexpected locale import: '+name);return require(path.join(root,'dist',name));} };
 vm.createContext(sandbox);
 vm.runInContext(localeSource+'\nmodule.exports.searchAliases=LOCALE_SEARCH_ALIASES;',sandbox,{filename:'dist/i18n.js'});
 const lang=sandbox.module.exports;
@@ -30,7 +38,10 @@ function extractObject(name, source, frozen = true){
   return vm.runInNewContext('('+literal+')');
 }
 const symbolic = new Set(['en-x-upside','en-x-sga','en-x-emoji','en-x-morse','en-x-hiero','en-x-leet','en-x-binary','en-x-ai','en-x-token','sux-x-approx','en-x-hex','en-x-base64','en-x-zalgo','en-x-braille','zxx-x-silent','en-x-python','en-x-c','en-x-sql','en-GB-x-ipa','en-US-x-ipa']);
-const options=Object.entries(lang.LOCALE_NAMES).map(([id,name])=>{
+const ordered=lang.orderedLocaleIds();
+if(new Set(ordered).size!==Object.keys(lang.LOCALE_NAMES).length || ordered.some(id=>!Object.hasOwn(lang.LOCALE_NAMES,id)))throw Error('Invalid factory language order');
+const options=ordered.map(id=>{
+  const name=lang.LOCALE_NAMES[id];
   let english='';
   try{english=new Intl.DisplayNames(['en'],{type:'language'}).of(id)||'';}catch{}
   return {id,name,search:[id,name,lang.searchAliases[id]||'',english].join(' '),notice:lang.PARODY_NOTICE_IDS.includes(id),symbolic:symbolic.has(id),featured:id.endsWith('-x-nacho')};
@@ -76,4 +87,7 @@ if(process.platform==='darwin'){
   execFileSync('sips',['-s','format','png','-z','1024','1024',path.join(root,'desktop','icon.png'),'--out',path.join(folder,'AppIcon.png')]);
   fs.writeFileSync(path.join(folder,'Contents.json'),JSON.stringify({images:[{filename:'AppIcon.png',idiom:'universal',platform:'ios',size:'1024x1024'}],info:{author:'xcode',version:1}},null,2)+'\n');
 }
+// Generated/ is intentionally ignored by Git; restore the dedicated atlas
+// from the tracked data directory and register it in PBXResourcesBuildPhase.
+execFileSync(process.execPath,[path.join(root,'scripts','install-native-atlas.cjs'),root,path.join(root,'data','atlas-geometry.json')],{stdio:'inherit'});
 console.log(`Prepared ${options.length} interface languages, ${data.recipes.length} recipes, ${data.catalog.length} ingredients, ${fixtures.length} reference ranking cases.`);

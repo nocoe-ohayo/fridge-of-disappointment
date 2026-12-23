@@ -1,0 +1,233 @@
+/* Appliance journal — applied throughout the existing app, not a new demo.
+   Semantic values remain high-contrast; the actual Liquid Glass gesture
+   compositor, i18n, data, state, platform icons and validation remain intact. */
+:root{--window:#f6f5f1;--side:#f6f5f1;--surface:#faf9f6;--chrome-solid:#f6f5f1;--toolbar:rgba(246,245,241,.93);--text:#181917;--secondary:#4c4e48;--tertiary:#61635c;--separator:rgba(32,36,28,.15);--separator-solid:#85857b;--selected:#e4e4db;--pressed-fill:#ddddd3;--control:rgba(32,36,28,.075);--control-border:#85857b;--accent:#254f75;--accent-pressed:#173d60;--focus:#005eb0;--button-fill:#1c1d1a;--button-pressed:#353830;--button-label:#ffffff;--on-accent:#ffffff;--green-text:#17642e;--red:#a02120;--studio-tint:#e9e8e1;--studio-border:#d6d5cb;--studio-inset:#f0efea;--studio-hero:#eae9e1;--art-surface:#efeee8;--art-plate:#faf9f4;--art-rim:#b5b7ae;--signature-blue:#e1e2d9;--signature-deep:#efeee8;--signature-surface:#efeee8;--signature-recipe:#efeee8;--signature-ink:#171914;--signature-secondary:#56594e;--signature-rim:#cbcfc3;--signature-gauge-track:#c6c8bf;--signature-gauge-value:#222820;--signature-highlight:#334337;--studio-pane-width:21rem;--studio-radius:18px;--studio-wide-radius:22px;--shadow-low:none}
+:root[data-theme="dark"]{--window:#191b1a;--side:#1b1d1b;--surface:#242624;--chrome-solid:#202220;--toolbar:rgba(32,34,32,.93);--text:#f4f3ed;--secondary:#c1c4ba;--tertiary:#a9ada2;--separator:rgba(235,237,228,.16);--separator-solid:#83877b;--selected:#41483e;--pressed-fill:#4c5147;--control:rgba(231,236,221,.11);--control-border:#83877b;--accent:#a9d2f3;--accent-pressed:#cee5f7;--focus:#a9d2f3;--button-fill:#eaece5;--button-pressed:#d3d7cc;--button-label:#1a1c18;--on-accent:#172321;--green-text:#88d7a0;--red:#ffa2a0;--studio-tint:#30352e;--studio-border:#42463f;--studio-inset:#202420;--studio-hero:#2f342d;--art-surface:#2a2d27;--art-plate:#30352d;--art-rim:#747a6e;--signature-blue:#3f453b;--signature-deep:#2c3029;--signature-surface:#2c3029;--signature-recipe:#2c3029;--signature-ink:#f2f3ed;--signature-secondary:#b7beb0;--signature-rim:#5c6355;--signature-gauge-track:#60675d;--signature-gauge-value:#e6e9df;--signature-highlight:#e4e9dc}
+.toolbar{border-bottom:0;box-shadow:none;padding-block-end:4px}
+.brand img{display:block!important;width:28px;height:28px;border-radius:6px;filter:saturate(.4)}
+.brand-text{align-items:center;gap:8px}.brand-text strong{font-family:Georgia,"Times New Roman",serif;font-weight:650;font-style:italic;font-size:19px;letter-spacing:-.04em}.brand-text span{font-size:10px;font-weight:500}
+.toolbar-actions .icon-button{border-radius:50%;color:var(--text)}.toolbar .icon-button svg{stroke-width:1.65}
+.pantry{padding-inline:clamp(18px,3vw,24px);background:var(--side)}
+.pane-heading.appliance-heading{padding:0!important;display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;min-height:0;border:0;border-radius:0;background:transparent!important;overflow:visible;isolation:auto}
+.appliance-scene{width:100%;height:clamp(260px,35vh,340px);border:0;display:block;background:transparent;flex:none}
+.appliance-copy{margin:10px 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.appliance-heading h1{font-weight:750;color:var(--text);font-size:var(--type-28)}
+.appliance-heading .count{margin-top:0;color:var(--secondary);font-size:var(--type-13)}
+.pantry-quick-actions{margin-top:12px;border-top:var(--hairline) solid var(--separator);padding-top:12px}
+.challenge-button{background:transparent;border:0;border-radius:12px;padding-inline:10px;justify-content:flex-start;font-weight:550}.challenge-button svg{color:var(--text)}
+.pantry-quick-actions .challenge-button{background:var(--control);color:var(--text);padding:10px 12px}
+.search{border-radius:26px;background:var(--control);border-color:var(--control-border);box-shadow:none}
+.search .add{border-radius:50%}
+.chips,.settings-group,.preference-group{background:var(--surface);border-radius:18px;border:0}
+.chip{margin-inline:16px}.chip button{border-radius:50%}
+.setting-row{margin-inline:16px}
+.pantry-empty{padding:6px 0;background:transparent}
+.pantry-empty .empty-art{display:none}
+.group-header,.field-label{color:var(--secondary);font-weight:650}
+.primary{border-radius:30px}
+.results{background:var(--window)}.results-toolbar h1{font-weight:750}
+.results-toolbar .catalog-meta,.status{color:var(--secondary)}
+.recipe-list-pane{border-radius:0!important;border-top:0;background:transparent}
+.recipe-card{background:transparent!important;padding-inline:12px;border-bottom:var(--hairline) solid var(--separator);border-radius:0!important}
+.recipe-card.is-selected{background:var(--selected)!important;border-radius:12px!important}
+.recipe-card.is-featured{background:var(--signature-surface)!important;border:1px solid var(--signature-rim);border-radius:18px!important;padding:18px 14px;margin:8px 0 12px}
+.recipe-card.is-featured .recipe-row-main h3{font-size:clamp(1.2rem,4.8vw,1.55rem);font-weight:700;letter-spacing:-.025em}
+.recipe-card.is-featured .featured-dial strong{font-size:1.65rem;color:var(--signature-ink)}
+.recipe-card.is-featured .recipe-row-score small{color:var(--signature-secondary)}
+.featured-dial{border:0}
+.recipe-list-pane .list-heading{background:transparent}
+.inspector{background:var(--studio-inset)}.hero .meta{color:var(--secondary)}
+.summary-row,.detail-score{background:transparent;border-radius:0;border-block:var(--hairline) solid var(--separator);padding-inline:0;box-shadow:none}
+.detail-score .plate-gauge,.summary-row .plate-gauge{flex:none}
+.detail-score-copy{color:var(--text)}
+.hero-action{border-radius:24px;background:var(--control);border:0;color:var(--text)}
+.recipe-method{border-top:var(--hairline) solid var(--separator);border-radius:0;box-shadow:none}
+.recipe-steps li{line-height:1.6}
+.recipe-video-links{border:0;background:var(--surface);border-radius:18px}
+.report-image{border:1px solid var(--studio-border);border-radius:4px;box-shadow:0 9px 22px #0001;}
+.fridge-library-list,.fridge-library-confirm,.fridge-library-empty,.fridge-stores-form,.feedback-box,.achievement-award,.global-community,.global-connection{border-color:var(--studio-border);background:var(--surface);box-shadow:none}
+.achievement-streak,.global-personal{border:1px solid var(--signature-rim);background:var(--signature-surface);color:var(--signature-ink);box-shadow:none}
+.achievement-medallion{background:var(--control);color:var(--secondary)}
+.achievement-award[data-unlocked="true"] .achievement-medallion{background:var(--text);color:var(--window)}
+dialog:not(.settings-screen),dialog.settings-screen{border-radius:28px;border:1px solid var(--separator);box-shadow:0 20px 52px #0003}
+dialog.settings-screen #dialog-body{background:transparent}
+dialog.settings-screen .dialog-header{background:var(--toolbar)}
+.preference-group{background:var(--studio-tint)!important;border-radius:20px;overflow:hidden}
+.preference-row,.preference-choice{min-height:56px;gap:12px;font-weight:500}
+.preference-row .preference-icon{background:transparent;color:var(--text);border-radius:0}
+.preference-row .preference-icon svg{stroke:currentColor;fill:none}
+.preference-value{color:var(--secondary)}
+.preference-choice[aria-pressed="true"]{background:var(--control)}
+.language-search-field{border-radius:28px;background:var(--control);border:1px solid var(--control-border)}
+.dialog-grabber{touch-action:none;cursor:grab}
+@media(max-width:599px){
+  .brand-text strong{font-size:17px}.brand img{width:25px;height:25px}.brand-text span{display:none}
+  .pantry{padding:14px 22px calc(var(--mobile-bottom-space) + env(safe-area-inset-bottom))}
+  .appliance-scene{height:clamp(290px,43svh,380px)}
+  .appliance-copy{margin-top:3px}.appliance-heading h1{font-size:32px}
+  .recipe-card:not(.is-featured){border-radius:0!important}
+  .results-body{padding-inline:20px}
+  .results-toolbar{padding-block:24px 12px}
+  .detail-extra-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-extra-actions .report-action{grid-column:1/-1}
+  dialog.settings-screen{margin:auto auto max(8px,env(safe-area-inset-bottom));inset:auto 8px max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);height:auto;max-height:calc(100svh - 30px);border-radius:30px;border:1px solid var(--separator)}
+  dialog.settings-screen .dialog-grabber{display:block}
+  dialog.settings-screen .settings-title{font-size:var(--type-28);margin-bottom:16px}
+}
+@media(min-width:1024px){.workspace{grid-template-columns:var(--studio-pane-width) minmax(0,1fr)}.results-body{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}}
+@media(prefers-reduced-motion:reduce){.appliance-scene{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){.toolbar,dialog.settings-screen .dialog-header{background:var(--chrome-solid);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){.recipe-card.is-featured,.preference-group,.chips,.settings-group,.appliance-scene{border:1px solid CanvasText}.recipe-card{background:Canvas!important}.recipe-card.is-selected{background:Highlight!important;color:HighlightText}}
+
+/* Tall, translucent settings sheet. The system-style layout is original:
+   an uncluttered handle, softly separated groups and a live backdrop. */
+dialog.settings-screen{
+  --sheet-material:rgba(248,248,244,.78);
+  --sheet-group:rgba(95,99,91,.115);
+  background:var(--sheet-material);
+  -webkit-backdrop-filter:blur(36px) saturate(120%);
+  backdrop-filter:blur(36px) saturate(120%);
+  border:1px solid rgba(255,255,255,.64);
+  box-shadow:0 18px 52px #0002,inset 0 1px 0 #fff9;
+  border-radius:32px;
+}
+:root[data-theme="dark"] dialog.settings-screen{--sheet-material:rgba(27,30,28,.8);--sheet-group:rgba(240,244,235,.12);border-color:#ffffff30;box-shadow:0 18px 52px #0005,inset 0 1px 0 #ffffff16}
+dialog.settings-screen::backdrop{background:rgba(28,29,26,.16)}
+dialog.settings-screen .dialog-header{background:transparent;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+dialog.settings-screen .preference-group{background:var(--sheet-group)!important;border:none;border-radius:22px;margin:0 0 26px;box-shadow:none}
+dialog.settings-screen .preference-row,dialog.settings-screen .preference-choice{min-height:48px;padding:12px 15px;font-size:16px;font-weight:450;gap:12px;border:0;text-decoration:none}
+dialog.settings-screen .preference-row:not(:last-child)::after{inset-inline:54px 15px;background:var(--separator)}
+dialog.settings-screen .release-group .preference-row:not(:last-child)::after{inset-inline:15px}
+dialog.settings-screen .preference-icon{width:24px;height:26px}
+dialog.settings-screen .preference-icon svg{width:22px;height:22px;stroke-width:1.7}
+dialog.settings-screen .preference-row>svg:last-child{color:var(--tertiary);opacity:.8}
+dialog.settings-screen .preference-value{font-size:15px}
+dialog.settings-screen .version-row{cursor:default}
+dialog.settings-screen .dialog-grabber{display:block;flex:none;height:28px;width:76px;margin:0 auto;background:none;position:relative;touch-action:none}
+dialog.settings-screen .dialog-grabber::before{content:"";display:block;height:4px;width:52px;border-radius:4px;background:var(--secondary);opacity:.48;position:absolute;top:7px;left:12px}
+dialog.settings-screen.settings-root .settings-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+dialog.settings-screen.settings-root .dialog-header{height:0;min-height:0;padding:0;position:relative}
+dialog.settings-screen.settings-root .dialog-header #close-dialog{position:absolute;inset-inline-end:7px;top:-25px;font-size:0;min-width:44px;height:44px;padding:0;color:var(--secondary);z-index:2}
+dialog.settings-screen.settings-root .dialog-header #close-dialog::before{content:"×";font-size:26px;font-weight:400;line-height:1}
+dialog.settings-screen.settings-root #dialog-body{padding:15px 16px 28px}
+@media(max-width:599px){
+  dialog.settings-screen{height:86vh;height:86dvh;max-height:calc(100dvh - env(safe-area-inset-top) - 20px);width:calc(100% - 16px);margin:auto;inset:auto 8px max(8px,env(safe-area-inset-bottom));border-radius:32px}
+  dialog.settings-screen.settings-root #dialog-body{padding:19px 16px max(24px,env(safe-area-inset-bottom))}
+  dialog.settings-screen:not(.settings-root) .dialog-header{padding:0 16px 6px;min-height:44px}
+  dialog.settings-screen .preference-group{margin-bottom:28px}
+}
+@media(prefers-reduced-transparency:reduce){dialog.settings-screen{background:var(--window);backdrop-filter:none;-webkit-backdrop-filter:none}dialog.settings-screen .preference-group{background:var(--studio-tint)!important}}
+@media(forced-colors:active){dialog.settings-screen{background:Canvas;color:CanvasText;border:1px solid CanvasText;backdrop-filter:none}dialog.settings-screen .preference-group{background:Canvas!important;border:1px solid CanvasText}}
+
+/* True page-backed frosted lens: the material follows the sheet rather than
+   relying on top-layer background sampling (which can leak sharp glyphs). */
+.settings-live-lens{position:fixed;z-index:2147483000;pointer-events:none;border-radius:32px;overflow:hidden;background:rgba(251,251,247,.12);-webkit-backdrop-filter:blur(26px) saturate(118%);backdrop-filter:blur(26px) saturate(118%);box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #20282016}
+.settings-live-lens[hidden]{display:none!important}
+:root[data-theme="dark"] .settings-live-lens{background:rgba(22,24,22,.18);box-shadow:inset 0 1px 0 #ffffff28}
+dialog.settings-screen{--sheet-material:rgba(248,248,244,.92)}
+:root[data-theme="dark"] dialog.settings-screen{--sheet-material:rgba(27,30,28,.94)}
+dialog.settings-screen[data-live-lens="true"]{--sheet-material:rgba(248,248,244,.43);--sheet-group:rgba(100,104,96,.12);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.73);box-shadow:0 20px 52px #0002,inset 0 1px 0 #ffffff80}
+:root[data-theme="dark"] dialog.settings-screen[data-live-lens="true"]{--sheet-material:rgba(27,30,28,.48);--sheet-group:rgba(231,235,228,.13);border-color:#ffffff35;box-shadow:0 20px 52px #0004,inset 0 1px 0 #ffffff24}
+dialog.settings-screen::backdrop{background:rgba(28,29,26,.12)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){.settings-live-lens{display:none!important}dialog.settings-screen[data-live-lens="true"]{background:var(--window);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Deep graphite atmosphere; cool stainless steel remains the same material.
+   Neutral UI surfaces form coherent layers instead of muddy olive-grey. */
+:root[data-theme="dark"] {
+  --window:#16191b;--side:#16191b;--surface:#24292c;
+  --chrome-solid:#1c2023;--toolbar:rgba(27,32,35,.94);
+  --text:#f4f5f4;--secondary:#c2c9cc;--tertiary:#aab3b8;
+  --separator:rgba(223,235,241,.17);--separator-solid:#77828a;
+  --selected:#35434d;--pressed-fill:#44545e;--control:rgba(219,232,239,.11);--control-border:#73838c;
+  --accent:#acd9fc;--accent-pressed:#d2e9fb;--focus:#acd9fc;
+  --studio-tint:#30373b;--studio-border:#3b454b;--studio-inset:#1e2428;--studio-hero:#2a3237;
+  --signature-surface:#2a3237;--signature-ink:#f4f5f4;--signature-secondary:#c2c9cc;
+  --signature-rim:#48555d;--signature-gauge-track:#56656e;--signature-gauge-value:#dfeef5;
+}
+.appliance-scene {color-scheme:inherit;background:var(--side)}
+
+/* One page-backed optical layer for both Settings and Features. Less tint,
+   more soft silhouettes. The backdrop's light blur conceals all glyph detail,
+   including content the compositor might paint over the lens layer. */
+.settings-live-lens {
+  background:rgba(254,255,255,.035);
+  -webkit-backdrop-filter:blur(10px) saturate(118%);
+  backdrop-filter:blur(10px) saturate(118%);
+}
+:root[data-theme="dark"] .settings-live-lens {background:rgba(16,21,25,.085)}
+dialog.settings-screen[data-live-lens="true"] {
+  --sheet-material:rgba(249,250,250,.19);
+  --sheet-group:rgba(252,253,255,.31);
+  border-color:#fff9;box-shadow:0 20px 52px #0003,inset 0 1px 0 #ffffffa0,inset 0 -1px 0 #fff4;
+  --secondary:#333b40;--tertiary:#424b51;
+}
+:root[data-theme="dark"] dialog.settings-screen[data-live-lens="true"] {
+  --sheet-material:rgba(13,18,22,.25);
+  --sheet-group:rgba(20,27,32,.51);
+  --secondary:#e1e7ea;--tertiary:#c3cfd6;
+  border-color:#c4d8e43f;box-shadow:0 20px 52px #0005,inset 0 1px 0 #d9edff49,inset 0 -1px 0 #d9edff19;
+}
+dialog.settings-screen::backdrop {
+  background:rgba(25,31,35,.04);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+:root[data-theme="dark"] dialog.settings-screen::backdrop{background:rgba(11,15,18,.07)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  dialog.settings-screen::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+  dialog.settings-screen[data-live-lens="true"]{background:var(--window)}
+  dialog.settings-screen[data-live-lens="true"] .preference-group{background:var(--studio-tint)!important}
+}
+@media(forced-colors:active){
+  dialog.settings-screen[data-live-lens="true"],dialog.settings-screen[data-live-lens="true"] .preference-group{background:Canvas!important;color:CanvasText;border:1px solid CanvasText}
+}
+
+/* Wider real hit area for the glass sheet, not just its thin visible line.
+   Root content can scroll on compact heights; touchmove owns a downward
+   gesture only when at its top. */
+dialog.settings-screen .dialog-grabber{width:100%;height:28px;margin:0;touch-action:none;user-select:none;-webkit-user-select:none}
+dialog.settings-screen .dialog-grabber::before{left:50%;transform:translateX(-50%)}
+dialog.settings-screen #dialog-body{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+dialog.settings-screen[data-sheet-dragging="true"]{animation:none!important;cursor:grabbing;user-select:none;-webkit-user-select:none;will-change:transform}
+dialog.settings-screen[data-sheet-dragging="true"] #dialog-body{overscroll-behavior:none}
+dialog.settings-screen.settings-root[data-sheet-scrollable="false"] #dialog-body{touch-action:none}
+
+/* A drag cancels the entrance animation for this entire presentation. Keep
+   that flag until the dialog is closed; don't replay sheet-in on touchend. */
+dialog[data-sheet-interacted="true"]{animation:none!important}
+dialog[data-sheet-dragging="true"],dialog[data-sheet-settling]{will-change:transform}
+dialog.settings-screen[data-sheet-dragging="true"] .preference-row:active,
+dialog.settings-screen[data-sheet-settling] .preference-row:active,
+dialog.settings-screen[data-sheet-dragging="true"] .preference-choice:active,
+dialog.settings-screen[data-sheet-settling] .preference-choice:active{background:transparent!important}
+dialog.settings-screen::backdrop{opacity:var(--sheet-backdrop-opacity,1)}
+dialog.settings-screen[data-sheet-settling="closing"]::backdrop{transition:opacity 220ms cubic-bezier(.2,.8,.2,1)}
+dialog.settings-screen[data-sheet-settling="returning"]::backdrop{transition:opacity 250ms cubic-bezier(.2,.8,.2,1)}
+
+/* Viscous glass, not spring physics. A slight directional stretch and
+   live reflected light follow the finger; text remains legible throughout. */
+dialog.settings-screen{--sheet-pull:0;--sheet-light-x:50%;transform-origin:50% 0;border-radius:calc(32px + 7px * var(--sheet-pull))}
+dialog.settings-screen::after{
+  content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse at var(--sheet-light-x) 0%,rgba(255,255,255,.83),transparent 46%) top/100% 17px no-repeat,
+             linear-gradient(90deg,rgba(255,255,255,.28),transparent 2%,transparent 98%,rgba(255,255,255,.25));
+  opacity:var(--sheet-pull);mix-blend-mode:screen
+}
+:root[data-theme="dark"] dialog.settings-screen::after{background:radial-gradient(ellipse at var(--sheet-light-x) 0%,rgba(210,238,255,.72),transparent 46%) top/100% 17px no-repeat,linear-gradient(90deg,rgba(181,224,255,.20),transparent 2%,transparent 98%,rgba(181,224,255,.20))}
+dialog.settings-screen[data-sheet-settling]::after{transition:opacity 200ms ease-out}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(forced-colors:active){dialog.settings-screen::after{display:none}}
+
+/* Compact Android/phone chrome must not break the brand inside a word.
+   Keep the complete title readable on two lines whenever space allows. */
+@media(max-width:599px){.brand-text strong{word-break:normal;overflow-wrap:normal}}
+@media(max-width:380px){
+  .toolbar{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .brand{flex:1;min-width:0;gap:6px}
+  .brand img{width:22px;height:22px}
+  .brand-text{min-width:0}
+  .brand-text strong{display:block;min-width:0;line-height:1.15;font-size:clamp(13px,4.2vw,15px);white-space:normal;word-break:normal;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:299px){
+  .brand img{display:none!important}
+  .brand-text strong{white-space:nowrap;text-overflow:ellipsis}
+}

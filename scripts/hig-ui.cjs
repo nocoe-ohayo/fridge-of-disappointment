@@ -17,6 +17,7 @@ async function main() {
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(file);
         for (const scale of [1, 2]) {
+          console.log("HIG matrix",colorScheme,width,scale);
           await page.evaluate(scale => document.documentElement.style.fontSize = (scale * 100) + '%', scale);
           if (mobile) await page.locator('#tab-pantry').click();
           let result = await page.evaluate(() => runSelfTests());

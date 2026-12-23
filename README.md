@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Españo
 
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 
-The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. Only opening an external video search or guidance link requires an internet connection. The interface offers **120 language and display options**.
+The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. External video searches, guidance links and optional global statistics require an internet connection. The interface offers **120 language and display options**.
 
 ## Supported platforms
 
@@ -16,11 +16,11 @@ All three editions share the same catalog, ranking rules and interface vocabular
 
 ## Mainland China availability
 
-> The online features planned for v1.4.0, including global disappointment statistics, are not currently supported reliably on mainland Chinese networks. We will work to improve mainland China connectivity as soon as possible. Offline recipe browsing, ingredient management and local recommendations are unaffected.
+> Online features, including global disappointment statistics, are not currently supported reliably on mainland Chinese networks. We will work to improve mainland China connectivity as soon as possible. Offline recipe browsing, ingredient management and local recommendations are unaffected.
 
 ## Downloads
 
-Source version: v1.3.0. Release packages and checksums are available from GitHub Releases.
+Source version: v1.4.0. Release packages and checksums are available from GitHub Releases.
 
 [Latest release](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -28,10 +28,14 @@ Source version: v1.3.0. Release packages and checksums are available from GitHub
 | --- | --- |
 | Windows x64 | Portable ZIP; extract and run `Fridge of Disappointment.exe` |
 | Android 6.0+ | Signed APK |
-| iOS 17+ | Native Xcode project, simulator ZIP and unsigned IPA for personal signing. App Store/TestFlight distribution is not available. |
+| iOS 17+ | Native Xcode project and simulator ZIP. Device installation package, App Store and TestFlight distribution are not included in this release. |
 | Verification | `release.json` containing SHA-256 checksums |
 
 The Windows application is not Authenticode-signed. Android releases use a consistent signing certificate and incrementing version codes to support in-place updates. Windows and Android updates are installed manually from GitHub Releases. iOS device installation requires signing by an authorized Apple development team.
+
+## What's new in v1.4.0
+
+Interactive refrigerator doors, real-time cold vapor, fluid glass controls, multiple fridges, favorites and history, shopping lists, daily and advanced challenges, recipe atlas and achievements. Optional global statistics server: `https://fridge-global-relay.nocoe.chatgpt.site`. See [release notes](docs/release-notes-1.4.0.md).
 
 ## Recommendation model
 
@@ -55,11 +59,11 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 - Windows desktop application using Electron, Android using a native Java WebView, and iOS using SwiftUI (not a WebView).
 - Shared recommendation engine without runtime npm dependencies.
 - Responsive translucent interface with draggable glass selection controls, light/dark themes and accessibility fallbacks.
-- Local storage for inventory and display preferences; no accounts, backend services or telemetry.
+- Local storage for inventory and display preferences; no account required. Global disappointment statistics are optional and online.
 
 ## Languages
 
-The application includes modern and historical languages, regional varieties, constructed languages, phonetic transcriptions and experimental text encodings. Choose a language in About; English is the initial default. A searchable list keeps English first and Simplified and Traditional Chinese last, shuffling the remaining languages at launch. Interface strings are localized; recipe and ingredient names retain the source catalog language. Some experimental options use partial dictionaries or approximations rather than complete translations. See [localization notes](docs/GLASS-I18N.md).
+The application includes modern and historical languages, regional varieties, constructed languages, phonetic transcriptions and experimental text encodings. Choose a language in Settings; English is the initial default. A searchable list keeps English first and Simplified and Traditional Chinese last, with a fixed factory order for the remaining languages. Interface strings are localized; recipe translations without human review are excluded from this release and missing translations are indicated. Some experimental options use partial dictionaries or approximations rather than complete translations. See [localization notes](docs/GLASS-I18N.md).
 
 ## Help with translations
 

@@ -128,13 +128,31 @@ const LOCALE_NAMES = Object.freeze({
 
 const CHINESE_LANGUAGE_IDS = Object.freeze(["zh-Hans","zh-Hant"]);
 const PARODY_NOTICE_IDS = Object.freeze(["en-x-american","zh-Hans-x-sino","zh-Hans-x-cctv","en-x-bbc","en-x-cnn","zh-Hans-x-novel","en-x-rally","zh-Hans-x-sportcn","en-x-espn","ja-x-sports","en-x-sky","ja-x-nhk","en-x-xqc","zh-Hans-x-nacho","en-x-nacho","ja-x-nacho"]);
-function orderedLocaleIds(random = Math.random) {
-  const middle = Object.keys(LOCALE_NAMES).filter(id => id !== 'en' && !CHINESE_LANGUAGE_IDS.includes(id));
-  for (let index = middle.length - 1; index > 0; index--) {
-    const next = Math.floor(random() * (index + 1));
-    [middle[index], middle[next]] = [middle[next], middle[index]];
-  }
-  return ['en', ...middle, ...CHINESE_LANGUAGE_IDS];
+// Fixed, pre-shuffled release order shared by every installation.
+const FACTORY_LOCALE_ORDER = Object.freeze([
+  "en", "zh-Hans-x-nacho", "en-x-late", "tlh-x-lab", "en-x-rally", "en-x-token",
+  "ja-x-nhk", "zh-Hans-x-novel", "yue", "tok", "ru", "en-x-cockney",
+  "en-x-base64", "tr", "zh-Hans-x-waste", "en-x-binary", "ja-x-chuuni", "en-x-hiero",
+  "sjn-x-lab", "en-x-c", "en-x-sga", "en-x-ai", "eo", "en-x-emoji",
+  "en-x-aussie", "eu", "hak", "zh-Hans-x-ciallo", "zh-Hans-x-dongbei", "grc",
+  "en-x-bard", "ja-x-kana", "en-x-hex", "hwc", "zh-Hans-x-maid", "tpi",
+  "en-x-python", "nan-x-teochew", "zh-Hans-x-chuuni", "zh-Hans-x-memes", "it", "enm",
+  "en-x-morse", "en-x-nacho", "zh-Hans-x-sportcn", "en-x-bbc", "jbo", "ja-x-nacho",
+  "lzh-x-classic", "ryu-x-lab", "en-x-xqc", "es-x-lunfardo", "zxx-x-silent", "en-x-polari",
+  "en-x-anglish", "en-x-leet", "en-x-pirate", "sux-x-approx", "zh-Hant-x-scoot", "en-x-memes",
+  "en-x-brainrot", "en-x-brat", "qya-x-lab", "ko", "ar", "ja-x-sports",
+  "nan", "zh-Latn-x-pinyin", "la", "en-x-corp", "en-x-upside", "art-x-doth",
+  "en-x-sky", "ja", "art-x-navi", "en-x-cnn", "en-x-braille", "en-x-espn",
+  "es", "wuu-x-shanghai", "zh-Hans-x-libai", "non", "en-x-lolcat", "ja-x-maid",
+  "gsw", "zh-Hans-x-brat", "en-x-american", "en-x-sql", "de", "sco",
+  "fr-x-quebec", "zh-Hans-x-click", "en-x-zalgo", "id", "ga", "zh-Hans-x-cctv",
+  "zh-Hans-x-sino", "ja-x-tsugaru", "pt", "zh-Hans-x-mars", "zh-Hans-x-sichuan", "fr",
+  "zh-Hans-x-read", "ang-x-lab", "ja-x-kansai", "en-GB-x-ipa", "en-x-maid", "zh-Hans-x-jiahao",
+  "vi", "th", "ja-x-brat", "bar", "jam", "hi",
+  "en-US-x-ipa", "zh-Hans-x-service", "en-x-singlish", "wuu-x-wenzhou", "zh-Hans", "zh-Hant",
+]);
+function orderedLocaleIds() {
+  return [...FACTORY_LOCALE_ORDER];
 }
 const LOCALE_SEARCH_ALIASES = Object.freeze({
   'zh-Hans-x-nacho':'Nachoneko Chinese なちょ猫 甘城なつき', 'en-x-nacho':'Nachoneko English なちょ猫', 'ja-x-nacho':'Nachoneko Japanese 甘城なつき',
@@ -977,9 +995,67 @@ function ipaText(text, variety='uk') {
 makeEnglish('en-GB-x-ipa',s=>ipaText(s,'uk'));
 makeEnglish('en-US-x-ipa',s=>ipaText(s,'us'));
 
+// Settings is a first-class surface. Accessible navigation remains readable
+// in symbolic modes even when their normal interface strings are encoded.
+const SETTINGS_GROUPS={
+ en:'Settings|Appearance|Light|Dark',
+ 'zh-Hans':'设置|外观|浅色|深色','zh-Hant':'設定|外觀|淺色|深色',yue:'設定|外觀|光色|暗色',
+ ja:'設定|外観|ライト|ダーク',ko:'설정|모양|라이트|다크',es:'Ajustes|Apariencia|Claro|Oscuro',fr:'Réglages|Apparence|Clair|Sombre',
+ de:'Einstellungen|Darstellung|Hell|Dunkel',pt:'Configurações|Aparência|Claro|Escuro',ru:'Настройки|Внешний вид|Светлая|Тёмная',
+ ar:'الإعدادات|المظهر|فاتح|داكن',hi:'सेटिंग्स|रूप|हल्का|गहरा',id:'Pengaturan|Tampilan|Terang|Gelap',it:'Impostazioni|Aspetto|Chiaro|Scuro',
+ tr:'Ayarlar|Görünüm|Açık|Koyu',vi:'Cài đặt|Giao diện|Sáng|Tối',th:'การตั้งค่า|รูปลักษณ์|สว่าง|มืด',eo:'Agordoj|Aspekto|Hela|Malhela',
+ eu:'Ezarpenak|Itxura|Argia|Iluna',ga:'Socruithe|Cuma|Geal|Dorcha',
+ 'zh-Hans-x-libai':'设仪|容仪|昼色|夜色','lzh-x-classic':'设定|外观|明色|暗色',
+ 'zh-Hans-x-jiahao':'命运设定|外在之相|光明|暗夜','zh-Hans-x-chuuni':'术式设定|显现形态|光明形态|暗夜形态',
+ 'ja-x-chuuni':'術式設定|顕現形態|光|闇','en-x-bard':'Thy settings|Appearance|Light|Dark',
+ 'en-x-pirate':'Ship settings|Appearance|Daylight|Night','en-x-anglish':'Settings|Looks|Light|Dark'
+};
+function settingsGroup(id){
+ if(SETTINGS_GROUPS[id])return SETTINGS_GROUPS[id];
+ if(id.startsWith('zh-Hant'))return SETTINGS_GROUPS['zh-Hant'];
+ if(id.startsWith('zh')||['nan','hak','nan-x-teochew','wuu-x-wenzhou','wuu-x-shanghai'].includes(id))return SETTINGS_GROUPS['zh-Hans'];
+ if(id.startsWith('ja')||id==='ryu-x-lab')return SETTINGS_GROUPS.ja;
+ if(id.startsWith('fr'))return SETTINGS_GROUPS.fr;if(id.startsWith('es'))return SETTINGS_GROUPS.es;
+ if(['gsw','bar'].includes(id))return SETTINGS_GROUPS.de;
+ return SETTINGS_GROUPS.en;
+}
+LOCALE_KEYS.push(['settings','appearance','light','dark']);
+for(const id of Object.keys(LOCALE_PACKS))LOCALE_PACKS[id].push(settingsGroup(id));
+
+const SEARCH_LABELS = {
+ en:'Search languages|No languages found|Clear search|Cancel search',
+ 'zh-Hans':'搜索语言|未找到语言|清除搜索|取消搜索','zh-Hant':'搜尋語言|找不到語言|清除搜尋|取消搜尋',
+ ja:'言語を検索|言語が見つかりません|検索を消去|検索をキャンセル',ko:'언어 검색|언어를 찾을 수 없음|검색 지우기|검색 취소',
+ fr:'Rechercher une langue|Aucune langue trouvée|Effacer la recherche|Annuler la recherche',es:'Buscar idiomas|No se encontraron idiomas|Borrar búsqueda|Cancelar búsqueda',
+ de:'Sprachen suchen|Keine Sprachen gefunden|Suche löschen|Suche abbrechen',pt:'Pesquisar idiomas|Nenhum idioma encontrado|Limpar pesquisa|Cancelar pesquisa',
+ ru:'Поиск языков|Языки не найдены|Очистить поиск|Отменить поиск',ar:'البحث عن اللغات|لم يتم العثور على لغات|مسح البحث|إلغاء البحث',
+ hi:'भाषाएँ खोजें|कोई भाषा नहीं मिली|खोज साफ़ करें|खोज रद्द करें',id:'Cari bahasa|Tidak ada bahasa ditemukan|Hapus pencarian|Batalkan pencarian',
+ it:'Cerca lingue|Nessuna lingua trovata|Cancella ricerca|Annulla ricerca',tr:'Dil ara|Dil bulunamadı|Aramayı temizle|Aramayı iptal et',
+ vi:'Tìm ngôn ngữ|Không tìm thấy ngôn ngữ|Xóa tìm kiếm|Hủy tìm kiếm',th:'ค้นหาภาษา|ไม่พบภาษา|ล้างการค้นหา|ยกเลิกการค้นหา',
+ eo:'Serĉi lingvojn|Neniuj lingvoj trovitaj|Forviŝi serĉon|Nuligi serĉon',eu:'Bilatu hizkuntzak|Ez da hizkuntzarik aurkitu|Garbitu bilaketa|Utzi bilaketa',
+ ga:'Cuardaigh teangacha|Níor aimsíodh teangacha|Glan an cuardach|Cealaigh cuardach'
+};
+LOCALE_KEYS.push(['searchLanguages','noLanguages','clearSearch','cancelSearch']);
+for(const id of Object.keys(LOCALE_PACKS)){
+ const base=id.startsWith('zh-Hant')?'zh-Hant':id.startsWith('zh')||id==='yue'?'zh-Hans':id.split('-')[0];
+ LOCALE_PACKS[id].push(SEARCH_LABELS[id]||SEARCH_LABELS[base]||SEARCH_LABELS.en);
+}
 const DICTIONARIES = Object.fromEntries(Object.entries(LOCALE_PACKS).map(([locale, groups]) =>
   [locale, Object.fromEntries(groups.flatMap((group, index) =>
     group.split('|').map((value, key) => [LOCALE_KEYS[index][key], value])))]));
+// Native bundle generation imports this CommonJS module and serializes
+// DICTIONARIES. Merge the same offline feature labels at build time.
+if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
+  const featureLookup = require('./feature-strings.js');
+  const extraLookup = require('./extra-strings.js');
+  const extraKeys = ["features", "library", "favorites", "history", "addFavorite", "removeFavorite", "noFavorites", "noHistory", "clearHistory", "clearConfirm", "cancelAction", "shoppingList", "addMissing", "shoppingEmpty", "movePurchased", "purchased", "clearPurchased", "noMissing", "atlas", "selectCountry", "searchCountries", "atlasUnknown", "recipeCount", "backToMap", "achievements", "streak", "longestStreak", "totalChallenges", "unlockedCountries", "achievementFirst", "achievementSeven", "achievementsEmpty", "advancedChallenge", "matchRate", "minIngredients", "maxIngredients", "maxCookingTime", "findChallenge", "noChallenge", "days", "challengeRounding", "unlocked", "locked", "fridges", "fridgeDefault", "newFridge", "fridgeName", "createFridge", "renameFridge", "deleteFridge", "deleteConfirm", "switchFridge", "globalDisappointment", "globalPersonal", "globalCommunity", "globalOffline", "globalOptIn", "globalConsent", "globalSubmit", "globalCount", "globalSent", "globalError", "globalServer", "atlasKoreaNote", "globalPoints", "globalRefresh", "globalConnect", "globalTrend", "globalTrendGap", "globalTrendEmpty", "globalTrendUnavailable", "globalMapUnavailable", "globalContribution", "globalSharedCount", "globalNotShared", "globalShared", "globalNoContribution"];
+  extraKeys.push("achievementRecipe5","achievementRecipe25","achievementRecipe100","achievementRecipe500","achievementRecipe1000","achievementStreak3","achievementStreak14","achievementStreak30","achievementStreak100","achievementDays10","achievementDays30","achievementDays100","achievementDays365","achievementOrigin1","achievementOrigin5","achievementOrigin20","achievementOrigin50","achievementOrigin100","achievementCriterionRecipes","achievementCriterionStreak","achievementCriterionDays","achievementCriterionOrigins","achievementCompletion","achievementLocalNote");
+  const featureKeys = ['dailyChallenge','randomChallenge','challengeNone','shareReport','copyReport','saveReport','copied','feedback','feedbackTitle','feedbackPlaceholder','feedbackDiagnostics','feedbackPrivacy','copyFeedback','openIssues','reportIngredients','closeReport'];
+  for (const [id,dict] of Object.entries(DICTIONARIES)) {
+    for (const key of featureKeys) dict[key]=featureLookup(id,key);
+    for (const key of extraKeys) dict[key]=extraLookup(id,key);
+  }
+}
 function resolveLocale(requested) {
   const input = String(requested || '').toLowerCase().replaceAll('_', '-');
   const exact = Object.keys(LOCALE_NAMES).find(id=>id.toLowerCase()===input);
@@ -1004,7 +1080,7 @@ function resolveLocale(requested) {
   return Object.hasOwn(LOCALE_NAMES, base) ? base : 'en';
 }
 function translate(locale, key, values = {}) {
-  const message = DICTIONARIES[locale]?.[key] ?? DICTIONARIES.en[key] ?? key;
+  const message = globalThis.FridgeExtraStrings?.(locale,key) ?? globalThis.FridgeFeatureStrings?.(locale,key) ?? DICTIONARIES[locale]?.[key] ?? DICTIONARIES.en[key] ?? key;
   return message.replace(/\{(\w+)\}/g, (_, name) => locale === 'en-x-ai' ? JSON.stringify(values[name] ?? '') : String(values[name] ?? ''));
 }
 const REGION_ALIASES = Object.freeze({Korea:'KR', Russia:'RU', Taiwan:'TW', Turkey:'TR', Iran:'IR', Syria:'SY', Laos:'LA', Vietnam:'VN', Bolivia:'BO', Venezuela:'VE', Tanzania:'TZ', 'Ivory Coast':'CI', 'DR Congo':'CD', Kosovo:'XK', Moldova:'MD', 'United States':'US', 'United Kingdom':'GB'});
@@ -1012,6 +1088,11 @@ let regionIndex;
 const regionDisplays = new Map();
 function countryLabel(name, locale) {
   if (locale === 'lzh-x-classic' || locale === 'yue') locale = 'zh-Hant';
+  if (name === 'Origin unspecified') {
+    const base=locale.startsWith('zh-Hant')?'zh-Hant':locale.startsWith('zh')?'zh-Hans':locale.split('-')[0];
+    const labels={'zh-Hans':'来源未注明','zh-Hant':'來源未註明',ja:'出典地域不明',ko:'출처 지역 미상',es:'Origen no especificado',fr:'Origine non précisée',de:'Herkunft nicht angegeben',pt:'Origem não especificada',ru:'Происхождение не указано',ar:'المصدر غير محدد',hi:'मूल क्षेत्र अज्ञात',id:'Asal tidak ditentukan',it:'Origine non specificata',tr:'Köken belirtilmemiş',vi:'Không rõ nguồn gốc',th:'ไม่ระบุแหล่งที่มา',eo:'Origino ne specifita',eu:'Jatorria zehaztu gabe',ga:'Bunús gan sonrú'};
+    return labels[base] || name;
+  }
   if (locale === 'en' || typeof Intl.DisplayNames !== 'function') return name;
   if (!regionIndex) {
     regionIndex = new Map(Object.entries(REGION_ALIASES));
@@ -1026,4 +1107,4 @@ function countryLabel(name, locale) {
   if (!regionDisplays.has(locale)) regionDisplays.set(locale, new Intl.DisplayNames([locale], {type:'region',fallback:'none'}));
   return regionDisplays.get(locale).of(code) || name;
 }
-if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale };
+if (typeof module !== 'undefined') module.exports = { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, zalgoText, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale, replaceLetters, HIERO, CUNEIFORM, LEET };

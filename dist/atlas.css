@@ -1,0 +1,35 @@
+/* Offline atlas. Uses the existing application color and spacing tokens. */
+.atlas-panel{display:grid;gap:var(--space-16);min-width:0}
+.atlas-figure{margin:0;overflow:hidden;border:var(--metric-1) solid var(--separator);border-radius:var(--radius-sheet);background:var(--surface)}
+.atlas-map{width:100%;height:auto;display:block;min-height:var(--atlas-map-min);overflow:visible;touch-action:manipulation}
+.atlas-ocean{fill:var(--side)}
+.atlas-country{stroke:var(--surface);stroke-width:0.45;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill:var(--control)}
+.atlas-no-recipes{fill:var(--control);pointer-events:none}
+.atlas-has-recipes{fill:var(--accent);cursor:pointer;opacity:.82}
+.atlas-has-recipes:hover,.atlas-has-recipes:focus-visible,.atlas-has-recipes.atlas-selected{opacity:1;stroke:var(--text);stroke-width:1.5;outline:none}
+.atlas-marker-hit{fill:transparent;cursor:pointer}
+.atlas-marker{fill:var(--accent);stroke:var(--surface);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.atlas-marker.atlas-selected{fill:var(--on-accent);stroke:var(--accent);stroke-width:2}
+.atlas-attribution{padding:var(--space-8) var(--space-12);border-top:var(--metric-1) solid var(--separator);text-align:end;font-size:var(--type-11,.6875rem);color:var(--tertiary)}
+.atlas-attribution a{color:inherit;text-decoration:underline}
+.atlas-view{min-width:0}
+.atlas-select-heading,.atlas-detail-heading{margin:0 0 var(--metric-10);font-size:var(--type-20,1.25rem);line-height:1.25;font-weight:650;overflow-wrap:anywhere}
+.atlas-search{width:100%;min-height:var(--metric-44);border:var(--metric-1) solid var(--separator);border-radius:var(--space-12);background:var(--surface);color:var(--text);padding:var(--metric-10) var(--space-12);font:inherit;margin-bottom:var(--metric-10)}
+.atlas-search:focus-visible,.atlas-country-button:focus-visible,.atlas-recipe-button:focus-visible,.atlas-back:focus-visible,.atlas-more:focus-visible{outline:var(--metric-2) solid var(--focus);outline-offset:var(--metric-2)}
+.atlas-country-list,.atlas-recipe-list{background:var(--surface);border:var(--metric-1) solid var(--separator);border-radius:var(--metric-14);overflow:hidden}
+.atlas-country-button,.atlas-recipe-button,.atlas-more{width:100%;min-height:var(--metric-44);margin:0;border:0;border-bottom:var(--hairline) solid var(--separator);background:transparent;color:var(--text);font:inherit;text-align:start;padding:var(--space-12) var(--metric-14);display:flex;align-items:center;gap:var(--metric-10);cursor:pointer;overflow-wrap:anywhere}
+.atlas-country-button:last-child,.atlas-recipe-button:last-child,.atlas-more:last-child{border-bottom:0}
+.atlas-country-button:hover,.atlas-recipe-button:hover,.atlas-more:hover{background:var(--control)}
+.atlas-country-button:active,.atlas-recipe-button:active,.atlas-more:active{background:var(--pressed-fill)}
+.atlas-country-label{flex:1;min-width:0}
+.atlas-country-count{font-variant-numeric:tabular-nums;color:var(--secondary);flex:none}
+.atlas-unknown .atlas-country-label{color:var(--secondary)}
+.atlas-back,.atlas-more{color:var(--accent)}
+.atlas-back{display:inline-flex;align-items:center;min-height:var(--metric-44);padding:var(--space-8) var(--space-12);background:var(--control);border:0;border-radius:var(--space-12);font:inherit;font-weight:600;margin-bottom:var(--metric-10);cursor:pointer;text-align:start}
+.atlas-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--atlas-stat-min),1fr));gap:var(--space-8);margin:var(--space-12) 0}
+.atlas-stat{border:var(--metric-1) solid var(--separator);background:var(--surface);border-radius:var(--metric-14);padding:var(--space-12);display:grid;gap:var(--metric-5);min-width:0}
+.atlas-stat strong{font-size:var(--type-28,1.75rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.atlas-stat span,.atlas-source-note,.atlas-empty{font-size:var(--type-13,.8125rem);line-height:1.45;color:var(--secondary)}
+.atlas-source-note{margin:var(--space-12) 0}
+.atlas-empty{padding:var(--space-12);margin:0}
+@media(forced-colors:active){.atlas-country{stroke:CanvasText}.atlas-has-recipes{fill:Highlight}.atlas-no-recipes,.atlas-ocean{fill:Canvas}.atlas-marker{fill:Highlight;stroke:CanvasText}}

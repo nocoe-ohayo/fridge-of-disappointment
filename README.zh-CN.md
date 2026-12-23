@@ -16,11 +16,11 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 
 ## 中国大陆网络支持
 
-> v1.4.0 的全球失望值等服务器联网功能暂不支持中国大陆地区的稳定访问。我们会尽快完善中国大陆网络适配。菜谱浏览、食材管理和本地推荐等离线功能不受影响。
+> 全球失望值等服务器联网功能暂不支持中国大陆地区的稳定访问。我们会尽快完善中国大陆网络适配。菜谱浏览、食材管理和本地推荐等离线功能不受影响。
 
 ## 下载
 
-源码版本：v1.3.0。发行包及校验值请见 GitHub Releases。
+源码版本：v1.4.0。发行包及校验值请见 GitHub Releases。
 
 [最新正式版本](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
@@ -28,10 +28,14 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 | --- | --- |
 | Windows x64 | 免安装 ZIP，解压后运行 `Fridge of Disappointment.exe` |
 | Android 6.0 及以上 | 已签名 APK |
-| iOS 17 及以上 | 原生 Xcode 工程、模拟器 ZIP 与供自行签名的 IPA；暂未提供 App Store 或 TestFlight 分发。 |
+| iOS 17 及以上 | 原生 Xcode 工程及模拟器 ZIP；本次暂不提供真机安装包或 App Store / TestFlight 分发。 |
 | 文件校验 | `release.json`，包含 SHA-256 校验值 |
 
 Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采用固定签名证书及递增版本号，支持覆盖升级。Windows 和 Android 目前通过 GitHub Releases 手动下载更新；iOS 真机安装需要具备授权的 Apple 开发团队签名。
+
+## v1.4.0 更新
+
+全新冰箱交互、实时冷气、透明控件、多冰箱管理、收藏与历史、购物清单、每日及高级挑战、菜谱地图和成就。可选全球失望值服务地址：`https://fridge-global-relay.nocoe.chatgpt.site`。完整说明见 [版本更新](docs/release-notes-1.4.0.md)。
 
 ## 推荐模型
 
@@ -52,11 +56,11 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 - Windows 桌面端基于 Electron，Android 端基于 Java 原生 WebView，iOS 端基于 SwiftUI（非 WebView）。
 - 三端共用推荐规则和菜谱数据；SwiftUI 版使用等价的 Swift 排序实现。
 - 响应式半透明界面，支持可拖动的玻璃选中滑块、亮色及暗色主题与无障碍降级效果。
-- 库存及界面偏好保存在设备本地，无需账号、后端服务或遥测。
+- 库存及界面偏好保存在设备本地，无需账号；全球失望值为可选联网功能。
 
 ## 多语言支持
 
-支持现代语言、历史语言、地区方言、人造语言、语音标注及实验性文本编码。可在关于页面切换语言，首次启动默认为英文。语言列表支持搜索，每次启动随机排列，英文固定在首位，简体中文和繁体中文固定在末尾。界面已进行本地化，菜谱及食材名称保留源数据语言；部分实验性语言使用近似表达或不完整词表。详见[本地化说明](docs/GLASS-I18N.md)。
+支持现代语言、历史语言、地区方言、人造语言、语音标注及实验性文本编码。可在设置页面切换语言，首次启动默认为英文。语言列表支持搜索，出厂顺序固定，英文固定在首位，简体中文和繁体中文固定在末尾。界面已进行本地化；本次发行包暂不包含未人工验收的菜谱译文，暂缺译文明确提示；部分实验性语言使用近似表达或不完整词表。详见[本地化说明](docs/GLASS-I18N.md)。
 
 ## 食谱详情
 

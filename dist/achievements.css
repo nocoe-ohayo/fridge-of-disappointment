@@ -1,0 +1,80 @@
+/* Local zero-match achievement dashboard and exact-decimal challenge finder. */
+.achievement-page, .advanced-challenge { display:grid; gap:var(--space-16); min-width:0; }
+.achievement-streak {
+  background:var(--signature-surface); color:var(--signature-ink);
+  padding:var(--space-20); border-radius:var(--studio-radius);
+  display:grid; gap:var(--space-8); border:var(--hairline) solid var(--signature-rim);
+}
+.achievement-streak-label { font-size:var(--type-15); color:var(--signature-secondary); }
+.achievement-streak-value { font-size:clamp(1.6rem,7vw,2.4rem); font-weight:700; line-height:1.12; overflow-wrap:anywhere; }
+.achievement-metrics {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-8);
+  border-top:var(--hairline) solid var(--signature-rim); margin-top:var(--space-8); padding-top:var(--space-12);
+}
+.achievement-metric { display:grid; align-content:start; gap:var(--space-4); min-width:0; }
+.achievement-metric-label { color:var(--signature-secondary); font-size:var(--type-12); overflow-wrap:anywhere; }
+.achievement-metric-value { color:var(--signature-ink); font-size:var(--type-17); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.achievement-awards { display:grid; gap:var(--space-8); }
+.achievement-award {
+  display:flex; align-items:center; min-width:0; gap:var(--space-12);
+  background:var(--surface); border-radius:var(--studio-radius); border:var(--hairline) solid var(--separator); padding:var(--space-12);
+}
+.achievement-medallion {
+  flex-shrink:0; width:var(--metric-42); height:var(--metric-42); display:grid; place-items:center;
+  font-size:var(--type-22); font-weight:700; border-radius:50%; background:var(--control); color:var(--secondary);
+}
+.achievement-award[data-unlocked="true"] .achievement-medallion {
+  background:var(--selected); color:var(--accent);
+}
+.achievement-award-main { flex:1; min-width:0; display:grid; gap:var(--space-4); overflow-wrap:anywhere; }
+.achievement-award-main strong { font-weight:650; font-size:var(--type-15); }
+.achievement-award-main span, .achievement-progress { font-size:var(--type-12); color:var(--secondary); }
+.achievement-progress { font-variant-numeric:tabular-nums; }
+.achievement-section-title { font-size:var(--type-17); margin:0; }
+.achievement-countries { display:flex; flex-wrap:wrap; gap:var(--space-8); list-style:none; padding:0; margin:0; }
+.achievement-country {
+  background:var(--surface); border:var(--hairline) solid var(--separator); color:var(--text);
+  padding:var(--space-8) var(--space-12); border-radius:var(--radius-pill);
+  font-size:var(--type-13); max-width:100%; overflow-wrap:anywhere;
+}
+.achievement-note { color:var(--secondary); font-size:var(--type-13); margin:0; line-height:1.45; overflow-wrap:anywhere; }
+.advanced-fields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-12);
+  min-width:0; padding:var(--space-16); border-radius:var(--studio-radius);
+  border:var(--hairline) solid var(--separator); background:var(--surface);
+}
+.advanced-field { display:grid; gap:var(--space-4); min-width:0; align-content:end; }
+.advanced-field-label { font-size:var(--type-13); color:var(--secondary); overflow-wrap:anywhere; }
+.advanced-input {
+  box-sizing:border-box; min-height:var(--target-touch); width:100%; min-width:0;
+  border:var(--hairline) solid var(--control-border); background:var(--window); color:var(--text);
+  border-radius:var(--radius-10); padding:var(--space-8) var(--space-12);
+  font:inherit; font-variant-numeric:tabular-nums;
+}
+.advanced-input:focus-visible { outline:var(--focus-width) solid var(--focus); outline-offset:var(--focus-offset); }
+.advanced-fields .primary { grid-column:1/-1; margin:var(--space-4) 0 0; }
+.advanced-status { margin:0; color:var(--secondary); font-size:var(--type-13); overflow-wrap:anywhere; }
+.advanced-status:empty, .advanced-results:empty { display:none; }
+.advanced-results { display:grid; gap:var(--space-8); }
+.advanced-result {
+  text-align:start; background:var(--surface); color:var(--text); min-height:var(--target-touch);
+  padding:var(--space-12); border:var(--hairline) solid var(--separator); border-radius:var(--radius-12);
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--space-4) var(--space-12);
+  min-width:0; font:inherit;
+}
+.advanced-result:active { background:var(--pressed-fill); }
+.advanced-result .advanced-recipe-name { font-weight:600; overflow-wrap:anywhere; font-size:var(--type-15); }
+.advanced-result .advanced-score { color:var(--accent); font-variant-numeric:tabular-nums; text-align:end; font-size:var(--type-13); white-space:normal; }
+.advanced-result .advanced-country { color:var(--secondary); font-size:var(--type-12); grid-column:1/-1; overflow-wrap:anywhere; }
+.advanced-more { margin:0; }
+@media (max-width:330px) {
+  .achievement-streak { padding:var(--space-12); }
+  .achievement-metrics { grid-template-columns:1fr; }
+  .advanced-fields { grid-template-columns:1fr; }
+  .advanced-result { grid-template-columns:minmax(0,1fr); }
+  .advanced-result .advanced-score { text-align:start; }
+}
+@media (forced-colors:active) {
+  .achievement-streak, .advanced-fields, .achievement-award { border:var(--metric-1) solid CanvasText; }
+  .achievement-medallion { border:var(--metric-1) solid CanvasText; }
+}

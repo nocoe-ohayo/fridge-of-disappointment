@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 144">
+  <defs>
+    <linearGradient id="ceramic" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e5ec"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e1edf0"/><stop offset=".45" stop-color="#8ea9b8"/><stop offset=".7" stop-color="#eaf3f5"/><stop offset="1" stop-color="#8ba3af"/></linearGradient>
+  </defs>
+  <ellipse cx="104" cy="77" rx="72" ry="65" fill="#8ea7b3" opacity=".17"/>
+  <circle cx="104" cy="71" r="55" fill="url(#ceramic)" stroke="#819eae" stroke-width="1.6"/>
+  <circle cx="104" cy="71" r="41" fill="#e7f0f3" stroke="#adc4cf" stroke-width="1.2"/>
+  <circle cx="104" cy="71" r="37" fill="#f6fbfc" stroke="#e1ecef" stroke-width="1.2"/>
+  <path d="M61 42a51 51 0 0 1 71-17" fill="none" stroke="#fff" opacity=".85" stroke-width="2" stroke-linecap="round"/>
+  <!-- A real four-tine fork: three open slots, symmetric shoulder and
+       centered tapered handle. The metal highlight follows the handle. -->
+  <path d="M24 26Q24 24 25.5 24T27 26V44Q27 47 28.5 47T30 44V26Q30 24 31.5 24T33 26V44Q33 47 34.5 47T36 44V26Q36 24 37.5 24T39 26V44Q39 47 40.5 47T42 44V26Q42 24 43.5 24T45 26V48Q45 57 40.5 61Q38 63 38 67L39.5 112Q39.8 118 34.5 118T29.5 112L31 67Q31 63 28.5 61Q24 57 24 48Z"
+        fill="url(#metal)" stroke="#698798" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.5 27V46M31.5 27V45M37.5 27V45M43.5 27V46M32.3 69L31.4 111Q31.3 114 32.7 115"
+        stroke="#f9fdff" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+  <path d="M175 24q-13 7-13 32v17h10v39q0 5 5 5t5-5V29q0-7-7-5Z" fill="url(#metal)" stroke="#7795a5" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M176 31v38" stroke="#f5fbfc" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

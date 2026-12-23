@@ -38,7 +38,7 @@ async function record(browser, mobile) {
     if (mobile) {
       await click('#result-list .recipe-card:first-child');
       await pause(650);
-      await page.locator('#dialog').evaluate(node => node.scrollTo({ top: node.scrollHeight / 2, behavior: 'smooth' }));
+      await page.locator('#dialog-body').evaluate(node => node.scrollTo({ top: node.scrollHeight / 2, behavior: 'smooth' }));
       await pause(1000);
       await click('#close-dialog');
     } else {
