@@ -20,8 +20,21 @@ async function drag(page, from, to, screenshot) {
   if(await group.evaluate(node=>node.classList.contains('tab-bar'))) {
     assert.match(await group.evaluate(node=>getComputedStyle(node,'::before').backdropFilter),/blur\(18px\)/);
   }
-  assert.equal(await group.locator('.glass-ink-layer').getAttribute('aria-hidden'),'true');
-  assert.equal(await group.locator('.glass-ink-layer').evaluate(node=>getComputedStyle(node).opacity),'1');
+  // The live renderer no longer duplicates text or icons in an ink layer.
+  assert.equal(await group.locator('.glass-ink-layer').count(),0);
+  const optical=await group.evaluate(node=>{
+    const dock=node.classList.contains('tab-bar'),key=dock?'dock':'segment';
+    const canvas=node.querySelector('.glass-live-optics');
+    const labels=[...node.querySelectorAll(dock?'button>span':'button>.segment-label')];
+    return {backend:node.dataset[key+'Optics'],frames:Number(node.dataset[key+'Frames']||0),
+      canvas:canvas&&{aria:canvas.getAttribute('aria-hidden'),events:getComputedStyle(canvas).pointerEvents},
+      labels:labels.map(label=>({transform:getComputedStyle(label).transform,opacity:getComputedStyle(label).opacity}))};
+  });
+  assert.ok(['webgl','cpu-pixels'].includes(optical.backend),'live optical compositor did not run');
+  assert.ok(optical.frames>0,'no real optical frame was rendered');
+  assert.deepEqual(optical.canvas,{aria:'true',events:'none'});
+  assert.equal(optical.labels.length,2);
+  assert.ok(optical.labels.every(label=>label.transform==='none'&&label.opacity==='1'),'labels must not move or disappear while dragging');
   if(screenshot) await page.screenshot({path:screenshot});
   await page.mouse.move(end,y,{steps:8});
   await page.mouse.up();
@@ -62,13 +75,13 @@ async function main(){
     assert.deepEqual(await localeOrder(page),['en-x-upside']);
     await page.waitForTimeout(400);
     await page.screenshot({path:'build/qa/language-search-active.png'});
-    assert.ok(await page.getByRole('button',{name:'Cancel language search'}).isVisible());
-    await page.getByRole('button',{name:'Clear search'}).click();
+    assert.ok(await page.getByRole('button',{name:translate('en','cancelSearch')}).isVisible());
+    await page.getByRole('button',{name:translate('en','clearSearch')}).click();
     assert.deepEqual(await localeOrder(page),order);
     await page.locator('[data-locale-search]').fill('zzzznotalanguage');
     assert.equal(await page.locator('[data-locale-id]').count(),0);
     assert.equal(await page.locator('[data-no-languages]').textContent(),'No languages found');
-    await page.getByRole('button',{name:'Cancel language search'}).click();
+    await page.getByRole('button',{name:translate('en','cancelSearch')}).click();
     assert.equal(await page.locator('[data-locale-search]').inputValue(),'');
     assert.deepEqual(await localeOrder(page),order);
     await chooseLanguage(page,'auto');
