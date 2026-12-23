@@ -18,7 +18,14 @@ async function drag(page, from, to, screenshot) {
   assert.equal(await group.getAttribute('data-lens-dragging'),'true');
   assert.ok(await group.evaluate(node=>Number(getComputedStyle(node).getPropertyValue('--jelly-x'))>1));
   if(await group.evaluate(node=>node.classList.contains('tab-bar'))) {
-    assert.match(await group.evaluate(node=>getComputedStyle(node,'::before').backdropFilter),/blur\(18px\)/);
+    const underlay=await group.evaluate(node=>{
+      const expected=getComputedStyle(node).getPropertyValue('--lens-underlay-filter').trim();
+      const actual=getComputedStyle(node,'::before').backdropFilter;
+      return {expected,actual};
+    });
+    const blur=underlay.expected.match(/blur\(\s*([\d.]+)px\s*\)/);
+    assert.ok(blur&&Number(blur[1])>0,'a genuine backdrop blur token is required');
+    assert.ok(underlay.actual.includes('blur('+blur[1]+'px)'),JSON.stringify(underlay));
   }
   // The live renderer no longer duplicates text or icons in an ink layer.
   assert.equal(await group.locator('.glass-ink-layer').count(),0);
