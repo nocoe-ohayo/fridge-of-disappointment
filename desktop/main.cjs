@@ -5,10 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const files = new Set(['index.html', 'app.css', 'tokens.css', 'app.js', 'design-spec.js', 'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js', 'data.js', 'recipe-guidance.js', 'brand-youtube.svg', 'brand-tiktok.svg', 'brand-tiktok-dark.svg', 'brand-douyin.svg', 'brand-douyin-dark.svg', 'brand-bilibili.svg', 'brand-google.svg', 'icon.svg']);
+const { resolveAppAsset, externalAllowed } = require('./protocol-policy.cjs');
 const { externalGuidanceAllowed } = require('./dist/recipe-guidance.js');
-const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
-const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
 
 protocol.registerSchemesAsPrivileged([{
   scheme: 'fridge',
@@ -20,18 +18,8 @@ const userData = path.join(app.getPath('appData'), 'FridgeOfDisappointment');
 fs.mkdirSync(userData, { recursive: true });
 app.setPath('userData', userData);
 
-function externalAllowed(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-    return externalGuidanceAllowed(url.href) || url.href === RELEASES || url.href === TOKEN_VOCAB_URL || ['theunitools.com', 'creativecommons.org'].includes(url.hostname);
-  } catch {
-    return false;
-  }
-}
-
 function handleOpen(url) {
-  if (externalAllowed(url)) shell.openExternal(url).catch(() => {});
+  if (externalAllowed(url, externalGuidanceAllowed)) shell.openExternal(url).catch(() => {});
 }
 
 function createWindow() {
@@ -58,10 +46,9 @@ function createWindow() {
 
 app.whenReady().then(() => {
   protocol.handle('fridge', request => {
-    const url = new URL(request.url);
-    const name = url.pathname.slice(1);
-    if (url.hostname !== 'app' || !files.has(name)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(path.join(__dirname, 'dist', name)).toString());
+    const file = resolveAppAsset(request.url, path.join(__dirname, 'dist'));
+    if (!file) return new Response('Not found', { status: 404 });
+    return net.fetch(pathToFileURL(file).toString());
   });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);

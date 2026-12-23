@@ -7,6 +7,9 @@ struct ContentLocaleMapping: Codable {
     let mode: String
     let transform: String?
     var suffix: String? = nil
+    var stylePack: String? = nil
+    var styleRules: [[String]]? = nil
+    var ingredientStyleRules: [[String]]? = nil
 }
 struct ContentLocaleConfiguration: Decodable {
     let schemaVersion: Int
@@ -23,7 +26,7 @@ struct ContentLocalePack: Decodable {
     let locale: String
     let sourceSha256: String
     let entries: [String:String]
-    struct Metadata: Decodable { let expectedEntries:Int? }
+    struct Metadata: Decodable { let expectedEntries:Int?; let productionApproved:Bool?; let humanReviewed:Bool?; let reviewRequired:Bool? }
     let metadata: Metadata?
 }
 struct LocalizedRecipeText: Equatable {
@@ -37,9 +40,11 @@ final class ContentLocalizer {
     private let directory: URL?
     private let config: ContentLocaleConfiguration?
     private let manifest: ContentLocaleManifest?
-    private var loadedBase: String?
-    private var loadedPack: ContentLocalePack?
-    init(directory: URL?) {
+    private var packs: [String:ContentLocalePack] = [:]
+    private var missingPacks: Set<String> = []
+    private let allowUnreviewed: Bool
+    init(directory: URL?, allowUnreviewed: Bool = false) {
+        self.allowUnreviewed=allowUnreviewed
         self.directory=directory
         config=Self.read(directory?.appendingPathComponent("locales.json"),ContentLocaleConfiguration.self)
         manifest=Self.read(directory?.appendingPathComponent("manifest.json"),ContentLocaleManifest.self)
@@ -54,13 +59,17 @@ final class ContentLocalizer {
         return ContentLocaleMapping(base:locale,mode:"translation",transform:nil)
     }
     private func pack(_ base:String)->ContentLocalePack? {
-        if loadedBase==base {return loadedPack}
-        loadedBase=base;loadedPack=nil
-        guard let manifest=manifest,manifest.schemaVersion==1,manifest.packs[base] != nil,
+        if let cached=packs[base] {return cached}
+        if missingPacks.contains(base) {return nil}
+        missingPacks.insert(base)
+        guard base.range(of:#"^[A-Za-z][A-Za-z0-9-]{0,48}$"#,options:.regularExpression) != nil,
+              let manifest=manifest,manifest.schemaVersion==1,manifest.packs[base] != nil,
               let p=Self.read(directory?.appendingPathComponent(base+".json"),ContentLocalePack.self),
               p.schemaVersion==1,p.locale==base,p.sourceSha256==manifest.sourceSha256,
-              p.entries.count==manifest.packs[base]?.entries else{return nil}
-        loadedPack=p;return p
+              p.entries.count==manifest.packs[base]?.entries,
+              allowUnreviewed || (p.metadata?.productionApproved==true && p.metadata?.humanReviewed==true && p.metadata?.reviewRequired != true) else{return nil}
+        if packs.count>=2 {packs.removeAll()}
+        missingPacks.remove(base);packs[base]=p;return p
     }
     func unavailable(_ locale:String)->String {
         if locale=="zh-Hant" {return "暫無譯文"}
@@ -83,13 +92,20 @@ final class ContentLocalizer {
         let missing=LocalizedRecipeText(original:original,text:unavailable(locale),status:"unavailable")
         if original.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {return LocalizedRecipeText(original:original,text:original,status:"original")}
         if m.mode=="unsupported" {return missing}
+        if kind=="step" && (m.mode=="symbolic" || (!allowUnreviewed && m.mode=="approximate")) {return missing}
+        if m.mode=="style",kind != "measurement",kind != "base",
+           let name=m.stylePack, let value=pack(name)?.entries[original],
+           !value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
+            return LocalizedRecipeText(original:original,text:value,status:"approximate")
+        }
+        if kind=="step" && m.mode=="style" && !allowUnreviewed {return missing}
         let text:String, status:String
         if m.base=="en" || m.mode=="source" {
             text=original;status="original"
         } else if let value=pack(m.base)?.entries[original],!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
                   !usesChinese(m.base) || readableInChinese(value) {
-            text=value;status="machine"
-        } else if let curated=curated,!curated.isEmpty {
+            text=value;status=allowUnreviewed ? "machine":"reviewed"
+        } else if kind=="name",let curated=curated,!curated.isEmpty {
             text=curated;status="approximate"
         } else if usesChinese(m.base) && readableInChinese(original) {
             text=original;status="original"
@@ -101,8 +117,36 @@ final class ContentLocalizer {
             return LocalizedRecipeText(original:original,text:result,status:"symbolic")
         }
         let finalStatus=(m.mode=="style" || m.mode=="approximate" || m.mode=="symbolic") ? "approximate":status
-        let display=kind=="name" && m.mode=="style" ? text+(m.suffix ?? ""):text
+        var display=text
+        if m.mode=="style" && allowUnreviewed && (kind=="name" || kind=="step") {
+            display=Self.stylize(text,rules:(kind=="step" ? m.styleRules:m.ingredientStyleRules) ?? [],step:kind=="step")
+            if kind=="name" && (m.ingredientStyleRules ?? []).isEmpty {display += m.suffix ?? ""}
+        }
         return LocalizedRecipeText(original:original,text:display,status:finalStatus)
+    }
+    // Only private acceptance builds may use provisional phrase substitution.
+    // Protect safety-sensitive sentences and never alter numeric values.
+    private static func stylize(_ text:String,rules:[[String]],step:Bool)->String {
+        if step && text.range(of:#"(?i)\b(?:not|never|avoid|without|allerg\w*|raw|minimum|maximum|at least|no more than)\b|不得|不要|禁止|避免|过敏|生食|至少|最多|勿"#,options:.regularExpression) != nil {return text}
+        let valid=rules.filter{$0.count==2 && !$0[0].isEmpty && $0[0].range(of:#"\d"#,options:.regularExpression)==nil && $0[1].range(of:#"\d"#,options:.regularExpression)==nil}
+        let pairs=valid.sorted{$0[0].count>$1[0].count}
+        guard !pairs.isEmpty else{return text}
+        let choices=pairs.map{pair -> String in
+            let escaped=NSRegularExpression.escapedPattern(for:pair[0])
+            return pair[0].range(of:#"^[A-Za-z]"#,options:.regularExpression) != nil ? "\\b"+escaped+"\\b":escaped
+        }
+        guard let regex=try? NSRegularExpression(pattern:choices.joined(separator:"|"),options:[.caseInsensitive]) else{return text}
+        let result=NSMutableString(string:text)
+        for match in regex.matches(in:text,range:NSRange(text.startIndex...,in:text)).reversed() {
+            guard let range=Range(match.range,in:text),
+                  let pair=pairs.first(where:{$0[0].caseInsensitiveCompare(String(text[range])) == .orderedSame}) else{continue}
+            if step && pair[0].range(of:#"^[A-Za-z]"#,options:.regularExpression) != nil {
+                let preceding=String(text[..<range.lowerBound]).trimmingCharacters(in:.whitespacesAndNewlines)
+                if !preceding.isEmpty && ![".",",",";",":"].contains(String(preceding.suffix(1))) {continue}
+            }
+            result.replaceCharacters(in:match.range,with:pair[1])
+        }
+        return result as String
     }
     func canShowMethod(_ steps:[String], locale:String)->Bool {
         let m=mapping(locale)
@@ -114,14 +158,14 @@ final class ContentLocalizer {
         let m=mapping(locale),zh=locale.hasPrefix("zh") || locale=="yue",hant=locale=="zh-Hant"
         if m.mode=="unsupported" {return zh ? "此语言暂无食谱翻译。":"Recipe translation is unavailable in this language."}
         if m.mode=="symbolic" {return zh ? "文字编码仅供娱乐，烹饪请切换至英文。":"Experimental encoding; switch to English before cooking."}
-        if m.mode=="style" {return zh ? "语言彩蛋仅修饰名称，方法使用基础语言。":"Stylistic names only; directions use the base language."}
+        if m.mode=="style" {return zh ? "语言彩蛋仅供娱乐，烹饪请切换至英文。":"Experimental style; switch to English before cooking."}
         if m.mode=="approximate" {return zh ? "食谱内容使用近似语言，并非专业翻译。":"Recipe content uses an approximate base language, not a verified translation."}
         if m.base=="en" || m.mode=="source" {return ""}
         guard let active=pack(m.base) else {return hant ? "食譜語言包不可用，未翻譯內容不顯示。":(zh ? "食谱语言包不可用，未翻译内容不显示。":"Recipe translation pack unavailable; untranslated content is hidden.")}
         if let total=active.metadata?.expectedEntries,total>active.entries.count {
             return hant ? "已翻譯 \(active.entries.count)/\(total) 條內容；部分食譜內容暫不可用。":(zh ? "已翻译 \(active.entries.count)/\(total) 条内容；部分食谱内容暂不可用。":"Partially translated catalog (\(active.entries.count)/\(total) strings); some content is unavailable.")
         }
-        return hant ? "食譜採用離線機器翻譯，請謹慎參考。":(zh ? "食谱使用离线机器翻译，请谨慎参考。":"Offline machine translation; use cooking instructions with care.")
+        return allowUnreviewed ? (zh ? "此为未经正式复核的测试语言包，勿用于烹饪。":"Experimental translation; not approved for cooking.") : ""
     }
 
 }

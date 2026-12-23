@@ -123,11 +123,20 @@
       .sort((a, b) => compareRecipes(a, b, normal));
   }
 
+  // Empty pantries can take an explicit challenge without changing the
+  // existing conventional ranking/empty-state behavior.
+  function challengeRows(recipes, pantry, options = {}) {
+    const owned = new Set(pantry);
+    return recipes.filter(recipe => matchesFilters(recipe, options))
+      .map(recipe => evaluate(recipe, owned))
+      .filter(row => row.matched === 0);
+  }
+
   function percentage(number) {
     return Math.round(number * 1000) / 10;
   }
 
-  const api = { normalize, buildCatalog, evaluate, rankRecipes, percentage };
+  const api = { normalize, buildCatalog, evaluate, rankRecipes, challengeRows, percentage };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Fridge = api;
 })(globalThis);

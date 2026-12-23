@@ -20,11 +20,15 @@ test('translated source lookup preserves exact source and original fallback',()=
   assert.equal(c.localize('unknown','zh-Hans','step',{pack:sample}).fallback,true);
   assert.equal(c.localize('constructor','zh-Hans','name',{pack:sample}).display,'constructor');
 });
-test('style mode never changes cooking steps; symbolic measures remain literal',()=>{
-  assert.equal(c.localize('Egg','en-x-maid').display,'Egg, Master♪');
+test('style mode uses authored phrases, guards negation, and never adds universal suffixes; symbolic steps are blocked',()=>{
+  assert.equal(c.localize('Egg','en-x-maid').display,'Egg');
+  const stylePack={entries:{Egg:'Eggy, if you please!'}};
+  assert.equal(c.localize('Egg','en-x-maid','name',{stylePack}).display,'Eggy, if you please!');
+  assert.equal(c.localize('Add the egg and stir.','en-x-maid','step').display,'Kindly add the egg and please stir.');
+  assert.equal(c.localize('Do not boil for 10 minutes.','en-x-maid','step').display,'Do not boil for 10 minutes.');
   assert.equal(c.localize('Boil for 10 minutes.','en-x-maid','step').display,'Boil for 10 minutes.');
   assert.equal(c.localize('200 g','en-x-morse','measurement').display,'200 g');
-  assert.equal(c.localize('Cook 5 minutes','zxx-x-silent','step').display,'Cook 5 minutes');
+  assert.equal(c.localize('Cook 5 minutes','zxx-x-silent','step').blocked,true);
   assert.equal(c.localize('Egg','en-x-binary').display,'01000101 01100111 01100111');
   assert.equal(c.localize('Egg','en-x-base64').display,'RWdn');
   assert.equal(c.localize('Egg','en-x-hex').display,'45 67 67');

@@ -1,5 +1,7 @@
 # Fridge of Disappointment
 
+> **v1.4.0 验收分支，非正式发行版。** 下方下载信息指已公开的 v1.3.0；验收包不包含未经复核的菜谱译文。
+
 [English](README.md) | 简体中文 | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
 Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推荐软件。系统根据用户提供的现有食材清单，计算各菜谱的食材缺失比例，并优先推荐与当前库存匹配度最低的菜谱。
@@ -59,6 +61,10 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 - 提供 21,239 条来源可追溯的制作步骤及食材用量；未注明的时间、份数和用量保留未知状态，机器翻译内容单独标记。
 - 支持从菜名直接在 YouTube、TikTok、抖音、哔哩哔哩和 Google 视频搜索教学内容。外部链接需要联网，不在应用中加载第三方网页。
 - 根据美国官方食品安全指南展示食材可能涉及的过敏原、烹饪温度及处理和保存提示。名称筛查并不全面，也不能判定食物是否适合过敏人群。
+
+## 欢迎贡献翻译
+
+欢迎大家多多贡献翻译！尤其欢迎母语者帮忙校对界面文案、菜名、食材、用量和制作方法。可以提交 [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) 或 Pull Request，附上语言、原文及建议译文；请确保用量、温度、烹饪时间和过敏原信息与原文一致。
 
 ## 开发
 

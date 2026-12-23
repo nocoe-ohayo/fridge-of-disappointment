@@ -1,5 +1,7 @@
 # Fridge of Disappointment
 
+> **v1.4.0 acceptance branch only.** No production release is published here. The download table below describes the latest public v1.3.0 release. Unreviewed recipe translation packs are withheld from QA packages.
+
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
@@ -56,6 +58,10 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 ## Languages
 
 The application includes modern and historical languages, regional varieties, constructed languages, phonetic transcriptions and experimental text encodings. Choose a language in About; English is the initial default. A searchable list keeps English first and Simplified and Traditional Chinese last, shuffling the remaining languages at launch. Interface strings are localized; recipe and ingredient names retain the source catalog language. Some experimental options use partial dictionaries or approximations rather than complete translations. See [localization notes](docs/GLASS-I18N.md).
+
+## Help with translations
+
+Translation contributions are very welcome! In particular, native speakers can help review interface text, dish and ingredient names, measurements, and cooking instructions. Please open an [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) or pull request with the language, original text, and proposed translation. Preserve the original quantities, temperatures, cooking times, and allergen information.
 
 ## Development
 

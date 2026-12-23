@@ -51,6 +51,10 @@ Sea P el conjunto de ID de ingredientes disponibles y R el conjunto requerido po
 
 Inglés al iniciar por primera vez; lista de idiomas con búsqueda, inglés al principio y chino simplificado y tradicional al final. Los demás se ordenan aleatoriamente al iniciar. Los nombres y pasos conservan generalmente el idioma de origen; los modos experimentales pueden usar aproximaciones. Véanse las [notas de localización](docs/GLASS-I18N.md).
 
+## Colabora con las traducciones
+
+¡Se agradecen todas las contribuciones a las traducciones! Invitamos especialmente a hablantes nativos a revisar la interfaz, los nombres de platos e ingredientes, las cantidades y las instrucciones. Abre una [incidencia](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) o un pull request con el idioma, el texto original y la traducción propuesta. Mantén fielmente las cantidades, temperaturas, tiempos de cocción e información sobre alérgenos.
+
 ## Desarrollo
 
 Se requiere Node.js 20+ y Python 3 para la vista de desarrollo. Para iOS, Mac con Xcode 26+. Véanse [compilación y firma](docs/RELEASING.md) y el [informe de pruebas](docs/QA.md). Las pruebas de rendimiento utilizan inventarios sintéticos.

@@ -5,23 +5,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: app:; script-src 'self' file: app:; style-src 'self' file: app:; img-src 'self' file: app: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: app:; script-src 'self' file: app:; style-src 'self' file: app:; img-src 'self' file: app: data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Fridge of Disappointment</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="stores.css">
+  <link rel="stylesheet" href="achievements.css">
+  <link rel="stylesheet" href="atlas.css">
   <link rel="icon" href="icon.svg">
 </head>
 <body data-view="pantry">
   <header class="toolbar">
     <div class="brand">
       <img src="icon.svg" width="30" height="30" alt="">
-      <div class="brand-text"><strong>Fridge of Disappointment</strong><span>v<span id="version">1.3.0</span></span></div>
+      <div class="brand-text"><strong>Fridge of Disappointment</strong><span>v<span id="version">1.4.0</span></span></div>
     </div>
     <div class="toolbar-actions">
+      <button id="explore" class="icon-button" aria-label="Explore" title="Explore">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+      </button>
       <button id="theme" class="icon-button" aria-label="Switch color theme" title="Switch color theme">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></svg>
       </button>
-      <button id="about" class="icon-button" aria-label="About this app" title="About this app">
+      <button id="about" class="icon-button" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -29,9 +36,16 @@
 
   <main class="workspace">
     <aside class="pantry" id="pantry-view" aria-label="Pantry">
-      <div class="pane-heading">
-        <h1>Pantry</h1>
-        <span class="count" id="pantry-count">0 items</span>
+      <div class="pane-heading appliance-heading">
+        <div class="appliance-copy">
+          <h1>Pantry</h1>
+          <span class="count" id="pantry-count">0 items</span>
+        </div>
+        <img class="appliance-art" src="art-appliance.svg" width="320" height="276" alt="" aria-hidden="true" decoding="async">
+      </div>
+      <div class="pantry-quick-actions">
+        <button id="fridges-home" class="challenge-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 10h12M10 6v2m0 5v4"/></svg><span>My fridges</span></button>
+        <button id="shopping-home" class="challenge-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2m-7 6 2 2 4-4"/></svg><span>Shopping list</span></button>
       </div>
       <label for="search" class="field-label">Add ingredient</label>
       <div class="search">
@@ -61,6 +75,11 @@
         <div><h1>Recipes</h1><div class="catalog-meta"><span id="total-dishes">3332</span> recipes · <span id="country-count">130 countries</span></div></div>
         <div class="seg" role="group" aria-label="Ranking mode"><button id="mode-inverse" aria-pressed="true">Missing</button><button id="mode-normal" aria-pressed="false">Available</button></div>
       </div>
+      <div class="challenge-actions" aria-label="Challenges">
+        <button type="button" id="daily-challenge" class="challenge-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4m9-4v4M3.5 10h17m-12 4h2m3 0h2m-7 3h2"/></svg><span>Today’s impossible recipe</span></button>
+        <button type="button" id="random-challenge" class="challenge-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h2c5 0 6 10 11 10h3m-4-4 4 4-4 4M4 17h2c2.5 0 3.9-2.5 5.2-5m2-2.5C14.4 8 15.5 7 17 7h3m-4-4 4 4-4 4"/></svg><span>Random challenge</span></button>
+      </div>
+      <div id="challenge-status" class="challenge-status" role="status" hidden></div>
       <div id="status" class="status" role="status"></div>
       <div class="results-body">
         <div class="recipe-list-pane">
@@ -81,13 +100,22 @@
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-grabber" aria-hidden="true"></div><header class="dialog-header"><button id="close-dialog" class="primary">Done</button></header><div id="dialog-body"></div></dialog>
   <script src="data.js"></script>
   <script src="engine.js"></script>
+  <script src="challenges.js"></script>
   <script src="design-spec.js"></script>
   <script src="i18n.js"></script>
+  <script src="feature-strings.js"></script>
+  <script src="extra-strings.js"></script>
+  <script src="library.js"></script>
+  <script src="stores.js"></script>
+  <script src="achievements.js"></script>
+  <script src="atlas-geometry.js"></script>
+  <script src="atlas.js"></script>
   <script src="glass.js"></script>
   <script src="recipe-guidance.js"></script>
   <script src="content-locales/manifest.js"></script>
   <script src="content-locales/locales.js"></script>
   <script src="content-localization.js"></script>
+  <script src="android-report.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

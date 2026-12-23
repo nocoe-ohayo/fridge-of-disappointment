@@ -1,0 +1,183 @@
+name: v1.4.0 acceptance (not a release)
+on:
+  push:
+    branches: [qa-v1.4.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  FRIDGE_OMIT_UNREVIEWED: '1'
+jobs:
+  shared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: python3 scripts/validate_recipe_data.py dist/data.js
+      - run: node scripts/native-logic-mirror-test.cjs "$PWD/dist"
+      - run: cd server && python3 -m unittest -v test_server
+      - name: Verify production localization gate rejects incomplete catalog
+        shell: bash
+        run: |
+          set -eu
+          if FRIDGE_RELEASE=1 node scripts/prepare-data.cjs > /tmp/release-gate.log 2>&1; then
+            echo "Unexpected production approval"; exit 1
+          fi
+          grep 'RELEASE BLOCKED:' /tmp/release-gate.log
+  windows-package:
+    needs: shared
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build isolated x64 QA package
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime=electron-v45.8.2-win32-x64.zip
+          curl -fLsS --retry 2 "https://github.com/electron/electron/releases/download/v45.8.2/$runtime" -o "$RUNNER_TEMP/$runtime"
+          printf '%s  %s\n' 995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3 "$RUNNER_TEMP/$runtime" | sha256sum -c -
+          ELECTRON_ZIP="$RUNNER_TEMP/$runtime" bash scripts/build-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QA-ONLY-windows-candidate
+          path: build/windows/Fridge-of-Disappointment-Windows-x64.zip
+          retention-days: 2
+          if-no-files-found: error
+  windows-smoke:
+    needs: windows-package
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: QA-ONLY-windows-candidate
+          path: build/download
+      - name: Start the extracted installed app and test user flows
+        shell: pwsh
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath "build/download/Fridge-of-Disappointment-Windows-x64.zip" -DestinationPath "build/windows-test"
+          node scripts/smoke-windows-package.cjs "build/windows-test/Fridge of Disappointment/Fridge of Disappointment.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  android:
+    needs: shared
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build QA APK with disposable (not publisher) certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="$ANDROID_SDK_ROOT"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          export KEYSTORE="$RUNNER_TEMP/fridge-qa.p12"
+          export KEY_ALIAS=qa
+          export KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+          echo "::add-mask::$KEYSTORE_PASSWORD"
+          export KEY_PASSWORD="$KEYSTORE_PASSWORD"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          keytool -genkeypair -alias "$KEY_ALIAS" -keystore "$KEYSTORE" -storetype PKCS12 -storepass:env KEYSTORE_PASSWORD -keypass:env KEY_PASSWORD -dname "CN=QA Only" -keyalg RSA -keysize 2048 -validity 7
+          export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export VERSION_NAME=1.4.0 VERSION_CODE=6
+          bash scripts/build-android.sh
+          "$BUILD_TOOLS/apksigner" verify --verbose build/android/Fridge-of-Disappointment.apk
+          "$BUILD_TOOLS/aapt2" dump badging build/android/Fridge-of-Disappointment.apk | grep -F "name='org.fridgedisappointment' versionCode='6' versionName='1.4.0'"
+      - name: Boot Android 35 and smoke test installed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="$ANDROID_SDK_ROOT"
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+          sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd -n FridgeQA -k 'system-images;android-35;google_apis;x86_64' --force
+          "$ANDROID_HOME/emulator/emulator" -avd FridgeQA -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect >/tmp/fridge-emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 180 adb wait-for-device
+          for _ in $(seq 1 120); do
+            [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]] && break
+            sleep 2
+          done
+          [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]
+          adb install build/android/Fridge-of-Disappointment.apk
+          adb shell am start -W -n org.fridgedisappointment/.MainActivity
+          sleep 12
+          adb shell pidof org.fridgedisappointment
+          adb shell uiautomator dump /sdcard/fridge-qa.xml
+          adb pull /sdcard/fridge-qa.xml build/android/ui.xml
+          grep -F 'Fridge of Disappointment' build/android/ui.xml
+          adb exec-out screencap -p > build/android/startup.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-qa-startup
+          path: |
+            build/android/startup.png
+            build/android/ui.xml
+          if-no-files-found: warn
+          retention-days: 2
+  ios:
+    needs: shared
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: xcodebuild -version && xcrun simctl list runtimes
+      - run: node scripts/prepare-ios.cjs
+      - name: Native logic tests
+        run: |
+          mkdir -p build/ios
+          swiftc ios/Sources/Models.swift ios/Tests/ParityCheck.swift -o build/ios/parity
+          build/ios/parity
+          swiftc ios/Sources/ContentLocalization.swift ios/Tests/ContentLocalizationCheck.swift -o build/ios/content-check
+          build/ios/content-check ios/Generated/content-locales ios/Generated/languages.json
+      - name: Build simulator and unsigned device candidate
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/sim CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/device CODE_SIGNING_ALLOWED=NO build
+      - name: Simulator startup
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if k.endswith("iOS-26-5") for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app
+          xcrun simctl launch "$device" org.fridgedisappointment
+          sleep 12
+          xcrun simctl io "$device" screenshot build/ios/startup.png
+          xcrun simctl shutdown "$device"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-qa-startup
+          path: build/ios/startup.png
+          retention-days: 2
+          if-no-files-found: warn

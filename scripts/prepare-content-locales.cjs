@@ -10,6 +10,17 @@ const write=(file,value)=>fs.writeFileSync(file,JSON.stringify(value)+'\n');
 const asJS=(globalName,value)=>'globalThis.'+globalName+' = '+JSON.stringify(value)+';\n';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const safeLocale=/^[A-Za-z][A-Za-z0-9-]{0,48}$/;
+const reviewApproved=metadata=>metadata?.productionApproved===true&&metadata?.humanReviewed===true&&metadata?.reviewRequired!==true;
+function inspectReleaseCoverage(config,packs,sourceSize){
+  const missing=new Set(),incomplete=new Set();
+  for(const plan of Object.values(config.locales)){
+    for(const id of [plan.base,plan.stylePack].filter(id=>id&&id!=='en')){
+      if(!own(packs,id))missing.add(id);
+      else if(packs[id].entries!==sourceSize||!reviewApproved(packs[id].metadata))incomplete.add(id);
+    }
+  }
+  return {missing:[...missing].sort(),incomplete:[...incomplete].sort()};
+}
 
 function sourceTexts(data){
   const out=new Set();
@@ -45,10 +56,17 @@ function prepareContentLocales(){
     const p=config.locales[id];
     if(!p||typeof p.base!=='string'||!safeLocale.test(p.base)||!allowedModes.has(p.mode))throw new Error('Invalid content locale plan: '+id);
     allowedBases.add(p.base);
+    if(p.stylePack!=null){
+      if(p.mode!=='style'||typeof p.stylePack!=='string'||!safeLocale.test(p.stylePack))throw Error('Invalid style pack for '+id);
+      allowedBases.add(p.stylePack);
+    }
   }
   // Only these generated subdirectories are replaced; the input packs are untouched.
   for(const dir of [web,native]){fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});}
-  const manifest={schemaVersion:1,sourceSha256,packs:{}};
+  const release=process.env.FRIDGE_RELEASE==='1';
+  const omitUnreviewed=release||process.env.FRIDGE_OMIT_UNREVIEWED==='1';
+  const manifest={schemaVersion:1,sourceSha256,packs:{},releasePolicy:release?'production':omitUnreviewed?'acceptance':'development'};
+  const excluded=[];
   for(const file of fs.readdirSync(input).sort()){
     if(!file.endsWith('.json.gz'))continue;
     const locale=file.slice(0,-8);
@@ -61,9 +79,18 @@ function prepareContentLocales(){
       if(!sourceSet.has(s)||typeof t!=='string'||!t.trim())throw Error('Invalid translation entry in '+file+': '+s.slice(0,100));
     }
     const entries=Object.keys(pack.entries).length;
+    if(omitUnreviewed&&(!reviewApproved(pack.metadata)||entries!==sourceSet.size)){
+      excluded.push(locale);continue;
+    }
     manifest.packs[locale]={entries,metadata:pack.metadata};
     write(path.join(native,locale+'.json'),pack);
     fs.writeFileSync(path.join(web,locale+'.js'),'(globalThis.FR_CONTENT_PACKS ||= Object.create(null))['+JSON.stringify(locale)+'] = '+JSON.stringify(pack)+';\n');
+  }
+  if(release){
+    const {missing,incomplete}=inspectReleaseCoverage(config,manifest.packs,sourceSet.size);
+    if(missing.length||incomplete.length||excluded.length)throw Error(
+      'RELEASE BLOCKED: '+missing.length+' missing review-approved packs; '+incomplete.length+' incomplete; '+excluded.length+' withheld. '+
+      'Do not publish unreviewed recipe content. Missing: '+missing.join(', ')+'; incomplete: '+incomplete.join(', '));
   }
   fs.writeFileSync(path.join(web,'manifest.js'),asJS('FR_CONTENT_MANIFEST',manifest));
   fs.writeFileSync(path.join(web,'locales.js'),asJS('FR_CONTENT_LOCALES',config));
@@ -72,5 +99,5 @@ function prepareContentLocales(){
   console.log('Prepared offline catalog content packs: '+Object.keys(manifest.packs).join(', '));
   return manifest;
 }
-module.exports={prepareContentLocales,sourceTexts};
+module.exports={prepareContentLocales,sourceTexts,reviewApproved,inspectReleaseCoverage};
 if(require.main===module)prepareContentLocales();

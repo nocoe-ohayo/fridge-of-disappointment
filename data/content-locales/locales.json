@@ -73,77 +73,1121 @@
       "base": "zh-Hans",
       "mode": "style",
       "transform": "ciallo",
-      "suffix": "だよ☆"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混合得均均匀匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅得均均匀匀"
+        ],
+        [
+          "加盖冷藏",
+          "盖好盖子冷藏起来"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热一下"
+        ],
+        [
+          "切碎",
+          "切成碎碎的"
+        ],
+        [
+          "去皮",
+          "去掉外皮"
+        ],
+        [
+          "取出",
+          "取出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "搅一搅"
+        ],
+        [
+          "备用",
+          "先留着待会儿用"
+        ],
+        [
+          "适量",
+          "按口味来"
+        ],
+        [
+          "可选",
+          "可自行选择哟"
+        ],
+        [
+          "然后",
+          "接着呢"
+        ],
+        [
+          "即可",
+          "就好啦"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎碎的"
+        ],
+        [
+          "去皮",
+          "去掉外皮"
+        ],
+        [
+          "适量",
+          "按口味来"
+        ],
+        [
+          "可选",
+          "可自行选择哟"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-ciallo"
     },
     "zh-Hans-x-jiahao": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "jiahao",
-      "suffix": "（这便是答案。）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "使其融为均一之境"
+        ],
+        [
+          "搅拌均匀",
+          "搅动至其均一"
+        ],
+        [
+          "加盖冷藏",
+          "封上盖子，置于冷藏之中，静候"
+        ],
+        [
+          "煮沸",
+          "令其达到沸腾"
+        ],
+        [
+          "加入",
+          "纳入"
+        ],
+        [
+          "倒入",
+          "倾入"
+        ],
+        [
+          "加热",
+          "以热力加温"
+        ],
+        [
+          "切碎",
+          "切为碎末"
+        ],
+        [
+          "去皮",
+          "除去外皮"
+        ],
+        [
+          "取出",
+          "将其取出"
+        ],
+        [
+          "放入",
+          "置入"
+        ],
+        [
+          "搅拌",
+          "搅动"
+        ],
+        [
+          "备用",
+          "留待后用"
+        ],
+        [
+          "适量",
+          "依所需用量"
+        ],
+        [
+          "可选",
+          "可自行取舍"
+        ],
+        [
+          "然后",
+          "继而"
+        ],
+        [
+          "即可",
+          "便可"
+        ],
+        [
+          "直到",
+          "直至"
+        ],
+        [
+          "混合",
+          "调合"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "除去外皮"
+        ],
+        [
+          "适量",
+          "依所需用量"
+        ],
+        [
+          "可选",
+          "可自行取舍"
+        ],
+        [
+          "去骨去皮",
+          "除去骨与皮的"
+        ],
+        [
+          "切成一口大小的块",
+          "切为一口大小之块"
+        ],
+        [
+          "中等大小的",
+          "中等大小之"
+        ],
+        [
+          "切成",
+          "切为"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-jiahao"
     },
     "zh-Hans-x-chuuni": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "chuuni",
-      "suffix": "「秘仪」"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混合至均一状态"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌至均一状态"
+        ],
+        [
+          "加盖冷藏",
+          "覆上盖子，置于冷藏环境"
+        ],
+        [
+          "煮沸",
+          "使其沸腾"
+        ],
+        [
+          "加入",
+          "将其投入"
+        ],
+        [
+          "倒入",
+          "倾注入"
+        ],
+        [
+          "加热",
+          "进行加热"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "解除外皮"
+        ],
+        [
+          "放入",
+          "将其置入"
+        ],
+        [
+          "搅拌",
+          "进行搅动"
+        ],
+        [
+          "备用",
+          "留作后续使用"
+        ],
+        [
+          "适量",
+          "按需取量"
+        ],
+        [
+          "可选",
+          "可自行选择是否启用"
+        ],
+        [
+          "然后",
+          "继而"
+        ],
+        [
+          "即可",
+          "便可完成"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "解除外皮"
+        ],
+        [
+          "适量",
+          "按需取量"
+        ],
+        [
+          "可选",
+          "可自行选择是否启用"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-chuuni"
     },
     "ja-x-chuuni": {
       "base": "ja",
       "mode": "style",
       "transform": "chuuni",
-      "suffix": "†禁断の秘伝†"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "均一になるまで混ぜる"
+        ],
+        [
+          "混ぜ合わせる",
+          "混合を行う"
+        ],
+        [
+          "沸騰させる",
+          "沸騰状態へ導く"
+        ],
+        [
+          "加える",
+          "投入する"
+        ],
+        [
+          "注ぐ",
+          "流し入れる"
+        ],
+        [
+          "加熱する",
+          "熱を加える"
+        ],
+        [
+          "刻む",
+          "細かく刻む"
+        ],
+        [
+          "皮をむく",
+          "皮を取り除く"
+        ],
+        [
+          "入れる",
+          "投入する"
+        ],
+        [
+          "混ぜる",
+          "混合する"
+        ],
+        [
+          "取っておく",
+          "後の工程に備えて取っておく"
+        ],
+        [
+          "お好みで",
+          "好みに応じて"
+        ],
+        [
+          "任意",
+          "任意で選択"
+        ],
+        [
+          "次に",
+          "続く工程では"
+        ],
+        [
+          "盛り付ける",
+          "器に盛る"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "好みに応じて"
+        ],
+        [
+          "任意",
+          "任意で選択"
+        ]
+      ],
+      "stylePack": "ja-x-chuuni"
     },
     "zh-Hans-x-memes": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "memes",
-      "suffix": "（狠狠拿捏）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混到完全均匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅到完全均匀"
+        ],
+        [
+          "加盖冷藏",
+          "盖好盖子放进冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热起来"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "开始搅"
+        ],
+        [
+          "备用",
+          "先留着待用"
+        ],
+        [
+          "适量",
+          "按需要来"
+        ],
+        [
+          "可选",
+          "不加也行"
+        ],
+        [
+          "然后",
+          "接下来"
+        ],
+        [
+          "即可",
+          "就行了"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "适量",
+          "按需要来"
+        ],
+        [
+          "可选",
+          "不加也行"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-memes"
     },
     "en-x-memes": {
       "base": "en",
       "mode": "style",
       "transform": "memes",
-      "suffix": "(absolute cinema)"
+      "styleRules": [
+        [
+          "mix well",
+          "get it evenly mixed"
+        ],
+        [
+          "stir well",
+          "get it evenly stirred"
+        ],
+        [
+          "bring to a boil",
+          "get it boiling"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it, then refrigerate it"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "warm up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "peel",
+          "peel off the skin of"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "to taste",
+          "as needed for taste"
+        ],
+        [
+          "optional",
+          "your call"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "as needed for taste"
+        ],
+        [
+          "optional",
+          "your call"
+        ]
+      ],
+      "stylePack": "en-x-memes"
     },
     "zh-Hans-x-maid": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "maid",
-      "suffix": "，主人♪"
+      "styleRules": [
+        [
+          "混合均匀",
+          "请混合至均匀"
+        ],
+        [
+          "搅拌均匀",
+          "请搅拌至均匀"
+        ],
+        [
+          "加盖冷藏",
+          "请盖好盖子后冷藏"
+        ],
+        [
+          "煮沸",
+          "请煮至沸腾"
+        ],
+        [
+          "加入",
+          "请加入"
+        ],
+        [
+          "倒入",
+          "请倒入"
+        ],
+        [
+          "加热",
+          "请加热"
+        ],
+        [
+          "切碎",
+          "请切成碎末"
+        ],
+        [
+          "去皮",
+          "请去掉外皮"
+        ],
+        [
+          "取出",
+          "请取出"
+        ],
+        [
+          "放入",
+          "请放入"
+        ],
+        [
+          "搅拌",
+          "请搅拌"
+        ],
+        [
+          "备用",
+          "请留待后用"
+        ],
+        [
+          "适量",
+          "请按所需用量"
+        ],
+        [
+          "可选",
+          "可依喜好选择"
+        ],
+        [
+          "然后",
+          "接下来"
+        ],
+        [
+          "即可",
+          "便可了"
+        ],
+        [
+          "直到",
+          "直至"
+        ],
+        [
+          "混合",
+          "请混合"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "可选",
+          "可依喜好选择"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-maid"
     },
     "en-x-maid": {
       "base": "en",
       "mode": "style",
       "transform": "maid",
-      "suffix": ", Master♪"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly combined"
+        ],
+        [
+          "stir well",
+          "stir until evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring gently to the point of boiling"
+        ],
+        [
+          "cover and refrigerate",
+          "cover, then refrigerate"
+        ],
+        [
+          "add",
+          "kindly add"
+        ],
+        [
+          "pour",
+          "carefully pour"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "stir",
+          "please stir"
+        ],
+        [
+          "set aside",
+          "reserve for later"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "serve",
+          "present"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-maid"
     },
     "ja-x-maid": {
       "base": "ja",
       "mode": "style",
       "transform": "maid",
-      "suffix": "、ご主人様♪"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "よくお混ぜください"
+        ],
+        [
+          "混ぜ合わせる",
+          "混ぜ合わせてください"
+        ],
+        [
+          "沸騰させる",
+          "沸騰させてください"
+        ],
+        [
+          "加える",
+          "加えてください"
+        ],
+        [
+          "注ぐ",
+          "注いでください"
+        ],
+        [
+          "加熱する",
+          "加熱してください"
+        ],
+        [
+          "刻む",
+          "刻んでください"
+        ],
+        [
+          "皮をむく",
+          "皮をむいてください"
+        ],
+        [
+          "取り出す",
+          "取り出してください"
+        ],
+        [
+          "入れる",
+          "入れてください"
+        ],
+        [
+          "混ぜる",
+          "混ぜてください"
+        ],
+        [
+          "取っておく",
+          "後で使うために取っておいてください"
+        ],
+        [
+          "お好みで",
+          "お好みに合わせて"
+        ],
+        [
+          "任意",
+          "お好みで選択"
+        ],
+        [
+          "次に",
+          "続きまして"
+        ],
+        [
+          "盛り付ける",
+          "盛り付けてください"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "お好みに合わせて"
+        ],
+        [
+          "任意",
+          "お好みで選択"
+        ]
+      ],
+      "stylePack": "ja-x-maid"
     },
     "zh-Hans-x-nacho": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "nacho",
-      "suffix": "喵♡"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混合得均匀一点"
+        ],
+        [
+          "搅拌均匀",
+          "搅到均匀为止"
+        ],
+        [
+          "加盖冷藏",
+          "盖上盖子放去冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热起来"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去掉皮"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "搅拌起来"
+        ],
+        [
+          "备用",
+          "先留着待会儿用"
+        ],
+        [
+          "适量",
+          "依需要来"
+        ],
+        [
+          "可选",
+          "可自行选择呀"
+        ],
+        [
+          "然后",
+          "接着"
+        ],
+        [
+          "即可",
+          "就可以啦"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去掉皮"
+        ],
+        [
+          "适量",
+          "依需要来"
+        ],
+        [
+          "可选",
+          "可自行选择呀"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-nacho"
     },
     "en-x-nacho": {
       "base": "en",
       "mode": "style",
       "transform": "nacho",
-      "suffix": " nyan♡"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly combined"
+        ],
+        [
+          "stir well",
+          "give it a good stir until even"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and pop it in the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "stir",
+          "give it a stir"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "to taste",
+          "to your liking"
+        ],
+        [
+          "optional",
+          "if you like"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "serve",
+          "serve it up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your liking"
+        ],
+        [
+          "optional",
+          "if you like"
+        ]
+      ],
+      "stylePack": "en-x-nacho"
     },
     "ja-x-nacho": {
       "base": "ja",
       "mode": "style",
       "transform": "nacho",
-      "suffix": "にゃ♡"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "よく混ぜ合わせる"
+        ],
+        [
+          "混ぜ合わせる",
+          "一緒に混ぜる"
+        ],
+        [
+          "加える",
+          "加えていく"
+        ],
+        [
+          "注ぐ",
+          "注ぎ入れる"
+        ],
+        [
+          "加熱する",
+          "加熱していく"
+        ],
+        [
+          "刻む",
+          "刻んでおく"
+        ],
+        [
+          "取り出す",
+          "取り出しておく"
+        ],
+        [
+          "入れる",
+          "入れていく"
+        ],
+        [
+          "混ぜる",
+          "混ぜ合わせる"
+        ],
+        [
+          "取っておく",
+          "あとで使うために取っておく"
+        ],
+        [
+          "お好みで",
+          "好きな量で"
+        ],
+        [
+          "任意",
+          "なくても大丈夫"
+        ],
+        [
+          "次に",
+          "次は"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "好きな量で"
+        ],
+        [
+          "任意",
+          "なくても大丈夫"
+        ]
+      ],
+      "stylePack": "ja-x-nacho"
     },
     "tlh-x-lab": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "tlh-x-lab",
+      "mode": "approximate",
       "transform": "original"
     },
     "en-x-upside": {
@@ -152,7 +1196,7 @@
       "transform": "upside"
     },
     "lzh-x-classic": {
-      "base": "zh-Hant",
+      "base": "lzh-x-classic",
       "mode": "approximate",
       "transform": "original"
     },
@@ -161,8 +1205,8 @@
       "mode": "translation"
     },
     "jbo": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "jbo",
+      "mode": "approximate",
       "transform": "original"
     },
     "yue": {
@@ -173,48 +1217,640 @@
       "base": "en",
       "mode": "style",
       "transform": "lolcat",
-      "suffix": " meow"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till evenly mixed"
+        ],
+        [
+          "stir well",
+          "stir till evenly mixed"
+        ],
+        [
+          "bring to a boil",
+          "make it come to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "put a cover on and keep in fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "stir",
+          "stir it"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "to taste",
+          "to ur taste"
+        ],
+        [
+          "optional",
+          "if u want"
+        ],
+        [
+          "until",
+          "till"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to ur taste"
+        ],
+        [
+          "optional",
+          "if u want"
+        ]
+      ],
+      "stylePack": "en-x-lolcat"
     },
     "en-x-pirate": {
       "base": "en",
       "mode": "style",
       "transform": "pirate",
-      "suffix": ", arr!"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till evenly blended"
+        ],
+        [
+          "stir well",
+          "stir till evenly blended"
+        ],
+        [
+          "bring to a boil",
+          "bring it up to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and stow in the refrigerator"
+        ],
+        [
+          "add",
+          "add aboard"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "lay"
+        ],
+        [
+          "set aside",
+          "keep in reserve"
+        ],
+        [
+          "to taste",
+          "to yer taste"
+        ],
+        [
+          "optional",
+          "if ye wish"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "until",
+          "till"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to yer taste"
+        ],
+        [
+          "optional",
+          "if ye wish"
+        ]
+      ],
+      "stylePack": "en-x-pirate"
     },
     "en-x-bard": {
       "base": "en",
       "mode": "style",
       "transform": "bard",
-      "suffix": ", good fellow"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly mingled"
+        ],
+        [
+          "stir well",
+          "stir until evenly mingled"
+        ],
+        [
+          "bring to a boil",
+          "bring it unto a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and refrigerate"
+        ],
+        [
+          "add",
+          "add thereto"
+        ],
+        [
+          "remove",
+          "take forth"
+        ],
+        [
+          "place",
+          "lay"
+        ],
+        [
+          "set aside",
+          "reserve for later"
+        ],
+        [
+          "to taste",
+          "to thy taste"
+        ],
+        [
+          "optional",
+          "if thou wishest"
+        ],
+        [
+          "then",
+          "thereupon"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "cut into pieces"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to thy taste"
+        ],
+        [
+          "optional",
+          "if thou wishest"
+        ]
+      ],
+      "stylePack": "en-x-bard"
     },
     "ang-x-lab": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "ang-x-lab",
+      "mode": "approximate",
       "transform": "original"
     },
     "en-x-anglish": {
       "base": "en",
       "mode": "style",
       "transform": "anglish",
-      "suffix": " (Anglish gloss)"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till even"
+        ],
+        [
+          "stir well",
+          "stir till even"
+        ],
+        [
+          "bring to a boil",
+          "bring to the boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and chill in the fridge"
+        ],
+        [
+          "add",
+          "put in"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "optional",
+          "if wanted"
+        ],
+        [
+          "then",
+          "afterward"
+        ],
+        [
+          "until",
+          "till"
+        ],
+        [
+          "serve",
+          "dish up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to taste"
+        ],
+        [
+          "optional",
+          "if wanted"
+        ]
+      ],
+      "stylePack": "en-x-anglish"
     },
     "en-x-american": {
       "base": "en",
       "mode": "style",
       "transform": "american",
-      "suffix": " — LET’S GO!"
+      "styleRules": [
+        [
+          "mix well",
+          "get it evenly mixed"
+        ],
+        [
+          "stir well",
+          "stir until evenly mixed"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it up and refrigerate"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "to taste",
+          "season to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ],
+        [
+          "then",
+          "next up"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "season to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ]
+      ],
+      "stylePack": "en-x-american"
     },
     "zh-Hans-x-sino": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "sino",
-      "suffix": "（江湖风味）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "拌合至均匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌至均匀"
+        ],
+        [
+          "加盖冷藏",
+          "盖严盖子后冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾"
+        ],
+        [
+          "加入",
+          "添入"
+        ],
+        [
+          "倒入",
+          "倾入"
+        ],
+        [
+          "加热",
+          "加火升温"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去其外皮"
+        ],
+        [
+          "取出",
+          "拿出"
+        ],
+        [
+          "放入",
+          "置入"
+        ],
+        [
+          "搅拌",
+          "拌动"
+        ],
+        [
+          "备用",
+          "留作后用"
+        ],
+        [
+          "适量",
+          "酌量"
+        ],
+        [
+          "可选",
+          "可自行选择"
+        ],
+        [
+          "然后",
+          "随后"
+        ],
+        [
+          "即可",
+          "便成"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去其外皮"
+        ],
+        [
+          "适量",
+          "酌量"
+        ],
+        [
+          "可选",
+          "可自行选择"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-sino"
     },
     "zh-Hans-x-libai": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "libai",
-      "suffix": "，且与君尝。"
+      "styleRules": [
+        [
+          "混合均匀",
+          "调合至匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅动至匀"
+        ],
+        [
+          "加盖冷藏",
+          "覆盖而冷藏"
+        ],
+        [
+          "煮沸",
+          "煮至沸腾"
+        ],
+        [
+          "加入",
+          "纳入"
+        ],
+        [
+          "倒入",
+          "倾入"
+        ],
+        [
+          "切碎",
+          "切作碎末"
+        ],
+        [
+          "去皮",
+          "去其皮"
+        ],
+        [
+          "取出",
+          "取之而出"
+        ],
+        [
+          "放入",
+          "置入"
+        ],
+        [
+          "搅拌",
+          "搅动"
+        ],
+        [
+          "备用",
+          "留作后用"
+        ],
+        [
+          "适量",
+          "酌量而取"
+        ],
+        [
+          "可选",
+          "任君取舍"
+        ],
+        [
+          "然后",
+          "继而"
+        ],
+        [
+          "即可",
+          "便可"
+        ],
+        [
+          "直到",
+          "直至"
+        ],
+        [
+          "混合",
+          "调合"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切作碎末"
+        ],
+        [
+          "去皮",
+          "去其皮"
+        ],
+        [
+          "适量",
+          "酌量而取"
+        ],
+        [
+          "可选",
+          "任君取舍"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-libai"
     },
     "en-x-sga": {
       "base": "en",
@@ -240,19 +1876,279 @@
       "base": "zh-Hans",
       "mode": "style",
       "transform": "waste",
-      "suffix": "（就是这道菜本身）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "进行混合，直到混合后的状态均匀"
+        ],
+        [
+          "搅拌均匀",
+          "进行搅拌，直到搅拌后的状态均匀"
+        ],
+        [
+          "加盖冷藏",
+          "把盖子盖上，然后冷藏"
+        ],
+        [
+          "煮沸",
+          "将其煮至沸腾状态"
+        ],
+        [
+          "加入",
+          "将其添加进去"
+        ],
+        [
+          "倒入",
+          "将其倒入"
+        ],
+        [
+          "加热",
+          "使其受到加热"
+        ],
+        [
+          "切碎",
+          "将其切成碎末"
+        ],
+        [
+          "去皮",
+          "去除表面外皮"
+        ],
+        [
+          "取出",
+          "将其从原处取出"
+        ],
+        [
+          "放入",
+          "将其放入"
+        ],
+        [
+          "搅拌",
+          "进行搅拌"
+        ],
+        [
+          "备用",
+          "保留以供之后使用"
+        ],
+        [
+          "适量",
+          "采用所需的适当用量"
+        ],
+        [
+          "可选",
+          "可选，即可自行决定是否使用"
+        ],
+        [
+          "然后",
+          "在完成前述操作后"
+        ],
+        [
+          "即可",
+          "这样便可"
+        ],
+        [
+          "直到",
+          "一直到"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去除表面外皮"
+        ],
+        [
+          "适量",
+          "采用所需的适当用量"
+        ],
+        [
+          "可选",
+          "可选，即可自行决定是否使用"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-waste"
     },
     "en-x-corp": {
       "base": "en",
       "mode": "style",
       "transform": "corp",
-      "suffix": " (strategic culinary initiative)"
+      "styleRules": [
+        [
+          "mix well",
+          "mix to a uniform consistency"
+        ],
+        [
+          "stir well",
+          "stir to a uniform consistency"
+        ],
+        [
+          "bring to a boil",
+          "bring to the boiling point"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and transfer to refrigerated storage"
+        ],
+        [
+          "add",
+          "incorporate"
+        ],
+        [
+          "pour",
+          "transfer by pouring"
+        ],
+        [
+          "heat",
+          "apply heat to"
+        ],
+        [
+          "remove",
+          "extract"
+        ],
+        [
+          "place",
+          "position"
+        ],
+        [
+          "set aside",
+          "reserve for later use"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "at your discretion"
+        ],
+        [
+          "then",
+          "subsequently"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "cut into pieces"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "at your discretion"
+        ]
+      ],
+      "stylePack": "en-x-corp"
     },
     "en-x-brainrot": {
       "base": "en",
       "mode": "style",
       "transform": "brainrot",
-      "suffix": " (peak)"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till it is evenly combined"
+        ],
+        [
+          "stir well",
+          "stir till it is evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "get it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and put in the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "optional",
+          "if you want"
+        ],
+        [
+          "then",
+          "next move"
+        ],
+        [
+          "until",
+          "till"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ]
+      ],
+      "stylePack": "en-x-brainrot"
     },
     "en-x-hiero": {
       "base": "en",
@@ -280,18 +2176,18 @@
       "transform": "token"
     },
     "grc": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "grc",
+      "mode": "approximate",
       "transform": "original"
     },
     "la": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "la",
+      "mode": "approximate",
       "transform": "original"
     },
     "non": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "non",
+      "mode": "approximate",
       "transform": "original"
     },
     "sux-x-approx": {
@@ -300,23 +2196,23 @@
       "transform": "cuneiform"
     },
     "qya-x-lab": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "qya-x-lab",
+      "mode": "approximate",
       "transform": "original"
     },
     "sjn-x-lab": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "sjn-x-lab",
+      "mode": "approximate",
       "transform": "original"
     },
     "art-x-doth": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "art-x-doth",
+      "mode": "approximate",
       "transform": "original"
     },
     "art-x-navi": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "art-x-navi",
+      "mode": "approximate",
       "transform": "original"
     },
     "en-x-hex": {
@@ -343,19 +2239,283 @@
       "base": "zh-Hans",
       "mode": "style",
       "transform": "service",
-      "suffix": "，亲～"
+      "styleRules": [
+        [
+          "混合均匀",
+          "请混合至均匀状态"
+        ],
+        [
+          "搅拌均匀",
+          "请搅拌至均匀状态"
+        ],
+        [
+          "加盖冷藏",
+          "请盖好盖子后进行冷藏"
+        ],
+        [
+          "煮沸",
+          "请煮至沸腾状态"
+        ],
+        [
+          "加入",
+          "请添加"
+        ],
+        [
+          "倒入",
+          "请倒入"
+        ],
+        [
+          "加热",
+          "请进行加热"
+        ],
+        [
+          "切碎",
+          "请切成碎末"
+        ],
+        [
+          "去皮",
+          "请去掉外皮"
+        ],
+        [
+          "取出",
+          "请取出"
+        ],
+        [
+          "放入",
+          "请放置于其中"
+        ],
+        [
+          "搅拌",
+          "请进行搅拌"
+        ],
+        [
+          "备用",
+          "请留待后续使用"
+        ],
+        [
+          "适量",
+          "按所需用量即可"
+        ],
+        [
+          "可选",
+          "可选项，可自行决定"
+        ],
+        [
+          "然后",
+          "接下来"
+        ],
+        [
+          "即可",
+          "即可完成"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "适量",
+          "按所需用量即可"
+        ],
+        [
+          "可选",
+          "可选项，可自行决定"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-service"
     },
     "zh-Hans-x-read": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "read",
-      "suffix": "（收到。）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混到一起，直至均匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌到均匀，收到"
+        ],
+        [
+          "加盖冷藏",
+          "盖上盖子冷藏，懂了"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热处理"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "外皮去掉"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "搅拌处理"
+        ],
+        [
+          "备用",
+          "先留着，之后用"
+        ],
+        [
+          "适量",
+          "看需求取量"
+        ],
+        [
+          "可选",
+          "可选，收到"
+        ],
+        [
+          "然后",
+          "接下来"
+        ],
+        [
+          "即可",
+          "就可以"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "外皮去掉"
+        ],
+        [
+          "适量",
+          "看需求取量"
+        ],
+        [
+          "可选",
+          "可选，收到"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-read"
     },
     "zh-Hans-x-click": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "click",
-      "suffix": "！竟然是它！"
+      "styleRules": [
+        [
+          "混合均匀",
+          "关键是混合至均匀"
+        ],
+        [
+          "搅拌均匀",
+          "关键是搅拌至均匀"
+        ],
+        [
+          "加盖冷藏",
+          "一定看清：盖好盖子后冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾状态"
+        ],
+        [
+          "加入",
+          "接下来加入"
+        ],
+        [
+          "倒入",
+          "将其倒入"
+        ],
+        [
+          "加热",
+          "注意加热"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去掉外皮"
+        ],
+        [
+          "取出",
+          "此时取出"
+        ],
+        [
+          "放入",
+          "现在放入"
+        ],
+        [
+          "搅拌",
+          "进行搅拌"
+        ],
+        [
+          "备用",
+          "先别丢，留待后用"
+        ],
+        [
+          "适量",
+          "依所需取量"
+        ],
+        [
+          "可选",
+          "可自行决定"
+        ],
+        [
+          "然后",
+          "紧接着"
+        ],
+        [
+          "即可",
+          "就可以了"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去掉外皮"
+        ],
+        [
+          "适量",
+          "依所需取量"
+        ],
+        [
+          "可选",
+          "可自行决定"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-click"
     },
     "zxx-x-silent": {
       "base": "en",
@@ -363,63 +2523,458 @@
       "transform": "silent"
     },
     "sco": {
-      "base": "en",
-      "mode": "unsupported",
-      "transform": "original"
+      "base": "sco",
+      "mode": "approximate"
     },
     "tpi": {
-      "base": "en",
-      "mode": "unsupported",
-      "transform": "original"
+      "base": "tpi",
+      "mode": "approximate"
     },
     "en-x-singlish": {
       "base": "en",
       "mode": "style",
       "transform": "singlish",
-      "suffix": " lah"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until all evenly mixed"
+        ],
+        [
+          "stir well",
+          "stir until evenly mixed"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover then refrigerate"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "can choose not to use"
+        ],
+        [
+          "then",
+          "after that"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "can choose not to use"
+        ]
+      ],
+      "stylePack": "en-x-singlish"
     },
     "jam": {
-      "base": "en",
-      "mode": "unsupported",
-      "transform": "original"
+      "base": "jam",
+      "mode": "approximate"
     },
     "hwc": {
-      "base": "en",
-      "mode": "unsupported",
-      "transform": "original"
+      "base": "hwc",
+      "mode": "approximate"
     },
     "enm": {
-      "base": "en",
-      "mode": "unsupported",
-      "transform": "original"
+      "base": "enm",
+      "mode": "approximate"
     },
     "en-x-late": {
       "base": "en",
       "mode": "style",
       "transform": "late",
-      "suffix": " (indeed)"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until thoroughly blended"
+        ],
+        [
+          "stir well",
+          "stir until thoroughly blended"
+        ],
+        [
+          "bring to a boil",
+          "bring the mixture to the boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and refrigerate"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "set aside",
+          "reserve for later"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "thereafter"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "cut into pieces"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-late"
     },
     "en-x-polari": {
       "base": "en",
       "mode": "style",
       "transform": "polari",
-      "suffix": " (bona)"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until blended evenly"
+        ],
+        [
+          "stir well",
+          "stir until blended evenly"
+        ],
+        [
+          "bring to a boil",
+          "bring it to the boil"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "save it for later"
+        ],
+        [
+          "optional",
+          "if you fancy"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to taste"
+        ],
+        [
+          "optional",
+          "if you fancy"
+        ]
+      ],
+      "stylePack": "en-x-polari"
     },
     "en-x-cockney": {
       "base": "en",
       "mode": "style",
       "transform": "cockney",
-      "suffix": ", mate"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till evenly blended"
+        ],
+        [
+          "stir well",
+          "stir till evenly blended"
+        ],
+        [
+          "bring to a boil",
+          "bring it to the boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and pop it in the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "to taste",
+          "however you like the taste"
+        ],
+        [
+          "optional",
+          "if you fancy"
+        ],
+        [
+          "then",
+          "after that"
+        ],
+        [
+          "until",
+          "till"
+        ],
+        [
+          "serve",
+          "dish up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "however you like the taste"
+        ],
+        [
+          "optional",
+          "if you fancy"
+        ]
+      ],
+      "stylePack": "en-x-cockney"
     },
     "en-x-aussie": {
       "base": "en",
       "mode": "style",
       "transform": "aussie",
-      "suffix": ", mate"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till evenly combined"
+        ],
+        [
+          "stir well",
+          "stir till evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and pop it in the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "to taste",
+          "to your liking"
+        ],
+        [
+          "optional",
+          "if you reckon you want it"
+        ],
+        [
+          "then",
+          "after that"
+        ],
+        [
+          "until",
+          "till"
+        ],
+        [
+          "serve",
+          "dish up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your liking"
+        ],
+        [
+          "optional",
+          "if you reckon you want it"
+        ]
+      ],
+      "stylePack": "en-x-aussie"
     },
     "tok": {
-      "base": "en",
-      "mode": "unsupported",
+      "base": "tok",
+      "mode": "approximate",
       "transform": "original"
     },
     "en-x-python": {
@@ -438,76 +2993,241 @@
       "transform": "sql"
     },
     "ja-x-tsugaru": {
-      "base": "ja",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "ja-x-tsugaru",
+      "mode": "approximate"
     },
     "ja-x-kansai": {
-      "base": "ja",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "ja-x-kansai",
+      "mode": "approximate"
     },
     "ryu-x-lab": {
-      "base": "ja",
+      "base": "ryu-x-lab",
       "mode": "approximate",
       "transform": "original"
     },
     "wuu-x-wenzhou": {
-      "base": "zh-Hant",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "wuu-x-wenzhou",
+      "mode": "approximate"
     },
     "nan": {
-      "base": "zh-Hant",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "nan",
+      "mode": "approximate"
     },
     "hak": {
-      "base": "zh-Hant",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "hak",
+      "mode": "approximate"
     },
     "nan-x-teochew": {
-      "base": "zh-Hant",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "nan-x-teochew",
+      "mode": "approximate"
     },
     "wuu-x-shanghai": {
-      "base": "zh-Hant",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "wuu-x-shanghai",
+      "mode": "approximate"
     },
     "zh-Hans-x-sichuan": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "sichuan",
-      "suffix": "嘛"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混拌得匀匀实实"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌得匀匀实实"
+        ],
+        [
+          "加盖冷藏",
+          "盖好盖盖儿冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到开"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热哈"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "搅拌哈"
+        ],
+        [
+          "备用",
+          "先留起一会儿用"
+        ],
+        [
+          "适量",
+          "看需要放"
+        ],
+        [
+          "可选",
+          "加不加都可以"
+        ],
+        [
+          "然后",
+          "接到"
+        ],
+        [
+          "即可",
+          "就可以了噻"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "适量",
+          "看需要放"
+        ],
+        [
+          "可选",
+          "加不加都可以"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-sichuan"
     },
     "zh-Hans-x-dongbei": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "dongbei",
-      "suffix": "嗷"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混合得匀乎点儿"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌得匀乎点儿"
+        ],
+        [
+          "加盖冷藏",
+          "盖上盖儿冷藏"
+        ],
+        [
+          "煮沸",
+          "煮开了"
+        ],
+        [
+          "加入",
+          "往里加"
+        ],
+        [
+          "倒入",
+          "往里倒"
+        ],
+        [
+          "加热",
+          "加热一下"
+        ],
+        [
+          "切碎",
+          "切成碎末儿"
+        ],
+        [
+          "去皮",
+          "把皮去了"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "搁进去"
+        ],
+        [
+          "搅拌",
+          "搅和"
+        ],
+        [
+          "备用",
+          "先搁着待用"
+        ],
+        [
+          "适量",
+          "看需要搁"
+        ],
+        [
+          "可选",
+          "可加可不加"
+        ],
+        [
+          "然后",
+          "接着"
+        ],
+        [
+          "即可",
+          "就妥了"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末儿"
+        ],
+        [
+          "去皮",
+          "把皮去了"
+        ],
+        [
+          "适量",
+          "看需要搁"
+        ],
+        [
+          "可选",
+          "可加可不加"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-dongbei"
     },
     "gsw": {
-      "base": "de",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "gsw",
+      "mode": "approximate"
     },
     "bar": {
-      "base": "de",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "bar",
+      "mode": "approximate"
     },
     "fr-x-quebec": {
-      "base": "fr",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "fr-x-quebec",
+      "mode": "approximate"
     },
     "es-x-lunfardo": {
-      "base": "es",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "es-x-lunfardo",
+      "mode": "approximate"
     },
     "eu": {
       "base": "eu",
@@ -521,101 +3241,1291 @@
       "base": "zh-Hans",
       "mode": "style",
       "transform": "brat",
-      "suffix": "，就这个呀～"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混到均匀为止哦"
+        ],
+        [
+          "搅拌均匀",
+          "搅到均匀为止哦"
+        ],
+        [
+          "加盖冷藏",
+          "把盖子盖好再冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸腾才行"
+        ],
+        [
+          "加入",
+          "加进去"
+        ],
+        [
+          "倒入",
+          "倒进去"
+        ],
+        [
+          "加热",
+          "加热起来"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "取出",
+          "拿出来"
+        ],
+        [
+          "放入",
+          "放进去"
+        ],
+        [
+          "搅拌",
+          "搅拌起来"
+        ],
+        [
+          "备用",
+          "先留着后面用"
+        ],
+        [
+          "适量",
+          "看需求取量"
+        ],
+        [
+          "可选",
+          "可以自己选嘛"
+        ],
+        [
+          "然后",
+          "接着"
+        ],
+        [
+          "即可",
+          "就行啦"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "适量",
+          "看需求取量"
+        ],
+        [
+          "可选",
+          "可以自己选嘛"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-brat"
     },
     "en-x-brat": {
       "base": "en",
       "mode": "style",
       "transform": "brat",
-      "suffix": ", obviously~"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until it is actually evenly blended"
+        ],
+        [
+          "stir well",
+          "stir until it is actually evenly blended"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and refrigerate"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep for later"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ],
+        [
+          "then",
+          "next"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ]
+      ],
+      "stylePack": "en-x-brat"
     },
     "ja-x-brat": {
       "base": "ja",
       "mode": "style",
       "transform": "brat",
-      "suffix": "、これでしょ～"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "ちゃんと混ぜる"
+        ],
+        [
+          "加える",
+          "加えていく"
+        ],
+        [
+          "注ぐ",
+          "注ぎ入れる"
+        ],
+        [
+          "皮をむく",
+          "皮をちゃんとむく"
+        ],
+        [
+          "入れる",
+          "入れていく"
+        ],
+        [
+          "取っておく",
+          "後で使う分は取っておく"
+        ],
+        [
+          "お好みで",
+          "好みの量で"
+        ],
+        [
+          "任意",
+          "選んでいいよ"
+        ],
+        [
+          "次に",
+          "次は"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "好みの量で"
+        ],
+        [
+          "任意",
+          "選んでいいよ"
+        ]
+      ],
+      "stylePack": "ja-x-brat"
     },
     "zh-Hans-x-cctv": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "cctv",
-      "suffix": "（本次报道）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "混合至均匀状态"
+        ],
+        [
+          "搅拌均匀",
+          "搅拌至均匀状态"
+        ],
+        [
+          "加盖冷藏",
+          "加盖后进行冷藏处理"
+        ],
+        [
+          "煮沸",
+          "煮至沸腾状态"
+        ],
+        [
+          "加入",
+          "添加"
+        ],
+        [
+          "倒入",
+          "注入"
+        ],
+        [
+          "加热",
+          "进行加热"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去除外皮"
+        ],
+        [
+          "取出",
+          "将其取出"
+        ],
+        [
+          "放入",
+          "置入"
+        ],
+        [
+          "搅拌",
+          "进行搅拌"
+        ],
+        [
+          "备用",
+          "留待后续使用"
+        ],
+        [
+          "适量",
+          "根据实际所需用量"
+        ],
+        [
+          "可选",
+          "可按需选择"
+        ],
+        [
+          "然后",
+          "随后"
+        ],
+        [
+          "即可",
+          "即可完成"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去除外皮"
+        ],
+        [
+          "适量",
+          "根据实际所需用量"
+        ],
+        [
+          "可选",
+          "可按需选择"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-cctv"
     },
     "en-x-bbc": {
       "base": "en",
       "mode": "style",
       "transform": "bbc",
-      "suffix": " — in focus"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly combined"
+        ],
+        [
+          "stir well",
+          "stir until evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring it to the boil"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "set aside",
+          "reserve for later"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "following that"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "cut into pieces"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-bbc"
     },
     "en-x-cnn": {
       "base": "en",
       "mode": "style",
       "transform": "cnn",
-      "suffix": " — breaking"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly combined"
+        ],
+        [
+          "stir well",
+          "stir until evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring to a full boil"
+        ],
+        [
+          "set aside",
+          "reserve for later"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "next"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "cut into pieces"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "according to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-cnn"
     },
     "zh-Hans-x-novel": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "novel",
-      "suffix": "（故事由此展开）"
+      "styleRules": [
+        [
+          "混合均匀",
+          "使其混合至均匀"
+        ],
+        [
+          "搅拌均匀",
+          "搅动着使其均匀"
+        ],
+        [
+          "加盖冷藏",
+          "将盖子覆上，送去冷藏"
+        ],
+        [
+          "煮沸",
+          "令其煮至沸腾"
+        ],
+        [
+          "加入",
+          "将其添入"
+        ],
+        [
+          "倒入",
+          "一并倾入"
+        ],
+        [
+          "加热",
+          "开始加热"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "剥去外皮"
+        ],
+        [
+          "取出",
+          "将其取出来"
+        ],
+        [
+          "放入",
+          "置入"
+        ],
+        [
+          "搅拌",
+          "搅动起来"
+        ],
+        [
+          "备用",
+          "收入待用"
+        ],
+        [
+          "适量",
+          "依所需取量"
+        ],
+        [
+          "可选",
+          "由读者自行选择"
+        ],
+        [
+          "然后",
+          "紧接着"
+        ],
+        [
+          "即可",
+          "便可"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "剥去外皮"
+        ],
+        [
+          "适量",
+          "依所需取量"
+        ],
+        [
+          "可选",
+          "由读者自行选择"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-novel"
     },
     "en-x-rally": {
       "base": "en",
       "mode": "style",
       "transform": "rally",
-      "suffix": " — tremendous!"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until everything is evenly combined"
+        ],
+        [
+          "stir well",
+          "stir until everything is evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and refrigerate"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "serve",
+          "serve up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ]
+      ],
+      "stylePack": "en-x-rally"
     },
     "zh-Hans-x-sportcn": {
       "base": "zh-Hans",
       "mode": "style",
       "transform": "sportcn",
-      "suffix": "！漂亮！"
+      "styleRules": [
+        [
+          "混合均匀",
+          "持续混合至均匀状态"
+        ],
+        [
+          "搅拌均匀",
+          "持续搅拌至均匀状态"
+        ],
+        [
+          "加盖冷藏",
+          "盖上盖子，进入冷藏阶段"
+        ],
+        [
+          "煮沸",
+          "加热至沸腾"
+        ],
+        [
+          "加入",
+          "送入"
+        ],
+        [
+          "倒入",
+          "倒入"
+        ],
+        [
+          "加热",
+          "进入加热阶段"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去除外皮"
+        ],
+        [
+          "取出",
+          "取出来"
+        ],
+        [
+          "放入",
+          "投入"
+        ],
+        [
+          "搅拌",
+          "展开搅拌"
+        ],
+        [
+          "备用",
+          "留作后续使用"
+        ],
+        [
+          "适量",
+          "按需取量"
+        ],
+        [
+          "可选",
+          "是否使用由你决定"
+        ],
+        [
+          "然后",
+          "紧接着"
+        ],
+        [
+          "即可",
+          "即可完成"
+        ],
+        [
+          "直到",
+          "直至"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "去除外皮"
+        ],
+        [
+          "适量",
+          "按需取量"
+        ],
+        [
+          "可选",
+          "是否使用由你决定"
+        ]
+      ],
+      "stylePack": "zh-Hans-x-sportcn"
     },
     "en-x-espn": {
       "base": "en",
       "mode": "style",
       "transform": "espn",
-      "suffix": " — what a play!"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly combined"
+        ],
+        [
+          "stir well",
+          "stir until evenly combined"
+        ],
+        [
+          "bring to a boil",
+          "bring it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and move it to refrigerated storage"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep in reserve"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "next up"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to your taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-espn"
     },
     "ja-x-sports": {
       "base": "ja",
       "mode": "style",
       "transform": "sports",
-      "suffix": "！決まった！"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "均一になるまで混ぜる"
+        ],
+        [
+          "混ぜ合わせる",
+          "混合を進める"
+        ],
+        [
+          "加える",
+          "投入する"
+        ],
+        [
+          "注ぐ",
+          "注ぎ入れる"
+        ],
+        [
+          "加熱する",
+          "加熱を進める"
+        ],
+        [
+          "皮をむく",
+          "皮を取り除く"
+        ],
+        [
+          "入れる",
+          "投入する"
+        ],
+        [
+          "混ぜる",
+          "混ぜ合わせる"
+        ],
+        [
+          "取っておく",
+          "後の工程に備えて取っておく"
+        ],
+        [
+          "お好みで",
+          "好みに合わせて"
+        ],
+        [
+          "任意",
+          "任意で選択"
+        ],
+        [
+          "次に",
+          "続いて"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "好みに合わせて"
+        ],
+        [
+          "任意",
+          "任意で選択"
+        ]
+      ],
+      "stylePack": "ja-x-sports"
     },
     "en-x-sky": {
       "base": "en",
       "mode": "style",
       "transform": "sky",
-      "suffix": " — what a finish!"
+      "styleRules": [
+        [
+          "mix well",
+          "mix until evenly blended"
+        ],
+        [
+          "stir well",
+          "stir until evenly blended"
+        ],
+        [
+          "bring to a boil",
+          "bring it to the boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover and move into the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "keep in reserve"
+        ],
+        [
+          "optional",
+          "if desired"
+        ],
+        [
+          "then",
+          "next up"
+        ],
+        [
+          "until",
+          "till"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to taste"
+        ],
+        [
+          "optional",
+          "if desired"
+        ]
+      ],
+      "stylePack": "en-x-sky"
     },
     "zh-Hant-x-scoot": {
       "base": "zh-Hant",
       "mode": "style",
       "transform": "scoot",
-      "suffix": "啦！"
+      "styleRules": [
+        [
+          "混合均勻",
+          "混到很均勻就對了"
+        ],
+        [
+          "攪拌均勻",
+          "攪到很均勻就對了"
+        ],
+        [
+          "加蓋冷藏",
+          "蓋好蓋子放冷藏"
+        ],
+        [
+          "煮沸",
+          "煮到沸騰啦"
+        ],
+        [
+          "加入",
+          "加進去"
+        ],
+        [
+          "倒入",
+          "倒進去"
+        ],
+        [
+          "加熱",
+          "加熱起來"
+        ],
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "取出",
+          "拿出來"
+        ],
+        [
+          "放入",
+          "放進去"
+        ],
+        [
+          "攪拌",
+          "攪拌起來"
+        ],
+        [
+          "備用",
+          "先留著等等用"
+        ],
+        [
+          "適量",
+          "看需要取量"
+        ],
+        [
+          "可選",
+          "自己決定要不要加"
+        ],
+        [
+          "然後",
+          "接著"
+        ],
+        [
+          "即可",
+          "就可以了啦"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "切碎",
+          "切成碎末"
+        ],
+        [
+          "去皮",
+          "把皮去掉"
+        ],
+        [
+          "適量",
+          "看需要取量"
+        ],
+        [
+          "可選",
+          "自己決定要不要加"
+        ]
+      ],
+      "stylePack": "zh-Hant-x-scoot"
     },
     "ja-x-nhk": {
       "base": "ja",
       "mode": "style",
       "transform": "nhk",
-      "suffix": "についてお伝えします。"
+      "styleRules": [
+        [
+          "よく混ぜる",
+          "均一になるまで混ぜます"
+        ],
+        [
+          "混ぜ合わせる",
+          "混ぜ合わせます"
+        ],
+        [
+          "沸騰させる",
+          "沸騰させます"
+        ],
+        [
+          "加える",
+          "加えます"
+        ],
+        [
+          "注ぐ",
+          "注ぎます"
+        ],
+        [
+          "加熱する",
+          "加熱します"
+        ],
+        [
+          "刻む",
+          "刻みます"
+        ],
+        [
+          "皮をむく",
+          "皮をむきます"
+        ],
+        [
+          "取り出す",
+          "取り出します"
+        ],
+        [
+          "入れる",
+          "入れます"
+        ],
+        [
+          "混ぜる",
+          "混ぜます"
+        ],
+        [
+          "取っておく",
+          "後で使うため取っておきます"
+        ],
+        [
+          "お好みで",
+          "お好みに応じて"
+        ],
+        [
+          "任意",
+          "任意で選択できます"
+        ],
+        [
+          "次に",
+          "続いて"
+        ],
+        [
+          "盛り付ける",
+          "盛り付けます"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "みじん切り",
+          "細かく刻んだもの"
+        ],
+        [
+          "皮をむいた",
+          "皮を取り除いた"
+        ],
+        [
+          "お好みで",
+          "お好みに応じて"
+        ],
+        [
+          "任意",
+          "任意で選択できます"
+        ]
+      ],
+      "stylePack": "ja-x-nhk"
     },
     "en-x-xqc": {
       "base": "en",
       "mode": "style",
       "transform": "xqc",
-      "suffix": " — dude!"
+      "styleRules": [
+        [
+          "mix well",
+          "mix till evenly mixed"
+        ],
+        [
+          "stir well",
+          "stir till evenly mixed"
+        ],
+        [
+          "bring to a boil",
+          "get it to a boil"
+        ],
+        [
+          "cover and refrigerate",
+          "cover it and put it in the fridge"
+        ],
+        [
+          "add",
+          "add in"
+        ],
+        [
+          "pour",
+          "pour in"
+        ],
+        [
+          "heat",
+          "heat up"
+        ],
+        [
+          "chop",
+          "chop up"
+        ],
+        [
+          "remove",
+          "take it out"
+        ],
+        [
+          "place",
+          "put"
+        ],
+        [
+          "set aside",
+          "save for later"
+        ],
+        [
+          "optional",
+          "if you want"
+        ],
+        [
+          "then",
+          "next"
+        ],
+        [
+          "until",
+          "till"
+        ]
+      ],
+      "ingredientStyleRules": [
+        [
+          "finely chopped",
+          "chopped finely"
+        ],
+        [
+          "roughly chopped",
+          "roughly cut up"
+        ],
+        [
+          "chopped",
+          "chopped up"
+        ],
+        [
+          "peeled",
+          "skin removed"
+        ],
+        [
+          "to taste",
+          "to taste"
+        ],
+        [
+          "optional",
+          "if you want"
+        ]
+      ],
+      "stylePack": "en-x-xqc"
     },
     "zh-Latn-x-pinyin": {
-      "base": "zh-Hans",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "zh-Latn-x-pinyin",
+      "mode": "approximate"
     },
     "ja-x-kana": {
-      "base": "ja",
-      "mode": "approximate",
-      "transform": "original"
+      "base": "ja-x-kana",
+      "mode": "approximate"
     },
     "en-GB-x-ipa": {
       "base": "en",

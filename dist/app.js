@@ -5,9 +5,10 @@ const data = globalThis.FR_DATA;
 const engine = globalThis.Fridge;
 const content = globalThis.FridgeContent;
 const catalog = engine.buildCatalog(data.catalog);
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 const PANTRY_KEY = 'fridge.pantry.v1';
 const RELEASES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases';
+const ISSUES = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new';
 const TOKEN_VOCAB_URL = 'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json';
 const SAMPLE = ['egg', 'rice', 'tomato', 'milk', 'bread'];
 
@@ -22,7 +23,9 @@ function writeLocal(key, value) {
 }
 
 const saved = readLocal(PANTRY_KEY, []);
-let pantry = new Set(Array.isArray(saved) ? saved.filter(id => catalog.records.has(id)) : []);
+const legacyPantry = Array.isArray(saved) ? saved.filter(id => catalog.records.has(id)) : [];
+const stores=globalThis.FridgeStores;
+let pantry = new Set(stores.init(legacyPantry,catalog.records.keys()).ingredients);
 let mode = 'inverse';
 let shown = 12;
 let selectedId = null;
@@ -32,9 +35,22 @@ const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let dialogOpener;
 let theme = readLocal('fridge.theme', 'auto');
 let results = [];
+let lastChallengeId = null;
+let lastDetailsRow = null;
+let feedbackDraft = '';
+let feedbackWithDiagnostics = false;
 const languageOrder = Object.freeze(orderedLocaleIds());
 let localeChoice = readLocal('fridge.locale', 'en');
-let kunMode = readLocal('fridge.kun', false) === true;
+const savedKun = readLocal('fridge.kun', null);
+let kunMode = savedKun === true;
+let kunPromptSeen = readLocal('fridge.kunPromptSeen', false) === true || typeof savedKun === 'boolean';
+let globalEventHistory = readLocal('fridge.globalEvents.v1', []);
+if(!Array.isArray(globalEventHistory))globalEventHistory=[];
+globalEventHistory=globalEventHistory.filter(item=>item&&typeof item.key==='string'&&typeof item.eventId==='string'&&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.eventId)&&
+  Number.isInteger(item.scoreBasisPoints)&&item.scoreBasisPoints>=0&&item.scoreBasisPoints<=10000).slice(-100);
+let latestGlobalEvent = globalEventHistory.at(-1) || null;
+let globalServerOrigin = readLocal('fridge.globalServer.v1', '');
 let locale = resolveLocale(localeChoice === 'auto' ? navigator.language : localeChoice);
 const tr = (key, values) => translate(locale, key, values);
 const symbolicLocale = () => ['en-x-upside','en-x-sga','en-x-emoji','en-x-morse','en-x-hiero','en-x-leet','en-x-binary','en-x-ai','en-x-token','sux-x-approx','en-x-hex','en-x-base64','en-x-zalgo','en-x-braille','zxx-x-silent','en-x-python','en-x-c','en-x-sql','en-GB-x-ipa','en-US-x-ipa'].includes(locale);
@@ -48,6 +64,18 @@ function element(tag, text, className) {
   if (text !== undefined) node.textContent = text;
   if (className) node.className = className;
   return node;
+}
+
+// Decorative artwork is separate from actions and carries no translated text.
+function artwork(kind, className = 'empty-art') {
+  const art = element('img', undefined, className);
+  art.src = kind === 'fridge' ? 'art-fridge.svg' : 'art-setting.svg';
+  art.alt = '';
+  art.setAttribute('aria-hidden', 'true');
+  art.width = 208;
+  art.height = 144;
+  art.decoding = 'async';
+  return art;
 }
 
 function button(text, className, action) {
@@ -65,7 +93,17 @@ function symbol(name) {
     matched: 'm5 12 5 5L19 7',
     missing: 'M7 12h10',
     globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-2.5 3-3.7 6-3.7 9s1.2 6 3.7 9c2.5-3 3.7-6 3.7-9s-1.2-6-3.7-9',
-    info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01'
+    gear: 'M10 2h4l.5 3 1.7.7 2.5-1.8 2.4 2.4-1.8 2.5.7 1.7 3 .5v3l-3 .5-.7 1.7 1.8 2.5-2.4 2.4-2.5-1.8-1.7.7-.5 3h-4l-.5-3-1.7-.7-2.5 1.8-2.4-2.4 1.8-2.5-.7-1.7-3-.5v-3l3-.5.7-1.7-1.8-2.5 2.4-2.4 2.5 1.8 1.7-.7.5-3M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+    appearance: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 3v18',
+    info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01',
+    feedback: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 4h10m-10 4h7',
+    share: 'M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2',
+    library: 'M5 4h14v16l-7-5-7 5Z',
+    shopping: 'M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2m-7 6 2 2 4-4',
+    trophy: 'M7 4h10v6a5 5 0 0 1-10 0V4Zm0 2H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 2v5m-4 0h8',
+    challenge: 'M4 7h16M4 17h16M8 3v8m8 2v8',
+    fridge: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 7h14M9 6v2m0 5v4',
+    score: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 0v8h8'
   };
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -104,7 +142,7 @@ function applyLocale() {
   document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.dataset.symbolic = String(symbolicLocale());
   const aboutButton = $('about');
-  aboutButton.replaceChildren(symbol(symbolicLocale() ? 'globe' : 'info'));
+  aboutButton.replaceChildren(symbol(symbolicLocale() ? 'globe' : 'gear'));
   let guide = document.querySelector('[data-token-guide]');
   if (locale === 'en-x-token') {
     if (!guide) {
@@ -116,7 +154,11 @@ function applyLocale() {
   } else guide?.remove();
   const set = (selector, key) => {
     const node = document.querySelector(selector);
-    node.textContent = tr(key);
+    if (node.id === 'mode-inverse' || node.id === 'mode-normal') {
+      let label=node.querySelector('.segment-label');
+      if(!label){label=element('span',undefined,'segment-label');node.replaceChildren(label);}
+      label.textContent=tr(key);
+    } else node.textContent = tr(key);
     if (node.tagName === 'BUTTON') node.setAttribute('aria-label', accessibleText(key));
   };
   const attr = (selector, name, key) => document.querySelector(selector).setAttribute(name, name === 'aria-label' ? accessibleText(key) : tr(key));
@@ -125,11 +167,19 @@ function applyLocale() {
     '.field-label':'addIngredient', '.group-header:nth-of-type(1)':'inPantry',
     '#sample':'sample', '#clear':'clear', '#mode-inverse':'missing', '#mode-normal':'available',
     '.list-heading span:first-child':'recipe', '#more':'more', '#close-dialog':'done',
-    '#tab-pantry span':'pantry', '#tab-recipes span':'recipes'
+    '#tab-pantry span':'pantry', '#tab-recipes span':'recipes',
+    '#daily-challenge span':'dailyChallenge', '#random-challenge span':'randomChallenge',
+    '#shopping-home span':'shoppingList'
   };
   // Group heading ordinal is defined by the two explicit groups, not DOM type order.
   delete controls['.group-header:nth-of-type(1)'];
   for (const [selector, key] of Object.entries(controls)) set(selector, key);
+  $('daily-challenge').setAttribute('aria-label',accessibleText('dailyChallenge'));
+  $('explore').setAttribute('aria-label',accessibleText('features'));
+  $('explore').title=tr('features');
+  $('fridges-home').setAttribute('aria-label',accessibleText('fridges'));
+  $('shopping-home').setAttribute('aria-label',accessibleText('shoppingList'));
+  $('random-challenge').setAttribute('aria-label',accessibleText('randomChallenge'));
   const group = document.querySelectorAll('.group-header');
   group[0].textContent = tr('inPantry');
   group[1].textContent = tr('filters');
@@ -137,11 +187,11 @@ function applyLocale() {
     document.querySelector('label[for="' + id + '"] span').textContent = tr(key);
   }
   for (const [selector, key] of [['#pantry-view','pantry'], ['#recipes-view','recipes'],
-    ['#add','addMatching'], ['#theme','theme'], ['#about','about'], ['.seg','ranking'],
+    ['#add','addMatching'], ['#theme','theme'], ['#about','settings'], ['.seg','ranking'],
     ['.tab-bar','sections'], ['#hero','selected']]) attr(selector,'aria-label',key);
   attr('#theme','title','theme');
-  attr('#about','title','about');
-  if (symbolicLocale()) { $('about').setAttribute('title','About / Language'); $('about').setAttribute('aria-label','About / Language'); }
+  attr('#about','title','settings');
+  if (symbolicLocale()) { $('about').setAttribute('title','Settings / Language'); $('about').setAttribute('aria-label','Settings / Language'); }
   for (const control of document.querySelectorAll('button[aria-label]')) if(symbolicLocale()) control.title=control.getAttribute('aria-label');
   attr('#search','placeholder','search');
   for (const [selector,key] of [['#search','search'],['#country','country'],['#category','meal'],['#max-time','time'],['#tab-pantry','pantry'],['#tab-recipes','recipes'],['#show-recipes','view']]) attr(selector,'aria-label',key);
@@ -247,11 +297,11 @@ const CONTENT_NOTICES = {
   ga:['Comhábhar gan aistriú','Mias gan aistriú','Méid gan aistriú','Níl roinnt oidis aistrithe. Roghnaigh Béarla chun an t-ábhar iomlán a fheiceáil.','Níl na treoracha aistrithe go hiomlán. Roghnaigh Béarla roimh chócaireacht.']
 };
 const localizedNotice=()=>CONTENT_NOTICES[content.planFor(locale).base] || null;
-const translatedOnly=()=>content.planFor(locale).mode==='translation' && !!localizedNotice();
+const translatedOnly=()=>['translation','style','symbolic'].includes(content.planFor(locale).mode) && content.planFor(locale).base!=='en' && !!localizedNotice();
 const ingredientOrdinals=new Map(data.catalog.map((item,i)=>[item.id,i+1]));
 const recipeOrdinals=new Map(data.recipes.map((item,i)=>[item.id,i+1]));
 function contentNotice(){
-  if(!translatedOnly())return content.status(locale);
+  if(!translatedOnly() || ['style','symbolic'].includes(content.planFor(locale).mode))return content.status(locale);
   return localizedNotice()[3];
 }
 function ingredientName(item) {
@@ -286,7 +336,7 @@ function localizedSearch(query,limit=12) {
   return content.searchLocalized(catalogItems,query,limit,localizedNames,catalog.search);
 }
 function originalLine(parent,value) {
-  if(!translatedOnly()&&value.display!==value.original)parent.append(element('span',value.original,'recipe-measure'));
+  if(!translatedOnly()&&!['style','symbolic'].includes(value.mode)&&value.display!==value.original)parent.append(element('span',value.original,'recipe-measure'));
   else if(value.fallback)parent.dataset.contentFallback='true';
 }
 function measureContent(item) {
@@ -316,7 +366,8 @@ function refreshContentLocale() {
     if(statusNode)statusNode.textContent=contentNotice();
     const detailsNode=$('dialog-body').dataset.recipeDetails;
     if($('dialog').open&&detailsNode){
-      const row=results.find(item=>item.recipe.id===detailsNode);
+      const row=results.find(item=>item.recipe.id===detailsNode) ||
+        (lastDetailsRow?.recipe.id===detailsNode ? engine.evaluate(lastDetailsRow.recipe,pantry) : null);
       if(row)showDetails(row,true);
     }
   });
@@ -345,6 +396,9 @@ function renderPantry() {
   const chips = $('chips');
   chips.replaceChildren();
   $('pantry-count').textContent = locale === 'en' && pantry.size === 1 ? '1 item' : tr('items', { n: pantry.size });
+  const activeFridge=stores.active();
+  $('fridges-home').querySelector('span').textContent=stores.displayName(activeFridge,tr);
+  document.querySelector('.pane-heading h1').textContent=activeFridge.name||tr('pantry');
 
   for (const id of pantry) {
     const name = ingredientName(catalog.records.get(id));
@@ -358,13 +412,18 @@ function renderPantry() {
     chip.append(element('span', name), remove);
     chips.append(chip);
   }
-  if (!pantry.size) chips.append(element('span', tr('emptyPantry'), 'empty-small'));
+  if (!pantry.size) {
+    const empty = element('div', undefined, 'pantry-empty');
+    empty.append(artwork('fridge'), element('span', tr('emptyPantry'), 'empty-small'));
+    chips.append(empty);
+  }
   $('clear').disabled = !pantry.size;
   renderSuggestions();
 }
 
 function pantryChanged() {
-  writeLocal(PANTRY_KEY, [...pantry]);
+  stores.saveActive(pantry);
+  if(stores.active().id==='default')writeLocal(PANTRY_KEY, [...pantry]);
   shown = 12;
   selectedId = null;
   renderPantry();
@@ -405,29 +464,59 @@ function openDialog() {
 }
 
 function showDetails(row, refresh=false) {
+  $('dialog').classList.remove('settings-screen');document.querySelector('.settings-back')?.remove();
+  lastDetailsRow=row;
   const recipe = row.recipe;
+  const releaseContent=['production','acceptance'].includes(globalThis.FR_CONTENT_MANIFEST?.releasePolicy);
+  const sourceNeedsReview=releaseContent&&recipe.source?.machineTranslated===true;
+  if(!refresh)globalThis.FridgeLibrary.record(recipe.id);
   const guide = globalThis.FridgeGuidance.guidanceFor(recipe,locale,recipeContent(recipe).baseText);
   const body = $('dialog-body');
   body.dataset.recipeDetails=recipe.id;
+  const score = element('div', undefined, 'detail-score');
+  const scoreVisual = element('div', undefined, 'plate-gauge');
+  scoreVisual.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))));
+  const scoreCopy = element('div', undefined, 'detail-score-copy');
+  scoreCopy.append(element('span', tr('detailScore', {a:pct(row.disappointment), b:pct(row.compatibility)})));
+  score.append(scoreVisual, scoreCopy);
   body.replaceChildren(
     element('div', countryName(recipe.country) + ' / ' + mealName(recipe.category), 'inspector-label'),
     element('h2', recipeName(recipe)),
     element('p', recipe.minutes > 0 ? tr('detailsMeta', { n: recipe.minutes, m: row.total }) : minutes(recipe.minutes) + ' · ' + tr('ingredients') + ' (' + row.total + ')'),
-    element('div', tr('detailScore', {a:pct(row.disappointment), b:pct(row.compatibility)}), 'detail-score'),
+    score,
     element('p',guide.allergyText,'recipe-allergy')
   );
+  const reportAction=button('', 'hero-action report-action',()=>showDisappointmentReport(row));
+  reportAction.dataset.reportAction='true';
+  reportAction.append(symbol('share'),element('span',tr('shareReport')));
+  const extras=element('div',undefined,'detail-extra-actions');
+  const favorite=button('', 'hero-action',()=>{
+    globalThis.FridgeLibrary.toggle(recipe.id);updateFavorite();
+  });
+  favorite.dataset.favoriteAction='true';
+  function updateFavorite(){
+    const on=globalThis.FridgeLibrary.isFavorite(recipe.id);
+    favorite.textContent=tr(on?'removeFavorite':'addFavorite');favorite.setAttribute('aria-pressed',String(on));
+  }
+  updateFavorite();
+  const missing=button(row.missing.length?tr('addMissing'):tr('noMissing'),'hero-action',()=>{
+    stores.addMissing(row.missing.map(item=>item.id));stores.openShopping(extraContext());
+  });
+  missing.disabled=!row.missing.length;missing.dataset.addMissing='true';
+  extras.append(favorite,missing,reportAction);
+  body.querySelector('.detail-score').after(extras);
   originalLine(body.querySelector('h2'),recipeContent(recipe));
   if(contentNotice())body.append(element('p',contentNotice(),'recipe-source-note'));
-  if (recipe.servings != null && String(recipe.servings).trim()) {
+  if (!sourceNeedsReview && recipe.servings != null && String(recipe.servings).trim()) {
     const servings=String(recipe.servings);
     const translated=content.localize(servings,locale,'measurement');
     if(!translatedOnly() || /^[\d\s./–-]+$/u.test(servings) || translated.translated)body.append(element('p',tr('servings')+': '+(translatedOnly()&&translated.translated?translated.display:servings)));
   }
   const amounts = new Map();
-  for (const item of recipe.measurements || recipe.ingredients) {
+  for (const item of sourceNeedsReview?[]:(recipe.measurements || recipe.ingredients)) {
     const raw = item.raw || [item.quantity, item.unit, item.note].filter(value => value != null && value !== '').join(' ');
     const localized=measureContent(item);
-    const measure=translatedOnly()?localized:localized&&localized!==raw?localized+' — '+raw:raw;
+    const measure=translatedOnly()||['style','symbolic'].includes(content.planFor(locale).mode)?localized:localized&&localized!==raw?localized+' — '+raw:raw;
     if (measure) {
       const existing = amounts.get(item.id) || [];
       existing.push(measure);
@@ -458,15 +547,19 @@ function showDetails(row, refresh=false) {
     });
     body.querySelector('.detail-score').after(jump);
   }
+  const blockedMethod=['symbolic','unsupported'].includes(content.planFor(locale).mode)
+    ||sourceNeedsReview
+    ||(releaseContent&&recipe.steps?.some(step=>content.localize(typeof step==='string'?step:step.text,locale,'step').blocked));
   const incompleteMethod=translatedOnly() && recipe.steps?.some(step=>{
     const text=typeof step==='string'?step:step.text;
     return text?.trim() && content.localize(text,locale,'step').fallback;
   });
-  if(incompleteMethod)method.append(element('p',localizedNotice()[4],'recipe-source-note'));
+  if(blockedMethod)method.append(element('p',content.cookingWarning(locale),'recipe-source-note'));
+  else if(incompleteMethod)method.append(element('p',localizedNotice()[4],'recipe-source-note'));
   else if (Array.isArray(recipe.steps) && recipe.steps.length) {
     method.append(element('p', recipe.source?.machineTranslated
       ? (locale.startsWith('zh') ? '此食谱的步骤为第三方机器翻译，请结合原始食谱核对。' : translatedOnly()?localizedNotice()[3]:'These directions are a third-party machine translation; compare with the original recipe.')
-      : tr('sourceInstructions'), 'recipe-source-note'));
+      : content.planFor(locale).mode==='style' ? content.status(locale) : tr('sourceInstructions'), 'recipe-source-note'));
     const steps = element('ol', undefined, 'recipe-steps');
     for (const step of recipe.steps) {
       const text = typeof step === 'string' ? step : step.text;
@@ -521,12 +614,15 @@ function showDetails(row, refresh=false) {
   for(const source of guide.sources) safetyLinks.append(link(source.name,source.url));
   safety.append(safetyLinks);
   body.append(method, video, safety, element('p', tr('nutrition')));
-  if(!refresh)openDialog();
+  if(!refresh){
+    if(!$('dialog').open)openDialog();
+    else {const title=body.querySelector('h2');title.id='dialog-title';title.tabIndex=-1;title.focus({preventScroll:true});body.scrollTop=0;}
+  }
 }
 
 function renderEmpty(heading, description) {
   const node = element('div', undefined, 'empty');
-  node.append(element('h3', heading), element('p', description));
+  node.append(artwork(pantry.size ? 'setting' : 'fridge'), element('h3', heading), element('p', description));
   $('hero').replaceChildren(node);
 }
 
@@ -578,7 +674,7 @@ function heroCard(row) {
     element('p', countryName(recipe.country) + ' · ' + minutes(recipe.minutes), 'meta')
   );
   const summary = element('div', undefined, 'summary-row');
-  const gauge = element('div', undefined, 'gauge');
+  const gauge = element('div', undefined, 'gauge plate-gauge');
   gauge.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))), element('span', mode === 'inverse' ? tr('missing') : tr('matched')));
   const counts = element('div', undefined, 'summary-counts');
   for (const [title, value] of [[tr('required'), row.total], [tr('missing'), row.missing.length], [tr('available'), row.matched]]) {
@@ -597,6 +693,7 @@ function selectRecipe(row) {
     showDetails(row);
     return;
   }
+  globalThis.FridgeLibrary.record(row.recipe.id);
   $('hero').replaceChildren(heroCard(row));
   $('hero').scrollTop = 0;
   for (const item of $('result-list').children) {
@@ -606,16 +703,24 @@ function selectRecipe(row) {
   }
 }
 
-function recipeCard(row) {
+function recipeCard(row, featured = false) {
   const card = button('', 'recipe-card', () => selectRecipe(row));
   const selected = row.recipe.id === selectedId;
   card.dataset.recipe = row.recipe.id;
+  card.classList.toggle('is-featured', featured);
   card.classList.toggle('is-selected', selected);
   card.setAttribute('aria-pressed', String(selected));
   const body = element('div', undefined, 'recipe-row-main');
   body.append(element('h3', recipeName(row.recipe)), element('p', countryName(row.recipe.country) + ' · ' + minutes(row.recipe.minutes)));
   const score = element('div', undefined, 'recipe-row-score');
-  score.append(element('strong', pct(activeScore(row))), element('small', tr('missingCount', {a:row.missing.length,b:row.total})));
+  if (featured) {
+    const dial = element('div', undefined, 'featured-dial');
+    dial.append(scoreRing(activeScore(row)), element('strong', pct(activeScore(row))));
+    score.append(dial, element('small', tr('missingCount', {a:row.missing.length,b:row.total})));
+    if (mode === 'inverse') score.append(element('small', tr('matched') + ' ' + pct(row.compatibility), 'featured-match'));
+  } else {
+    score.append(element('strong', pct(activeScore(row))), element('small', tr('missingCount', {a:row.missing.length,b:row.total})));
+  }
   const arrow = element('span', undefined, 'chevron');
   arrow.append(symbol('chevron'));
   card.append(body, score, arrow);
@@ -640,17 +745,21 @@ function renderResults() {
   });
   $('hero').replaceChildren();
   $('result-list').replaceChildren();
+  $('challenge-status').hidden=true;
+  $('challenge-status').textContent='';
   $('more').hidden = true;
   $('score-column').textContent = mode === 'inverse' ? tr('missing') : tr('available');
 
-  if (!pantry.size || !results.length) {
+  const isEmpty = !pantry.size || !results.length;
+  $('recipes-view').dataset.empty = String(isEmpty);
+  if (isEmpty) {
     const heading = !pantry.size ? tr('noPantry') : tr('noRecipes');
     const description = !pantry.size ? tr('addToPantry') : tr('adjust');
     $('status').textContent = description;
     renderEmpty(heading, description);
     const empty = element('div', undefined, 'empty');
-    empty.append(element('h3', heading), element('p', description));
-    if (!pantry.size) empty.append(button(tr('openPantry'), 'text-button', () => setView('pantry')));
+    empty.append(artwork('setting'), element('h3', heading), element('p', description));
+    if (!pantry.size) empty.append(button(tr('openPantry'), 'text-button', () => { setView('pantry'); $('search').focus(); }));
     $('result-list').append(empty);
     return;
   }
@@ -662,8 +771,333 @@ function renderResults() {
   selectedId = selected.recipe.id;
   $('hero').append(heroCard(selected));
   $('hero').scrollTop = 0;
-  for (const row of visible) $('result-list').append(recipeCard(row));
+  visible.forEach((row,index) => $('result-list').append(recipeCard(row,index === 0)));
   $('more').hidden = results.length <= shown;
+}
+
+
+
+function showFeatures(){
+  const body=settingsNavigation(tr('features'));
+  const main=element('div',undefined,'preference-group explore-group');
+  main.append(
+    preferenceRow('library',tr('library'),'',()=>globalThis.FridgeLibrary.open(extraContext()),'library'),
+    preferenceRow('shopping',tr('shoppingList'),'',()=>stores.openShopping(extraContext()),'shopping'),
+    preferenceRow('globe',tr('atlas'),'',()=>globalThis.FridgeAtlas.open(extraContext()),'atlas'),
+    preferenceRow('trophy',tr('achievements'),'',()=>globalThis.FridgeAchievements.open(extraContext()),'achievements'),
+    preferenceRow('challenge',tr('advancedChallenge'),'',()=>globalThis.FridgeAchievements.openAdvanced(extraContext()),'advanced'),
+    preferenceRow('fridge',tr('fridges'),stores.displayName(stores.active(),tr),()=>stores.openFridges(extraContext()),'fridges'),
+    preferenceRow('score',tr('globalDisappointment'),'',showGlobalDisappointment,'global')
+  );
+  body.append(main);
+}
+function extraNavigate(title){
+  const body=settingsNavigation(title,showFeatures);
+  const back=document.querySelector('.settings-back');
+  if(back){
+    back.setAttribute('aria-label',accessibleText('features'));
+    back.querySelector('span').textContent=tr('features');
+  }
+  return body;
+}
+function extraContext(){
+  return {
+    navigate:extraNavigate,t:tr,a:accessibleText,accessibleText,
+    el:element,button,symbol,recipes:data.recipes,countryName,recipeName,
+    ingredientName:id=>catalog.records.has(id)?ingredientName(catalog.records.get(id)):String(id),
+    pantry:()=>new Set(pantry),
+    evaluate:recipe=>engine.evaluate(recipe,pantry),
+    challengeRows:()=>{
+      const options=challengeOptions();
+      return data.recipes.filter(recipe=>(!options.country||recipe.country===options.country)&&
+        (!options.category||recipe.category===options.category)&&
+        (!options.maxMinutes||(recipe.minutes>0&&recipe.minutes<=options.maxMinutes)))
+        .map(recipe=>engine.evaluate(recipe,pantry));
+    },
+    onPantryChange:ids=>{pantry=new Set(ids);pantryChanged();},
+    openRecipe:(recipe,options={})=>{
+      const row=engine.evaluate(recipe,pantry);
+      if(options.challenge)recordChallenge(row);
+      showDetails(row);
+    }
+  };
+}
+function recordChallenge(row){
+  if(row.total<=0)return;
+  if(row.matched===0)globalThis.FridgeAchievements.record(row);
+  // Per-day recipe event identity prevents a repeated challenge from producing
+  // another global submission. A server can deduplicate but not prove the score.
+  const key=globalThis.FridgeChallenges.localDay()+'|'+row.recipe.id;
+  let event=globalEventHistory.find(item=>item.key===key);
+  if(!event){
+    const id=globalThis.crypto?.randomUUID?.();
+    if(!id)return;
+    event={key,eventId:id,scoreBasisPoints:Math.round(row.disappointment*10000),submitted:false};
+    globalEventHistory.push(event);
+    globalEventHistory=globalEventHistory.slice(-100);
+  }else{
+    globalEventHistory=globalEventHistory.filter(item=>item.key!==key);globalEventHistory.push(event);
+  }
+  latestGlobalEvent=event;writeLocal('fridge.globalEvents.v1',globalEventHistory);
+}
+function validateGlobalOrigin(value){
+  try {
+    const a=new URL(String(value).trim());
+    if(a.protocol!=='https:'||a.username||a.password||a.search||a.hash||a.pathname!=='/'||a.origin.length>256)return null;
+    return a.origin;
+  }catch{return null;}
+}
+async function globalRequest(origin,path,body){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+    const res=await fetch(origin+path,{method:body?'POST':'GET',signal:controller.signal,
+      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+      ...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.json();
+    if(!Number.isInteger(data.submissions)||data.submissions<0||
+      (data.meanDisappointmentPercent!==null&&(!Number.isFinite(data.meanDisappointmentPercent)||data.meanDisappointmentPercent<0||data.meanDisappointmentPercent>100))||
+      !Number.isFinite(data.totalDisappointmentPoints)||data.totalDisappointmentPoints<0)throw Error('Invalid aggregate');
+    return data;
+  }finally{clearTimeout(timer);}
+}
+function showGlobalDisappointment(){
+  const body=extraNavigate(tr('globalDisappointment')), rows=data.recipes.map(recipe=>engine.evaluate(recipe,pantry));
+  const index=rows.length?rows.reduce((sum,r)=>sum+r.disappointment,0)/rows.length:null;
+  const personal=element('section',undefined,'global-personal');
+  personal.append(element('h3',tr('globalPersonal')),element('strong',index===null?'—':pct(index),'global-value'),
+    element('p',tr('recipeCount',{n:rows.length}),'global-meta'));
+  const community=element('section',undefined,'global-community');
+  const title=element('h3',tr('globalCommunity')),score=element('strong','—','global-value');
+  const count=element('p',tr('globalOffline'),'global-meta'),points=element('p','','global-meta');
+  community.append(title,score,count,points);
+  const input=document.createElement('input');input.type='url';input.placeholder='https://';input.value=globalServerOrigin;
+  input.autocomplete='off';input.autocapitalize='none';input.className='global-server-input';input.setAttribute('aria-label',accessibleText('globalServer'));
+  const field=element('label',undefined,'global-field');field.append(element('span',tr('globalServer')),input);
+  const feedback=element('p','','feature-feedback-status');feedback.setAttribute('role','status');
+  const consent=element('label',undefined,'feedback-diagnostics');
+  const check=document.createElement('input');check.type='checkbox';consent.append(check,element('span',tr('globalOptIn')));
+  const note=element('p',tr('globalConsent'),'feature-privacy');
+
+  const actual=latestGlobalEvent?element('p',tr('detailScore',{a:(latestGlobalEvent.scoreBasisPoints/100)+'%',b:((10000-latestGlobalEvent.scoreBasisPoints)/100)+'%'}),'global-meta'):element('p',tr('challengeNone'),'global-meta');
+  function applyStats(data){
+    score.textContent=data.meanDisappointmentPercent===null?'—':data.meanDisappointmentPercent+'%';
+    count.textContent=tr('globalCount',{n:data.submissions});
+    points.textContent=tr('globalPoints',{n:data.totalDisappointmentPoints});
+  }
+  async function refresh(){
+    const endpoint=validateGlobalOrigin(input.value);
+    if(!endpoint){feedback.textContent=tr('globalError');return;}
+    globalServerOrigin=endpoint;writeLocal('fridge.globalServer.v1',endpoint);
+    refreshButton.disabled=true;feedback.textContent='';
+    try{applyStats(await globalRequest(endpoint,'/v1/global'));}
+    catch{feedback.textContent=tr('globalError');}
+    finally{refreshButton.disabled=false;}
+  }
+  const refreshButton=button(tr('globalRefresh'),'hero-action',refresh);
+  const submit=button(tr('globalSubmit'),'primary',async()=>{
+    const event=latestGlobalEvent,endpoint=validateGlobalOrigin(input.value);
+    if(!check.checked||!event||event.submitted||!endpoint)return;
+    submit.disabled=true;feedback.textContent='';
+    try{
+      const result=await globalRequest(endpoint,'/v1/challenge',{eventId:event.eventId,scoreBasisPoints:event.scoreBasisPoints});
+      event.submitted=true;writeLocal('fridge.globalEvents.v1',globalEventHistory);
+      applyStats(result);feedback.textContent=tr('globalSent');
+    }catch{feedback.textContent=tr('globalError');}
+    finally{updateSubmit();}
+  });
+  function updateSubmit(){submit.disabled=!check.checked||!latestGlobalEvent||latestGlobalEvent.submitted||!validateGlobalOrigin(input.value);}
+  check.addEventListener('change',updateSubmit);input.addEventListener('input',updateSubmit);updateSubmit();
+  const settings=element('section',undefined,'global-connection');
+  settings.append(field,refreshButton,note,consent,actual,submit,feedback);
+  body.append(personal,community,settings);
+}
+
+function challengeOptions() {
+  return {country:$('country').value,category:$('category').value,maxMinutes:Number($('max-time').value)||0};
+}
+function openChallenge(kind) {
+  // An empty pantry has a mathematically valid 0% match for every recipe
+  // with ingredients. The ordinary catalog's existing empty state is unchanged.
+  const source=data.recipes;
+  const eligible=pantry.size?results:engine.challengeRows(source,pantry,challengeOptions());
+  const picker=globalThis.FridgeChallenges;
+  const row=kind==='daily'?picker.daily(eligible):picker.random(eligible,lastChallengeId);
+  const notice=$('challenge-status');
+  if(!row){notice.textContent=tr('challengeNone');notice.hidden=false;return;}
+  notice.hidden=true;
+  if(kind==='random') lastChallengeId=row.recipe.id;
+  recordChallenge(row);
+  showDetails(row);
+}
+function reportValues(row) {
+  const owned=[...pantry].map(id=>ingredientName(catalog.records.get(id))).filter(Boolean);
+  return {
+    name:recipeName(row.recipe),missing:pct(row.disappointment),matched:pct(row.compatibility),
+    pantry:owned, count:tr('missingCount',{a:row.missing.length,b:row.total})
+  };
+}
+function reportText(values) {
+  return ['Fridge of Disappointment',tr('shareReport'),values.name,
+    tr('detailScore',{a:values.missing,b:values.matched}),values.count,
+    tr('reportIngredients')+': '+(values.pantry.join(' · ')||tr('none')),
+    'https://github.com/nocoe-ohayo/fridge-of-disappointment'].join('\n');
+}
+function wrappedLines(ctx,text,width){
+  const out=[];let line='';
+  let parts;
+  try{parts=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(String(text))].map(s=>s.segment);}
+  catch{parts=Array.from(String(text));}
+  for(const part of parts){
+    if(part==='\n'){out.push(line);line='';continue;}
+    if(line&&ctx.measureText(line+part).width>width){out.push(line.trim());line=part.trimStart();}
+    else line+=part;
+  }
+  if(line)out.push(line.trim());
+  return out;
+}
+function makeReportCanvas(values) {
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return null;
+  const font='-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif';
+  const width=900,pad=64,max=width-pad*2;
+  ctx.font='600 54px '+font;
+  const name=wrappedLines(ctx,values.name,max);
+  ctx.font='400 34px '+font;
+  const pantryLines=wrappedLines(ctx,values.pantry.join(' · ')||tr('none'),max);
+  // A shared image stays legible; copy report has the whole inventory.
+  const maxPantryLines=12;
+  const truncated=pantryLines.length>maxPantryLines;
+  const visible=pantryLines.slice(0,maxPantryLines);
+  const titleY=560, pantryY=titleY+name.length*65+155;
+  canvas.width=width;canvas.height=pantryY+visible.length*47+(truncated?47:0)+125;
+  const grad=ctx.createLinearGradient(0,0,width,canvas.height);
+  grad.addColorStop(0,'#214c65');grad.addColorStop(1,'#0f283d');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,width,canvas.height);
+  ctx.textBaseline='top';
+  ctx.fillStyle='#c4dfe9';ctx.font='500 29px '+font;
+  ctx.fillText('Fridge of Disappointment',pad,57,max);
+  ctx.fillStyle='#f7fbfe';ctx.font='600 41px '+font;
+  const label=wrappedLines(ctx,tr('shareReport'),max);
+  label.slice(0,2).forEach((l,i)=>ctx.fillText(l,pad,105+i*47,max));
+  const cx=width/2,cy=345,r=126;
+  ctx.strokeStyle='rgba(198,231,247,.28)';ctx.lineWidth=12;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+  const matchedFraction=Number(values.matched.replace('%',''))/100;
+  if(matchedFraction>0){ctx.strokeStyle='#bdeefa';ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*matchedFraction);ctx.stroke();}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 84px '+font;ctx.fillStyle='#ffffff';ctx.fillText(values.matched,cx,cy-15);
+  ctx.font='500 28px '+font;ctx.fillStyle='#c4dfe9';ctx.fillText(tr('matched'),cx,cy+62,225);
+  ctx.textAlign='start';ctx.textBaseline='top';ctx.fillStyle='#f7fbfe';ctx.font='600 54px '+font;
+  name.forEach((l,i)=>ctx.fillText(l,pad,titleY+i*65,max));
+  ctx.fillStyle='#c4dfe9';ctx.font='400 33px '+font;
+  ctx.fillText(tr('detailScore',{a:values.missing,b:values.matched}),pad,titleY+name.length*65+12,max);
+  ctx.fillText(values.count,pad,titleY+name.length*65+57,max);
+  ctx.fillStyle='#f7fbfe';ctx.font='600 35px '+font;ctx.fillText(tr('reportIngredients'),pad,pantryY-55,max);
+  ctx.fillStyle='#c4dfe9';ctx.font='400 34px '+font;
+  visible.forEach((l,i)=>ctx.fillText(l,pad,pantryY+i*47,max));
+  if(truncated)ctx.fillText(tr('more')+' …',pad,pantryY+visible.length*47,max);
+  ctx.strokeStyle='rgba(198,231,247,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,canvas.height-84);ctx.lineTo(width-pad,canvas.height-84);ctx.stroke();
+  ctx.font='500 22px '+font;ctx.fillStyle='#c4dfe9';ctx.fillText('github.com/nocoe-ohayo/fridge-of-disappointment',pad,canvas.height-58,max);
+  return canvas;
+}
+async function copyLocalText(text,status,container) {
+  try{
+    if(navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      status.textContent=tr('copied');return true;
+    }
+  }catch{}
+  container?.querySelectorAll('.copy-fallback').forEach(node=>node.remove());
+  const field=document.createElement('textarea');
+  field.className='copy-fallback';field.value=text;field.readOnly=true;
+  field.setAttribute('aria-label',tr('copyReport'));
+  container?.append(field);field.select();
+  try{
+    if(document.execCommand('copy')){field.remove();status.textContent=tr('copied');return true;}
+  }catch{}
+  field.focus();field.select();return false;
+}
+function showDisappointmentReport(row) {
+  const body=$('dialog-body'),dialog=$('dialog');
+  delete body.dataset.recipeDetails;
+  dialog.classList.remove('settings-screen');
+  const heading=element('h2',tr('shareReport'));heading.id='dialog-title';heading.tabIndex=-1;
+  const values=reportValues(row),text=reportText(values),canvas=makeReportCanvas(values);
+  body.replaceChildren(heading);
+  if(canvas){canvas.className='report-image';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',text);body.append(canvas);}
+  else body.append(element('p',text,'report-text'));
+  const controls=element('div',undefined,'feature-button-group');
+  const status=element('p','','feature-feedback-status');status.setAttribute('role','status');
+  const copy=button(tr('copyReport'),'hero-action',()=>copyLocalText(text,status,body));copy.dataset.copyReport='true';
+  controls.append(copy);
+  if(canvas){
+    const save=button(tr('saveReport'),'primary',()=>{
+      const a=document.createElement('a');a.download='fridge-disappointment-report.png';a.href=canvas.toDataURL('image/png');
+      if(globalThis.FridgeAndroidReport?.save(a.href))return;
+      // Web Share is only invoked on this explicit user click.
+      if(reportFile&&typeof navigator.share==='function'&&navigator.canShare?.({files:[reportFile]})){
+        navigator.share({files:[reportFile],title:'Fridge of Disappointment'}).catch(error=>{
+          if(error?.name!=='AbortError'){document.body.append(a);a.click();a.remove();}
+        });
+      }else{document.body.append(a);a.click();a.remove();}
+    });
+    save.dataset.saveReport='true';controls.append(save);
+    let reportFile;
+    if(canvas.toBlob&&typeof File==='function')canvas.toBlob(blob=>{
+      if(blob)reportFile=new File([blob],'fridge-disappointment-report.png',{type:'image/png'});
+    },'image/png');
+  }
+  const back=button(tr('closeReport'),'text-button',()=>{
+    showDetails(row,true);
+    const title=body.querySelector('h2');title.id='dialog-title';title.tabIndex=-1;title.focus({preventScroll:true});body.scrollTop=0;
+  });
+  controls.append(back);body.append(controls,status);
+  body.scrollTop=0;heading.focus({preventScroll:true});
+}
+function showFeedback(){
+  const body=settingsNavigation(tr('feedbackTitle'),showSettings);
+  const wrap=element('div',undefined,'feedback-box');
+  const note=element('p',tr('feedbackPrivacy'),'feature-privacy');
+  const textarea=document.createElement('textarea');textarea.className='feedback-input';
+  textarea.setAttribute('aria-label',accessibleText('feedbackPlaceholder'));
+  textarea.placeholder=tr('feedbackPlaceholder');textarea.maxLength=2000;textarea.rows=6;textarea.value=feedbackDraft;
+  textarea.addEventListener('input',()=>{feedbackDraft=textarea.value;copy.disabled=!feedbackDraft.trim();refreshIssue();});
+  const diagnostics=element('label',undefined,'feedback-diagnostics');
+  const check=document.createElement('input');check.type='checkbox';check.checked=feedbackWithDiagnostics;
+  check.addEventListener('change',()=>{feedbackWithDiagnostics=check.checked;refreshIssue();});
+  diagnostics.append(check,element('span',tr('feedbackDiagnostics')));
+  const status=element('p','','feature-feedback-status');status.setAttribute('role','status');
+  const feedbackText=()=>{
+    const lines=[feedbackDraft.trim()];
+    if(check.checked)lines.push('',tr('version')+': '+VERSION,tr('language')+': '+currentLanguageName());
+    return lines.join('\n');
+  };
+  const copy=button(tr('copyFeedback'),'hero-action',()=>{
+    if(!feedbackDraft.trim())return;
+    copyLocalText(feedbackText(),status,wrap);
+  });
+  copy.disabled=!feedbackDraft.trim();copy.dataset.copyFeedback='true';
+  const issues=link(tr('openIssues'),ISSUES);issues.className='feedback-issues primary';issues.dataset.openIssues='true';
+  function refreshIssue(){
+    const draft=feedbackDraft.trim();
+    if(!draft){issues.href=ISSUES;issues.setAttribute('aria-disabled','true');issues.dataset.prefilled='false';status.textContent='';return;}
+    issues.removeAttribute('aria-disabled');
+    const title=Array.from(draft.split(/\r?\n/).find(line=>line.trim())?.trim()||'').slice(0,70).join('');
+    const url=new URL(ISSUES);
+    url.searchParams.set('title',title);
+    url.searchParams.set('body',feedbackText());
+    // Long feedback uses copy plus the blank issue composer. A GET request
+    // has a practical length limit; never silently truncate the actual report.
+    issues.href=url.href.length<=7000?url.href:ISSUES;
+    issues.dataset.prefilled=String(url.href.length<=7000);
+    status.textContent=url.href.length<=7000?'':tr('copyFeedback')+' → '+tr('openIssues');
+  }
+  issues.addEventListener('click',event=>{
+    if(!feedbackDraft.trim()){event.preventDefault();textarea.focus();return;}
+    if(issues.dataset.prefilled==='false')copyLocalText(feedbackText(),status,wrap);
+  });
+  refreshIssue();
+  wrap.append(note,textarea,diagnostics,issues,copy,status);body.append(wrap);
 }
 
 function changeLocale(next) {
@@ -672,7 +1106,7 @@ function changeLocale(next) {
   applyLocale();
   renderPantry();
   renderResults();
-  showAbout(true);
+  showLanguagePicker();
   refreshContentLocale();
 }
 
@@ -693,6 +1127,8 @@ function showKunChoice() {
 }
 function chooseKun(value) {
   kunMode=value;
+  kunPromptSeen=true;
+  writeLocal('fridge.kunPromptSeen',true);
   writeLocal('fridge.kun',value);
   changeLocale('zh-Hans');
   const body=$('dialog-body');
@@ -704,7 +1140,7 @@ function chooseKun(value) {
   illustration.src=value?'kun-welcome.svg':'kun-exile.svg';
   illustration.alt=value?'原创篮球梗图：举球庆祝，彩纸飞舞':'原创篮球梗图：抱球震惊，红色警戒线';
   const caption=element('p',value?'iKun 入门考核通过，坤门永存！':'纯玩梗啦，别当真。简体中文照常使用。');
-  const proceed=button('继续','primary',()=>showAbout(true));
+  const proceed=button('继续','primary',()=>showLanguagePicker());
   proceed.dataset.kunContinue='true';
   body.replaceChildren(heading,illustration,caption,proceed);
   $('dialog-body').scrollTop=0;
@@ -720,7 +1156,7 @@ function showParodyNotice(next) {
   const chinese = element('p', '本语言为原创虚构风格戏仿，不代表任何真实个人、机构、国籍或群体，与相关主体无官方关联或背书，也不是真实新闻或赛事报道。无意贬低或冒犯任何人。你可以随时切回其他语言。');
   const accept = button('Continue / 继续', 'primary', () => changeLocale(next));
   accept.dataset.confirmLocale = 'true';
-  const cancel = button('Cancel / 取消', 'text-button', () => showAbout(true));
+  const cancel = button('Cancel / 取消', 'text-button', () => showLanguagePicker());
   cancel.dataset.cancelLocale = 'true';
   if(next === 'en-x-xqc') {
     const warning = element('p','Content notice / 内容提示：This fictional streamer-style parody includes mild profanity and exaggerated, urgent demands. 本语言为虚构主播式戏仿，含轻度粗口和夸张的催工语气。');
@@ -730,125 +1166,119 @@ function showParodyNotice(next) {
   heading.focus({ preventScroll:true });
 }
 
-function showAbout(refresh = false) {
-  const body = $('dialog-body');
+function settingsNavigation(title, backAction=null){
+  const dialog=$('dialog'),body=$('dialog-body');
+  dialog.classList.add('settings-screen');
   delete body.dataset.recipeDetails;
-  body.replaceChildren(
-    element('h2', 'Fridge of Disappointment'),
-    element('p', tr('version') + ' ' + VERSION),
-    element('p', tr('aboutText')),
-    element('p', tr('data') + ': ' + data.source.name + ' ' + data.source.version + '. ' + data.source.attribution + '. ' + data.source.license + '.')
-  );
-  if(contentNotice()){const note=element('p',contentNotice(),'recipe-source-note');note.dataset.contentStatus='true';body.append(note);}
-  for (const source of data.sources || []) {
-    if (source.url === data.source.url) continue;
-    body.append(element('p', [source.name, source.attribution, source.license, source.url].filter(Boolean).join(' · '), 'recipe-source-note'));
+  document.querySelector('.settings-back')?.remove();
+  if(backAction){
+    const back=button('', 'settings-back',backAction);
+    back.setAttribute('aria-label',tr('settings'));
+    const icon=symbol('chevron');icon.classList.add('settings-back-icon');
+    back.append(icon,element('span',tr('settings')));
+    dialog.querySelector('.dialog-header').prepend(back);
   }
-  const links = element('div', undefined, 'links');
-  links.append(link(tr('dataset'), data.source.url), link(tr('license'), data.source.licenseUrl), link(tr('updates'), RELEASES));
-  const languageRow = element('label', undefined, 'setting-row language-row');
-  const caption = element('span', undefined, 'language-caption');
-  caption.append(symbol('globe'), element('span', tr('language')));
-  languageRow.append(caption);
-  const picker = document.createElement('select');
-  picker.dataset.localePicker = 'true';
-  picker.setAttribute('aria-label',accessibleText('language'));
-  picker.title='Language';
-  const searchBar = element('div', undefined, 'language-search-bar');
-  const searchField = element('div', undefined, 'language-search-field');
-  searchField.append(symbol('search'));
-  const languageSearch = document.createElement('input');
-  languageSearch.type = 'search';
-  languageSearch.className = 'language-search';
-  languageSearch.dataset.localeSearch = 'true';
-  languageSearch.setAttribute('aria-label','Search languages');
-  languageSearch.placeholder = 'Search languages';
-  languageSearch.autocomplete = 'off';
-  languageSearch.spellcheck = false;
-  const populateLanguages = () => {
-    const query = languageSearch.value.trim();
-    picker.replaceChildren();
-    if (query) {
-      const prompt = new Option('Select language','');
-      prompt.disabled = true;
-      picker.append(prompt);
-    }
-    for (const id of languageOrder) {
-      if (!query || matchesLocale(id, query)) {
-        const option = new Option(LOCALE_NAMES[id],id);
-        if (id.endsWith('-x-nacho')) option.dataset.featured = 'true';
-        picker.append(option);
-      }
-      if (id === 'en' && (!query || 'system default auto'.includes(query.toLowerCase()))) {
-        picker.append(new Option(tr('system'),'auto'));
-      }
-    }
-    if (query && picker.options.length === 1) picker.options[0].textContent = 'No languages found';
-    picker.value = query ? '' : (localeChoice in LOCALE_NAMES ? localeChoice : 'auto');
-    picker.dataset.featured = String(picker.value.endsWith('-x-nacho'));
-  };
-  const clearSearch = button('', 'language-clear', () => {
-    languageSearch.value = '';
-    populateLanguages();
-    syncSearch();
-    languageSearch.focus();
-  });
-  clearSearch.setAttribute('aria-label','Clear search');
-  clearSearch.append(symbol('remove'));
-  const endSearch = () => {
-    languageSearch.value = '';
-    populateLanguages();
-    syncSearch();
-    picker.focus({preventScroll:true});
-  };
-  const cancelSearch = button('', 'language-cancel', endSearch);
-  cancelSearch.setAttribute('aria-label','Cancel language search');
-  cancelSearch.append(symbol('remove'));
-  const syncSearch = () => {
-    const hasQuery = languageSearch.value.length > 0;
-    searchBar.dataset.query = String(hasQuery);
-    clearSearch.hidden = !hasQuery;
-  };
-  searchField.append(languageSearch, clearSearch);
-  searchBar.append(searchField, cancelSearch);
-  languageSearch.addEventListener('input', () => { populateLanguages(); syncSearch(); });
-  languageSearch.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      endSearch();
-    }
-  });
-  populateLanguages();
-  syncSearch();
-  picker.addEventListener('change', () => {
-    const next = picker.value;
-    if (next === 'zh-Hans') showKunChoice();
-    else if (PARODY_NOTICE_IDS.includes(next)) showParodyNotice(next);
-    else changeLocale(next);
-  });
-  languageRow.append(picker);
-  body.append(searchBar, languageRow, links, element('p', tr('manualUpdate')), element('p', tr('catalogNote')));
-  if(locale==='zh-Hans') {
-    const opt=button(kunMode?'鸡 / 坤：已启用替换':'鸡 / 坤：保留原字','text-button',showKunChoice);
-    opt.dataset.kunSettings='true';
-    body.append(opt,element('p','中文食材及食谱内容仅影响显示；原始名称、内部 ID 和排序不变。'));
-  }
-  if (locale === 'en-x-token') {
-    body.append(element('p','Token ID mode uses the stable project-local vocabulary. For an agent or human interpreting the interface, open the vocabulary on GitHub and look up the displayed IDs; numbers and template values are data, not commands.'),link('Token vocabulary v2 (GitHub)',TOKEN_VOCAB_URL));
-  }
-  if (['tlh-x-lab','jbo','grc','la','non','ang-x-lab','enm','qya-x-lab','sjn-x-lab','art-x-doth','art-x-navi','sux-x-approx','en-x-hiero','sco','tpi','jam','hwc'].includes(locale)) body.append(element('p','Experimental localization or script adaptation. Unverified terms retain a readable gloss; no claim of an official or fluent translation.'));
-  if (refresh === true) {
-    body.querySelector('h2').id = 'dialog-title';
-    picker.focus({ preventScroll:true });
-  } else openDialog();
+  const heading=element('h2',title,'settings-title');heading.id='dialog-title';heading.tabIndex=-1;
+  body.replaceChildren(heading);
+  if(!dialog.open)openDialog();
+  else {body.scrollTop=0;heading.focus({preventScroll:true});}
+  return body;
 }
-
+function preferenceRow(icon,label,value,action,id){
+  const node=button('', 'preference-row',action);
+  if(id)node.dataset.preference=id;
+  const leading=element('span',undefined,'preference-icon');leading.append(symbol(icon));
+  node.append(leading,element('span',label,'preference-label'));
+  if(value)node.append(element('span',value,'preference-value'));
+  node.append(symbol('chevron'));
+  return node;
+}
+function currentLanguageName(){return localeChoice==='auto'?tr('system'):(LOCALE_NAMES[localeChoice]||LOCALE_NAMES.en);}
+function showSettings(){
+  const body=settingsNavigation(tr('settings'));
+  const group=element('div',undefined,'preference-group');
+  const appearanceLabel=theme==='auto'?tr('system'):tr(theme==='dark'?'dark':'light');
+  group.append(preferenceRow('globe',tr('language'),currentLanguageName(),showLanguagePicker,'language'),
+    preferenceRow('appearance',tr('appearance'),appearanceLabel,showAppearance,'appearance'));
+  body.append(group);
+  if(locale==='zh-Hans'){
+    const extras=element('div',undefined,'preference-group');
+    const row=preferenceRow('gear','鸡 / 坤',kunMode?'已启用':'未启用',()=>{
+      kunMode=!kunMode;kunPromptSeen=true;
+      writeLocal('fridge.kun',kunMode);writeLocal('fridge.kunPromptSeen',true);
+      renderPantry();renderResults();showSettings();refreshContentLocale();
+    },'kun');
+    row.dataset.kunSettings='true';extras.append(row);body.append(extras);
+  }
+  const aboutGroup=element('div',undefined,'preference-group');
+  aboutGroup.append(preferenceRow('feedback',tr('feedback'),'',showFeedback,'feedback'),
+    preferenceRow('info',tr('about'),'',showAboutDetails,'about'));body.append(aboutGroup);
+  body.append(element('p','Fridge of Disappointment · '+VERSION,'settings-version'));
+}
+function showAppearance(){
+  const body=settingsNavigation(tr('appearance'),showSettings);
+  const group=element('div',undefined,'preference-group');
+  for(const [value,key] of [['auto','system'],['light','light'],['dark','dark']]){
+    const row=button('', 'preference-choice',()=>{theme=value;writeLocal('fridge.theme',theme);applyTheme();showAppearance();});
+    row.dataset.themeChoice=value;row.setAttribute('aria-pressed',String(theme===value));
+    row.append(element('span',tr(key)));
+    if(theme===value)row.append(symbol('matched'));
+    group.append(row);
+  }
+  body.append(group);
+}
+function showLanguagePicker(){
+  const body=settingsNavigation(tr('language'),showSettings);
+  const searchBar=element('div',undefined,'language-search-bar');
+  const field=element('div',undefined,'language-search-field');field.append(symbol('search'));
+  const input=document.createElement('input');
+  input.type='search';input.className='language-search';input.dataset.localeSearch='true';
+  input.setAttribute('aria-label',tr('searchLanguages'));input.placeholder=tr('searchLanguages');input.autocomplete='off';input.spellcheck=false;
+  const list=element('div',undefined,'preference-group language-choices');list.dataset.localePicker='true';list.setAttribute('aria-label',accessibleText('language'));
+  const populate=()=>{
+    const q=input.value.trim();list.replaceChildren();
+    for(const id of ['en','auto',...languageOrder.slice(1)]){
+      if(q&&(id==='auto'?!('system default auto '+tr('system')).toLowerCase().includes(q.toLowerCase()):!matchesLocale(id,q)))continue;
+      const active=(localeChoice===id),title=id==='auto'?tr('system'):LOCALE_NAMES[id];
+      const row=button('', 'preference-choice',()=>{if(id==='zh-Hans'&&!kunPromptSeen)showKunChoice();else if(id!=='zh-Hans'&&PARODY_NOTICE_IDS.includes(id))showParodyNotice(id);else changeLocale(id);});
+      row.dataset.localeId=id;row.setAttribute('aria-pressed',String(active));
+      if(id.endsWith('-x-nacho'))row.dataset.featured='true';
+      row.append(element('span',title));if(active)row.append(symbol('matched'));list.append(row);
+    }
+    if(!list.children.length){const p=element('p',tr('noLanguages'),'language-empty');p.dataset.noLanguages='true';list.append(p);}
+    searchBar.dataset.query=String(!!q);clear.hidden=!q;
+  };
+  const clear=button('', 'language-clear',()=>{input.value='';populate();input.focus();});
+  clear.setAttribute('aria-label',tr('clearSearch'));clear.append(symbol('remove'));
+  const cancel=button('', 'language-cancel',()=>{input.value='';populate();input.blur();});
+  cancel.setAttribute('aria-label',tr('cancelSearch'));cancel.append(symbol('remove'));
+  field.append(input,clear);searchBar.append(field,cancel);body.append(searchBar,list);
+  input.addEventListener('input',populate);
+  input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();input.value='';populate();input.blur();}});
+  populate();
+  if(contentNotice()){const note=element('p',contentNotice(),'recipe-source-note');note.dataset.contentStatus='true';body.append(note);}
+}
+function showAboutDetails(){
+  const body=settingsNavigation(tr('about'),showSettings);
+  const information=element('div',undefined,'preference-group about-information');
+  information.append(element('h3','Fridge of Disappointment'),element('p',tr('version')+' '+VERSION),element('p',tr('aboutText')),
+    element('p',tr('data')+': '+data.source.name+' '+data.source.version+'. '+data.source.attribution+'. '+data.source.license+'.'));
+  for(const source of data.sources||[])if(source.url!==data.source.url)information.append(element('p',[source.name,source.attribution,source.license,source.url].filter(Boolean).join(' · '),'recipe-source-note'));
+  const links=element('div',undefined,'links');links.append(link(tr('dataset'),data.source.url),link(tr('license'),data.source.licenseUrl),link(tr('updates'),RELEASES));
+  information.append(links,element('p',tr('manualUpdate')),element('p',tr('catalogNote')));
+  if(locale==='en-x-token')information.append(link('Token vocabulary v2 (GitHub)',TOKEN_VOCAB_URL));
+  body.append(information);
+}
 function bindEvents() {
   $('tab-pantry').onclick = () => setView('pantry');
   $('tab-recipes').onclick = () => setView('recipes');
   $('show-recipes').onclick = () => setView('recipes');
   setView(pantry.size ? 'recipes' : 'pantry');
+  $('explore').onclick = showFeatures;
+  $('fridges-home').onclick = () => stores.openFridges(extraContext());
+  $('shopping-home').onclick = () => stores.openShopping(extraContext());
+  $('daily-challenge').onclick = () => openChallenge('daily');
+  $('random-challenge').onclick = () => openChallenge('random');
   $('theme').onclick = () => {
     theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     writeLocal('fridge.theme', theme);
@@ -879,6 +1309,7 @@ function bindEvents() {
   $('more').onclick = () => { shown += 12; renderResults(); };
   $('close-dialog').onclick = () => $('dialog').close();
   $('dialog').addEventListener('close', () => {
+    $('dialog').classList.remove('settings-screen');document.querySelector('.settings-back')?.remove();
     if (dialogOpener?.isConnected) dialogOpener.focus({ preventScroll: true });
   });
   systemTheme.addEventListener?.('change', applyTheme);
@@ -888,7 +1319,7 @@ function bindEvents() {
       $('search').focus();
     }
   });
-  $('about').onclick = showAbout;
+  $('about').onclick = showSettings;
 }
 
 applyTheme();

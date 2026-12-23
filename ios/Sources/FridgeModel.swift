@@ -24,7 +24,16 @@ final class FridgeModel: ObservableObject {
     private let defaults=UserDefaults.standard
     private var localizedSearchCacheKey=""
     private var localizedSearchCache:[String:[String]]=[:]
-    private let content=ContentLocalizer(directory:Bundle.main.resourceURL?.appendingPathComponent("content-locales",isDirectory:true))
+    // Debug builds can inspect experimental packs in private QA. Release builds
+    // never read an unreviewed translation pack even if it is accidentally bundled.
+    private let content:ContentLocalizer = {
+        let dir=Bundle.main.resourceURL?.appendingPathComponent("content-locales",isDirectory:true)
+        #if DEBUG
+        return ContentLocalizer(directory:dir,allowUnreviewed:true)
+        #else
+        return ContentLocalizer(directory:dir)
+        #endif
+    }()
     private static func read<T:Decodable>(_ name:String,as type:T.Type)->T? {
         guard let url=Bundle.main.url(forResource:name,withExtension:"json"),let bytes=try? Data(contentsOf:url) else{return nil}
         return try? JSONDecoder().decode(type,from:bytes)
@@ -36,7 +45,7 @@ final class FridgeModel: ObservableObject {
         let d=catalog ?? CatalogData(source:SourceInfo(name:"UniTools World Recipes",version:"2.0.0",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",attribution:"UniTools",url:"https://theunitools.com/en/data"),sources:nil,recipes:[],catalog:[])
         let l=locales ?? Localizations(options:[],dictionaries:[:],countryLabels:[:],chineseIngredients:[:],chineseRecipes:[:],inputAliases:[:])
         data=d;localization=l;index=CatalogIndex(d.catalog,aliases:l.inputAliases)
-        var middle=l.options.filter{!["en","zh-Hans","zh-Hant"].contains($0.id)};middle.shuffle()
+        let middle=l.options.filter{!["en","zh-Hans","zh-Hant"].contains($0.id)}
         languageOrder=l.options.filter{$0.id=="en"}+[.system]+middle+l.options.filter{$0.id=="zh-Hans"}+l.options.filter{$0.id=="zh-Hant"}
         let stored=Set(UserDefaults.standard.stringArray(forKey:"fridge.pantry.v1") ?? []).intersection(d.catalog.map(\.id))
         pantry=stored

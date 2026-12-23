@@ -1,0 +1,29 @@
+/* Shared theme tokens; neutral list surfaces instead of nested decoration. */
+.fridge-library { display:grid; gap:var(--space-24); min-width:0; }
+.fridge-library-section { display:grid; gap:var(--space-8); min-width:0; }
+.fridge-library-header { display:flex; align-items:center; gap:var(--space-8); flex-wrap:wrap; }
+.fridge-library-header h3 { margin:0; font-size:var(--type-17); color:var(--text); line-height:1.35; overflow-wrap:anywhere; }
+.fridge-library-header h3:focus-visible { outline:var(--focus-width) solid var(--focus); }
+.fridge-library-count { color:var(--secondary); font-size:var(--type-13); font-variant-numeric:tabular-nums; }
+.fridge-library-clear { margin-inline-start:auto; min-height:var(--target-touch); }
+.fridge-library-list { list-style:none; margin:0; padding:0; overflow:hidden; border:var(--hairline) solid var(--studio-border); background:var(--surface); border-radius:var(--radius-12); }
+.fridge-library-row { display:flex; align-items:stretch; min-width:0; }
+.fridge-library-row + .fridge-library-row { border-top:var(--hairline) solid var(--separator); }
+.fridge-library-recipe { border:0; background:transparent; color:var(--text); text-align:start; flex:1; min-width:0; min-height:var(--target-touch); display:flex; align-items:center; justify-content:space-between; gap:var(--space-12); padding:var(--space-12) var(--space-16); font:inherit; }
+.fridge-library-name { display:grid; gap:var(--space-4); min-width:0; flex:1; overflow-wrap:anywhere; }
+.fridge-library-title { font-size:var(--type-15); font-weight:600; line-height:1.35; }
+.fridge-library-meta { color:var(--secondary); font-size:var(--type-13); line-height:1.4; }
+.fridge-library-recipe svg { width:var(--icon-small); height:var(--icon-small); flex:none; stroke:var(--secondary); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.fridge-library-star { border:0; border-inline-start:var(--hairline) solid var(--separator); border-radius:0; background:transparent; color:var(--secondary); display:grid; place-items:center; flex:none; min-width:var(--target-touch); min-height:var(--target-touch); padding:var(--space-8); }
+.fridge-library-star[aria-pressed="true"] { color:var(--accent); }
+.fridge-library-star svg { width:var(--icon-size); height:var(--icon-size); stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; fill:none; }
+.fridge-library-star svg[data-filled="true"] { fill:currentColor; }
+.fridge-library-recipe:active,.fridge-library-star:active { background:var(--pressed-fill); }
+.fridge-library-recipe:focus-visible,.fridge-library-star:focus-visible { outline:var(--focus-width) solid var(--focus); outline-offset:calc(-1 * var(--focus-width)); }
+.fridge-library-empty { margin:0; padding:var(--space-16); border:var(--hairline) solid var(--studio-border); border-radius:var(--radius-12); background:var(--surface); color:var(--secondary); font-size:var(--type-15); line-height:1.5; }
+.fridge-library-confirm { padding:var(--space-12); border:var(--hairline) solid var(--studio-border); border-radius:var(--radius-12); background:var(--surface); }
+.fridge-library-confirm p { margin:0 0 var(--space-12); overflow-wrap:anywhere; }
+.fridge-library-confirm-actions { display:grid; gap:var(--space-8); grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fridge-library-confirm-actions button,.fridge-library-more { min-height:var(--target-touch); overflow-wrap:anywhere; margin:0; }
+@media (hover:hover) { .fridge-library-recipe:hover,.fridge-library-star:hover { background:var(--control); } }
+@media (forced-colors:active) { .fridge-library-list,.fridge-library-empty,.fridge-library-confirm { border:var(--metric-1) solid CanvasText; } }
