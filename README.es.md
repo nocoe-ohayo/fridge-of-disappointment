@@ -53,7 +53,7 @@ Inglés al iniciar por primera vez; lista de idiomas con búsqueda, inglés al p
 
 ## Colabora con las traducciones
 
-¡Se agradecen todas las contribuciones a las traducciones! Invitamos especialmente a hablantes nativos a revisar la interfaz, los nombres de platos e ingredientes, las cantidades y las instrucciones. Abre una [incidencia](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) o un pull request con el idioma, el texto original y la traducción propuesta. Mantén fielmente las cantidades, temperaturas, tiempos de cocción e información sobre alérgenos.
+¡Se agradecen todas las contribuciones a las traducciones! Invitamos especialmente a hablantes nativos a revisar la interfaz, los nombres de platos e ingredientes, las cantidades y las instrucciones. Abre una [incidencia](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) o un pull request con el idioma, el texto original y la traducción propuesta. Mantén fielmente las cantidades, temperaturas, tiempos de cocción e información sobre alérgenos.
 
 ## Desarrollo
 

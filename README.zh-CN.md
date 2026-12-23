@@ -62,7 +62,7 @@ Windows 程序尚未进行 Authenticode 代码签名。Android 发行版本采�
 
 ## 欢迎贡献翻译
 
-欢迎大家多多贡献翻译！尤其欢迎母语者帮忙校对界面文案、菜名、食材、用量和制作方法。可以提交 [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) 或 Pull Request，附上语言、原文及建议译文；请确保用量、温度、烹饪时间和过敏原信息与原文一致。
+欢迎大家多多贡献翻译！尤其欢迎母语者帮忙校对界面文案、菜名、食材、用量和制作方法。可以提交 [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) 或 Pull Request，附上语言、原文及建议译文；请确保用量、温度、烹饪时间和过敏原信息与原文一致。纠错和认领审核批次请见[翻译贡献指南](CONTRIBUTING.md#翻译校对)。
 
 ## 开发
 

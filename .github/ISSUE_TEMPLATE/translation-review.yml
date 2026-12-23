@@ -1,0 +1,58 @@
+name: Volunteer to review translations / 认领翻译校对
+description: Offer to review a language or a manageable translation batch.
+title: "[Translation review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome fluent speakers, especially people familiar with cooking terminology.
+        Please search existing translation review issues before claiming a batch.
+        A maintainer can provide a bounded source-linked review slice; do not independently retranslate the entire corpus.
+        欢迎母语者或熟悉烹饪术语的贡献者。请先查重，等待维护者分配绑定原文的小批次。
+  - type: input
+    id: locale
+    attributes:
+      label: Language to review / 认领语言
+      description: One language or display mode, such as 日本語 (ja).
+    validations:
+      required: true
+  - type: dropdown
+    id: specialty
+    attributes:
+      label: Preferred scope / 审核范围
+      options:
+        - Interface terminology
+        - Recipe names
+        - Ingredients and aliases
+        - Measurements, times and temperatures
+        - Cooking instructions and safety statements
+        - Experimental language style
+        - Any unassigned slice
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Batch size and availability / 批次规模
+      description: Share the number of strings you can reasonably review. Small contributions are welcome. Do not include private contact details.
+    validations:
+      required: true
+  - type: dropdown
+    id: proficiency
+    attributes:
+      label: Language familiarity / 语言熟悉程度
+      options:
+        - Native or fluent speaker
+        - Fluent reader with subject-matter knowledge
+        - Will use reliable sources and flag uncertainty
+        - Other, explain in the batch notes
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Review agreement / 认领确认
+      options:
+        - label: I will check for an already claimed batch and only review the assigned source-linked slice.
+          required: true
+        - label: I will identify uncertain and machine-generated proposals and never mark an unchecked translation as reviewed.
+          required: true

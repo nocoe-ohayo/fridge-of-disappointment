@@ -53,7 +53,7 @@ Anglais au premier lancement. La liste permet la recherche ; anglais en tête, c
 
 ## Contribuer aux traductions
 
-Vos contributions aux traductions sont les bienvenues ! Nous invitons notamment les locuteurs natifs à relire l’interface, les noms de plats et d’ingrédients, les quantités et les instructions de préparation. Ouvrez une [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) ou une pull request avec la langue, le texte original et votre proposition. Respectez les quantités, températures, temps de cuisson et informations sur les allergènes.
+Vos contributions aux traductions sont les bienvenues ! Nous invitons notamment les locuteurs natifs à relire l’interface, les noms de plats et d’ingrédients, les quantités et les instructions de préparation. Ouvrez une [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) ou une pull request avec la langue, le texte original et votre proposition. Respectez les quantités, températures, temps de cuisson et informations sur les allergènes.
 
 ## Développement
 

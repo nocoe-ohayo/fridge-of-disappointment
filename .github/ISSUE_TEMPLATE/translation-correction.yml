@@ -1,0 +1,87 @@
+name: Translation correction / 翻译纠错
+description: Correct one interface string, recipe title, ingredient, quantity, or cooking instruction.
+title: "[Translation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping review the translations! / 欢迎贡献翻译！
+        Please report one language and one source entry (or a small set with the same context).
+        Search existing issues first; do not include account information, private files, or signing credentials.
+  - type: input
+    id: locale
+    attributes:
+      label: Target language / 目标语言
+      description: Use the language's display name or locale code, such as zh-Hans or ja.
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Type of text / 文本类型
+      options:
+        - Interface
+        - Recipe name
+        - Ingredient
+        - Quantity or unit
+        - Cooking instruction
+        - Allergen or safety note
+        - Experimental language style
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Source location / 原文位置
+      description: App version, recipe or ingredient ID, source URL, or screen label. Include enough context to distinguish meanings.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Original source text / 原文
+      description: Copy the exact source text. If it is unavailable, explain which source is needed rather than guessing.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current translation / 现有译文
+      description: Include a screenshot if useful. For missing text, write "missing".
+    validations:
+      required: false
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed translation / 建议译文
+      description: Preserve factual meaning, ingredient identity, quantities, units, temperatures, durations, negation, and safety warnings.
+    validations:
+      required: true
+  - type: dropdown
+    id: review
+    attributes:
+      label: How was the proposed text checked? / 校对方式
+      options:
+        - Fluent or native-language human review
+        - Human review with a cited source
+        - Machine-generated candidate, still needs human review
+        - Other, explain below
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or explanation / 依据或说明
+      description: Reference a reliable dictionary, culinary source, or explain why the correction is accurate. Flag any uncertainty.
+    validations:
+      required: false
+  - type: checkboxes
+    attributes:
+      label: Submission checks / 提交检查
+      options:
+        - label: I searched existing issues and did not knowingly duplicate a report.
+          required: true
+        - label: I have not intentionally changed ingredient identities, quantities, units, temperatures, times, or allergen information.
+          required: true
+        - label: I understand a proposed correction is not automatic production approval.
+          required: true

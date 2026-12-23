@@ -53,7 +53,7 @@ Beim ersten Start Englisch. Die durchsuchbare Liste hält Englisch oben und vere
 
 ## Übersetzungen beitragen
 
-Beiträge zu den Übersetzungen sind sehr willkommen! Besonders Muttersprachlerinnen und Muttersprachler können die Oberfläche, Gerichte, Zutaten, Mengenangaben und Zubereitungsschritte überprüfen. Erstellt ein [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) oder einen Pull Request mit Sprache, Originaltext und Übersetzungsvorschlag. Mengen, Temperaturen, Garzeiten und Allergeninformationen müssen korrekt erhalten bleiben.
+Beiträge zu den Übersetzungen sind sehr willkommen! Besonders Muttersprachlerinnen und Muttersprachler können die Oberfläche, Gerichte, Zutaten, Mengenangaben und Zubereitungsschritte überprüfen. Erstellt ein [Issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) oder einen Pull Request mit Sprache, Originaltext und Übersetzungsvorschlag. Mengen, Temperaturen, Garzeiten und Allergeninformationen müssen korrekt erhalten bleiben.
 
 ## Entwicklung
 

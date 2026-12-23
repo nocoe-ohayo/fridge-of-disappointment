@@ -59,7 +59,7 @@ The application includes modern and historical languages, regional varieties, co
 
 ## Help with translations
 
-Translation contributions are very welcome! In particular, native speakers can help review interface text, dish and ingredient names, measurements, and cooking instructions. Please open an [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new) or pull request with the language, original text, and proposed translation. Preserve the original quantities, temperatures, cooking times, and allergen information.
+Translation contributions are very welcome! In particular, native speakers can help review interface text, dish and ingredient names, measurements, and cooking instructions. Please open an [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) or pull request with the language, original text, and proposed translation. Preserve the original quantities, temperatures, cooking times, and allergen information. See the [translation contribution guide](CONTRIBUTING.md) for correction and batch-review forms.
 
 ## Development
 
