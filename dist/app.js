@@ -129,6 +129,7 @@ function activeScore(row) { return mode === 'normal' ? row.compatibility : row.d
 function applyTheme() {
   const prefersDark = systemTheme.matches;
   document.documentElement.dataset.theme = theme === 'auto' ? (prefersDark ? 'dark' : 'light') : theme;
+  syncAppliance();
 }
 
 function replaceText(node, value) {
@@ -392,7 +393,31 @@ function renderSuggestions() {
   }
 }
 
-function renderPantry() {
+// The scene can request explicitly performed actions, but the current app
+// remains authoritative for canonical pantry state. Reject stale scene messages.
+let applianceRevision=0;
+function syncAppliance(feedback=''){
+  const frame=document.querySelector('[data-appliance-scene]');
+  if(!frame?.contentWindow)return;
+  frame.title=accessibleText('pantry');
+  const items=[...pantry].map(id=>{const name=ingredientName(catalog.records.get(id));return {id,name,remove:accessibleText('remove',{name})};});
+  frame.contentWindow.postMessage({type:'fridge-scene-state',items,revision:++applianceRevision,feedback,labels:{pantry:tr('pantry'),fridge:tr('fridgeDefault'),view:tr('openPantry'),done:tr('done'),none:tr('none'),add:accessibleText('addIngredient'),cancel:accessibleText('cancelAction')},locale,dark:document.documentElement.dataset.theme==='dark'},'*');
+}
+window.addEventListener('message',event=>{
+  const frame=document.querySelector('[data-appliance-scene]');
+  if(!frame||event.source!==frame.contentWindow)return;
+  const message=event.data;
+  if(message?.type==='fridge-scene-ready'){syncAppliance();return;}
+  if(message?.type!=='fridge-scene-action'||message.revision!==applianceRevision)return;
+  if(message.action==='add'){
+    setView('pantry');const search=$('search');search.scrollIntoView({block:'center',behavior:'auto'});search.focus({preventScroll:true});return;
+  }
+  if(message.action==='remove'&&typeof message.id==='string'&&pantry.has(message.id)&&catalog.records.has(message.id)){
+    const name=ingredientName(catalog.records.get(message.id));
+    pantry.delete(message.id);pantryChanged('− '+name);
+  }
+});
+function renderPantry(feedback='') {
   const chips = $('chips');
   chips.replaceChildren();
   $('pantry-count').textContent = locale === 'en' && pantry.size === 1 ? '1 item' : tr('items', { n: pantry.size });
@@ -419,22 +444,23 @@ function renderPantry() {
   }
   $('clear').disabled = !pantry.size;
   renderSuggestions();
+  syncAppliance(typeof feedback==='string'?feedback:'');
 }
 
-function pantryChanged() {
+function pantryChanged(feedback='') {
   stores.saveActive(pantry);
   if(stores.active().id==='default')writeLocal(PANTRY_KEY, [...pantry]);
   shown = 12;
   selectedId = null;
-  renderPantry();
+  renderPantry(feedback);
   renderResults();
 }
 
 function addIngredient(id) {
   if (!catalog.records.has(id)) return;
-  pantry.add(id);
+  const fresh=!pantry.has(id);pantry.add(id);
   $('search').value = '';
-  pantryChanged();
+  pantryChanged(fresh?'+ '+ingredientName(catalog.records.get(id)):'');
 }
 
 function addInput() {
@@ -859,8 +885,42 @@ async function globalRequest(origin,path,body){
     if(!Number.isInteger(data.submissions)||data.submissions<0||
       (data.meanDisappointmentPercent!==null&&(!Number.isFinite(data.meanDisappointmentPercent)||data.meanDisappointmentPercent<0||data.meanDisappointmentPercent>100))||
       !Number.isFinite(data.totalDisappointmentPoints)||data.totalDisappointmentPoints<0)throw Error('Invalid aggregate');
+    if(body&&!['accepted','duplicate'].includes(data.status))throw Error('Invalid submission receipt');
     return data;
   }finally{clearTimeout(timer);}
+}
+// Missing low-volume UTC buckets stay gaps, never zeroes or inferred values.
+function normalizeCommunityTrend(raw){
+  if(!Array.isArray(raw)||raw.length!==7)return null;
+  let previous=null;
+  const trend=[];
+  for(const row of raw){
+    if(!row||typeof row.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(row.day))return null;
+    const time=Date.parse(row.day+'T00:00:00Z');
+    if(!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==row.day||(previous!==null&&time-previous!==86400000))return null;
+    previous=time;
+    if(row.submissions===null&&row.meanDisappointmentPercent===null){trend.push({day:row.day,mean:null,count:null});continue;}
+    if(!Number.isSafeInteger(row.submissions)||row.submissions<5||!Number.isFinite(row.meanDisappointmentPercent)||row.meanDisappointmentPercent<0||row.meanDisappointmentPercent>100)return null;
+    trend.push({day:row.day,mean:row.meanDisappointmentPercent,count:row.submissions});
+  }
+  return trend;
+}
+function communityTrendView(host,raw){
+  const trend=normalizeCommunityTrend(raw);
+  host.replaceChildren(element('h3',tr('globalTrend')));
+  if(!trend){host.append(element('p',tr('globalTrendUnavailable'),'global-meta'));return;}
+  if(!trend.some(r=>r.mean!==null)){host.append(element('p',tr('globalTrendEmpty'),'global-meta'),element('p',tr('globalTrendGap'),'global-meta'));return;}
+  const grid=element('div',undefined,'global-trend-grid');grid.setAttribute('role','list');
+  for(const row of trend){
+    const column=element('div',undefined,'global-trend-column');column.setAttribute('role','listitem');
+    const amount=row.mean===null?'—':new Intl.NumberFormat(undefined,{maximumFractionDigits:1}).format(row.mean)+'%';
+    column.setAttribute('aria-label',row.day+' · '+amount+(row.count===null?'':' · '+tr('globalCount',{n:row.count})));
+    const track=element('span',undefined,'global-trend-track');
+    if(row.mean!==null){const bar=element('span',undefined,'global-trend-fill');bar.style.height=row.mean+'%';track.append(bar);}
+    else track.classList.add('global-trend-suppressed');
+    column.append(element('span',amount,'global-trend-amount'),track,element('span',row.day.slice(5),'global-trend-date'));grid.append(column);
+  }
+  host.append(grid,element('p',tr('globalTrendGap'),'global-meta'));
 }
 function showGlobalDisappointment(){
   const body=extraNavigate(tr('globalDisappointment')), rows=data.recipes.map(recipe=>engine.evaluate(recipe,pantry));
@@ -868,10 +928,31 @@ function showGlobalDisappointment(){
   const personal=element('section',undefined,'global-personal');
   personal.append(element('h3',tr('globalPersonal')),element('strong',index===null?'—':pct(index),'global-value'),
     element('p',tr('recipeCount',{n:rows.length}),'global-meta'));
+  const personalAtlas=button('', 'hero-action',()=>globalThis.FridgeAtlas.open(extraContext()));
+  personalAtlas.append(symbol('globe'),element('span',tr('atlas')));personal.append(personalAtlas);
   const community=element('section',undefined,'global-community');
   const title=element('h3',tr('globalCommunity')),score=element('strong','—','global-value');
   const count=element('p',tr('globalOffline'),'global-meta'),points=element('p','','global-meta');
-  community.append(title,score,count,points);
+  const trend=element('div',undefined,'global-trend');
+  const noMap=element('p',tr('globalMapUnavailable'),'global-meta global-map-unavailable');
+  community.append(title,score,count,points,trend,noMap);
+  trend.append(element('h3',tr('globalTrend')),element('p',tr('globalOffline'),'global-meta'));
+  const contributions=element('section',undefined,'global-connection global-contributions');
+  function renderContributions(){
+    contributions.replaceChildren(element('h3',tr('globalContribution')),
+      element('p',tr('globalSharedCount',{n:globalEventHistory.filter(event=>event.submitted===true).length}),'global-meta'));
+    if(!globalEventHistory.length){contributions.append(element('p',tr('globalNoContribution'),'global-meta'));return;}
+    const list=element('ol',undefined,'global-contribution-list');
+    for(const event of globalEventHistory.slice(-7).reverse()){
+      const row=element('li',undefined,'global-contribution-row');
+      const day=event.key.split('|')[0];
+      row.append(element('span',day),element('strong',pct(event.scoreBasisPoints/10000)),
+        element('span',tr(event.submitted===true?'globalShared':'globalNotShared')));
+      list.append(row);
+    }
+    contributions.append(list);
+  }
+  renderContributions();
   const input=document.createElement('input');input.type='url';input.placeholder='https://';input.value=globalServerOrigin;
   input.autocomplete='off';input.autocapitalize='none';input.className='global-server-input';input.setAttribute('aria-label',accessibleText('globalServer'));
   const field=element('label',undefined,'global-field');field.append(element('span',tr('globalServer')),input);
@@ -885,33 +966,39 @@ function showGlobalDisappointment(){
     score.textContent=data.meanDisappointmentPercent===null?'—':data.meanDisappointmentPercent+'%';
     count.textContent=tr('globalCount',{n:data.submissions});
     points.textContent=tr('globalPoints',{n:data.totalDisappointmentPoints});
+    communityTrendView(trend,data.trend);
   }
   async function refresh(){
     const endpoint=validateGlobalOrigin(input.value);
     if(!endpoint){feedback.textContent=tr('globalError');return;}
     globalServerOrigin=endpoint;writeLocal('fridge.globalServer.v1',endpoint);
-    refreshButton.disabled=true;feedback.textContent='';
+    refreshButton.disabled=true;input.disabled=true;feedback.textContent='';updateSubmit();
     try{applyStats(await globalRequest(endpoint,'/v1/global'));}
     catch{feedback.textContent=tr('globalError');}
-    finally{refreshButton.disabled=false;}
+    finally{refreshButton.disabled=false;input.disabled=false;updateSubmit();}
   }
   const refreshButton=button(tr('globalRefresh'),'hero-action',refresh);
   const submit=button(tr('globalSubmit'),'primary',async()=>{
     const event=latestGlobalEvent,endpoint=validateGlobalOrigin(input.value);
-    if(!check.checked||!event||event.submitted||!endpoint)return;
-    submit.disabled=true;feedback.textContent='';
+    if(input.disabled||!check.checked||!event||event.submitted||!endpoint)return;
+    submit.disabled=true;input.disabled=true;refreshButton.disabled=true;feedback.textContent='';
     try{
       const result=await globalRequest(endpoint,'/v1/challenge',{eventId:event.eventId,scoreBasisPoints:event.scoreBasisPoints});
       event.submitted=true;writeLocal('fridge.globalEvents.v1',globalEventHistory);
-      applyStats(result);feedback.textContent=tr('globalSent');
+      applyStats(result);renderContributions();feedback.textContent=tr('globalSent');
     }catch{feedback.textContent=tr('globalError');}
-    finally{updateSubmit();}
+    finally{input.disabled=false;refreshButton.disabled=false;updateSubmit();}
   });
-  function updateSubmit(){submit.disabled=!check.checked||!latestGlobalEvent||latestGlobalEvent.submitted||!validateGlobalOrigin(input.value);}
-  check.addEventListener('change',updateSubmit);input.addEventListener('input',updateSubmit);updateSubmit();
+  function updateSubmit(){submit.disabled=input.disabled||!check.checked||!latestGlobalEvent||latestGlobalEvent.submitted||!validateGlobalOrigin(input.value);}
+  check.addEventListener('change',updateSubmit);
+  input.addEventListener('input',()=>{
+    check.checked=false;score.textContent='—';count.textContent=tr('globalOffline');points.textContent='';
+    trend.replaceChildren(element('h3',tr('globalTrend')),element('p',tr('globalOffline'),'global-meta'));
+    feedback.textContent='';updateSubmit();
+  });updateSubmit();
   const settings=element('section',undefined,'global-connection');
   settings.append(field,refreshButton,note,consent,actual,submit,feedback);
-  body.append(personal,community,settings);
+  body.append(personal,community,contributions,settings);
 }
 
 function challengeOptions() {
@@ -935,13 +1022,17 @@ function reportValues(row) {
   const owned=[...pantry].map(id=>ingredientName(catalog.records.get(id))).filter(Boolean);
   return {
     name:recipeName(row.recipe),missing:pct(row.disappointment),matched:pct(row.compatibility),
-    pantry:owned, count:tr('missingCount',{a:row.missing.length,b:row.total})
+    pantry:owned,pantryCount:pantry.size,matchedCount:row.matched,missingCount:row.missing.length,total:row.total,
+    compatibility:row.total>0?row.matched/row.total:0,
+    count:tr('missingCount',{a:row.missing.length,b:row.total})
   };
 }
 function reportText(values) {
   return ['Fridge of Disappointment',tr('shareReport'),values.name,
-    tr('detailScore',{a:values.missing,b:values.matched}),values.count,
-    tr('reportIngredients')+': '+(values.pantry.join(' · ')||tr('none')),
+    tr('detailScore',{a:values.missing,b:values.matched}),
+    tr('matched')+': '+values.matchedCount+'/'+values.total,
+    values.count,tr('required')+': '+values.total,
+    tr('reportIngredients')+': '+values.pantryCount+' · '+(values.pantry.join(' · ')||tr('none')),
     'https://github.com/nocoe-ohayo/fridge-of-disappointment'].join('\n');
 }
 function wrappedLines(ctx,text,width){
@@ -961,43 +1052,81 @@ function makeReportCanvas(values) {
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)return null;
   const font='-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif';
-  const width=900,pad=64,max=width-pad*2;
-  ctx.font='600 54px '+font;
-  const name=wrappedLines(ctx,values.name,max);
-  ctx.font='400 34px '+font;
-  const pantryLines=wrappedLines(ctx,values.pantry.join(' · ')||tr('none'),max);
-  // A shared image stays legible; copy report has the whole inventory.
-  const maxPantryLines=12;
-  const truncated=pantryLines.length>maxPantryLines;
-  const visible=pantryLines.slice(0,maxPantryLines);
-  const titleY=560, pantryY=titleY+name.length*65+155;
-  canvas.width=width;canvas.height=pantryY+visible.length*47+(truncated?47:0)+125;
-  const grad=ctx.createLinearGradient(0,0,width,canvas.height);
-  grad.addColorStop(0,'#214c65');grad.addColorStop(1,'#0f283d');
-  ctx.fillStyle=grad;ctx.fillRect(0,0,width,canvas.height);
-  ctx.textBaseline='top';
-  ctx.fillStyle='#c4dfe9';ctx.font='500 29px '+font;
-  ctx.fillText('Fridge of Disappointment',pad,57,max);
-  ctx.fillStyle='#f7fbfe';ctx.font='600 41px '+font;
-  const label=wrappedLines(ctx,tr('shareReport'),max);
-  label.slice(0,2).forEach((l,i)=>ctx.fillText(l,pad,105+i*47,max));
-  const cx=width/2,cy=345,r=126;
-  ctx.strokeStyle='rgba(198,231,247,.28)';ctx.lineWidth=12;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
-  const matchedFraction=Number(values.matched.replace('%',''))/100;
-  if(matchedFraction>0){ctx.strokeStyle='#bdeefa';ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*matchedFraction);ctx.stroke();}
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 84px '+font;ctx.fillStyle='#ffffff';ctx.fillText(values.matched,cx,cy-15);
-  ctx.font='500 28px '+font;ctx.fillStyle='#c4dfe9';ctx.fillText(tr('matched'),cx,cy+62,225);
-  ctx.textAlign='start';ctx.textBaseline='top';ctx.fillStyle='#f7fbfe';ctx.font='600 54px '+font;
-  name.forEach((l,i)=>ctx.fillText(l,pad,titleY+i*65,max));
-  ctx.fillStyle='#c4dfe9';ctx.font='400 33px '+font;
-  ctx.fillText(tr('detailScore',{a:values.missing,b:values.matched}),pad,titleY+name.length*65+12,max);
-  ctx.fillText(values.count,pad,titleY+name.length*65+57,max);
-  ctx.fillStyle='#f7fbfe';ctx.font='600 35px '+font;ctx.fillText(tr('reportIngredients'),pad,pantryY-55,max);
-  ctx.fillStyle='#c4dfe9';ctx.font='400 34px '+font;
-  visible.forEach((l,i)=>ctx.fillText(l,pad,pantryY+i*47,max));
-  if(truncated)ctx.fillText(tr('more')+' …',pad,pantryY+visible.length*47,max);
-  ctx.strokeStyle='rgba(198,231,247,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,canvas.height-84);ctx.lineTo(width-pad,canvas.height-84);ctx.stroke();
-  ctx.font='500 22px '+font;ctx.fillStyle='#c4dfe9';ctx.fillText('github.com/nocoe-ohayo/fridge-of-disappointment',pad,canvas.height-58,max);
+  const width=900,pad=64,max=width-pad*2,gap=38,column=(max-gap)/2;
+  const paper='#fbf8f0',ink='#20231e',secondary='#565a50',rule='#d7d4c9',zeroInk='#8b302e';
+  const rtl=document.documentElement.dir==='rtl',start=rtl?width-pad:pad;
+  const stack=[];
+  // Measure before fixing canvas height. Use grapheme-safe wrapping rather than
+  // shrinking translated text beyond legibility. The full report can be copied.
+  function lines(text,size,weight,w=max,cap=12){
+    ctx.font=weight+' '+size+'px '+font;
+    const all=wrappedLines(ctx,text,w);
+    if(all.length<=cap)return all;
+    const clipped=all.slice(0,cap),last=clipped[cap-1];
+    let chars=Array.from(last);
+    while(chars.length&&ctx.measureText(chars.join('')+'…').width>w)chars.pop();
+    clipped[cap-1]=chars.join('')+'…';
+    return clipped;
+  }
+  function addBlock(text,y,{size=30,weight=500,color=ink,step=size+12,w=max,cap=12,x=start,align=rtl?'right':'left'}={}){
+    const ls=lines(text,size,weight,w,cap);
+    stack.push(()=>{ctx.font=weight+' '+size+'px '+font;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='top';
+      ls.forEach((line,i)=>ctx.fillText(line,x,y+i*step,w));});
+    return y+Math.max(ls.length,1)*step;
+  }
+  function separator(y,dashed=false){
+    stack.push(()=>{ctx.save();ctx.strokeStyle=rule;ctx.lineWidth=2;if(dashed)ctx.setLineDash([8,9]);
+      ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();ctx.restore();});
+    return y;
+  }
+  let y=49;
+  y=addBlock('FRIDGE OF DISAPPOINTMENT',y,{size:24,weight:650,color:secondary,step:34,cap:2});
+  y=addBlock(tr('shareReport'),y+8,{size:43,weight:700,step:52,cap:3});
+  separator(y+16,true);y+=48;
+  y=addBlock(tr('recipe'),y,{size:29,weight:600,color:secondary,step:37,cap:3});
+  y=addBlock(values.name,y+5,{size:53,weight:700,step:62,cap:5});
+  separator(y+18);y+=57;
+  // The strongest punchline is the truthful 0% match. Red is only a
+  // visual flourish; the localized label and exact score convey the meaning.
+  const perfect=values.total>0&&values.matchedCount===0;
+  y=addBlock(tr('matched'),y,{size:31,weight:600,color:secondary,step:41,cap:3,x:width/2,align:'center'});
+  y=addBlock(values.matched,y+2,{size:148,weight:750,color:perfect?zeroInk:ink,step:158,cap:1,x:width/2,align:'center'});
+  const barY=y+13;
+  // True matched ratio, not the rounded display string.
+  stack.push(()=>{
+    ctx.fillStyle=rule;ctx.fillRect(pad,barY,max,10);
+    const filled=Math.max(0,Math.min(1,values.compatibility))*max;
+    if(filled>0){ctx.fillStyle=ink;ctx.fillRect(rtl?width-pad-filled:pad,barY,filled,10);}
+  });
+  y=barY+48;
+  const x1=start,x2=rtl?pad+column:pad+column+gap,fieldY=y;
+  let a=addBlock(tr('missing'),fieldY,{size:28,weight:550,color:secondary,step:35,w:column,cap:4,x:x1});
+  let b=addBlock(tr('required'),fieldY,{size:28,weight:550,color:secondary,step:35,w:column,cap:4,x:x2});
+  const valueY=Math.max(a,b)+8;
+  a=addBlock(values.missing,valueY,{size:62,weight:700,step:70,w:column,cap:1,x:x1});
+  b=addBlock(String(values.total),valueY,{size:62,weight:700,step:70,w:column,cap:1,x:x2});
+  y=Math.max(a,b)+6;
+  let end=addBlock(values.count,y,{size:27,weight:500,color:secondary,step:35,w:column,cap:4,x:x1});
+  end=Math.max(end,addBlock(tr('matched')+': '+values.matchedCount+'/'+values.total,y,{size:27,weight:500,color:secondary,step:35,w:column,cap:4,x:x2}));
+  separator(end+22,true);y=end+54;
+  y=addBlock(tr('reportIngredients')+' · '+values.pantryCount,y,{size:31,weight:650,step:39,cap:4});
+  y=addBlock(values.pantry.join(' · ')||tr('none'),y+12,{size:30,weight:450,color:secondary,step:39,cap:12});
+  separator(y+21,true);y+=52;
+  y=addBlock('github.com/nocoe-ohayo/fridge-of-disappointment',y,{size:23,weight:500,color:secondary,step:32,cap:2});
+  canvas.width=width;canvas.height=y+50;
+  // White ticket stock with a tiny perforated edge, no fake order ID,
+  // timestamp or ingredients. Every visible metric comes from the rank row.
+  ctx.fillStyle='#e7e3d9';ctx.fillRect(0,0,width,canvas.height);
+  ctx.fillStyle=paper;ctx.fillRect(16,0,width-32,canvas.height-22);
+  ctx.beginPath();ctx.moveTo(16,canvas.height-22);
+  for(let x=16;x<width-16;x+=18){
+    ctx.lineTo(Math.min(x+9,width-16),canvas.height-10);
+    ctx.lineTo(Math.min(x+18,width-16),canvas.height-22);
+  }
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.strokeRect(16.5,0.5,width-33,canvas.height-23);
+  ctx.direction=rtl?'rtl':'ltr';
+  for(const draw of stack)draw();
   return canvas;
 }
 async function copyLocalText(text,status,container) {
@@ -1166,9 +1295,181 @@ function showParodyNotice(next) {
   heading.focus({ preventScroll:true });
 }
 
+// The modal's top layer can prevent WebKit/Chromium from sampling the actual
+// page behind it. Keep a separately composited live blur at the exact sheet
+// bounds, beneath the modal. No screenshot or duplicate app content.
+function bindSettingsLens(){
+  const dialog=$('dialog'),lens=document.createElement('div');
+  lens.className='settings-live-lens';lens.setAttribute('aria-hidden','true');
+  lens.inert=true;lens.hidden=true;dialog.before(lens);
+  const reduced=matchMedia('(prefers-reduced-transparency: reduce)'),forced=matchMedia('(forced-colors: active)');
+  const supported=CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)');
+  let frame=0,until=0,previous='';
+  function draw(now){
+    frame=0;
+    const active=supported&&!reduced.matches&&!forced.matches&&dialog.open&&dialog.classList.contains('settings-screen');
+    if(!active){lens.hidden=true;delete dialog.dataset.liveLens;previous='';until=0;return;}
+    const r=dialog.getBoundingClientRect(),computed=getComputedStyle(dialog),radius=computed.borderRadius;
+    const key=[r.left,r.top,r.width,r.height].map(n=>Math.round(n*100)/100).join('|')+'|'+radius;
+    if(key!==previous){Object.assign(lens.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:radius});previous=key;}
+    lens.hidden=false;dialog.dataset.liveLens='true';
+    if(now<until)frame=requestAnimationFrame(draw);
+  }
+  function sync(animated=false){
+    if(animated===true)until=Math.max(until,performance.now()+360);
+    if(!frame)frame=requestAnimationFrame(draw);
+  }
+  new MutationObserver(()=>sync(true)).observe(dialog,{attributes:true,attributeFilter:['open','class','style']});
+  if('ResizeObserver' in window)new ResizeObserver(()=>sync()).observe(dialog);
+  window.addEventListener('resize',()=>sync(true));window.visualViewport?.addEventListener('resize',()=>sync(true));
+  window.visualViewport?.addEventListener('scroll',()=>sync());
+  reduced.addEventListener?.('change',()=>sync());forced.addEventListener?.('change',()=>sync());
+  dialog.addEventListener('close',()=>{lens.hidden=true;delete dialog.dataset.liveLens;previous='';until=0;});
+}
+// Native-style pull down. iOS WebKit can cancel pointer events when its
+// scroll recognizer wins, so actual touch input uses non-passive touch moves.
+// Short root menus accept a swipe anywhere; long pages retain normal scrolling.
+function bindSheetDrag(){
+  const dialog=$('dialog'),body=$('dialog-body'),grabber=dialog.querySelector('.dialog-grabber');
+  let gesture=null, timer=0, suppressClickUntil=0, settling=false, settleListener=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function reset(){
+    clearTimeout(timer);timer=0;gesture=null;settling=false;
+    if(settleListener){dialog.removeEventListener('transitionend',settleListener);settleListener=null;}
+    delete dialog.dataset.sheetDragging;delete dialog.dataset.sheetInteracted;delete dialog.dataset.sheetSettling;dialog.style.transition='';dialog.style.transform='';dialog.style.removeProperty('--sheet-backdrop-opacity');dialog.style.removeProperty('--sheet-pull');dialog.style.removeProperty('--sheet-light-x');
+    suppressClickUntil=0;
+  }
+  function eligible(target){
+    if(!dialog.open||settling||!(target instanceof Element))return false;
+    if(target.closest('input, textarea, select, [contenteditable], #close-dialog, .settings-back, .atlas-map'))return false;
+    if(target.closest('.dialog-grabber'))return true;
+    if(!dialog.classList.contains('settings-screen'))return false;
+    // Scrollable content must not dismiss while already scrolled down.
+    return !body.contains(target)||body.scrollTop<=1;
+  }
+  function begin(kind,id,x,y,target){
+    if(gesture||!eligible(target))return false;
+    gesture={kind,id,x,y,bounds:dialog.getBoundingClientRect(),started:performance.now(),lastY:y,lastAt:performance.now(),velocity:0,dy:0,dragging:false,handle:!!target.closest('.dialog-grabber'),scrollable:body.scrollHeight>body.clientHeight+2&&body.contains(target)};
+    return true;
+  }
+  function move(x,y,event){
+    if(!gesture)return;
+    const dx=x-gesture.x,delta=y-gesture.y;
+    if(!gesture.dragging){
+      if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(delta)||delta<-8){gesture=null;return;}
+      if(delta<6)return;
+      gesture.dragging=true;dialog.dataset.sheetInteracted='true';dialog.dataset.sheetDragging='true';dialog.style.transition='none';
+    }
+    // If scrolling has already won after the first touch, don't move both surfaces.
+    if(gesture.scrollable&&body.scrollTop>1&&!gesture.handle){finish(true);return;}
+    if(event.cancelable)event.preventDefault();
+    const time=performance.now();
+    if(time>gesture.lastAt)gesture.velocity=(y-gesture.lastY)/(time-gesture.lastAt);
+    gesture.lastY=y;gesture.lastAt=time;
+    gesture.dy=Math.max(0,delta);
+    if(dialog.classList.contains('settings-screen')&&!reduced.matches){
+      // Viscous glass: geometry follows the finger immediately with a small
+      // amount of soft, bounded deformation; no oscillation or spring.
+      const pull=1-Math.exp(-gesture.dy/76);
+      const sx=1-.021*pull,sy=1+.014*pull;
+      const lateral=Math.max(-4,Math.min(4,dx*.04))*pull;
+      dialog.style.transform='translate3d('+lateral.toFixed(2)+'px,'+Math.round(gesture.dy)+'px,0) scale('+sx.toFixed(4)+','+sy.toFixed(4)+')';
+      dialog.style.setProperty('--sheet-pull',pull.toFixed(4));
+      const pos=Math.max(8,Math.min(92,(x-gesture.bounds.left)/Math.max(1,gesture.bounds.width)*100));
+      dialog.style.setProperty('--sheet-light-x',pos.toFixed(1)+'%');
+    }else dialog.style.transform='translate3d(0,'+Math.round(gesture.dy)+'px,0)';
+    dialog.style.setProperty('--sheet-backdrop-opacity',String(Math.max(0,1-gesture.dy/Math.max(1,dialog.offsetHeight))));
+  }
+  function finish(cancelled){
+    if(!gesture)return;
+    const g=gesture;gesture=null;
+    if(!g.dragging)return;
+    suppressClickUntil=performance.now()+450;
+    // A short fast flick or an intentional pull closes; a small tug springs back.
+    const recent=performance.now()-g.lastAt<100;
+    const close=!cancelled&&(g.dy>78||(g.dy>28&&recent&&g.velocity>.55));
+    // Never re-enable the opening keyframes during the same presentation.
+    // WebKit otherwise restarts sheet-in at y=0 as soon as dragging ends.
+    // Commit the finger's last rendered transform before starting the slide.
+    const bounds=dialog.getBoundingClientRect();
+    delete dialog.dataset.sheetDragging;
+    function complete(){
+      clearTimeout(timer);timer=0;settling=false;
+      if(settleListener){dialog.removeEventListener('transitionend',settleListener);settleListener=null;}
+      if(close&&dialog.open){
+        // Close the top layer BEFORE clearing the transform, so even on a
+        // slow frame the sheet can never flash back at its starting point.
+        dialog.close();
+        const lens=document.querySelector('.settings-live-lens');
+        if(lens)lens.hidden=true;
+        delete dialog.dataset.liveLens;
+        reset();
+      }else{
+        delete dialog.dataset.sheetSettling;
+        dialog.style.transition='';dialog.style.transform='';
+        dialog.style.removeProperty('--sheet-backdrop-opacity');dialog.style.removeProperty('--sheet-pull');dialog.style.removeProperty('--sheet-light-x');
+      }
+    }
+    if(reduced.matches){complete();return;}
+    settling=true;dialog.dataset.sheetSettling=close?'closing':'returning';
+    const duration=close?220:250;
+    dialog.style.transition='transform '+duration+'ms cubic-bezier(.22,.72,.25,1), border-radius '+duration+'ms ease-out';
+    dialog.style.transform=close?'translate3d(0,'+Math.ceil(Math.max(bounds.height+48,g.dy+48))+'px,0)':'translate3d(0,0,0)';
+    dialog.style.setProperty('--sheet-backdrop-opacity',close?'0':'1');
+    dialog.style.setProperty('--sheet-pull','0');
+    settleListener=event=>{
+      if(event.target!==dialog||event.propertyName!=='transform')return;
+      complete();
+    };
+    dialog.addEventListener('transitionend',settleListener);
+    timer=setTimeout(complete,duration+100);
+  }
+  // Touch events retain the Safari gesture even when pointer capture is lost.
+  dialog.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){finish(true);return;}
+    const t=e.changedTouches[0];if(t)begin('touch',t.identifier,t.clientX,t.clientY,e.target);
+  },{passive:true,capture:true});
+  dialog.addEventListener('touchmove',e=>{
+    if(gesture?.kind!=='touch')return;
+    if(e.touches.length!==1){finish(true);return;}
+    const t=Array.from(e.touches).find(v=>v.identifier===gesture.id);
+    if(t)move(t.clientX,t.clientY,e);
+  },{passive:false,capture:true});
+  dialog.addEventListener('touchend',e=>{
+    if(gesture?.kind==='touch'&&Array.from(e.changedTouches).some(t=>t.identifier===gesture.id)){if(gesture.dragging&&e.cancelable)e.preventDefault();finish(false);}
+  },{passive:false,capture:true});
+  dialog.addEventListener('touchcancel',()=>{if(gesture?.kind==='touch')finish(true);},{capture:true});
+  dialog.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.button!==0)return;
+    if(begin('pointer',e.pointerId,e.clientX,e.clientY,e.target)&&e.target.closest('.dialog-grabber')){
+      try{grabber.setPointerCapture(e.pointerId);}catch{}
+    }
+  });
+  window.addEventListener('pointermove',e=>{if(gesture?.kind==='pointer'&&gesture.id===e.pointerId)move(e.clientX,e.clientY,e);},{passive:false});
+  window.addEventListener('pointerup',e=>{if(gesture?.kind==='pointer'&&gesture.id===e.pointerId)finish(false);});
+  window.addEventListener('pointercancel',e=>{if(gesture?.kind==='pointer'&&gesture.id===e.pointerId)finish(true);});
+  dialog.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
+  dialog.addEventListener('close',reset);
+  // For non-scrolling root menus reserve the touch gesture from the very
+  // first contact. Long child pages keep the browser's native scroll physics.
+  let sizing=0;
+  function syncScrollable(){
+    if(sizing)return;
+    sizing=requestAnimationFrame(()=>{
+      sizing=0;
+      dialog.dataset.sheetScrollable=String(body.scrollHeight>body.clientHeight+2);
+    });
+  }
+  if('ResizeObserver' in window)new ResizeObserver(syncScrollable).observe(body);
+  new MutationObserver(syncScrollable).observe(body,{childList:true,subtree:true});
+  // No stale transform when navigating into a new sheet or resizing the viewport.
+  new MutationObserver(()=>{if(!dialog.open||!dialog.classList.contains('settings-screen')&&gesture&&!gesture.handle)reset();syncScrollable();}).observe(dialog,{attributes:true,attributeFilter:['open','class']});
+  window.addEventListener('orientationchange',()=>{if(gesture)finish(true);});
+}
 function settingsNavigation(title, backAction=null){
   const dialog=$('dialog'),body=$('dialog-body');
   dialog.classList.add('settings-screen');
+  dialog.classList.toggle('settings-root',!backAction);
   delete body.dataset.recipeDetails;
   document.querySelector('.settings-back')?.remove();
   if(backAction){
@@ -1213,7 +1514,13 @@ function showSettings(){
   const aboutGroup=element('div',undefined,'preference-group');
   aboutGroup.append(preferenceRow('feedback',tr('feedback'),'',showFeedback,'feedback'),
     preferenceRow('info',tr('about'),'',showAboutDetails,'about'));body.append(aboutGroup);
-  body.append(element('p','Fridge of Disappointment · '+VERSION,'settings-version'));
+  const releaseGroup=element('div',undefined,'preference-group release-group');
+  const versionRow=element('div',undefined,'preference-row version-row');
+  versionRow.append(element('span',tr('version'),'preference-label'),element('span',VERSION,'preference-value'));
+  const updateRow=link('',RELEASES);updateRow.className='preference-row update-row';
+  const updateIcon=element('span',undefined,'preference-icon');updateIcon.append(symbol('info'));
+  updateRow.append(updateIcon,element('span',tr('updates'),'preference-label'),symbol('chevron'));
+  releaseGroup.append(versionRow,updateRow);body.append(releaseGroup);
 }
 function showAppearance(){
   const body=settingsNavigation(tr('appearance'),showSettings);
@@ -1270,6 +1577,7 @@ function showAboutDetails(){
   body.append(information);
 }
 function bindEvents() {
+  bindSettingsLens();
   $('tab-pantry').onclick = () => setView('pantry');
   $('tab-recipes').onclick = () => setView('recipes');
   $('show-recipes').onclick = () => setView('recipes');
@@ -1307,6 +1615,7 @@ function bindEvents() {
     };
   }
   $('more').onclick = () => { shown += 12; renderResults(); };
+  bindSheetDrag();
   $('close-dialog').onclick = () => $('dialog').close();
   $('dialog').addEventListener('close', () => {
     $('dialog').classList.remove('settings-screen');document.querySelector('.settings-back')?.remove();

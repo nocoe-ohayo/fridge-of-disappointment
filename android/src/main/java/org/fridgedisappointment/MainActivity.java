@@ -235,7 +235,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int background = dark ? 0xff101218 : 0xfff4f6fb;
+        int background = dark ? 0xff191b1a : 0xfff6f5f1;
         getWindow().setStatusBarColor(background);
         getWindow().setNavigationBarColor(background);
         if (Build.VERSION.SDK_INT >= 26) {
@@ -266,6 +266,7 @@ public final class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setWebViewClient(new WebViewClient() {
             private boolean navigate(Uri u) {
+                if ((ASSET_ORIGIN + "/assets/appliance-scene.html").equals(u.toString()) && android.os.Build.VERSION.SDK_INT < 24) return false;
                 if (APP_URL.equals(u.toString())
                         || (migrationPhase != 0 && MIGRATION_URL.equals(u.toString()))
                         || (LEGACY_URL.equals(u.toString()) && (migrationPhase != 0 || LEGACY_URL.equals(web.getUrl())))) return false;
@@ -279,7 +280,12 @@ public final class MainActivity extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return navigate(Uri.parse(url)); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return !r.isForMainFrame() || navigate(r.getUrl());
+                if (!r.isForMainFrame()) {
+                    // The one bundled, read-only appliance renderer is the only
+                    // allowed subframe; it cannot navigate to external sites.
+                    return !(ASSET_ORIGIN + "/assets/appliance-scene.html").equals(r.getUrl().toString());
+                }
+                return navigate(r.getUrl());
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return interceptAsset(r.getUrl());

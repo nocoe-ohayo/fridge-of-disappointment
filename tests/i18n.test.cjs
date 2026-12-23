@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { LOCALE_NAMES, LOCALE_KEYS, LOCALE_PACKS, DICTIONARIES, resolveLocale, translate, countryLabel, upsideDown, galactic, morse, martianText, TOKEN_VOCABULARY, TOKEN_VOCAB_VERSION, tokenIdText, binaryText, hexText, base64Text, brailleText, orderedLocaleIds, CHINESE_LANGUAGE_IDS, PARODY_NOTICE_IDS, ipaText, matchesLocale } = require('../dist/i18n.js');
-const keys = [...new Set([...LOCALE_KEYS.flat(), ...Object.keys(require('../translation/feature-strings.json').en), ...Object.keys(require('../translation/extra-strings.json').en)])];
+const keys = [...new Set([...LOCALE_KEYS.flat(), ...Object.keys(require('../translation/feature-strings.json').en), ...Object.keys(require('../translation/extra-strings.json').en), ...Object.keys(require('../translation/achievement-strings.json').en)])];
 test('complete translation keys and placeholders for 120 locales', () => {
   assert.equal(Object.keys(LOCALE_NAMES).length,120);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();

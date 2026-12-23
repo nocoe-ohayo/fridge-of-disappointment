@@ -12,6 +12,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 MAX_BODY = 1024
+TREND_DAYS = 7
+TREND_MIN_SUBMISSIONS = 5
 
 def now_iso():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -29,17 +31,38 @@ class Store:
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1),
                 count INTEGER NOT NULL, points INTEGER NOT NULL, updated TEXT);
               INSERT OR IGNORE INTO aggregate(singleton,count,points,updated) VALUES(1,0,0,NULL);
+              CREATE INDEX IF NOT EXISTS events_created ON events(created);
             """)
     def connect(self):
         db=sqlite3.connect(self.path,timeout=5)
         db.row_factory=sqlite3.Row
         return db
     def stats(self):
+        # One read snapshot keeps the headline and trend internally consistent.
+        # UTC day aggregates only; do not expose per-event IDs, timestamps or
+        # low-sample buckets, which could reveal individual challenge scores.
+        today=datetime.datetime.now(datetime.timezone.utc).date()
+        start=today-datetime.timedelta(days=TREND_DAYS-1)
+        end=today+datetime.timedelta(days=1)
         with self.connect() as db:
+            db.execute("BEGIN")
             row=db.execute("SELECT count,points,updated FROM aggregate WHERE singleton=1").fetchone()
+            buckets=db.execute("""SELECT substr(created,1,10) day,count(*) n,sum(score) points
+                FROM events WHERE created>=? AND created<?
+                GROUP BY substr(created,1,10) HAVING count(*)>=?""",
+                (start.isoformat(),end.isoformat(),TREND_MIN_SUBMISSIONS)).fetchall()
+        permitted={bucket["day"]:bucket for bucket in buckets}
+        trend=[]
+        for i in range(TREND_DAYS):
+            day=(start+datetime.timedelta(days=i)).isoformat()
+            bucket=permitted.get(day)
+            trend.append({"day":day,
+                          "submissions":bucket["n"] if bucket else None,
+                          "meanDisappointmentPercent":round(bucket["points"]/(100*bucket["n"]),2) if bucket else None})
         count,points=row["count"],row["points"]
         return {"submissions":count,"meanDisappointmentPercent":round(points/(100*count),2) if count else None,
-                "totalDisappointmentPoints":round(points/100,2),"updatedAt":row["updated"]}
+                "totalDisappointmentPoints":round(points/100,2),"updatedAt":row["updated"],
+                "trend":trend}
     def add(self, event_id, score):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")

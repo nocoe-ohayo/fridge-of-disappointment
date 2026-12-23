@@ -25,7 +25,7 @@ function handleOpen(url) {
 function createWindow() {
   const win = new BrowserWindow({
     width: 1180, height: 880, minWidth: 375, minHeight: 600,
-    title: 'Fridge of Disappointment', backgroundColor: '#f4f6fb',
+    title: 'Fridge of Disappointment', backgroundColor: '#f6f5f1',
     icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true, show: false,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true }
@@ -39,6 +39,11 @@ function createWindow() {
     if (url.startsWith('fridge://app/')) return;
     event.preventDefault();
     handleOpen(url);
+  });
+  // Keep the embedded renderer on its single bundled document.
+  win.webContents.on('will-frame-navigate', (event, details) => {
+    const frame = details && typeof details === 'object' ? details : event;
+    if (frame.isMainFrame === false && frame.url !== 'fridge://app/appliance-scene.html') event.preventDefault();
   });
   win.once('ready-to-show', () => win.show());
   win.loadURL('fridge://app/index.html');

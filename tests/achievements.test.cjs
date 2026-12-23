@@ -87,3 +87,42 @@ test('actual catalog test: every result meets exact target and constraints',()=>
   assert.equal(A.filterRows(empty,{rate:0}).length,source.length);
   assert.equal(A.filterRows(empty,{rate:50}).length,0);
 });
+
+test('twenty real achievement milestones preserve old zero-match records and cap progress',()=>{
+  const store=A.createStore(memStorage());
+  const before=A.achievementCatalog(store.stats('2026-12-24'));
+  assert.equal(before.length,20);
+  assert.equal(new Set(before.map(x=>x.label)).size,20);
+  assert.ok(before.every(x=>!x.unlocked&&x.progress===0));
+  for(let day=1;day<=14;day++){
+    for(let recipe=1;recipe<=5;recipe++){
+      assert.equal(store.record(row('recipe'+recipe,0,2,30,'Origin '+recipe),'2026-12-'+String(day).padStart(2,'0')),true);
+      assert.equal(store.record(row('recipe'+recipe,0,2,30,'Origin '+recipe),'2026-12-'+String(day).padStart(2,'0')),false);
+    }
+  }
+  const awards=A.achievementCatalog(store.stats('2026-12-24'));
+  assert.equal(awards.filter(x=>x.unlocked).length,8);
+  const by=Object.fromEntries(awards.map(x=>[x.label,x]));
+  assert.equal(by.achievementRecipe5.progress,5);
+  assert.equal(by.achievementRecipe25.progress,5);
+  assert.equal(by.achievementRecipe25.unlocked,false);
+  assert.equal(by.achievementStreak14.unlocked,true);
+  assert.equal(by.achievementDays10.unlocked,true);
+  assert.equal(by.achievementOrigin5.unlocked,true);
+  assert.equal(by.achievementOrigin20.progress,5);
+});
+test('all achievement messages resolve in each existing locale and native dictionary',()=>{
+  const lookup=require('../dist/extra-strings.js'),langs=require('../dist/i18n.js');
+  const list=A.achievementCatalog(A.createStore(memStorage()).stats());
+  const keys=['achievementCompletion','achievementLocalNote',...list.flatMap(x=>[x.label,x.criterion])];
+  for(const locale of Object.keys(langs.LOCALE_NAMES)){
+    for(const key of keys){
+      const value=lookup(locale,key);
+      assert.ok(typeof value==='string'&&value.trim().length,locale+':'+key);
+      assert.equal(langs.DICTIONARIES[locale][key],value);
+    }
+  }
+  assert.equal(lookup('zh-Hans','achievementRecipe5'),'冷启动');
+  assert.equal(lookup('zh-Hant','achievementRecipe25'),'缺料大師');
+  assert.equal(lookup('fr','achievementRecipe25'),lookup('en','achievementRecipe25'));
+});

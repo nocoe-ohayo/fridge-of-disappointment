@@ -162,6 +162,36 @@
       (left.recipe.id<right.recipe.id?-1:left.recipe.id>right.recipe.id?1:0));
   }
 
+  const AWARDS=Object.freeze([
+    Object.freeze({label:'achievementFirst',metric:'uniqueRecipes',target:1,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementRecipe5',metric:'uniqueRecipes',target:5,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementRecipe25',metric:'uniqueRecipes',target:25,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementRecipe100',metric:'uniqueRecipes',target:100,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementRecipe500',metric:'uniqueRecipes',target:500,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementRecipe1000',metric:'uniqueRecipes',target:1000,criterion:'achievementCriterionRecipes'}),
+    Object.freeze({label:'achievementStreak3',metric:'longestStreak',target:3,criterion:'achievementCriterionStreak'}),
+    Object.freeze({label:'achievementSeven',metric:'longestStreak',target:7,criterion:'achievementCriterionStreak'}),
+    Object.freeze({label:'achievementStreak14',metric:'longestStreak',target:14,criterion:'achievementCriterionStreak'}),
+    Object.freeze({label:'achievementStreak30',metric:'longestStreak',target:30,criterion:'achievementCriterionStreak'}),
+    Object.freeze({label:'achievementStreak100',metric:'longestStreak',target:100,criterion:'achievementCriterionStreak'}),
+    Object.freeze({label:'achievementDays10',metric:'challengeDays',target:10,criterion:'achievementCriterionDays'}),
+    Object.freeze({label:'achievementDays30',metric:'challengeDays',target:30,criterion:'achievementCriterionDays'}),
+    Object.freeze({label:'achievementDays100',metric:'challengeDays',target:100,criterion:'achievementCriterionDays'}),
+    Object.freeze({label:'achievementDays365',metric:'challengeDays',target:365,criterion:'achievementCriterionDays'}),
+    Object.freeze({label:'achievementOrigin1',metric:'origins',target:1,criterion:'achievementCriterionOrigins'}),
+    Object.freeze({label:'achievementOrigin5',metric:'origins',target:5,criterion:'achievementCriterionOrigins'}),
+    Object.freeze({label:'achievementOrigin20',metric:'origins',target:20,criterion:'achievementCriterionOrigins'}),
+    Object.freeze({label:'achievementOrigin50',metric:'origins',target:50,criterion:'achievementCriterionOrigins'}),
+    Object.freeze({label:'achievementOrigin100',metric:'origins',target:100,criterion:'achievementCriterionOrigins'}),
+  ]);
+  function achievementCatalog(state) {
+    return AWARDS.map(award=>{
+      const count=award.metric==='origins' ? state.unlockedCountries.length : state[award.metric];
+      const progress=Number.isSafeInteger(count) && count>0 ? Math.min(count,award.target):0;
+      return {...award,unlocked:progress>=award.target,progress};
+    });
+  }
+
   function open(ctx) {
     const body=ctx.navigate(ctx.t('achievements'));
     const countries=new Set((ctx.recipes||[]).map(recipe=>knownCountry(recipe.country)).filter(Boolean));
@@ -184,17 +214,17 @@
     area.append(streakBox);
 
     const awards=ctx.el('div',undefined,'achievement-awards');
-    for (const award of [
-      {label:'achievementFirst',unlocked:state.first,progress:state.first?'1/1':'0/1'},
-      {label:'achievementSeven',unlocked:state.seven,progress:String(Math.min(7,state.longestStreak))+'/7'}
-    ]) {
+    const catalog=achievementCatalog(state);
+    area.append(ctx.el('h3',ctx.t('achievementCompletion',{n:catalog.filter(award=>award.unlocked).length,total:catalog.length}),'achievement-section-title'));
+    area.append(ctx.el('p',ctx.t('achievementLocalNote'),'achievement-note'));
+    for (const award of catalog) {
       const awardCard=ctx.el('div',undefined,'achievement-award');
       awardCard.dataset.unlocked=String(award.unlocked);
       const icon=ctx.el('span',award.unlocked?'✓':'○','achievement-medallion');
       icon.setAttribute('aria-hidden','true');
       const main=ctx.el('div',undefined,'achievement-award-main');
-      main.append(ctx.el('strong',ctx.t(award.label)),ctx.el('span',ctx.t(award.unlocked?'unlocked':'locked')));
-      awardCard.append(icon,main,ctx.el('span',award.progress,'achievement-progress'));
+      main.append(ctx.el('strong',ctx.t(award.label)),ctx.el('span',ctx.t(award.criterion,{n:award.target})),ctx.el('span',ctx.t(award.unlocked?'unlocked':'locked')));
+      awardCard.append(icon,main,ctx.el('span',award.progress+'/'+award.target,'achievement-progress'));
       awards.append(awardCard);
     }
     area.append(awards);
@@ -288,7 +318,7 @@
 
   const api=Object.freeze({
     record: store.record, stats:store.stats, open, openAdvanced,
-    createStore, localDay, dayNumber, knownCountry, validConstraints, filterRows, roundedPercent, percentText
+    createStore, achievementCatalog, localDay, dayNumber, knownCountry, validConstraints, filterRows, roundedPercent, percentText
   });
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.FridgeAchievements=api;

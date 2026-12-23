@@ -12,7 +12,8 @@ const STATIC_ASSETS = new Set([
   'feature-strings.js', 'extra-strings.js', 'content-localization.js',
   'library.js', 'library.css', 'stores.js', 'stores.css', 'achievements.js',
   'achievements.css', 'atlas.js', 'atlas.css', 'atlas-geometry.js',
-  'challenges.js', 'art-fridge.svg', 'art-setting.svg', 'art-appliance.svg'
+  'challenges.js', 'art-fridge.svg', 'art-setting.svg', 'art-appliance.svg',
+  'design-polish.css','appliance-scene.html','appliance-scene.css','appliance-ui.js','appliance-fluid.js','appliance-volume.js','appliance-vapor.js'
 ]);
 const SAFE_LOCALE = /^[A-Za-z][A-Za-z0-9-]{0,48}$/;
 const CONTENT_SCRIPT = /^content-locales\/([A-Za-z][A-Za-z0-9-]{0,48})\.js$/;

@@ -457,6 +457,7 @@ function bindGlassSwitch(group, selected, optics) {
   group.dataset.opticsBackend=optics.backend;
   if (choices.length !== 2) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const opaque = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
   const threshold = 6; // pointer movement threshold, physical CSS pixels
   let pointer = null;
   let ignoreClickUntil = 0;
@@ -471,7 +472,7 @@ function bindGlassSwitch(group, selected, optics) {
     const [first,last] = pointer.centers;
     const cx=first+(last-first)*value;
     const cy=pointer.geometry.cy;
-    if(kind==='segment'&&!reduce.matches&&segmentReflection)segmentReflection.draw(cx,cy,width,height,value,pointer.speed||0);
+    if(kind==='segment'&&!reduce.matches&&!opaque.matches&&segmentReflection)segmentReflection.draw(cx,cy,width,height,value,pointer.speed||0);
     let composited=false;
     if(compositor&&group.dataset.liveOptics==='true'){
       composited=compositor.draw(cx,cy,width,height);
@@ -480,11 +481,10 @@ function bindGlassSwitch(group, selected, optics) {
     for(const glyph of glyphs) {
       const {node,x,y,icon,glyphWidth}=glyph;
       if(composited&&(icon||kind==='segment'))continue;
-      const sample=reduce.matches?{x:0,y:0,scale:1,tint:0,dispersion:0,edge:0}:glyphOptics(x,y,cx,cy,width,height);
       // Keep labels at the exact DOM baseline and size from rest through drag
       // and release. The optical rim may deform icons, never move whole words.
       if(!icon){
-        const tint=reduce.matches?0:labelCoverage(x,glyphWidth,cx,width);
+        const tint=reduce.matches||opaque.matches?0:labelCoverage(x,glyphWidth,cx,width);
         node.style.setProperty('--glyph-x','0px');node.style.setProperty('--glyph-y','0px');
         node.style.setProperty('--glyph-scale','1');node.style.setProperty('--glyph-tint',String(tint));
         node.style.setProperty('--glyph-dispersion','0px');node.style.setProperty('--glyph-edge','0');
@@ -492,10 +492,11 @@ function bindGlassSwitch(group, selected, optics) {
           const [left,right]=labelInterval(x,glyphWidth,cx,width);
           node.style.setProperty('--segment-label-left',(left*100)+'%');
           node.style.setProperty('--segment-label-right',(right*100)+'%');
-          if(!reduce.matches&&segmentOptics)segmentOptics.draw(glyph,cx,cy,width,height);
+          if(!reduce.matches&&!opaque.matches&&segmentOptics)segmentOptics.draw(glyph,cx,cy,width,height);
         }
         continue;
       }
+      const sample=reduce.matches||opaque.matches?{x:0,y:0,scale:1,tint:0,dispersion:0,edge:0}:glyphOptics(x,y,cx,cy,width,height);
       node.style.setProperty('--glyph-x',sample.x+'px');
       node.style.setProperty('--glyph-y',sample.y+'px');
       node.style.setProperty('--glyph-scale',String(sample.scale));
@@ -512,7 +513,7 @@ function bindGlassSwitch(group, selected, optics) {
     jelly.frame=0;
     const dt=Math.min(.032,Math.max(.002,jelly.lastTime?(now-jelly.lastTime)/1000:.016));
     jelly.lastTime=now;
-    if(reduce.matches) {
+    if(reduce.matches||opaque.matches||document.hidden) {
       jelly.x=jelly.y=1; jelly.vx=jelly.vy=0;paintJelly();
       if(pointer?.dragging) position(pointer.fraction);
       delete group.dataset.lensSettling;
@@ -522,8 +523,8 @@ function bindGlassSwitch(group, selected, optics) {
     if(pointer) {
       pointer.speed*=Math.exp(-dt*8);
       const pull=Math.min(.19,Math.abs(pointer.speed)*.14);
-      targetX=pointer.geometry.pressX*(1+pull);
-      targetY=pointer.geometry.pressY*(1-pull*.60);
+      targetX=clampOptical(pointer.geometry.pressX*(1+pull),.88,1.70);
+      targetY=clampOptical(pointer.geometry.pressY*(1-pull*.60),.85,1.55);
     }
     [jelly.x,jelly.vx]=advanceElastic(jelly.x,jelly.vx,targetX,dt);
     [jelly.y,jelly.vy]=advanceElastic(jelly.y,jelly.vy,targetY,dt);
@@ -536,11 +537,20 @@ function bindGlassSwitch(group, selected, optics) {
         jelly.visual=pointer.fraction;position(jelly.visual);
       } else position(index());
     }
-    const moving=pointer || Math.abs(jelly.x-1)+Math.abs(jelly.y-1)+Math.abs(jelly.vx)+Math.abs(jelly.vy)>.005;
+    // A held, motionless finger must not make the GPU render forever. Once
+    // the spring reaches its pressed target, let it sleep until the next move
+    // (or release), keeping its last optical geometry exactly in place.
+    const moving=Math.abs(jelly.x-targetX)+Math.abs(jelly.y-targetY)+Math.abs(jelly.vx)+Math.abs(jelly.vy)>.005||
+      (!!pointer&&Math.abs(pointer.speed)>.002);
     if(moving) jelly.frame=requestAnimationFrame(animateJelly);
-    else {jelly.x=jelly.y=1;jelly.vx=jelly.vy=0;paintJelly();delete group.dataset.lensSettling;jelly.lastTime=0;}
+    else {
+      jelly.x=targetX;jelly.y=targetY;jelly.vx=jelly.vy=0;paintJelly();
+      if(pointer)position(pointer.dragging?pointer.fraction:index());
+      delete group.dataset.lensSettling;jelly.lastTime=0;
+    }
   };
   const startJelly=()=>{
+    if(reduce.matches||opaque.matches||document.hidden)return;
     if(!jelly.frame){jelly.lastTime=0;jelly.frame=requestAnimationFrame(animateJelly);}
   };
   const sync = () => {
@@ -595,14 +605,14 @@ function bindGlassSwitch(group, selected, optics) {
     try{group.setPointerCapture(event.pointerId);}catch{}
     if(event.pointerType==='mouse')choices[tapped].focus({preventScroll:true});
     jelly.visual=index();
-    optics.update(kind,geometry.baseWidth*geometry.pressX,geometry.baseHeight*geometry.pressY);
+    if(!reduce.matches&&!opaque.matches)optics.update(kind,geometry.baseWidth*geometry.pressX,geometry.baseHeight*geometry.pressY);
     position(index());
     group.dataset.lensActive = 'true';
     delete group.dataset.lensSettling;
-    if(kind==='segment'&&!reduce.matches&&!matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)').matches){
+    if(kind==='segment'&&!reduce.matches&&!opaque.matches){
       try{segmentReflection ||= createSegmentReflection(group);if(segmentReflection?.start())position(index());}catch{segmentReflection?.stop();}
     }
-    if(!reduce.matches&&!matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)').matches){
+    if(!reduce.matches&&!opaque.matches){
       try{
         compositor ||= createDockCompositor(group,choices,kind);
         if(compositor){
@@ -634,7 +644,7 @@ function bindGlassSwitch(group, selected, optics) {
     pointer.fraction = fraction;
     if(event.cancelable)event.preventDefault();
     jelly.visual=fraction;position(fraction);
-    if(!reduce.matches)startJelly();
+    if(!reduce.matches&&!opaque.matches)startJelly();
   };
   // Document-level capture is also the fallback for iOS embedded browsers
   // where setPointerCapture throws or the finger leaves the button.
@@ -647,7 +657,7 @@ function bindGlassSwitch(group, selected, optics) {
     compositor?.stop();segmentReflection?.stop();segmentOptics?.stop();
     delete group.dataset.lensActive;
     delete group.dataset.lensDragging;
-    if(!reduce.matches) { group.dataset.lensSettling='true'; startJelly(); }
+    if(!reduce.matches&&!opaque.matches&&!document.hidden) { group.dataset.lensSettling='true'; startJelly(); }
     try{if(group.hasPointerCapture(event.pointerId))group.releasePointerCapture(event.pointerId);}catch{}
     if (!cancelled) {
       // Both taps and drags commit exactly once. Manual activation is required
@@ -664,6 +674,17 @@ function bindGlassSwitch(group, selected, optics) {
     if(event.target===group)finish(event,true);
   });
   window.addEventListener('blur',()=>{if(pointer)finish({pointerId:pointer.id},true);});
+  // The document may background while a finger still owns pointer capture
+  // (notably mobile WebViews). Do not resume a stale gesture or spring.
+  const resetMotion = () => {
+    if(pointer)finish({pointerId:pointer.id},true);
+    if(jelly.frame)cancelAnimationFrame(jelly.frame);
+    jelly.frame=0;jelly.lastTime=0;jelly.x=jelly.y=1;jelly.vx=jelly.vy=0;
+    paintJelly();delete group.dataset.lensSettling;sync();
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetMotion();});
+  reduce.addEventListener?.('change',()=>{if(reduce.matches)resetMotion();});
+  opaque.addEventListener?.('change',()=>{if(opaque.matches)resetMotion();});
   group.addEventListener('click', event => {
     if (event.isTrusted && (event.detail>0 || event.pointerType==='touch' || event.pointerType==='pen') && performance.now() < ignoreClickUntil) {
       event.preventDefault();

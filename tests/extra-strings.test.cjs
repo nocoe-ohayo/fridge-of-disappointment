@@ -9,8 +9,8 @@ test('requested English copy, corrected units and unique zero-match semantics',(
  assert.equal(lookup('en','totalChallenges'),'Unique zero-match recipes');
  assert.equal(lookup('en','atlasKoreaNote'),'The source labels these recipes as Korea; the map does not assign them to either country.');
 });
-test('exact locale parity, 67 complete keys, and placeholders preserved',()=>{
- assert.equal(Object.keys(english).length,67);
+test('exact locale parity, 77 complete keys, and placeholders preserved',()=>{
+ assert.equal(Object.keys(english).length,77);
  assert.equal(Object.keys(table).length,120);
  assert.deepEqual(Object.keys(table).sort(),Object.keys(source.LOCALE_NAMES).sort());
  for(const [locale,row] of Object.entries(table)){
@@ -38,7 +38,7 @@ test('coverage honest and each partial style documented',()=>{
 });
 test('critical privacy and geographical neutrality messages remain readable in symbolic modes',()=>{
  for(const id of coverage.symbolic){
-   for(const key of ['globalConsent','globalOptIn','atlasKoreaNote','deleteConfirm','clearConfirm'])assert.equal(table[id][key],table[id==='zh-Hans-x-mars'?'zh-Hans':'en'][key],id+':'+key);
+   for(const key of ['globalConsent','globalOptIn','globalTrendGap','globalMapUnavailable','atlasKoreaNote','deleteConfirm','clearConfirm'])assert.equal(table[id][key],table[id==='zh-Hans-x-mars'?'zh-Hans':'en'][key],id+':'+key);
  }
  assert.equal(lookup('en-x-upside','shoppingList'),source.upsideDown(english.shoppingList));
  assert.equal(lookup('en-x-binary','days'),source.binaryText(english.days));

@@ -24,6 +24,9 @@ jobs:
       - run: node scripts/prepare-data.cjs
       - run: node scripts/smoke-ui.cjs
       - run: node scripts/hig-ui.cjs
+      - run: node scripts/smoke-design-v23.cjs
+      - run: node scripts/smoke-fridge-interaction.cjs
+      - run: FRIDGE_TEST_WIDTH=390 node scripts/smoke-fridge-interaction.cjs
       - run: node scripts/lens-i18n-ui.cjs
       - run: node scripts/content-localization-ui.cjs
       - uses: actions/upload-artifact@v4

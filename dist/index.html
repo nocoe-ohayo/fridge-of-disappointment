@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: app:; script-src 'self' file: app:; style-src 'self' file: app:; img-src 'self' file: app: data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: app:; script-src 'self' file: app:; style-src 'self' file: app:; frame-src 'self' file: app: fridge:; img-src 'self' file: app: data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Fridge of Disappointment</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="app.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="stores.css">
   <link rel="stylesheet" href="achievements.css">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="design-polish.css">
   <link rel="icon" href="icon.svg">
 </head>
 <body data-view="pantry">
@@ -41,7 +42,7 @@
           <h1>Pantry</h1>
           <span class="count" id="pantry-count">0 items</span>
         </div>
-        <img class="appliance-art" src="art-appliance.svg" width="320" height="276" alt="" aria-hidden="true" decoding="async">
+        <iframe data-appliance-scene="true" class="appliance-scene" src="appliance-scene.html" title="Pantry" sandbox="allow-scripts allow-same-origin"></iframe>
       </div>
       <div class="pantry-quick-actions">
         <button id="fridges-home" class="challenge-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 10h12M10 6v2m0 5v4"/></svg><span>My fridges</span></button>

@@ -65,5 +65,15 @@
   "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
   "globalPoints": "{n} total disappointment points",
   "globalRefresh": "Refresh community score",
-  "globalConnect": "Connect server"
+  "globalConnect": "Connect server",
+  "globalTrend": "Community trend · 7 days (UTC)",
+  "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+  "globalTrendEmpty": "No publishable daily samples yet.",
+  "globalTrendUnavailable": "This server does not provide daily trends.",
+  "globalMapUnavailable": "No community location map: location is not collected.",
+  "globalContribution": "Your contribution history",
+  "globalSharedCount": "{n} shared on this device",
+  "globalNotShared": "Not shared",
+  "globalShared": "Shared",
+  "globalNoContribution": "No challenge records on this device yet."
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import WebKit
 import UIKit
 import Foundation
 import CoreTransferable
@@ -28,10 +29,18 @@ struct RootView: View {
                         .tabItem{Label{Text(verbatim:model.string("pantry"))}icon:{Image(systemName:"refrigerator")}}.tag(AppSection.pantry)
                     NavigationStack { RecipesView(model:model) }
                         .tabItem{Label{Text(verbatim:model.string("recipes"))}icon:{Image(systemName:"book.closed")}}.tag(AppSection.recipes)
-                }.sheet(isPresented:$model.showAbout){NavigationStack{SettingsView(model:model)}}
+                }.sheet(isPresented:$model.showAbout){
+                    NavigationStack{SettingsView(model:model)}
+                        .presentationDetents([.fraction(0.91)])
+                        .presentationDragIndicator(.visible)
+                        .presentationCornerRadius(32)
+                        .modifier(FridgeSettingsMaterial())
+                }
             }
         }
         .environmentObject(collections)
+        .tint(SignaturePalette.accent)
+        .environment(\.defaultMinListRowHeight,52)
         .onAppear { if model.initializationError==nil { collections.restoreActive(model) } }
         .onChange(of:model.pantry) { _,value in collections.capturePantry(value) }
     }
@@ -53,8 +62,26 @@ struct AppControls: ToolbarContent {
 struct PantryView: View {
     @ObservedObject var model:FridgeModel
     @EnvironmentObject private var collections:NativeCollections
+    @FocusState private var ingredientFocused:Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
+        ScrollViewReader { reader in
         List {
+            Section {
+                NativeApplianceScene(model:model,onAdd:{
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration:0.18)){reader.scrollTo("ingredient-search-row",anchor:.center)}
+                    ingredientFocused=true
+                })
+                    .frame(height:340)
+                    .listRowInsets(EdgeInsets(top:0,leading:0,bottom:0,trailing:0))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                HStack(alignment:.firstTextBaseline) {
+                    Text(verbatim:model.string("pantry")).font(.title2.weight(.semibold))
+                    Spacer()
+                    Text(verbatim:model.string("items",["n":model.pantry.count])).font(.subheadline).foregroundStyle(.secondary)
+                }.listRowBackground(Color.clear).listRowSeparator(.hidden)
+            }
             Section {
                 NavigationLink { FridgeManagerView(model:model) } label:{
                     Label {
@@ -96,7 +123,6 @@ struct PantryView: View {
                 }
             } header:{
                 VStack(alignment:.leading,spacing:12) {
-                    ApplianceSignature(title:model.string("pantry"),count:model.string("items",["n":model.pantry.count]))
                     Text(verbatim:model.string("inPantry")).font(.footnote.weight(.semibold))
                 }.textCase(nil)
             } footer:{Text(verbatim:model.string("items",["n":model.pantry.count]))}
@@ -108,9 +134,10 @@ struct PantryView: View {
                         .submitLabel(.search)
                         .onSubmit{model.submitIngredient()}
                         .accessibilityIdentifier("ingredient-search")
+                        .focused($ingredientFocused)
                     Button{model.submitIngredient()}label:{Image(systemName:"plus.circle.fill").font(.title2)}
                         .buttonStyle(.borderless).accessibilityLabel(model.accessible("addMatching"))
-                }
+                }.id("ingredient-search-row")
                 if let error=model.searchError{Text(verbatim:error).foregroundStyle(.secondary)}
                 if model.suggestions(model.query).isEmpty {
                     Text(verbatim:model.string("noMatching")).foregroundStyle(.secondary)
@@ -135,7 +162,8 @@ struct PantryView: View {
                 Button{model.tab = .recipes}label:{Label{Text(verbatim:model.string("view"))}icon:{Image(systemName:"arrow.right")}}
             } footer:{Label{Text(verbatim:model.string("stored"))}icon:{Image(systemName:"checkmark.circle")}.foregroundStyle(.secondary)}
         }
-        .navigationTitle(Text(verbatim:model.string("pantry")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("pantry")))
+        }
         .toolbar{AppControls(model:model)}
     }
 }
@@ -296,18 +324,18 @@ struct RecipesView: View {
                             HStack(alignment:.center,spacing:12) {
                                 VStack(alignment:.leading,spacing:4) {
                                     let title=model.recipeText(row.recipe)
-                                    Text(verbatim:title.text).font(leading ? .title3.weight(.semibold) : .headline).foregroundStyle(leading ? Color.white : Color.primary)
-                                    Text(verbatim:model.countryName(row.recipe.country)+" · "+((row.recipe.minutes ?? 0)>0 ? model.string("min",["n":row.recipe.minutes ?? 0]) : model.string("unknownTime"))).font(.subheadline).foregroundStyle(leading ? Color.white.opacity(0.78) : Color.secondary)
+                                    Text(verbatim:title.text).font(leading ? .title3.weight(.semibold) : .headline).foregroundStyle(leading ? SignaturePalette.ink : Color.primary)
+                                    Text(verbatim:model.countryName(row.recipe.country)+" · "+((row.recipe.minutes ?? 0)>0 ? model.string("min",["n":row.recipe.minutes ?? 0]) : model.string("unknownTime"))).font(.subheadline).foregroundStyle(leading ? SignaturePalette.secondary : Color.secondary)
                                 }
                                 Spacer()
                                 VStack(alignment:.trailing,spacing:4) {
-                                    Text(verbatim:Ranker.percentage(model.mode == .inverse ? row.disappointment:row.compatibility)).font((leading ? Font.title2.weight(.semibold) : Font.headline).monospacedDigit()).foregroundStyle(leading ? Color.white : Color.accentColor)
-                                    Text(verbatim:model.string("missingCount",["a":row.missing.count,"b":row.total])).font(.caption).foregroundStyle(leading ? Color.white.opacity(0.78) : Color.secondary)
+                                    Text(verbatim:Ranker.percentage(model.mode == .inverse ? row.disappointment:row.compatibility)).font((leading ? Font.title2.weight(.semibold) : Font.headline).monospacedDigit()).foregroundStyle(leading ? SignaturePalette.ink : Color.accentColor)
+                                    Text(verbatim:model.string("missingCount",["a":row.missing.count,"b":row.total])).font(.caption).foregroundStyle(leading ? SignaturePalette.secondary : Color.secondary)
                                     if leading && model.mode == .inverse {
-                                        Text(verbatim:model.string("matched")+" "+Ranker.percentage(row.compatibility)).font(.caption.weight(.semibold)).foregroundStyle(Color.white)
+                                        Text(verbatim:model.string("matched")+" "+Ranker.percentage(row.compatibility)).font(.caption.weight(.semibold)).foregroundStyle(SignaturePalette.ink)
                                     }
                                 }
-                                Image(systemName:"chevron.right").font(.caption).foregroundStyle(leading ? Color.white.opacity(0.78) : Color.secondary)
+                                Image(systemName:"chevron.right").font(.caption).foregroundStyle(leading ? SignaturePalette.secondary : Color.secondary)
                             }
                             .padding(leading ? 16 : 0)
                             .background {
@@ -334,7 +362,7 @@ struct RecipesView: View {
         }
         #endif
         }
-        .navigationTitle(Text(verbatim:model.string("recipes")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("recipes")))
         .toolbar{AppControls(model:model)}
         .sheet(item:$selected){row in NavigationStack{RecipeDetailView(model:model,row:row,challenge:selectedChallenge)}}
         .onChange(of:model.mode){_,_ in shown=12}.onChange(of:model.country){_,_ in shown=12}
@@ -387,7 +415,7 @@ struct RecipeDetailView:View {
             methodSection
             guidanceSections
             Section{Text(verbatim:model.string("nutrition")).font(.footnote).foregroundStyle(.secondary)}
-        }.navigationTitle(Text(verbatim:model.recipeName(row.recipe))).navigationBarTitleDisplayMode(.inline)
+        }.scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.recipeName(row.recipe))).navigationBarTitleDisplayMode(.inline)
         .toolbar{
             ToolbarItem(placement:.topBarTrailing){
                 Button { collections.toggleFavorite(row.id) } label:{
@@ -511,38 +539,75 @@ struct RecipeDetailView:View {
         } header:{Text(verbatim:title+" ("+String(ingredients.count)+")")}
     }
 }
+// Use the platform's own sheet material; no imitation screenshot or shared
+// third-party UI implementation. On older OS versions supply a material fallback.
+private struct FridgeSettingsMaterial: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @ViewBuilder func body(content: Content) -> some View {
+        if opaque { content.presentationBackground(SignaturePalette.canvas) }
+        else if #available(iOS 26.0, *) { content }
+        else { content.presentationBackground(.regularMaterial) }
+    }
+}
 @MainActor
 struct SettingsView:View {
     @ObservedObject var model:FridgeModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    private var rowMaterial:Color {opaque ? SignaturePalette.surface : Color.primary.opacity(0.075)}
+    private var languageName:String {
+        model.localeChoice == "auto" ? model.string("system") :
+            (model.languageOrder.first(where:{$0.id==model.localeChoice})?.name ?? model.locale)
+    }
     var body:some View {
         List {
             Section {
-                NavigationLink { LanguagePickerView(model:model) } label:{
-                    Label{Text(verbatim:model.string("language").isEmpty ? "Language":model.string("language"))}icon:{Image(systemName:"globe")}
+                NavigationLink { LanguagePickerView(model:model).toolbar(.visible,for:.navigationBar) } label:{
+                    LabeledContent {
+                        Text(verbatim:languageName).foregroundStyle(.secondary).lineLimit(1)
+                    } label:{ Label{Text(verbatim:model.string("language"))}icon:{Image(systemName:"globe")} }
                 }.accessibilityLabel("Language").accessibilityIdentifier("language-picker")
-                if model.locale=="zh-Hans" {
-                    Toggle(isOn:Binding(get:{model.kun},set:{value in
-                        // A settings toggle is not a locale switch and shows no meme.
-                        model.kun=value
-                        UserDefaults.standard.set(value,forKey:"fridge.kun")
-                        KunChoice.rememberAnswer()
-                    })) { Text("将「鸡」显示为「坤」") }
-                }
                 Picker(selection:Binding(get:{model.theme},set:{model.setTheme($0)})) {
                     Text(verbatim:model.string("system")).tag("auto")
                     Text(verbatim:model.string("light")).tag("light")
                     Text(verbatim:model.string("dark")).tag("dark")
                 } label:{Label{Text(verbatim:model.string("appearance"))}icon:{Image(systemName:"circle.lefthalf.filled")}}
+            }.listRowBackground(rowMaterial)
+            if model.locale=="zh-Hans" {
+                Section {
+                    Toggle(isOn:Binding(get:{model.kun},set:{value in
+                        model.kun=value
+                        UserDefaults.standard.set(value,forKey:"fridge.kun")
+                        KunChoice.rememberAnswer()
+                    })) { Label("鸡 / 坤",systemImage:"gearshape") }
+                }.listRowBackground(rowMaterial)
             }
             Section {
-                NavigationLink { FeedbackView(model:model) } label:{
+                NavigationLink { FeedbackView(model:model).toolbar(.visible,for:.navigationBar) } label:{
                     Label{Text(verbatim:model.string("feedback"))}icon:{Image(systemName:"bubble.left.and.bubble.right")}
                 }.accessibilityIdentifier("feedback")
-                NavigationLink { AboutView(model:model) } label:{Label{Text(verbatim:model.string("about"))}icon:{Image(systemName:"info.circle")}}
-            }
-        }.navigationTitle(Text(verbatim:model.string("settings"))).navigationBarTitleDisplayMode(.inline)
-        .toolbar{ToolbarItem(placement:.confirmationAction){Button{dismiss()}label:{Text(verbatim:model.string("done"))}.accessibilityLabel("Done")}}
+                NavigationLink { AboutView(model:model).toolbar(.visible,for:.navigationBar) } label:{Label{Text(verbatim:model.string("about"))}icon:{Image(systemName:"info.circle")}}
+            }.listRowBackground(rowMaterial)
+            Section {
+                LabeledContent(model.string("version"),value:Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.0")
+                Link(destination:URL(string:"https://github.com/nocoe-ohayo/fridge-of-disappointment/releases")!){
+                    Label{Text(verbatim:model.string("updates"))}icon:{Image(systemName:"arrow.up.circle")}
+                }
+            }.listRowBackground(rowMaterial)
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(opaque ? SignaturePalette.canvas : Color.clear)
+        .navigationTitle(Text(verbatim:model.string("settings")))
+        .toolbar(.hidden,for:.navigationBar)
+        .safeAreaInset(edge:.top,spacing:0){
+            HStack {
+                Spacer()
+                Button{dismiss()}label:{Image(systemName:"xmark").font(.system(size:15,weight:.medium)).frame(width:44,height:44)}
+                    .foregroundStyle(.secondary).buttonStyle(.plain).accessibilityLabel(Text(verbatim:model.string("done")))
+            }.padding(.trailing,8).frame(height:36)
+        }
+        .accessibilityAction(.escape){dismiss()}
     }
 }
 @MainActor
@@ -599,7 +664,7 @@ struct LanguagePickerView:View {
             if !q.isEmpty && !model.languageOrder.contains(where:{option in q.split(separator:" ").allSatisfy{word in normalizedLanguage(option.search).contains(word)}}) {
                 Text(verbatim:model.string("noLanguages")).foregroundStyle(.secondary)
             }
-        }.navigationTitle(Text(verbatim:model.string("language").isEmpty ? "Language":model.string("language")))
+        }.scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("language").isEmpty ? "Language":model.string("language")))
         .searchable(text:$query,prompt:Text(verbatim:model.string("searchLanguages")))
         .sheet(item:$pending){option in LanguageNoticeView(model:model,option:option)}
     }
@@ -704,42 +769,113 @@ private struct PlateScore: View {
 // Native equivalent of the signature appliance: a decorative geometry view,
 // not a screenshot or interactive control. The count and name are real text.
 private enum SignaturePalette {
-    static let surface = LinearGradient(colors:[
-        Color(red:0.13,green:0.30,blue:0.42),
-        Color(red:0.06,green:0.16,blue:0.24)
-    ],startPoint:.topLeading,endPoint:.bottomTrailing)
+    static func dynamic(_ light:UIColor,_ dark:UIColor)->Color {
+        Color(uiColor:UIColor { traits in traits.userInterfaceStyle == .dark ? dark : light })
+    }
+    static let canvas=dynamic(UIColor(red:0.965,green:0.961,blue:0.945,alpha:1),UIColor(red:0.098,green:0.106,blue:0.102,alpha:1))
+    static let surface=dynamic(UIColor(red:0.937,green:0.933,blue:0.91,alpha:1),UIColor(red:0.173,green:0.188,blue:0.161,alpha:1))
+    static let ink=dynamic(UIColor(red:0.10,green:0.11,blue:0.08,alpha:1),UIColor(red:0.95,green:0.95,blue:0.93,alpha:1))
+    static let secondary=dynamic(UIColor(red:0.33,green:0.35,blue:0.30,alpha:1),UIColor(red:0.72,green:0.75,blue:0.69,alpha:1))
+    static let accent=dynamic(UIColor(red:0.145,green:0.31,blue:0.46,alpha:1),UIColor(red:0.66,green:0.82,blue:0.95,alpha:1))
 }
-private struct ApplianceSignature:View {
-    let title:String
-    let count:String
-    @ScaledMetric(relativeTo:.title) private var artWidth:CGFloat = 102
-    var body:some View {
-        ViewThatFits(in:.horizontal) {
-            HStack(spacing:12) { text; Spacer(minLength:0); appliance.frame(width:artWidth,height:artWidth) }
-            VStack(alignment:.leading,spacing:12) { text; appliance.frame(width:artWidth,height:artWidth).frame(maxWidth:.infinity) }
-        }
-        .padding(16).frame(maxWidth:.infinity,alignment:.leading)
-        .background(SignaturePalette.surface,in:RoundedRectangle(cornerRadius:22,style:.continuous))
-        .accessibilityElement(children:.combine)
+// Only the interactive appliance uses bundled offline WebKit. The coordinator
+// validates the exact main-frame document, current pantry revision and known IDs.
+// SwiftUI owns navigation, the inventory and native tactile feedback.
+@MainActor
+private struct NativeApplianceScene:UIViewRepresentable {
+    @ObservedObject var model:FridgeModel
+    let onAdd:()->Void
+    @EnvironmentObject private var collections:NativeCollections
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var payload:[String:Any] {
+        ["items":model.pantryRows.map { item in
+            let name=model.ingredientName(item.id,item.name)
+            return ["id":item.id,"name":name,"remove":model.accessible("remove",["name":name])]
+         },
+         "labels":["pantry":model.accessible("pantry"),"fridge":model.accessible("fridgeDefault"),"view":model.accessible("openPantry"),"done":model.accessible("done"),"none":model.string("none"),"add":model.accessible("addIngredient"),"cancel":model.accessible("cancelAction")],
+         "locale":model.locale,"dark":colorScheme == .dark,"reduceMotion":reduceMotion,"fridgeID":collections.state.activeID]
     }
-    private var text:some View {
-        VStack(alignment:.leading,spacing:8) {
-            Text(verbatim:title).font(.title.bold()).foregroundStyle(.white)
-            Text(verbatim:count).font(.subheadline.weight(.medium)).foregroundStyle(Color.white.opacity(0.82))
+    func makeCoordinator()->Coordinator { Coordinator(model:model,collections:collections,onAdd:onAdd) }
+    func makeUIView(context:Context)->WKWebView {
+        let config=WKWebViewConfiguration()
+        config.websiteDataStore = .nonPersistent()
+        config.userContentController.add(context.coordinator,name:"fridgeScene")
+        let web=WKWebView(frame:.zero,configuration:config)
+        web.isOpaque=false;web.backgroundColor = .clear
+        web.scrollView.backgroundColor = .clear;web.scrollView.isScrollEnabled=false
+        web.scrollView.bounces=false;web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.navigationDelegate=context.coordinator
+        context.coordinator.update(payload,web:web)
+        if let folder=Bundle.main.url(forResource:"ApplianceScene",withExtension:nil),
+           FileManager.default.fileExists(atPath:folder.appendingPathComponent("appliance-scene.html").path) {
+            let entry=folder.appendingPathComponent("appliance-scene.html")
+            context.coordinator.entry=entry
+            web.loadFileURL(entry,allowingReadAccessTo:folder)
         }
+        return web
     }
-    private var appliance:some View {
-        ZStack {
-            Ellipse().fill(Color.black.opacity(0.24)).frame(width:77,height:9).offset(y:38)
-            RoundedRectangle(cornerRadius:12,style:.continuous)
-                .fill(LinearGradient(colors:[Color(red:0.45,green:0.64,blue:0.74),Color(red:0.24,green:0.40,blue:0.53)],startPoint:.topLeading,endPoint:.bottomTrailing))
-                .frame(width:60,height:80).offset(x:-8)
-            RoundedRectangle(cornerRadius:10,style:.continuous)
-                .fill(LinearGradient(colors:[.white,Color(red:0.66,green:0.80,blue:0.86)],startPoint:.topLeading,endPoint:.bottomTrailing))
-                .overlay(alignment:.top) { Rectangle().fill(Color(red:0.24,green:0.40,blue:0.53)).frame(height:3).padding(.top,28) }
-                .overlay(alignment:.leading) { VStack(spacing:16) { Capsule().fill(Color(red:0.35,green:0.52,blue:0.64)).frame(width:3,height:15);Capsule().fill(Color(red:0.35,green:0.52,blue:0.64)).frame(width:3,height:24) }.padding(.leading,9) }
-                .frame(width:58,height:78).offset(x:3)
-        }.accessibilityHidden(true)
+    func updateUIView(_ web:WKWebView,context:Context) {
+        context.coordinator.onAdd=onAdd
+        context.coordinator.update(payload,web:web)
+    }
+    static func dismantleUIView(_ web:WKWebView,coordinator:Coordinator){
+        web.configuration.userContentController.removeScriptMessageHandler(forName:"fridgeScene")
+        web.navigationDelegate=nil
+    }
+    final class Coordinator:NSObject,WKNavigationDelegate,WKScriptMessageHandler {
+        weak var model:FridgeModel?
+        weak var collections:NativeCollections?
+        var onAdd:()->Void
+        var entry:URL?
+        var loaded=false
+        var state:[String:Any]=[:]
+        var revision=0
+        private var lastPayloadData:Data?
+        init(model:FridgeModel,collections:NativeCollections,onAdd:@escaping ()->Void){self.model=model;self.collections=collections;self.onAdd=onAdd;super.init()}
+        func update(_ payload:[String:Any],web:WKWebView) {
+            let encoded=try? JSONSerialization.data(withJSONObject:payload,options:[.sortedKeys])
+            guard encoded != lastPayloadData else{return}
+            lastPayloadData=encoded;revision+=1
+            let previous=state["items"] as? [[String:String]] ?? []
+            let old=Set(previous.compactMap{$0["id"]})
+            let fresh=payload["items"] as? [[String:String]] ?? []
+            state=payload;state["revision"]=revision
+            if let added=fresh.first(where:{ item in item["id"].map{!old.contains($0)} ?? false }),loaded {
+                state["feedback"]="+ "+(added["name"] ?? "")
+            } else if loaded {
+                let ids=Set(fresh.compactMap{$0["id"]})
+                if let removed=previous.first(where:{ item in item["id"].map{!ids.contains($0)} ?? false }){state["feedback"]="− "+(removed["name"] ?? "")}
+            }
+            send(web)
+        }
+        func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!) {
+            loaded=true;send(webView)
+        }
+        func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void) {
+            if navigationAction.request.url?.standardizedFileURL == entry?.standardizedFileURL {decisionHandler(.allow)}
+            else {decisionHandler(.cancel)}
+        }
+        func send(_ web:WKWebView) {
+            guard loaded else{return}
+            web.callAsyncJavaScript("window.FridgeScene.update(state)",arguments:["state":state],in:nil,in:.page,completionHandler:{_ in})
+        }
+        func userContentController(_ userContentController:WKUserContentController,didReceive message:WKScriptMessage){
+            guard loaded,message.name=="fridgeScene",message.frameInfo.isMainFrame,
+                  let document=entry?.standardizedFileURL,message.frameInfo.request.url?.standardizedFileURL==document,
+                  let body=message.body as? [String:Any],body["type"] as? String=="fridge-scene-action",
+                  body["revision"] as? Int==revision,let action=body["action"] as? String,let model,
+                  let collections,state["fridgeID"] as? String==collections.state.activeID else{return}
+            switch action {
+            case "haptic": UISelectionFeedbackGenerator().selectionChanged()
+            case "add": UISelectionFeedbackGenerator().selectionChanged();onAdd()
+            case "remove":
+                guard let id=body["id"] as? String,model.pantry.contains(id),model.index.byID[id] != nil else{return}
+                UIImpactFeedbackGenerator(style:.soft).impactOccurred()
+                model.remove(id)
+            default: break
+            }
+        }
     }
 }
 
@@ -790,51 +926,104 @@ private struct DisappointmentPNG:Transferable {
     }
 }
 
-// A report uses actual matching counts. Only the dish and aggregate counts
-// are included; the full pantry, private settings and diagnostics are absent.
+// Deliberately plain, receipt-like stock. Actual match percentage is the
+// punchline; the export never contains pantry item names, identity or settings.
 private struct ReportCard:View {
     let title:String
+    let dishTitle:String
     let dish:String
     let matchTitle:String
     let matchValue:String
     let matchCount:String
     let missingTitle:String
     let missingValue:String
+    let missingCount:String
+    let requiredTitle:String
+    let requiredValue:String
     let ingredientsTitle:String
     let ingredientsValue:String
+    let compatibility:Double
+    let exactZero:Bool
+
+    private let paper=Color(red:0.984,green:0.973,blue:0.941)
+    private let ink=Color(red:0.125,green:0.137,blue:0.118)
+    private let secondary=Color(red:0.337,green:0.353,blue:0.314)
+    private let rule=Color(red:0.835,green:0.827,blue:0.788)
+    private let zeroInk=Color(red:0.545,green:0.188,blue:0.180)
+
+    private func seam(dashed:Bool=false)->some View {
+        GeometryReader { proxy in
+            Path { path in
+                path.move(to:CGPoint(x:0,y:0.5))
+                path.addLine(to:CGPoint(x:proxy.size.width,y:0.5))
+            }.stroke(rule,style:StrokeStyle(lineWidth:1,dash:dashed ? [3,4]:[]))
+        }.frame(height:1).accessibilityHidden(true)
+    }
+    private func metric(_ label:String,_ value:String,_ count:String="")->some View {
+        VStack(alignment:.leading,spacing:5) {
+            Text(verbatim:label)
+                .font(.subheadline.weight(.medium)).foregroundStyle(secondary)
+                .fixedSize(horizontal:false,vertical:true)
+            Text(verbatim:value)
+                .font(.title2.weight(.bold)).monospacedDigit().foregroundStyle(ink)
+                .lineLimit(1).minimumScaleFactor(0.6)
+            if !count.isEmpty {
+                Text(verbatim:count).font(.caption.monospacedDigit())
+                    .foregroundStyle(secondary).fixedSize(horizontal:false,vertical:true)
+            }
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
-            HStack(alignment:.firstTextBaseline,spacing:8) {
-                Image(systemName:"refrigerator").font(.title2.weight(.semibold))
-                Text("Fridge of Disappointment").font(.headline.weight(.semibold))
-            }.foregroundStyle(Color.white.opacity(0.82))
-            Text(verbatim:title).font(.subheadline.weight(.medium)).foregroundStyle(Color.white.opacity(0.82))
-            Text(verbatim:dish).font(.title2.weight(.bold)).foregroundStyle(Color.white)
-                .fixedSize(horizontal:false,vertical:true)
+            VStack(alignment:.leading,spacing:6) {
+                Text("Fridge of Disappointment")
+                    .font(.caption.weight(.semibold)).textCase(.uppercase)
+                    .foregroundStyle(secondary)
+                    .fixedSize(horizontal:false,vertical:true)
+                Text(verbatim:title).font(.title2.weight(.bold)).foregroundStyle(ink)
+                    .fixedSize(horizontal:false,vertical:true)
+            }
+            seam(dashed:true)
             VStack(alignment:.leading,spacing:4) {
-                Text(verbatim:matchTitle).font(.subheadline.weight(.semibold)).foregroundStyle(Color.white.opacity(0.82))
-                Text(verbatim:matchValue).font(.system(size:52,weight:.semibold,design:.rounded))
-                    .monospacedDigit().foregroundStyle(Color.white)
-                Text(verbatim:matchCount).font(.caption.monospacedDigit()).foregroundStyle(Color.white.opacity(0.82))
+                Text(verbatim:dishTitle).font(.subheadline.weight(.medium))
+                    .foregroundStyle(secondary).fixedSize(horizontal:false,vertical:true)
+                Text(verbatim:dish).font(.title2.weight(.bold)).foregroundStyle(ink)
+                    .fixedSize(horizontal:false,vertical:true)
             }
-            Divider().overlay(Color.white.opacity(0.32))
-            HStack(alignment:.top,spacing:24) {
-                VStack(alignment:.leading,spacing:5) {
-                    Text(verbatim:missingTitle).font(.caption).foregroundStyle(Color.white.opacity(0.82))
-                    Text(verbatim:missingValue).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(Color.white)
+            seam()
+            VStack(spacing:5) {
+                Text(verbatim:matchTitle)
+                    .font(.subheadline.weight(.medium)).foregroundStyle(secondary)
+                    .fixedSize(horizontal:false,vertical:true)
+                Text(verbatim:matchValue)
+                    .font(.system(size:68,weight:.heavy,design:.rounded))
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                    .foregroundStyle(exactZero ? zeroInk:ink)
+            }.frame(maxWidth:.infinity)
+            GeometryReader { proxy in
+                ZStack(alignment:.leading) {
+                    Rectangle().fill(rule)
+                    Rectangle().fill(ink)
+                        .frame(width:proxy.size.width*CGFloat(max(0,min(1,compatibility))))
                 }
-                Spacer(minLength:0)
-                VStack(alignment:.trailing,spacing:5) {
-                    Text(verbatim:ingredientsTitle).font(.caption).foregroundStyle(Color.white.opacity(0.82))
-                    Text(verbatim:ingredientsValue).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(Color.white)
-                }
+            }.frame(height:4).accessibilityHidden(true)
+            HStack(alignment:.top,spacing:20) {
+                metric(missingTitle,missingValue,missingCount)
+                metric(requiredTitle,requiredValue,matchTitle+": "+matchCount)
             }
+            seam(dashed:true)
+            metric(ingredientsTitle,ingredientsValue)
+            seam(dashed:true)
+            Text(verbatim:"github.com/nocoe-ohayo/fridge-of-disappointment")
+                .font(.caption2.weight(.medium)).foregroundStyle(secondary)
+                .fixedSize(horizontal:false,vertical:true)
         }
         .padding(24)
         .frame(width:320,alignment:.leading)
-        .background(SignaturePalette.surface,in:RoundedRectangle(cornerRadius:24,style:.continuous))
-        .padding(12)
-        .background(Color(red:0.93,green:0.95,blue:0.96))
+        .background(paper)
+        .overlay(Rectangle().strokeBorder(rule,lineWidth:1))
+        .padding(10)
+        .background(Color(red:0.906,green:0.890,blue:0.851))
     }
 }
 
@@ -848,11 +1037,14 @@ private struct DisappointmentReportView:View {
     @State private var copied=false
     private var card:ReportCard {
         ReportCard(
-            title:model.string("shareReport"), dish:model.recipeName(row.recipe),
+            title:model.string("shareReport"), dishTitle:model.string("recipe"), dish:model.recipeName(row.recipe),
             matchTitle:model.string("matched"), matchValue:Ranker.percentage(row.compatibility),
             matchCount:String(row.matched)+"/"+String(row.total),
-            missingTitle:model.string("missing"), missingValue:String(row.missing.count)+"/"+String(row.total),
-            ingredientsTitle:model.string("reportIngredients"), ingredientsValue:String(model.pantry.count)
+            missingTitle:model.string("missing"), missingValue:Ranker.percentage(row.disappointment),
+            missingCount:model.string("missingCount",["a":String(row.missing.count),"b":String(row.total)]),
+            requiredTitle:model.string("required"), requiredValue:String(row.total),
+            ingredientsTitle:model.string("reportIngredients"), ingredientsValue:String(model.pantry.count),
+            compatibility:row.compatibility,exactZero:row.total>0&&row.matched==0
         )
     }
     private var plainText:String {
@@ -860,8 +1052,10 @@ private struct DisappointmentReportView:View {
             "Fridge of Disappointment", model.string("shareReport"),
             model.recipeName(row.recipe),
             model.string("matched")+": "+Ranker.percentage(row.compatibility)+" ("+String(row.matched)+"/"+String(row.total)+")",
-            model.string("missing")+": "+String(row.missing.count)+"/"+String(row.total),
-            model.string("reportIngredients")+": "+String(model.pantry.count)
+            model.string("missing")+": "+Ranker.percentage(row.disappointment)+" ("+String(row.missing.count)+"/"+String(row.total)+")",
+            model.string("required")+": "+String(row.total),
+            model.string("reportIngredients")+": "+String(model.pantry.count),
+            "https://github.com/nocoe-ohayo/fridge-of-disappointment"
         ].joined(separator:"\n")
     }
     var body:some View {
@@ -896,7 +1090,7 @@ private struct DisappointmentReportView:View {
                 Button{dismiss()}label:{Text(verbatim:model.string("closeReport"))}
             }
         }
-        .task(id:model.locale) {
+        .task(id:plainText) {
             copied=false
             report=nil
             preview=nil
@@ -1209,6 +1403,13 @@ private final class NativeCollections:ObservableObject {
         guard let key=state.latestEventKey else{return nil}
         return state.events?[key]
     }
+    var contributionRecords:[(day:Int,event:LocalChallengeEvent)] {
+        (state.events ?? [:]).compactMap { key,event in
+            guard let suffix=key.split(separator:"@").last,let day=Int(suffix),(-100000...100000).contains(day),
+                  (0...10000).contains(event.scoreBasisPoints) else{return nil}
+            return (day:day,event:event)
+        }.sorted{ $0.day != $1.day ? $0.day > $1.day : $0.event.eventID < $1.event.eventID }
+    }
     func markSubmitted(_ eventID:String,origin:String) {
         mutate { next in
             guard var events=next.events,
@@ -1219,7 +1420,7 @@ private final class NativeCollections:ObservableObject {
     }
     var longestStreak:Int {
         var previous:Int?;var run=0;var longest=0
-        for day in state.challengeDays.sorted() {
+        for day in state.challengeDays.filter({$0 <= NativeRows.localEpochDay(Date())}).sorted() {
             run=(previous.map{$0+1==day} ?? false) ? run+1:1
             longest=max(longest,run);previous=day
         }
@@ -1324,7 +1525,7 @@ private struct FridgeManagerView:View {
                     .accessibilityIdentifier("create-fridge")
             } header:{Text(verbatim:model.string("newFridge"))}
         }
-        .navigationTitle(Text(verbatim:model.string("fridges")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("fridges")))
         .navigationBarTitleDisplayMode(.inline)
         .alert(Text(verbatim:model.string("renameFridge")),isPresented:$showRename) {
             TextField(model.string("fridgeName"),text:$renameText)
@@ -1377,7 +1578,7 @@ private struct ShoppingListView:View {
                     .disabled(!entries.values.contains(true))
             }
         }
-        .navigationTitle(Text(verbatim:model.string("shoppingList")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("shoppingList")))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -1446,9 +1647,13 @@ private struct AchievementView:View {
                 LabeledContent {Text(verbatim:model.string("days",["n":collections.longestStreak]))} label:{Text(verbatim:model.string("longestStreak"))}
             }
             Section {
-                badge("achievementFirst",unlocked:collections.state.firstZero)
-                badge("achievementSeven",unlocked:collections.longestStreak>=7)
-            } header:{Text(verbatim:model.string("achievements"))}
+                Text(verbatim:model.string("achievementLocalNote")).font(.caption).foregroundStyle(.secondary)
+                ForEach(awards.indices,id:\.self) { index in
+                    let award=awards[index]
+                    badge(award.key,criterion:award.criterion,value:award.value,target:award.target)
+                }
+            } header:{Text(verbatim:model.string("achievementCompletion",["n":awards.filter{$0.value >= $0.target}.count,"total":awards.count]))}
+
             Section {
                 if collections.state.origins.isEmpty {
                     Text(verbatim:model.string("achievementsEmpty")).foregroundStyle(.secondary)
@@ -1458,15 +1663,48 @@ private struct AchievementView:View {
                 }
             } header:{Text(verbatim:model.string("unlockedCountries")+" ("+String(collections.state.origins.count)+"/130)")}
         }
-        .navigationTitle(Text(verbatim:model.string("achievements")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("achievements")))
         .navigationBarTitleDisplayMode(.inline)
     }
-    private func badge(_ key:String,unlocked:Bool)->some View {
-        HStack(spacing:12) {
+    private var awards:[(key:String,criterion:String,value:Int,target:Int)] {
+        let recipes=collections.state.totalChallenges
+        let longest=collections.longestStreak
+        let days=collections.state.challengeDays.filter{$0 <= NativeRows.localEpochDay(Date())}.count
+        let origins=collections.state.origins.intersection(Set(model.countries.filter{!$0.isEmpty && $0 != "Origin unspecified"})).count
+        return [
+            ("achievementFirst","achievementCriterionRecipes",recipes,1),
+            ("achievementRecipe5","achievementCriterionRecipes",recipes,5),
+            ("achievementRecipe25","achievementCriterionRecipes",recipes,25),
+            ("achievementRecipe100","achievementCriterionRecipes",recipes,100),
+            ("achievementRecipe500","achievementCriterionRecipes",recipes,500),
+            ("achievementRecipe1000","achievementCriterionRecipes",recipes,1000),
+            ("achievementStreak3","achievementCriterionStreak",longest,3),
+            ("achievementSeven","achievementCriterionStreak",longest,7),
+            ("achievementStreak14","achievementCriterionStreak",longest,14),
+            ("achievementStreak30","achievementCriterionStreak",longest,30),
+            ("achievementStreak100","achievementCriterionStreak",longest,100),
+            ("achievementDays10","achievementCriterionDays",days,10),
+            ("achievementDays30","achievementCriterionDays",days,30),
+            ("achievementDays100","achievementCriterionDays",days,100),
+            ("achievementDays365","achievementCriterionDays",days,365),
+            ("achievementOrigin1","achievementCriterionOrigins",origins,1),
+            ("achievementOrigin5","achievementCriterionOrigins",origins,5),
+            ("achievementOrigin20","achievementCriterionOrigins",origins,20),
+            ("achievementOrigin50","achievementCriterionOrigins",origins,50),
+            ("achievementOrigin100","achievementCriterionOrigins",origins,100),
+        ]
+    }
+    private func badge(_ key:String,criterion:String,value:Int,target:Int)->some View {
+        let unlocked=value >= target
+        return HStack(spacing:12) {
             Image(systemName:unlocked ? "trophy.fill":"lock").foregroundStyle(unlocked ? Color.orange:Color.secondary)
-            Text(verbatim:model.string(key))
-            Spacer()
-            Text(verbatim:model.string(unlocked ? "unlocked":"locked")).font(.caption).foregroundStyle(.secondary)
+            VStack(alignment:.leading,spacing:4) {
+                Text(verbatim:model.string(key))
+                Text(verbatim:model.string(criterion,["n":target])).font(.caption).foregroundStyle(.secondary)
+                Text(verbatim:model.string(unlocked ? "unlocked":"locked")).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength:8)
+            Text(verbatim:"\(min(value,target))/\(target)").font(.caption).monospacedDigit().foregroundStyle(.secondary)
         }
     }
 }
@@ -1661,19 +1899,46 @@ private struct CuisineAtlasView:View {
                 }
             }
         }
-        .navigationTitle(Text(verbatim:model.string("atlas")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("atlas")))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text:$query,prompt:Text(verbatim:model.string("searchCountries")))
     }
 }
 
 // MARK: - Explicit opt-in community aggregate (no default/configured server)
+private struct CommunityTrendDay:Decodable,Sendable,Identifiable {
+    let day:String
+    let submissions:Int?
+    let meanDisappointmentPercent:Double?
+    var id:String {day}
+    var date:Date? {
+        let formatter=ISO8601DateFormatter()
+        formatter.formatOptions=[.withFullDate]
+        formatter.timeZone=TimeZone(secondsFromGMT:0)
+        guard day.count==10,let date=formatter.date(from:day),formatter.string(from:date)==day else{return nil}
+        return date
+    }
+    var valid:Bool {
+        if submissions==nil && meanDisappointmentPercent==nil{return date != nil}
+        guard let submissions,submissions>=5,let meanDisappointmentPercent,
+              meanDisappointmentPercent.isFinite,(0...100).contains(meanDisappointmentPercent) else{return false}
+        return date != nil
+    }
+}
 private struct CommunityStats:Decodable,Sendable {
     let status:String?
     let submissions:Int
     let meanDisappointmentPercent:Double?
     let totalDisappointmentPoints:Double?
     let updatedAt:String?
+    let trend:[CommunityTrendDay]?
+    var validTrend:[CommunityTrendDay]? {
+        guard let trend,trend.count==7,trend.allSatisfy({$0.valid}) else{return nil}
+        for index in 1..<trend.count {
+            guard let prior=trend[index-1].date,let next=trend[index].date,next.timeIntervalSince(prior)==86400 else{return nil}
+        }
+        return trend
+    }
     var valid:Bool {
         guard submissions>=0 else{return false}
         if let points=totalDisappointmentPoints,(!points.isFinite || points<0) {return false}
@@ -1746,6 +2011,45 @@ private struct GlobalDisappointmentView:View {
         guard let origin,let event=collections.latestEvent else{return false}
         return consent && !pending && !event.submittedOrigins.contains(origin.absoluteString)
     }
+    private func dateLabel(_ day:Int)->String {
+        let formatter=ISO8601DateFormatter()
+        formatter.formatOptions=[.withFullDate]
+        formatter.timeZone=TimeZone(secondsFromGMT:0)
+        return formatter.string(from:Date(timeIntervalSince1970:Double(day)*86400))
+    }
+    @ViewBuilder private var trendContent:some View {
+        Text(verbatim:model.string("globalTrend")).font(.headline)
+        if let stats {
+            if let trend=stats.validTrend {
+                if trend.contains(where:{$0.meanDisappointmentPercent != nil}) {
+                    HStack(alignment:.bottom,spacing:4) {
+                        ForEach(trend){row in
+                            let amount=row.meanDisappointmentPercent.map{Ranker.percentage($0/100)} ?? "—"
+                            VStack(spacing:6){
+                                Text(verbatim:amount).font(.caption2.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
+                                GeometryReader{geo in
+                                    ZStack(alignment:.bottom){
+                                        RoundedRectangle(cornerRadius:6).fill(Color.secondary.opacity(0.1))
+                                        if let mean=row.meanDisappointmentPercent {
+                                            RoundedRectangle(cornerRadius:6).fill(Color.accentColor).frame(height:geo.size.height*CGFloat(mean/100))
+                                        }else{
+                                            RoundedRectangle(cornerRadius:6).strokeBorder(Color.secondary.opacity(0.5),style:StrokeStyle(lineWidth:1,dash:[3,3]))
+                                        }
+                                    }
+                                }.frame(height:70)
+                                Text(verbatim:String(row.day.suffix(5))).font(.caption2.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
+                            }.frame(maxWidth:.infinity)
+                            .accessibilityElement(children:.ignore)
+                            .accessibilityLabel(Text(verbatim:row.day+" · "+amount+(row.submissions.map{" · "+model.accessible("globalCount",["n":$0])} ?? "")))
+                        }
+                    }
+                }else{Text(verbatim:model.string("globalTrendEmpty")).foregroundStyle(.secondary)}
+                Text(verbatim:model.accessible("globalTrendGap")).font(.footnote).foregroundStyle(.secondary)
+            }else{Text(verbatim:model.string("globalTrendUnavailable")).foregroundStyle(.secondary)}
+        }else{Text(verbatim:model.string("globalOffline")).foregroundStyle(.secondary)}
+        Label{Text(verbatim:model.accessible("globalMapUnavailable"))}icon:{Image(systemName:"globe")}
+            .font(.footnote).foregroundStyle(.secondary)
+    }
     var body:some View {
         List {
             Section {
@@ -1753,7 +2057,23 @@ private struct GlobalDisappointmentView:View {
                     Text(verbatim:Ranker.percentage(personal))
                         .font(.largeTitle.monospacedDigit().weight(.semibold))
                 }
+                NavigationLink { CuisineAtlasView(model:model) } label:{Label{Text(verbatim:model.string("atlas"))}icon:{Image(systemName:"globe")}}
             } header:{Text(verbatim:model.string("globalPersonal"))}
+            Section {trendContent}
+            Section {
+                let records=collections.contributionRecords
+                Text(verbatim:model.string("globalSharedCount",["n":records.filter{!$0.event.submittedOrigins.isEmpty}.count]))
+                if records.isEmpty {Text(verbatim:model.string("globalNoContribution")).foregroundStyle(.secondary)}
+                ForEach(Array(records.prefix(7).enumerated()),id:\.offset) { _,record in
+                    HStack{
+                        Text(verbatim:dateLabel(record.day)).font(.caption.monospacedDigit())
+                        Spacer()
+                        Text(verbatim:Ranker.percentage(Double(record.event.scoreBasisPoints)/10000)).font(.body.monospacedDigit().weight(.semibold))
+                        Text(verbatim:model.string(record.event.submittedOrigins.isEmpty ? "globalNotShared":"globalShared"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } header:{Text(verbatim:model.string("globalContribution"))}
             Section {
                 if let stats {
                     if let mean=stats.meanDisappointmentPercent {
@@ -1792,7 +2112,7 @@ private struct GlobalDisappointmentView:View {
                 if let statusKey {Text(verbatim:model.string(statusKey)).font(.footnote).foregroundStyle(.secondary)}
             } header:{Text(verbatim:model.string("globalCommunity"))}
         }
-        .navigationTitle(Text(verbatim:model.string("globalDisappointment")))
+        .scrollContentBackground(.hidden).background(SignaturePalette.canvas).navigationTitle(Text(verbatim:model.string("globalDisappointment")))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of:server){_,_ in consent=false;stats=nil;statusKey=nil}
     }

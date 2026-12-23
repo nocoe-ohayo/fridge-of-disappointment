@@ -23,3 +23,5 @@ location / {
 }
 ```
 The app accepts an explicitly configured HTTPS origin. It never sends until an actual scored challenge exists, a user explicitly opts in, and presses Submit. Aggregate reads are user-triggered. No API deployment, DNS change, credentials, or public release has been performed.
+
+The optional `trend` response is seven UTC calendar days (including today) of actual opt-in challenge events. Each daily result is an aggregate; days with fewer than five submissions report null count and mean, explicitly not zero. Older servers without this field remain readable. Location is not collected, so no geographic community heatmap is possible. The existing cuisine atlas denotes recipe origins, not user locations.

@@ -66,7 +66,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans": {
     "features": "探索",
@@ -135,7 +145,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hant": {
     "features": "探索",
@@ -204,7 +224,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "ja": {
     "features": "探索",
@@ -273,7 +303,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "ko": {
     "features": "탐색",
@@ -342,7 +382,17 @@
     "atlasKoreaNote": "출처에서는 이 레시피들을 Korea로 표기합니다. 지도는 어느 한 국가에도 배정하지 않습니다.",
     "globalPoints": "실망 점수 총 {n}점",
     "globalRefresh": "커뮤니티 점수 새로고침",
-    "globalConnect": "서버 연결"
+    "globalConnect": "서버 연결",
+    "globalTrend": "커뮤니티 추이 · 7일(UTC)",
+    "globalTrendGap": "하루 제출이 5건 미만이면 숨깁니다.",
+    "globalTrendEmpty": "공개 가능한 일별 표본이 아직 없습니다.",
+    "globalTrendUnavailable": "서버에서 일별 추이를 제공하지 않습니다.",
+    "globalMapUnavailable": "지역 지도 없음: 위치를 수집하지 않습니다.",
+    "globalContribution": "내 기여 기록",
+    "globalSharedCount": "이 기기에서 {n}건 공유",
+    "globalNotShared": "공유 안 됨",
+    "globalShared": "공유됨",
+    "globalNoContribution": "이 기기에 도전 기록이 없습니다."
   },
   "es": {
     "features": "Explorar",
@@ -411,7 +461,17 @@
     "atlasKoreaNote": "La fuente etiqueta estas recetas como Corea; el mapa no las asigna a ninguno de los dos países.",
     "globalPoints": "{n} puntos de decepción en total",
     "globalRefresh": "Actualizar puntuación de la comunidad",
-    "globalConnect": "Conectar al servidor"
+    "globalConnect": "Conectar al servidor",
+    "globalTrend": "Tendencia de la comunidad · 7 días (UTC)",
+    "globalTrendGap": "Se ocultan los días con menos de cinco envíos.",
+    "globalTrendEmpty": "Todavía no hay datos diarios publicables.",
+    "globalTrendUnavailable": "Este servidor no ofrece tendencias diarias.",
+    "globalMapUnavailable": "No hay mapa de ubicaciones: no se recopila la ubicación.",
+    "globalContribution": "Tu historial de contribuciones",
+    "globalSharedCount": "{n} envíos desde este dispositivo",
+    "globalNotShared": "Sin compartir",
+    "globalShared": "Compartido",
+    "globalNoContribution": "Aún no hay registros de retos en este dispositivo."
   },
   "fr": {
     "features": "Explorer",
@@ -480,7 +540,17 @@
     "atlasKoreaNote": "La source indique « Corée » pour ces recettes ; la carte ne les attribue à aucun des deux pays.",
     "globalPoints": "{n} points de déception au total",
     "globalRefresh": "Actualiser le score de la communauté",
-    "globalConnect": "Connecter le serveur"
+    "globalConnect": "Connecter le serveur",
+    "globalTrend": "Tendance de la communauté · 7 jours (UTC)",
+    "globalTrendGap": "Les jours comptant moins de cinq envois sont masqués.",
+    "globalTrendEmpty": "Aucune donnée quotidienne publiable pour le moment.",
+    "globalTrendUnavailable": "Ce serveur ne fournit pas de tendances quotidiennes.",
+    "globalMapUnavailable": "Aucune carte géographique : la localisation n’est pas collectée.",
+    "globalContribution": "Votre historique de contributions",
+    "globalSharedCount": "{n} envois depuis cet appareil",
+    "globalNotShared": "Non partagé",
+    "globalShared": "Partagé",
+    "globalNoContribution": "Aucun défi enregistré sur cet appareil."
   },
   "de": {
     "features": "Entdecken",
@@ -549,7 +619,17 @@
     "atlasKoreaNote": "Die Quelle bezeichnet diese Rezepte als Korea; die Karte ordnet sie keinem der beiden Länder zu.",
     "globalPoints": "Insgesamt {n} Enttäuschungspunkte",
     "globalRefresh": "Community-Punktzahl aktualisieren",
-    "globalConnect": "Server verbinden"
+    "globalConnect": "Server verbinden",
+    "globalTrend": "Community-Trend · 7 Tage (UTC)",
+    "globalTrendGap": "Tage mit weniger als fünf Einsendungen werden ausgeblendet.",
+    "globalTrendEmpty": "Noch keine veröffentlichbaren Tagesdaten.",
+    "globalTrendUnavailable": "Dieser Server stellt keine täglichen Trends bereit.",
+    "globalMapUnavailable": "Keine Standortkarte: Standortdaten werden nicht erhoben.",
+    "globalContribution": "Dein Beitragsverlauf",
+    "globalSharedCount": "{n} Beiträge von diesem Gerät",
+    "globalNotShared": "Nicht geteilt",
+    "globalShared": "Geteilt",
+    "globalNoContribution": "Auf diesem Gerät sind noch keine Herausforderungen gespeichert."
   },
   "pt": {
     "features": "Explorar",
@@ -618,7 +698,17 @@
     "atlasKoreaNote": "A fonte identifica essas receitas como Coreia; o mapa não as atribui a nenhum dos dois países.",
     "globalPoints": "{n} pontos de decepção no total",
     "globalRefresh": "Atualizar pontuação da comunidade",
-    "globalConnect": "Conectar ao servidor"
+    "globalConnect": "Conectar ao servidor",
+    "globalTrend": "Tendência da comunidade · 7 dias (UTC)",
+    "globalTrendGap": "Os dias com menos de cinco envios ficam ocultos.",
+    "globalTrendEmpty": "Ainda não há dados diários publicáveis.",
+    "globalTrendUnavailable": "Este servidor não fornece tendências diárias.",
+    "globalMapUnavailable": "Sem mapa de localização: não recolhemos dados de localização.",
+    "globalContribution": "O teu histórico de contribuições",
+    "globalSharedCount": "{n} envios deste dispositivo",
+    "globalNotShared": "Não partilhado",
+    "globalShared": "Partilhado",
+    "globalNoContribution": "Ainda não há desafios registados neste dispositivo."
   },
   "ru": {
     "features": "Обзор",
@@ -687,7 +777,17 @@
     "atlasKoreaNote": "Источник обозначает эти рецепты как «Корея»; на карте они не отнесены ни к одной из двух стран.",
     "globalPoints": "Всего {n} баллов разочарования",
     "globalRefresh": "Обновить балл сообщества",
-    "globalConnect": "Подключить сервер"
+    "globalConnect": "Подключить сервер",
+    "globalTrend": "Динамика сообщества · 7 дней (UTC)",
+    "globalTrendGap": "Дни с числом отправок менее пяти скрыты.",
+    "globalTrendEmpty": "Пока нет дневных данных для публикации.",
+    "globalTrendUnavailable": "Этот сервер не предоставляет дневную динамику.",
+    "globalMapUnavailable": "Карты местоположений нет: данные о местоположении не собираются.",
+    "globalContribution": "История ваших вкладов",
+    "globalSharedCount": "Отправок с этого устройства: {n}",
+    "globalNotShared": "Не отправлено",
+    "globalShared": "Отправлено",
+    "globalNoContribution": "На этом устройстве пока нет записей об испытаниях."
   },
   "ar": {
     "features": "استكشاف",
@@ -756,7 +856,17 @@
     "atlasKoreaNote": "يصنف المصدر هذه الوصفات باسم كوريا؛ ولا تنسبها الخريطة إلى أي من البلدين.",
     "globalPoints": "إجمالي {n} نقطة خيبة أمل",
     "globalRefresh": "تحديث نتيجة المجتمع",
-    "globalConnect": "الاتصال بالخادم"
+    "globalConnect": "الاتصال بالخادم",
+    "globalTrend": "اتجاه المجتمع · 7 أيام (UTC)",
+    "globalTrendGap": "تُخفى الأيام التي تقل فيها المشاركات عن خمس.",
+    "globalTrendEmpty": "لا توجد بيانات يومية قابلة للنشر بعد.",
+    "globalTrendUnavailable": "لا يوفر هذا الخادم اتجاهات يومية.",
+    "globalMapUnavailable": "لا توجد خريطة للمواقع: لا نجمع بيانات الموقع.",
+    "globalContribution": "سجل مساهماتك",
+    "globalSharedCount": "عدد المشاركات من هذا الجهاز: {n}",
+    "globalNotShared": "لم تتم المشاركة",
+    "globalShared": "تمت المشاركة",
+    "globalNoContribution": "لا توجد سجلات تحديات على هذا الجهاز بعد."
   },
   "hi": {
     "features": "खोजें",
@@ -825,7 +935,17 @@
     "atlasKoreaNote": "स्रोत इन रेसिपी को Korea कहता है; मानचित्र उन्हें दोनों में से किसी देश में नहीं रखता।",
     "globalPoints": "कुल {n} निराशा अंक",
     "globalRefresh": "समुदाय स्कोर ताज़ा करें",
-    "globalConnect": "सर्वर से कनेक्ट करें"
+    "globalConnect": "सर्वर से कनेक्ट करें",
+    "globalTrend": "समुदाय का रुझान · 7 दिन (UTC)",
+    "globalTrendGap": "पाँच से कम सबमिशन वाले दिनों का डेटा छिपाया जाता है।",
+    "globalTrendEmpty": "अभी प्रकाशित करने योग्य दैनिक डेटा नहीं है।",
+    "globalTrendUnavailable": "यह सर्वर दैनिक रुझान उपलब्ध नहीं कराता।",
+    "globalMapUnavailable": "स्थान का नक्शा नहीं है: स्थान की जानकारी एकत्र नहीं की जाती।",
+    "globalContribution": "आपका योगदान इतिहास",
+    "globalSharedCount": "इस डिवाइस से {n} बार साझा किया गया",
+    "globalNotShared": "साझा नहीं किया गया",
+    "globalShared": "साझा किया गया",
+    "globalNoContribution": "इस डिवाइस पर अभी कोई चुनौती रिकॉर्ड नहीं है।"
   },
   "id": {
     "features": "Jelajahi",
@@ -894,7 +1014,17 @@
     "atlasKoreaNote": "Sumber menandai resep ini sebagai Korea; peta tidak menetapkannya ke salah satu negara.",
     "globalPoints": "Total {n} poin kekecewaan",
     "globalRefresh": "Perbarui skor komunitas",
-    "globalConnect": "Hubungkan server"
+    "globalConnect": "Hubungkan server",
+    "globalTrend": "Tren komunitas · 7 hari (UTC)",
+    "globalTrendGap": "Hari dengan kurang dari lima kiriman disembunyikan.",
+    "globalTrendEmpty": "Belum ada data harian yang dapat dipublikasikan.",
+    "globalTrendUnavailable": "Server ini tidak menyediakan tren harian.",
+    "globalMapUnavailable": "Tidak ada peta lokasi: lokasi tidak dikumpulkan.",
+    "globalContribution": "Riwayat kontribusi Anda",
+    "globalSharedCount": "{n} kiriman dari perangkat ini",
+    "globalNotShared": "Belum dibagikan",
+    "globalShared": "Dibagikan",
+    "globalNoContribution": "Belum ada catatan tantangan di perangkat ini."
   },
   "it": {
     "features": "Esplora",
@@ -963,7 +1093,17 @@
     "atlasKoreaNote": "La fonte indica queste ricette come Corea; la mappa non le assegna a nessuno dei due paesi.",
     "globalPoints": "{n} punti delusione totali",
     "globalRefresh": "Aggiorna punteggio della community",
-    "globalConnect": "Connetti il server"
+    "globalConnect": "Connetti il server",
+    "globalTrend": "Andamento della comunità · 7 giorni (UTC)",
+    "globalTrendGap": "I giorni con meno di cinque invii sono nascosti.",
+    "globalTrendEmpty": "Non ci sono ancora dati giornalieri pubblicabili.",
+    "globalTrendUnavailable": "Questo server non fornisce tendenze giornaliere.",
+    "globalMapUnavailable": "Nessuna mappa delle posizioni: la posizione non viene raccolta.",
+    "globalContribution": "Cronologia dei tuoi contributi",
+    "globalSharedCount": "{n} invii da questo dispositivo",
+    "globalNotShared": "Non condiviso",
+    "globalShared": "Condiviso",
+    "globalNoContribution": "Nessuna sfida registrata su questo dispositivo."
   },
   "tr": {
     "features": "Keşfet",
@@ -1032,7 +1172,17 @@
     "atlasKoreaNote": "Kaynak bu tarifleri Kore olarak etiketler; harita onları iki ülkeden hiçbirine atamaz.",
     "globalPoints": "Toplam {n} hayal kırıklığı puanı",
     "globalRefresh": "Topluluk puanını yenile",
-    "globalConnect": "Sunucuya bağlan"
+    "globalConnect": "Sunucuya bağlan",
+    "globalTrend": "Topluluk eğilimi · 7 gün (UTC)",
+    "globalTrendGap": "Beşten az gönderi olan günler gizlenir.",
+    "globalTrendEmpty": "Henüz yayımlanabilir günlük veri yok.",
+    "globalTrendUnavailable": "Bu sunucu günlük eğilimleri sağlamıyor.",
+    "globalMapUnavailable": "Konum haritası yok: konum verisi toplanmıyor.",
+    "globalContribution": "Katkı geçmişiniz",
+    "globalSharedCount": "Bu cihazdan {n} gönderi",
+    "globalNotShared": "Paylaşılmadı",
+    "globalShared": "Paylaşıldı",
+    "globalNoContribution": "Bu cihazda henüz görev kaydı yok."
   },
   "vi": {
     "features": "Khám phá",
@@ -1101,7 +1251,17 @@
     "atlasKoreaNote": "Nguồn gắn nhãn các công thức này là Korea; bản đồ không gán chúng cho quốc gia nào trong hai quốc gia.",
     "globalPoints": "Tổng cộng {n} điểm thất vọng",
     "globalRefresh": "Làm mới điểm cộng đồng",
-    "globalConnect": "Kết nối máy chủ"
+    "globalConnect": "Kết nối máy chủ",
+    "globalTrend": "Xu hướng cộng đồng · 7 ngày (UTC)",
+    "globalTrendGap": "Ẩn dữ liệu những ngày có ít hơn năm lượt gửi.",
+    "globalTrendEmpty": "Chưa có dữ liệu hằng ngày có thể công bố.",
+    "globalTrendUnavailable": "Máy chủ này không cung cấp xu hướng hằng ngày.",
+    "globalMapUnavailable": "Không có bản đồ vị trí: không thu thập vị trí.",
+    "globalContribution": "Lịch sử đóng góp của bạn",
+    "globalSharedCount": "{n} lượt chia sẻ từ thiết bị này",
+    "globalNotShared": "Chưa chia sẻ",
+    "globalShared": "Đã chia sẻ",
+    "globalNoContribution": "Thiết bị này chưa có lịch sử thử thách."
   },
   "th": {
     "features": "สำรวจ",
@@ -1170,7 +1330,17 @@
     "atlasKoreaNote": "แหล่งข้อมูลระบุว่าสูตรเหล่านี้มาจาก Korea แผนที่จึงไม่จัดให้เป็นของประเทศใดประเทศหนึ่งในสองประเทศ",
     "globalPoints": "คะแนนความผิดหวังรวม {n} คะแนน",
     "globalRefresh": "รีเฟรชคะแนนชุมชน",
-    "globalConnect": "เชื่อมต่อเซิร์ฟเวอร์"
+    "globalConnect": "เชื่อมต่อเซิร์ฟเวอร์",
+    "globalTrend": "แนวโน้มชุมชน · 7 วัน (UTC)",
+    "globalTrendGap": "ซ่อนข้อมูลวันที่มีการส่งน้อยกว่าห้าครั้ง",
+    "globalTrendEmpty": "ยังไม่มีข้อมูลรายวันที่เผยแพร่ได้",
+    "globalTrendUnavailable": "เซิร์ฟเวอร์นี้ไม่มีข้อมูลแนวโน้มรายวัน",
+    "globalMapUnavailable": "ไม่มีแผนที่ตำแหน่ง: ไม่มีการเก็บข้อมูลตำแหน่ง",
+    "globalContribution": "ประวัติการมีส่วนร่วมของคุณ",
+    "globalSharedCount": "แชร์ {n} ครั้งจากอุปกรณ์นี้",
+    "globalNotShared": "ไม่ได้แชร์",
+    "globalShared": "แชร์แล้ว",
+    "globalNoContribution": "ยังไม่มีบันทึกภารกิจบนอุปกรณ์นี้"
   },
   "zh-Hans-x-ciallo": {
     "features": "出发冒险★",
@@ -1239,7 +1409,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "更新米娜桑的分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-jiahao": {
     "features": "探索未知",
@@ -1308,7 +1488,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "更新众人分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-chuuni": {
     "features": "探索异界",
@@ -1377,7 +1567,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "更新共鸣分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "ja-x-chuuni": {
     "features": "探索",
@@ -1446,7 +1646,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "zh-Hans-x-memes": {
     "features": "探索",
@@ -1515,7 +1725,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-memes": {
     "features": "Explore",
@@ -1584,7 +1804,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-maid": {
     "features": "主人请探索",
@@ -1653,7 +1883,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-maid": {
     "features": "Explore",
@@ -1722,7 +1962,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ja-x-maid": {
     "features": "ご案内",
@@ -1791,7 +2041,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "zh-Hans-x-nacho": {
     "features": "去看看吧～",
@@ -1860,7 +2120,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-nacho": {
     "features": "Explore",
@@ -1929,7 +2199,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ja-x-nacho": {
     "features": "探索",
@@ -1998,7 +2278,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "tlh-x-lab": {
     "features": "Explore",
@@ -2067,7 +2357,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-upside": {
     "features": "ǝɹoldxƎ",
@@ -2136,7 +2436,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "sʇuᴉod ʇuǝɯʇuᴉoddɐsᴉp lɐʇoʇ {n}",
     "globalRefresh": "ǝɹoɔs ʎʇᴉunɯɯoɔ ɥsǝɹɟǝᴚ",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "lzh-x-classic": {
     "features": "探方",
@@ -2205,7 +2515,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "eo": {
     "features": "Esplori",
@@ -2274,7 +2594,17 @@
     "atlasKoreaNote": "La fonto etikedas ĉi tiujn receptojn kiel Koreion; la mapo ne atribuas ilin al iu el la du landoj.",
     "globalPoints": "Entute {n} seniluziiĝaj poentoj",
     "globalRefresh": "Refreŝigi la komunuman poentaron",
-    "globalConnect": "Konekti servilon"
+    "globalConnect": "Konekti servilon",
+    "globalTrend": "Komunuma tendenco · 7 tagoj (UTC)",
+    "globalTrendGap": "Tagoj kun malpli ol kvin sendoj estas kaŝitaj.",
+    "globalTrendEmpty": "Ankoraŭ ne estas publikigeblaj tagaj datumoj.",
+    "globalTrendUnavailable": "Ĉi tiu servilo ne provizas tagajn tendencojn.",
+    "globalMapUnavailable": "Neniu lokmapo: lokdatumoj ne estas kolektataj.",
+    "globalContribution": "Via kontribuhistorio",
+    "globalSharedCount": "{n} sendoj de ĉi tiu aparato",
+    "globalNotShared": "Ne dividita",
+    "globalShared": "Dividita",
+    "globalNoContribution": "Ankoraŭ mankas defiaj registroj en ĉi tiu aparato."
   },
   "jbo": {
     "features": "Explore",
@@ -2343,7 +2673,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "yue": {
     "features": "探索",
@@ -2412,7 +2752,17 @@
     "atlasKoreaNote": "來源將呢啲食譜標做 Korea；地圖唔會將佢哋劃入其中任何一個國家。",
     "globalPoints": "總共 {n} 點失望值",
     "globalRefresh": "更新社群分數",
-    "globalConnect": "連接伺服器"
+    "globalConnect": "連接伺服器",
+    "globalTrend": "社群趨勢 · 7 日（UTC）",
+    "globalTrendGap": "當日少過五次提交就唔顯示數據。",
+    "globalTrendEmpty": "暫時冇可以公開嘅每日數據。",
+    "globalTrendUnavailable": "呢個伺服器冇提供每日趨勢。",
+    "globalMapUnavailable": "冇社群地區地圖：唔收集位置。",
+    "globalContribution": "你嘅貢獻紀錄",
+    "globalSharedCount": "呢部機分享咗 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "呢部機暫時冇挑戰紀錄。"
   },
   "en-x-lolcat": {
     "features": "Explore",
@@ -2481,7 +2831,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-pirate": {
     "features": "Explore the seas",
@@ -2550,7 +2910,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-bard": {
     "features": "Explore",
@@ -2619,7 +2989,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ang-x-lab": {
     "features": "Explore",
@@ -2688,7 +3068,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-anglish": {
     "features": "Explore",
@@ -2757,7 +3147,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-american": {
     "features": "Explore",
@@ -2826,7 +3226,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-sino": {
     "features": "探索",
@@ -2895,7 +3305,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-libai": {
     "features": "寻味",
@@ -2964,7 +3384,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "更新众人之数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-sga": {
     "features": "ᒷ˙/!¡ꖎ𝙹∷ᒷ",
@@ -3033,7 +3463,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} ℸ𝙹ℸᔑꖎ ↸╎ᓭᔑ!¡!¡𝙹╎リℸᒲᒷリℸ !¡𝙹╎リℸᓭ",
     "globalRefresh": "∷ᒷ⎓∷ᒷᓭ⍑ ᓵ𝙹ᒲᒲ⚍リ╎ℸǁ ᓭᓵ𝙹∷ᒷ",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-emoji": {
     "features": "🧭",
@@ -3102,7 +3542,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 😞",
     "globalRefresh": "🔄🌎",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-morse": {
     "features": ". -..- .--. .-.. --- .-. .",
@@ -3171,7 +3621,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} / - --- - .- .-.. / -.. .. ... .- .--. .--. --- .. -. - -- . -. - / .--. --- .. -. - ...",
     "globalRefresh": ".-. . ..-. .-. . ... .... / -.-. --- -- -- ..- -. .. - -.-- / ... -.-. --- .-. .",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-mars": {
     "features": "探鎍",
@@ -3240,7 +3700,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "刷薪社區汾數",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-waste": {
     "features": "探索",
@@ -3309,7 +3779,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-corp": {
     "features": "Explore opportunities",
@@ -3378,7 +3858,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-brainrot": {
     "features": "Explore",
@@ -3447,7 +3937,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-hiero": {
     "features": "𓇋𓎡𓋴𓊪𓃭𓅱𓂋𓇋",
@@ -3516,7 +4016,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 𓏏𓅱𓏏𓄿𓃭 𓂧𓇋𓋴𓄿𓊪𓊪𓅱𓇋𓈖𓏏𓅓𓇋𓈖𓏏 𓊪𓅱𓇋𓈖𓏏𓋴",
     "globalRefresh": "𓂋𓇋𓆑𓂋𓇋𓋴𓉔 𓎡𓅱𓅓𓅓𓅱𓈖𓇋𓏏𓇌 𓋴𓎡𓅱𓂋𓇋",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-leet": {
     "features": "3xp10r3",
@@ -3585,7 +4095,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 70741 d154pp01n7m3n7 p01n75",
     "globalRefresh": "R3fr35h c0mmun17y 5c0r3",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-binary": {
     "features": "01000101 01111000 01110000 01101100 01101111 01110010 01100101",
@@ -3654,7 +4174,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 00100000 01110100 01101111 01110100 01100001 01101100 00100000 01100100 01101001 01110011 01100001 01110000 01110000 01101111 01101001 01101110 01110100 01101101 01100101 01101110 01110100 00100000 01110000 01101111 01101001 01101110 01110100 01110011",
     "globalRefresh": "01010010 01100101 01100110 01110010 01100101 01110011 01101000 00100000 01100011 01101111 01101101 01101101 01110101 01101110 01101001 01110100 01111001 00100000 01110011 01100011 01101111 01110010 01100101",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-ai": {
     "features": "{\"message\":\"Explore\"}",
@@ -3723,7 +4253,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{\"message\":\"{n} total disappointment points\"}",
     "globalRefresh": "{\"message\":\"Refresh community score\"}",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-token": {
     "features": "[1]",
@@ -3792,7 +4332,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "[{n}, 4, 1, 4, 1, 4, 1]",
     "globalRefresh": "[1, 4, 1, 4, 1]",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "grc": {
     "features": "Explore",
@@ -3861,7 +4411,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "la": {
     "features": "Explore",
@@ -3930,7 +4490,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "non": {
     "features": "Explore",
@@ -3999,7 +4569,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "sux-x-approx": {
     "features": "𒂊𒅗𒊓𒉺𒆷𒌑𒊏𒂊",
@@ -4068,7 +4648,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 𒋫𒌑𒋫𒀀𒆷 𒁕𒄿𒊓𒀀𒉺𒉺𒌑𒄿𒈾𒋫𒈠𒂊𒈾𒋫 𒉺𒌑𒄿𒈾𒋫𒊓",
     "globalRefresh": "𒊏𒂊𒉺𒊏𒂊𒊓𒄩 𒅗𒌑𒈠𒈠𒌋𒈾𒄿𒋫𒄿 𒊓𒅗𒌑𒊏𒂊",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "qya-x-lab": {
     "features": "Explore",
@@ -4137,7 +4727,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "sjn-x-lab": {
     "features": "Explore",
@@ -4206,7 +4806,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "art-x-doth": {
     "features": "Explore",
@@ -4275,7 +4885,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "art-x-navi": {
     "features": "Explore",
@@ -4344,7 +4964,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-hex": {
     "features": "45 78 70 6C 6F 72 65",
@@ -4413,7 +5043,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} 20 74 6F 74 61 6C 20 64 69 73 61 70 70 6F 69 6E 74 6D 65 6E 74 20 70 6F 69 6E 74 73",
     "globalRefresh": "52 65 66 72 65 73 68 20 63 6F 6D 6D 75 6E 69 74 79 20 73 63 6F 72 65",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-base64": {
     "features": "RXhwbG9yZQ==",
@@ -4482,7 +5122,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} IHRvdGFsIGRpc2FwcG9pbnRtZW50IHBvaW50cw==",
     "globalRefresh": "UmVmcmVzaCBjb21tdW5pdHkgc2NvcmU=",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-zalgo": {
     "features": "E̴x̵p̶l̷o̸r̴e̵",
@@ -4551,7 +5201,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} t̴o̵t̶a̷l̸ d̴i̵s̶a̷p̸p̴o̵i̶n̷t̸m̴e̵n̶t̷ p̸o̴i̵n̶t̷s̸",
     "globalRefresh": "R̴e̵f̶r̷e̸s̴h̵ c̶o̷m̸m̴u̵n̶i̷t̸y̴ s̵c̶o̷r̸e̴",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-braille": {
     "features": "⠠⠑⠭⠏⠇⠕⠗⠑",
@@ -4620,7 +5280,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} ⠞⠕⠞⠁⠇ ⠙⠊⠎⠁⠏⠏⠕⠊⠝⠞⠍⠑⠝⠞ ⠏⠕⠊⠝⠞⠎",
     "globalRefresh": "⠠⠗⠑⠋⠗⠑⠎⠓ ⠉⠕⠍⠍⠥⠝⠊⠞⠽ ⠎⠉⠕⠗⠑",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-service": {
     "features": "探索",
@@ -4689,7 +5359,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-read": {
     "features": "探索",
@@ -4758,7 +5438,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-click": {
     "features": "探索",
@@ -4827,7 +5517,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zxx-x-silent": {
     "features": "​",
@@ -4896,7 +5596,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n}",
     "globalRefresh": "​",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "sco": {
     "features": "Explore",
@@ -4965,7 +5675,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "tpi": {
     "features": "Explore",
@@ -5034,7 +5754,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-singlish": {
     "features": "Explore",
@@ -5103,7 +5833,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "jam": {
     "features": "探索",
@@ -5172,7 +5912,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "hwc": {
     "features": "Explore",
@@ -5241,7 +5991,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "enm": {
     "features": "Explore",
@@ -5310,7 +6070,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-late": {
     "features": "Explore",
@@ -5379,7 +6149,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-polari": {
     "features": "Explore",
@@ -5448,7 +6228,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-cockney": {
     "features": "Explore",
@@ -5517,7 +6307,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-aussie": {
     "features": "Explore",
@@ -5586,7 +6386,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "tok": {
     "features": "Explore",
@@ -5655,7 +6465,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-python": {
     "features": "print(\"Explore\")",
@@ -5724,7 +6544,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "print(\"{n} total disappointment points\")",
     "globalRefresh": "print(\"Refresh community score\")",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-c": {
     "features": "puts(\"Explore\");",
@@ -5793,7 +6623,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "puts(\"{n} total disappointment points\");",
     "globalRefresh": "puts(\"Refresh community score\");",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-sql": {
     "features": "SELECT 'Explore' AS message;",
@@ -5862,7 +6702,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "SELECT '{n} total disappointment points' AS message;",
     "globalRefresh": "SELECT 'Refresh community score' AS message;",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ja-x-tsugaru": {
     "features": "探索",
@@ -5931,7 +6781,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "ja-x-kansai": {
     "features": "探索",
@@ -6000,7 +6860,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "ryu-x-lab": {
     "features": "探索",
@@ -6069,7 +6939,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "wuu-x-wenzhou": {
     "features": "探索",
@@ -6138,7 +7018,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "nan": {
     "features": "探索",
@@ -6207,7 +7097,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "hak": {
     "features": "探索",
@@ -6276,7 +7176,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "nan-x-teochew": {
     "features": "探索",
@@ -6345,7 +7255,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "wuu-x-shanghai": {
     "features": "探索",
@@ -6414,7 +7334,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-sichuan": {
     "features": "探索",
@@ -6483,7 +7413,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "zh-Hans-x-dongbei": {
     "features": "探索",
@@ -6552,7 +7492,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "gsw": {
     "features": "Entdecken",
@@ -6621,7 +7571,17 @@
     "atlasKoreaNote": "Die Quelle bezeichnet diese Rezepte als Korea; die Karte ordnet sie keinem der beiden Länder zu.",
     "globalPoints": "Insgesamt {n} Enttäuschungspunkte",
     "globalRefresh": "Community-Punktzahl aktualisieren",
-    "globalConnect": "Server verbinden"
+    "globalConnect": "Server verbinden",
+    "globalTrend": "Community-Trend · 7 Tage (UTC)",
+    "globalTrendGap": "Tage mit weniger als fünf Einsendungen werden ausgeblendet.",
+    "globalTrendEmpty": "Noch keine veröffentlichbaren Tagesdaten.",
+    "globalTrendUnavailable": "Dieser Server stellt keine täglichen Trends bereit.",
+    "globalMapUnavailable": "Keine Standortkarte: Standortdaten werden nicht erhoben.",
+    "globalContribution": "Dein Beitragsverlauf",
+    "globalSharedCount": "{n} Beiträge von diesem Gerät",
+    "globalNotShared": "Nicht geteilt",
+    "globalShared": "Geteilt",
+    "globalNoContribution": "Auf diesem Gerät sind noch keine Herausforderungen gespeichert."
   },
   "bar": {
     "features": "Entdecken",
@@ -6690,7 +7650,17 @@
     "atlasKoreaNote": "Die Quelle bezeichnet diese Rezepte als Korea; die Karte ordnet sie keinem der beiden Länder zu.",
     "globalPoints": "Insgesamt {n} Enttäuschungspunkte",
     "globalRefresh": "Community-Punktzahl aktualisieren",
-    "globalConnect": "Server verbinden"
+    "globalConnect": "Server verbinden",
+    "globalTrend": "Community-Trend · 7 Tage (UTC)",
+    "globalTrendGap": "Tage mit weniger als fünf Einsendungen werden ausgeblendet.",
+    "globalTrendEmpty": "Noch keine veröffentlichbaren Tagesdaten.",
+    "globalTrendUnavailable": "Dieser Server stellt keine täglichen Trends bereit.",
+    "globalMapUnavailable": "Keine Standortkarte: Standortdaten werden nicht erhoben.",
+    "globalContribution": "Dein Beitragsverlauf",
+    "globalSharedCount": "{n} Beiträge von diesem Gerät",
+    "globalNotShared": "Nicht geteilt",
+    "globalShared": "Geteilt",
+    "globalNoContribution": "Auf diesem Gerät sind noch keine Herausforderungen gespeichert."
   },
   "fr-x-quebec": {
     "features": "Explorer",
@@ -6759,7 +7729,17 @@
     "atlasKoreaNote": "La source indique « Corée » pour ces recettes ; la carte ne les attribue à aucun des deux pays.",
     "globalPoints": "{n} points de déception au total",
     "globalRefresh": "Actualiser le score de la communauté",
-    "globalConnect": "Connecter le serveur"
+    "globalConnect": "Connecter le serveur",
+    "globalTrend": "Tendance de la communauté · 7 jours (UTC)",
+    "globalTrendGap": "Les jours comptant moins de cinq envois sont masqués.",
+    "globalTrendEmpty": "Aucune donnée quotidienne publiable pour le moment.",
+    "globalTrendUnavailable": "Ce serveur ne fournit pas de tendances quotidiennes.",
+    "globalMapUnavailable": "Aucune carte géographique : la localisation n’est pas collectée.",
+    "globalContribution": "Votre historique de contributions",
+    "globalSharedCount": "{n} envois depuis cet appareil",
+    "globalNotShared": "Non partagé",
+    "globalShared": "Partagé",
+    "globalNoContribution": "Aucun défi enregistré sur cet appareil."
   },
   "es-x-lunfardo": {
     "features": "Explorar",
@@ -6828,7 +7808,17 @@
     "atlasKoreaNote": "La fuente etiqueta estas recetas como Corea; el mapa no las asigna a ninguno de los dos países.",
     "globalPoints": "{n} puntos de decepción en total",
     "globalRefresh": "Actualizar puntuación de la comunidad",
-    "globalConnect": "Conectar al servidor"
+    "globalConnect": "Conectar al servidor",
+    "globalTrend": "Tendencia de la comunidad · 7 días (UTC)",
+    "globalTrendGap": "Se ocultan los días con menos de cinco envíos.",
+    "globalTrendEmpty": "Todavía no hay datos diarios publicables.",
+    "globalTrendUnavailable": "Este servidor no ofrece tendencias diarias.",
+    "globalMapUnavailable": "No hay mapa de ubicaciones: no se recopila la ubicación.",
+    "globalContribution": "Tu historial de contribuciones",
+    "globalSharedCount": "{n} envíos desde este dispositivo",
+    "globalNotShared": "Sin compartir",
+    "globalShared": "Compartido",
+    "globalNoContribution": "Aún no hay registros de retos en este dispositivo."
   },
   "eu": {
     "features": "Arakatu",
@@ -6897,7 +7887,17 @@
     "atlasKoreaNote": "Iturriak Korea izena ematen die errezeta hauei; mapak ez dizkio bi herrialdeetako bati ere esleitzen.",
     "globalPoints": "Guztira {n} etsipen-puntu",
     "globalRefresh": "Freskatu komunitatearen puntuazioa",
-    "globalConnect": "Konektatu zerbitzaria"
+    "globalConnect": "Konektatu zerbitzaria",
+    "globalTrend": "Komunitatearen joera · 7 egun (UTC)",
+    "globalTrendGap": "Bost bidalketa baino gutxiagoko egunak ezkutatzen dira.",
+    "globalTrendEmpty": "Oraindik ez dago argitaratzeko moduko eguneroko daturik.",
+    "globalTrendUnavailable": "Zerbitzari honek ez du eguneroko joerarik eskaintzen.",
+    "globalMapUnavailable": "Ez dago kokapen-maparik: ez da kokapenik biltzen.",
+    "globalContribution": "Zure ekarpenen historia",
+    "globalSharedCount": "Gailu honetatik {n} bidalketa",
+    "globalNotShared": "Partekatu gabe",
+    "globalShared": "Partekatuta",
+    "globalNoContribution": "Oraindik ez dago erronken erregistrorik gailu honetan."
   },
   "ga": {
     "features": "Taiscéal",
@@ -6966,7 +7966,17 @@
     "atlasKoreaNote": "Tugann an fhoinse Korea ar na hoidis seo; ní shanntar iad ar an léarscáil do cheachtar den dá thír.",
     "globalPoints": "{n} pointe díomá san iomlán",
     "globalRefresh": "Athnuaigh scór an phobail",
-    "globalConnect": "Ceangail an freastalaí"
+    "globalConnect": "Ceangail an freastalaí",
+    "globalTrend": "Treocht an phobail · 7 lá (UTC)",
+    "globalTrendGap": "Cuirtear laethanta ina bhfuil níos lú ná cúig aighneacht i bhfolach.",
+    "globalTrendEmpty": "Níl sonraí laethúla infhoilsithe ann fós.",
+    "globalTrendUnavailable": "Ní sholáthraíonn an freastalaí seo treochtaí laethúla.",
+    "globalMapUnavailable": "Níl mapa suímh ann: ní bhailítear sonraí suímh.",
+    "globalContribution": "Stair do chuid ranníocaíochtaí",
+    "globalSharedCount": "{n} aighneacht ón ngléas seo",
+    "globalNotShared": "Gan roinnt",
+    "globalShared": "Roinnte",
+    "globalNoContribution": "Níl taifid dúshlán ar an ngléas seo fós."
   },
   "zh-Hans-x-brat": {
     "features": "探索",
@@ -7035,7 +8045,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-brat": {
     "features": "Explore",
@@ -7104,7 +8124,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ja-x-brat": {
     "features": "探索",
@@ -7173,7 +8203,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "zh-Hans-x-cctv": {
     "features": "探索",
@@ -7242,7 +8282,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-bbc": {
     "features": "Explore",
@@ -7311,7 +8361,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-x-cnn": {
     "features": "Explore",
@@ -7380,7 +8440,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-novel": {
     "features": "探索",
@@ -7449,7 +8519,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-rally": {
     "features": "Explore",
@@ -7518,7 +8598,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hans-x-sportcn": {
     "features": "探索",
@@ -7587,7 +8677,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "en-x-espn": {
     "features": "Explore",
@@ -7656,7 +8756,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "ja-x-sports": {
     "features": "探索",
@@ -7725,7 +8835,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "en-x-sky": {
     "features": "Explore",
@@ -7794,7 +8914,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Hant-x-scoot": {
     "features": "探索",
@@ -7863,7 +8993,17 @@
     "atlasKoreaNote": "來源將這些食譜標為 Korea；地圖不將它們歸入其中任何一個國家。",
     "globalPoints": "共 {n} 點失望值",
     "globalRefresh": "重新整理社群分數",
-    "globalConnect": "連線至伺服器"
+    "globalConnect": "連線至伺服器",
+    "globalTrend": "社群趨勢 · 7 天（UTC）",
+    "globalTrendGap": "當日提交不足五次時不顯示資料。",
+    "globalTrendEmpty": "暫無可公開的每日樣本。",
+    "globalTrendUnavailable": "此伺服器尚未提供每日趨勢。",
+    "globalMapUnavailable": "暫無社群地區地圖：不收集位置。",
+    "globalContribution": "個人貢獻紀錄",
+    "globalSharedCount": "本裝置已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本裝置暫無挑戰紀錄。"
   },
   "ja-x-nhk": {
     "features": "探索",
@@ -7932,7 +9072,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "en-x-xqc": {
     "features": "Explore",
@@ -8001,7 +9151,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "zh-Latn-x-pinyin": {
     "features": "探索",
@@ -8070,7 +9230,17 @@
     "atlasKoreaNote": "来源将这些食谱标为“Korea”；地图不将它们归入其中任何一个国家。",
     "globalPoints": "共 {n} 点失望值",
     "globalRefresh": "刷新社区分数",
-    "globalConnect": "连接服务器"
+    "globalConnect": "连接服务器",
+    "globalTrend": "社区趋势 · 7 天（UTC）",
+    "globalTrendGap": "当日提交不足五次时不显示数据。",
+    "globalTrendEmpty": "暂无可公开的每日样本。",
+    "globalTrendUnavailable": "此服务器尚未提供每日趋势。",
+    "globalMapUnavailable": "暂无社区地区地图：不收集位置。",
+    "globalContribution": "个人贡献记录",
+    "globalSharedCount": "本设备已分享 {n} 次",
+    "globalNotShared": "未分享",
+    "globalShared": "已分享",
+    "globalNoContribution": "本设备暂无挑战记录。"
   },
   "ja-x-kana": {
     "features": "探索",
@@ -8139,7 +9309,17 @@
     "atlasKoreaNote": "出典ではこれらのレシピを「Korea」と表記しているため、マップではどちらの国にも割り当てません。",
     "globalPoints": "がっかりポイント合計 {n} 点",
     "globalRefresh": "コミュニティスコアを更新",
-    "globalConnect": "サーバーに接続"
+    "globalConnect": "サーバーに接続",
+    "globalTrend": "コミュニティの推移・7日間（UTC）",
+    "globalTrendGap": "1日の投稿が5件未満の場合は非表示です。",
+    "globalTrendEmpty": "公開可能な日別データはまだありません。",
+    "globalTrendUnavailable": "このサーバーは日別の推移を提供していません。",
+    "globalMapUnavailable": "地域別マップなし：位置情報を収集しません。",
+    "globalContribution": "あなたの貢献履歴",
+    "globalSharedCount": "この端末から{n}件投稿",
+    "globalNotShared": "未投稿",
+    "globalShared": "投稿済み",
+    "globalNoContribution": "この端末にはまだチャレンジ履歴がありません。"
   },
   "en-GB-x-ipa": {
     "features": "Explore",
@@ -8208,7 +9388,17 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   },
   "en-US-x-ipa": {
     "features": "Explore",
@@ -8277,6 +9467,16 @@
     "atlasKoreaNote": "The source labels these recipes as Korea; the map does not assign them to either country.",
     "globalPoints": "{n} total disappointment points",
     "globalRefresh": "Refresh community score",
-    "globalConnect": "Connect server"
+    "globalConnect": "Connect server",
+    "globalTrend": "Community trend · 7 days (UTC)",
+    "globalTrendGap": "Fewer than five submissions on a day are hidden.",
+    "globalTrendEmpty": "No publishable daily samples yet.",
+    "globalTrendUnavailable": "This server does not provide daily trends.",
+    "globalMapUnavailable": "No community location map: location is not collected.",
+    "globalContribution": "Your contribution history",
+    "globalSharedCount": "{n} shared on this device",
+    "globalNotShared": "Not shared",
+    "globalShared": "Shared",
+    "globalNoContribution": "No challenge records on this device yet."
   }
 }
