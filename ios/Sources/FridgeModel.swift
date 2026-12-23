@@ -140,7 +140,8 @@ final class FridgeModel: ObservableObject {
     func countryName(_ name:String)->String{localization.countryLabels[locale]?[name] ?? name}
     func selectLanguage(_ id:String){localeChoice=id;defaults.set(id,forKey:"fridge.locale")}
     func selectKun(_ value:Bool){kun=value;defaults.set(value,forKey:"fridge.kun");selectLanguage("zh-Hans")}
-    func toggleTheme(current:ColorScheme){theme=current == .dark ? "light":"dark";defaults.set(theme,forKey:"fridge.theme")}
+    func setTheme(_ value:String){guard ["auto","light","dark"].contains(value) else{return};theme=value;defaults.set(value,forKey:"fridge.theme")}
+    func toggleTheme(current:ColorScheme){setTheme(current == .dark ? "light":"dark")}
     func savePantry(){defaults.set(pantry.sorted(),forKey:"fridge.pantry.v1")}
     func add(_ id:String){guard index.byID[id] != nil else{return};pantry.insert(id);savePantry();query="";searchError=nil}
     func remove(_ id:String){pantry.remove(id);savePantry()}

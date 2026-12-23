@@ -56,6 +56,7 @@ async function main() {
     await page.locator('#theme').click();
     await screenshot(page, 'desktop-dark');
     await page.locator('#about').click();
+    await page.locator('[data-preference="about"]').click();
     assert.ok((await page.locator('#dialog-body').innerText()).includes('Version ' + require('../package.json').version));
     assert.equal(await page.getByRole('link', { name: 'Check for updates' }).getAttribute('href'), 'https://github.com/nocoe-ohayo/fridge-of-disappointment/releases');
     await page.locator('#close-dialog').click();

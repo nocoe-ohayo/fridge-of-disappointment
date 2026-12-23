@@ -29,6 +29,12 @@ async function drag(page, from, to, screenshot) {
   assert.ok(await group.evaluate(node=>Math.abs(Number(getComputedStyle(node).getPropertyValue('--jelly-x'))-1)<.025));
 }
 
+async function openLanguage(page) {
+  await page.locator('#about').click();
+  await page.locator('[data-preference="language"]').click();
+}
+const chooseLanguage=(page,id)=>page.locator('[data-locale-id="'+id+'"]').click();
+const localeOrder=page=>page.locator('[data-locale-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.localeId));
 async function main(){
   const browser = await chromium.launch({headless:true});
   fs.mkdirSync('build/qa',{recursive:true});
@@ -43,29 +49,29 @@ async function main(){
     console.log('Live optical vector field:',opticalBackend);
     assert.equal(await page.locator('filter#glass-optics-dock feDisplacementMap').count(),3);
     assert.equal(await page.locator('.pane-heading h1').innerText(),'Pantry');
-    await page.locator('#about').click();
-    const order = await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value));
+    await openLanguage(page);
+    const order = await localeOrder(page);
     assert.deepEqual([...order].sort(),['auto',...Object.keys(LOCALE_NAMES)].sort());
     assert.deepEqual(order.slice(-CHINESE_LANGUAGE_IDS.length),CHINESE_LANGUAGE_IDS);
     assert.deepEqual(order.slice(0,2),['en','auto']);
-    const featured = page.locator('[data-locale-picker] option[data-featured="true"]');
+    const featured = page.locator('[data-locale-id][data-featured="true"]');
     assert.equal(await featured.count(),3);
     for (const name of await featured.allTextContents()) assert.match(name,/♡$/);
-    assert.ok(await featured.first().evaluate(node=>getComputedStyle(node).color === getComputedStyle(node.closest('select')).getPropertyValue('--locale-featured-color').trim() || getComputedStyle(node).color !== getComputedStyle(node.closest('select')).color));
+    assert.ok(await featured.first().evaluate(node=>getComputedStyle(node.querySelector('span')).color !== getComputedStyle(node.parentElement.querySelector('[data-locale-id="en"] span')).color));
     await page.locator('[data-locale-search]').fill('Upside-down English');
-    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),['','en-x-upside']);
+    assert.deepEqual(await localeOrder(page),['en-x-upside']);
     await page.waitForTimeout(400);
     await page.screenshot({path:'build/qa/language-search-active.png'});
     assert.ok(await page.getByRole('button',{name:'Cancel language search'}).isVisible());
     await page.getByRole('button',{name:'Clear search'}).click();
-    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
+    assert.deepEqual(await localeOrder(page),order);
     await page.locator('[data-locale-search]').fill('zzzznotalanguage');
-    assert.equal(await page.locator('[data-locale-picker] option').count(),1);
-    assert.equal(await page.locator('[data-locale-picker] option').textContent(),'No languages found');
+    assert.equal(await page.locator('[data-locale-id]').count(),0);
+    assert.equal(await page.locator('[data-no-languages]').textContent(),'No languages found');
     await page.getByRole('button',{name:'Cancel language search'}).click();
     assert.equal(await page.locator('[data-locale-search]').inputValue(),'');
-    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
-    await page.locator('[data-locale-picker]').selectOption('auto');
+    assert.deepEqual(await localeOrder(page),order);
+    await chooseLanguage(page,'auto');
     await page.locator('#close-dialog').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     assert.equal(await page.locator('.pane-heading h1').innerText(),'食材库');
@@ -76,17 +82,23 @@ async function main(){
     await drag(page,'#tab-recipes','#tab-pantry','build/qa/tab-lens-drag.png');
     assert.equal(await page.locator('#tab-pantry').getAttribute('aria-current'),'page');
     assert.equal(await page.locator('#pantry-count').innerText(),'5 项');
-    await page.locator('#about').click();
-    assert.deepEqual(await page.locator('[data-locale-picker] option').evaluateAll(nodes=>nodes.map(node=>node.value)),order);
-    await page.locator('[data-locale-picker]').selectOption('en-x-american');
+    await openLanguage(page);
+    assert.deepEqual(await localeOrder(page),order);
+    await chooseLanguage(page,'en-x-american');
     assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     await page.locator('[data-cancel-locale]').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     for(const locale of Object.keys(LOCALE_NAMES)) {
-      assert.ok(await page.locator('.language-caption svg').isVisible());
-      await page.locator('[data-locale-picker]').selectOption(locale);
-      if(locale==='zh-Hans') await page.locator('[data-kun-choice="no"]').click().then(()=>page.locator('[data-kun-continue]').click());
+      assert.ok(await page.locator('.settings-back svg').isVisible());
+      await chooseLanguage(page,locale);
+      if(locale==='zh-Hans') {
+        await page.locator('[data-kun-choice="no"]').click();
+        assert.match(await page.locator('#dialog-body h2').innerText(),/逐出宗门/);
+        assert.ok(await page.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
+        await page.screenshot({path:'build/qa/kun-exile.png'});
+        await page.locator('[data-kun-continue]').click();
+      }
       if(PARODY_NOTICE_IDS.includes(locale)) {
         assert.equal(await page.locator('[data-confirm-locale]').isVisible(),true);
         if(locale==='en-x-american') await page.screenshot({path:'build/qa/parody-disclaimer.png'});
@@ -95,6 +107,8 @@ async function main(){
       }
       assert.equal(await page.locator('html').getAttribute('lang'),locale);
       if(locale==='en-x-token') {
+        await page.locator('.settings-back').click();
+        await page.locator('[data-preference="about"]').click();
         assert.ok(await page.getByRole('link',{name:'Token vocabulary v2 (GitHub)'}).isVisible());
         assert.equal(await page.getByRole('link',{name:'Token vocabulary v2 (GitHub)'}).getAttribute('href'),'https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json');
       }
@@ -131,20 +145,19 @@ async function main(){
       for(const [key,name] of [['en-x-emoji','emoji'],['en-x-morse','morse'],['zh-Hans-x-mars','martian'],['zh-Hans-x-waste','waste']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       for(const [key,name] of [['ang-x-lab','old-english'],['en-x-anglish','anglish'],['en-x-american','super-american'],['zh-Hans-x-sino','super-chinese']]) if(locale===key) await page.screenshot({path:'build/qa/'+name+'-locale.png'});
       await page.locator('#tab-pantry').click();
-      await page.locator('#about').click();
+      await openLanguage(page);
     }
-    await page.locator('[data-locale-picker]').selectOption('zh-Hant');
+    await chooseLanguage(page,'zh-Hant');
     await page.locator('#close-dialog').click();
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
-    await page.locator('#about').click();
-    await page.locator('[data-locale-picker]').selectOption('zh-Hans');
-    assert.ok(await page.locator('[data-kun-choice="yes"]').isVisible());
-    await page.locator('[data-kun-choice="yes"]').click();
-    assert.match(await page.locator('#dialog-body h2').innerText(),/恭迎宗门/);
-    assert.ok(await page.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
-    await page.screenshot({path:'build/qa/kun-welcome.png'});
-    await page.locator('[data-kun-continue]').click();
+    await openLanguage(page);
+    await chooseLanguage(page,'zh-Hans');
+    assert.equal(await page.locator('[data-kun-choice]').count(),0,'Kun introduction must appear only once');
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    await page.locator('.settings-back').click();
+    await page.locator('[data-kun-settings]').click();
+    assert.equal(await page.locator('[data-kun-choice]').count(),0);
     await page.locator('#close-dialog').click();
     await page.locator('#tab-pantry').click();
     await page.locator('#search').fill('坤');
@@ -154,19 +167,26 @@ async function main(){
     assert.ok(stored.includes('chicken'));
     await page.locator('#about').click();
     await page.locator('[data-kun-settings]').click();
-    await page.locator('[data-kun-choice="no"]').click();
-    assert.match(await page.locator('#dialog-body h2').innerText(),/逐出宗门/);
-    assert.ok(await page.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
-    await page.screenshot({path:'build/qa/kun-exile.png'});
-    await page.locator('[data-kun-continue]').click();
     await page.locator('#close-dialog').click();
     assert.match(await page.locator('#chips').innerText(),/鸡肉/);
-    await page.locator('#about').click();
-    await page.locator('[data-locale-picker]').selectOption('en');
+    await openLanguage(page);
+    await chooseLanguage(page,'en');
     await page.locator('#close-dialog').click();
     assert.match(await page.locator('#chips').innerText(),/Chicken/);
     assert.deepEqual(errors,[]);
-    console.log('120 UI locales, RTL direction, persisted choice and both real pointer-drag controls passed');
+    const fresh=await browser.newPage({viewport:{width:430,height:880},hasTouch:true,isMobile:true,locale:'zh-CN'});
+    await fresh.goto(url);
+    await openLanguage(fresh);
+    await chooseLanguage(fresh,'zh-Hans');
+    await fresh.locator('[data-kun-choice="yes"]').click();
+    assert.match(await fresh.locator('#dialog-body h2').innerText(),/恭迎宗门/);
+    assert.ok(await fresh.locator('.kun-meme').evaluate(async node=>{ await node.decode(); return node.naturalWidth>0; }));
+    await fresh.screenshot({path:'build/qa/kun-welcome.png'});
+    await fresh.locator('[data-kun-continue]').click();
+    await fresh.locator('#close-dialog').click();
+    assert.equal(await fresh.evaluate(()=>JSON.parse(localStorage.getItem('fridge.kunPromptSeen'))),true);
+    await fresh.close();
+    console.log('120 UI locales, RTL direction, factory order, persisted choice and both real pointer-drag controls passed');
     await page.close();
   } finally {await browser.close();}
 }
