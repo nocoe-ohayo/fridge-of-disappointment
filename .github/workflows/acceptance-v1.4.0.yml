@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python3 scripts/validate_recipe_data.py dist/data.js
+      - run: node scripts/prepare-ios.cjs
       - run: node scripts/native-logic-mirror-test.cjs "$PWD/dist"
       - run: cd server && python3 -m unittest -v test_server
       - name: Verify production localization gate rejects incomplete catalog
