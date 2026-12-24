@@ -35,10 +35,13 @@ async function main(){
  const drop=await scene.locator('#foodRemove').boundingBox();assert.ok(drop);
  await page.mouse.move(drop.x+drop.width/2,drop.y+drop.height/2,{steps:9});await page.mouse.up();
  await page.waitForFunction(()=>document.querySelector('#pantry-count').textContent.includes('4'));
+ // Pantry and its sandboxed scene synchronize by postMessage, not synchronously.
+ await scene.locator('.food[data-food-id="egg"]').waitFor({state:'detached'});
  assert.equal(await scene.locator('.food[data-food-id="egg"]').count(),0);
  await scene.locator('#foodAdd').click();await page.waitForFunction(()=>document.activeElement?.id==='search');
  await page.locator('#search').fill('egg');
  const suggestion=page.locator('#suggestions button').first();await suggestion.click();await page.waitForFunction(()=>document.querySelector('#pantry-count').textContent.includes('5'));
+ await scene.locator('.food[data-food-id="egg"]').waitFor({state:'attached'});
  assert.equal(await scene.locator('.food[data-food-id="egg"]').count(),1);
  await scene.locator('#back').click();assert.equal(await left.getAttribute('aria-expanded'),'false');assert.equal(await right.getAttribute('aria-expanded'),'false');
  assert.deepEqual(errors,[]);console.log('PASS focus/tap, progressive independent drags, deliberate drag-out of actual pantry ingredient and search-add restore.');
