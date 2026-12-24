@@ -2,6 +2,10 @@
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
+> 🎄 **Merry Christmas and Happy New Year!**
+>
+> May your fridge be full, your home be warm, and your holidays be free from disappointment. Thank you for being part of this little project. Wishing you and your loved ones good health, plenty of laughter, and a wonderful 2027!
+
 Fridge of Disappointment is a cross-platform recipe recommendation application based on ingredient incompatibility. Given a set of available ingredients, the system ranks recipes by the proportion of required ingredients that are unavailable. The primary objective is to identify recipes with the lowest compatibility with the user's current inventory.
 
 The application ships with 3,332 recipe profiles, 21,239 sourced cooking steps and 6,086 normalized ingredient IDs. The corpus includes 130 identified country origins; recipes with unspecified origins are labeled accordingly. All ranking, recipe reading and storage operations are performed locally. External video searches, guidance links and optional global statistics require an internet connection. The interface offers **120 language and display options**.

@@ -2,6 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | Español | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [한국어](README.ko.md) | [हिन्दी](README.hi.md)
 
+> 🎄 **¡Feliz Navidad y próspero Año Nuevo!**
+>
+> Que nunca falte comida en tu nevera, calor en tu hogar ni alegría en estas fiestas. Gracias por formar parte de este pequeño proyecto. Te deseamos a ti y a tus seres queridos salud, muchas risas y un maravilloso 2027.
+
 Fridge of Disappointment es una aplicación multiplataforma que recomienda recetas según su incompatibilidad con los ingredientes disponibles. Compara los ingredientes registrados por el usuario con los que requiere cada receta y prioriza las que tienen la mayor proporción de ingredientes ausentes.
 
 El catálogo incluye 3.332 recetas, 21.239 pasos de preparación con fuente identificada y 6.086 identificadores de ingredientes normalizados. Se han identificado 130 países o regiones de origen; las recetas cuyo origen no consta se etiquetan como tales. Las 120 opciones de idioma y presentación, la consulta del catálogo, la clasificación y el almacenamiento funcionan localmente. Solo las búsquedas de vídeos y los enlaces externos requieren conexión.
