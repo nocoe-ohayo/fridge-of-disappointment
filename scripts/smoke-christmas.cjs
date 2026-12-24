@@ -25,7 +25,16 @@ const server=http.createServer((req,res)=>{try{
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('fridge.christmasTurkey.v1'))===2026);
  assert.equal(await page.evaluate(()=>localStorage.getItem('fridge.pantry.v1')),before);
  if(process.env.FRIDGE_CHRISTMAS_SCREENSHOT)await page.screenshot({path:process.env.FRIDGE_CHRISTMAS_SCREENSHOT});
- await page.clock.setFixedTime(new Date(2026,11,31,0,0));
+ await page.clock.setFixedTime(new Date(2026,11,25,23,59,59));
+ await turkey.waitFor({state:'visible'});
+ await page.clock.setFixedTime(new Date(2026,11,26,0,0));
+ await turkey.waitFor({state:'hidden'});
+ await page.clock.setFixedTime(new Date(2027,11,24,12));
+ await turkey.waitFor({state:'visible'});
+ await turkey.click();
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('fridge.christmasTurkey.v1'))===2027);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('fridge.pantry.v1')),before);
+ await page.clock.setFixedTime(new Date(2027,11,26,0,0));
  await turkey.waitFor({state:'hidden'});
  assert.deepEqual(errors,[]);
  console.log('Christmas visitor: actual door/turkey tap, persistent badge, unchanged pantry and automatic expiry passed.');

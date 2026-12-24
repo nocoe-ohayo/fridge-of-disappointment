@@ -7,7 +7,7 @@ const clamp01=x=>Math.max(0,Math.min(1,x));
 let holiday=null,holidayTimer=0;
 const turkey=by('christmasTurkey'),greeting=by('christmasGreeting');
 function refreshHoliday(){
- const leaves=opened.fridge,now=new Date(),active=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()>=24&&now.getDate()<=30;
+ const leaves=opened.fridge,active=globalThis.FridgeHoliday.season(new Date())!==null;
  const visible=!!holiday&&active&&leaves.size>0;
  turkey.hidden=!visible;turkey.closest('.comp').classList.toggle('holiday-visitor',visible);turkey.dataset.side=leaves.has('right')?'right':'left';
  if(visible){turkey.setAttribute('aria-label',holiday.title);turkey.title=holiday.title;}

@@ -24,7 +24,7 @@ All three editions share the same catalog, ranking rules and interface vocabular
 
 ## Downloads
 
-Source version: v1.4.0. Release packages and checksums are available from GitHub Releases.
+Source version: v1.4.1. Release packages and checksums are available from GitHub Releases.
 
 [Latest release](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 

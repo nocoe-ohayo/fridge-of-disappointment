@@ -3,7 +3,8 @@
 const key='fridge.christmasTurkey.v1';
 function season(date=new Date()){
  if(!(date instanceof Date)||!Number.isFinite(date.getTime()))return null;
- return date.getFullYear()===2026&&date.getMonth()===11&&date.getDate()>=24&&date.getDate()<=30?2026:null;
+ const year=date.getFullYear();
+ return year>=2026&&year<=9999&&date.getMonth()===11&&(date.getDate()===24||date.getDate()===25)?year:null;
 }
 function copy(locale='en'){
  if(locale==='zh-Hant'||locale==='yue')return {title:'聖誕火雞',greeting:'聖誕快樂！這隻火雞不是食材。',unlocked:'已解鎖 · 聖誕訪客'};
@@ -16,7 +17,7 @@ function createStore(storage){
  let year=null;
  try{const v=JSON.parse(storage?.getItem(key)||'null');if(Number.isInteger(v)&&v>=2000&&v<=9999)year=v;}catch{}
  return Object.freeze({earned:()=>year, claim(date=new Date()){
-  const current=season(date);if(current===null||current===year)return false;
+  const current=season(date);if(current===null||(year!==null&&current<=year))return false;
   year=current;try{storage?.setItem(key,JSON.stringify(year));}catch{}return true;
  },state(date=new Date(),locale='en'){return {year:season(date),earned:year,...copy(locale)};}});
 }

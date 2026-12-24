@@ -24,7 +24,7 @@ Fridge of Disappointment 是一款基于食材不相容度的跨平台菜谱推�
 
 ## 下载
 
-源码版本：v1.4.0。发行包及校验值请见 GitHub Releases。
+源码版本：v1.4.1。发行包及校验值请见 GitHub Releases。
 
 [最新正式版本](https://github.com/nocoe-ohayo/fridge-of-disappointment/releases/latest)
 
