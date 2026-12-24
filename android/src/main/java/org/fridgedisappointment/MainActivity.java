@@ -46,6 +46,9 @@ public final class MainActivity extends Activity {
     private int migrationPhase; // 1=old file origin, 2=private new-origin import
     private String migrationData;
     private WebMessagePort reportPort;
+    private WebMessagePort newYearPort;
+    private String pendingNewYearLocale;
+    private static final int NEW_YEAR_PERMISSION = 7017;
     private byte[] pendingReport;
     private static boolean onlyQuery(Uri uri, String... keys) {
         java.util.Set<String> names = uri.getQueryParameterNames();
@@ -184,6 +187,7 @@ public final class MainActivity extends Activity {
             web.clearHistory();
             try { attachReportPort(); }
             catch (RuntimeException ignored) { /* Keep copy-report fallback available. */ }
+            try { attachNewYearPort(); } catch(RuntimeException ignored) { /* Notification setting remains unavailable. */ }
         }
     }
     private void attachReportPort() {
@@ -219,6 +223,56 @@ public final class MainActivity extends Activity {
         // A dedicated message channel only to the reserved local HTTPS origin; no JS interface.
         web.postWebMessage(new WebMessage("fridge-report-port-v1", new WebMessagePort[]{ports[1]}),
                 Uri.parse(ASSET_ORIGIN));
+    }
+    private void postNewYearState() {
+        if(newYearPort==null)return;
+        try { newYearPort.postMessage(new WebMessage(new JSONObject()
+             .put("enabled",NewYearReminder.enabled(this)&&NewYearReminder.permitted(this))
+             .put("exact",NewYearReminder.exact(this))
+             .put("permission",NewYearReminder.permitted(this)).toString())); }
+        catch(Exception ignored) {}
+    }
+    private void attachNewYearPort() {
+        if(newYearPort!=null)newYearPort.close();
+        WebMessagePort[] ports=web.createWebMessageChannel();
+        newYearPort=ports[0];
+        newYearPort.setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+            @Override public void onMessage(WebMessagePort port,WebMessage message) {
+                if(web==null||!APP_URL.equals(web.getUrl())||message.getData()==null||message.getData().length()>300)return;
+                try {
+                    JSONObject data=new JSONObject(message.getData());
+                    String action=data.getString("action"),locale=data.optString("locale","en");
+                    if("state".equals(action)) {postNewYearState();return;}
+                    if("exact-settings".equals(action)){
+                        if(android.os.Build.VERSION.SDK_INT>=31&&NewYearReminder.enabled(MainActivity.this)&&!NewYearReminder.exact(MainActivity.this)){
+                            try {startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())));}
+                            catch(Exception ignored){}
+                        }return;
+                    }
+                    if("locale".equals(action)){NewYearReminder.updateLocale(MainActivity.this,locale);postNewYearState();return;}
+                    if(!"set".equals(action)||!(data.opt("enabled") instanceof Boolean))return;
+                    if(!data.getBoolean("enabled")) {NewYearReminder.setEnabled(MainActivity.this,false,locale);postNewYearState();return;}
+                    if(android.os.Build.VERSION.SDK_INT>=33&&!NewYearReminder.permitted(MainActivity.this)){
+                        pendingNewYearLocale=locale;
+                        requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},NEW_YEAR_PERMISSION);
+                    }else if(NewYearReminder.permitted(MainActivity.this))NewYearReminder.setEnabled(MainActivity.this,true,locale);
+                    postNewYearState();
+                } catch(Exception ignored){}
+            }
+        });
+        web.postWebMessage(new WebMessage("fridge-newyear-port-v1",new WebMessagePort[]{ports[1]}),Uri.parse(ASSET_ORIGIN));
+    }
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grants) {
+        super.onRequestPermissionsResult(requestCode,permissions,grants);
+        if(requestCode==NEW_YEAR_PERMISSION){
+            String locale=pendingNewYearLocale;pendingNewYearLocale=null;
+            if(locale!=null&&NewYearReminder.permitted(this))NewYearReminder.setEnabled(this,true,locale);
+            postNewYearState();
+        }
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        postNewYearState();
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
@@ -301,6 +355,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if (reportPort != null) { reportPort.close(); reportPort=null; }
+        if (newYearPort != null) {newYearPort.close();newYearPort=null;}
         pendingReport = null;
         if (web != null) { web.destroy(); web=null; } super.onDestroy();
     }

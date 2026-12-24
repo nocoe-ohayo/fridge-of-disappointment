@@ -4,17 +4,30 @@ import UIKit
 import Foundation
 import CoreTransferable
 import UniformTypeIdentifiers
+import UserNotifications
+
+final class FridgeNotificationDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(_ application:UIApplication,didFinishLaunchingWithOptions launchOptions:[UIApplication.LaunchOptionsKey:Any]?=nil)->Bool {
+        UNUserNotificationCenter.current().delegate=self
+        return true
+    }
+    nonisolated func userNotificationCenter(_ center:UNUserNotificationCenter,willPresent notification:UNNotification,withCompletionHandler completionHandler:@escaping (UNNotificationPresentationOptions)->Void) {
+        completionHandler([.banner,.sound])
+    }
+}
 
 @main
 @MainActor
 struct FridgeApp: App {
     @StateObject private var model=FridgeModel()
+    @UIApplicationDelegateAdaptor(FridgeNotificationDelegate.self) private var notificationDelegate
     var body: some Scene { WindowGroup { RootView(model:model).preferredColorScheme(model.preferredScheme).environment(\.layoutDirection,model.locale=="ar" ? .rightToLeft:.leftToRight) } }
 }
 @MainActor
 struct RootView: View {
     @ObservedObject var model:FridgeModel
     @StateObject private var collections:NativeCollections
+    @Environment(\.scenePhase) private var scenePhase
     init(model:FridgeModel) {
         self.model=model
         _collections=StateObject(wrappedValue:NativeCollections(legacy:model.pantry))
@@ -43,6 +56,9 @@ struct RootView: View {
         .environment(\.defaultMinListRowHeight,52)
         .onAppear { if model.initializationError==nil { collections.restoreActive(model) } }
         .onChange(of:model.pantry) { _,value in collections.capturePantry(value) }
+        .task { await model.refreshNewYearNotification() }
+        .onChange(of:model.localeChoice) { _,_ in Task { await model.refreshNewYearNotification() } }
+        .onChange(of:scenePhase) { _,phase in if phase == .active { Task { await model.refreshNewYearNotification() } } }
     }
 }
 @MainActor
@@ -584,6 +600,14 @@ struct SettingsView:View {
                     })) { Label("鸡 / 坤",systemImage:"gearshape") }
                 }.listRowBackground(rowMaterial)
             }
+            Section {
+                Toggle(isOn:Binding(get:{model.newYearEnabled},set:{value in Task { await model.setNewYearNotifications(value) }})) {
+                    Label{Text(verbatim:model.newYearText.setting)}icon:{Image(systemName:"bell")}
+                }.disabled(model.newYearRequestInProgress).accessibilityIdentifier("new-year-notification")
+                if model.newYearError {
+                    Text(verbatim: model.locale.hasPrefix("zh") ? "请在系统设置中允许通知。":"Check notification permission in system Settings.").font(.footnote).foregroundStyle(.secondary)
+                }
+            } footer: { Text(verbatim: "01/01 · 00:00").font(.footnote) }.listRowBackground(rowMaterial)
             Section {
                 NavigationLink { FeedbackView(model:model).toolbar(.visible,for:.navigationBar) } label:{
                     Label{Text(verbatim:model.string("feedback"))}icon:{Image(systemName:"bubble.left.and.bubble.right")}

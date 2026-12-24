@@ -41,7 +41,7 @@ def verify_archive(archive, runtime):
     prefix = "Fridge of Disappointment/"
     app = prefix + "resources/app/"
     docs = ["README.md", "README.zh-CN.md", "LICENSE", "DATA-LICENSE.md"]
-    desktop = ["package.json", "main.cjs", "protocol-policy.cjs", "icon.png"]
+    desktop = ["package.json", "main.cjs", "protocol-policy.cjs", "newyear-preload.cjs", "newyear-notifications.cjs", "icon.png"]
     sources = {app + name: ROOT / name for name in docs}
     sources |= {app + name: ROOT / "desktop" / name for name in desktop}
     sources |= {app + path.relative_to(ROOT).as_posix(): path

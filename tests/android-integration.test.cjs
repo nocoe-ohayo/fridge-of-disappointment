@@ -6,8 +6,9 @@ const vm=require('node:vm');
 const source=fs.readFileSync('android/src/main/java/org/fridgedisappointment/MainActivity.java','utf8');
 const manifest=fs.readFileSync('android/src/main/AndroidManifest.xml','utf8');
 const bridge=fs.readFileSync('dist/android-report.js','utf8');
-test('Android grants only required INTERNET network permission and preserves WebView boundary',()=>{
-  assert.deepEqual([...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET']);
+test('Android declares only networking and opt-in holiday alarm permissions; preserves WebView boundary',()=>{
+  assert.deepEqual([...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET','android.permission.POST_NOTIFICATIONS','android.permission.RECEIVE_BOOT_COMPLETED','android.permission.SCHEDULE_EXACT_ALARM']);
+  assert.match(manifest,/<receiver android:name="\.NewYearReminder" android:exported="false"/);
   assert.match(manifest,/android:usesCleartextTraffic="false"/);
   assert.match(manifest,/android:allowBackup="false"/);
   for(const setting of ['AllowFileAccess','AllowContentAccess','AllowFileAccessFromFileURLs','AllowUniversalAccessFromFileURLs'])

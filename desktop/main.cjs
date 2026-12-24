@@ -14,6 +14,7 @@ protocol.registerSchemesAsPrivileged([{
 }]);
 
 app.setName('Fridge of Disappointment');
+if(process.platform==='win32') app.setAppUserModelId('org.fridgedisappointment');
 const userData = path.join(app.getPath('appData'), 'FridgeOfDisappointment');
 fs.mkdirSync(userData, { recursive: true });
 app.setPath('userData', userData);
@@ -28,7 +29,7 @@ function createWindow() {
     title: 'Fridge of Disappointment', backgroundColor: '#f6f5f1',
     icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true, show: false,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true }
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, preload:path.join(__dirname,'newyear-preload.cjs') }
   });
 
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -57,6 +58,7 @@ app.whenReady().then(() => {
   });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
+  require("./newyear-notifications.cjs")();
   createWindow();
   app.on('activate', () => {
     if (!BrowserWindow.getAllWindows().length) createWindow();

@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UserNotifications
 
 enum AppSection: Hashable { case pantry, recipes }
 enum ChristmasTurkey {
@@ -15,6 +16,14 @@ enum ChristmasTurkey {
         if locale.hasPrefix("ja") {return ("クリスマスの七面鳥","メリークリスマス！この七面鳥は食材ではありません。","解除済み · クリスマスの来客")}
         if locale.hasPrefix("ko") {return ("크리스마스 칠면조","메리 크리스마스! 이 칠면조는 식재료가 아닙니다.","해금 · 크리스마스 손님")}
         return ("Christmas Turkey","Merry Christmas! This turkey is not an ingredient.","Unlocked · Christmas visitor")
+    }
+}
+enum NewYearSchedule {
+    static func components()->DateComponents {
+        var date=DateComponents()
+        date.calendar=Calendar(identifier:.gregorian)
+        date.month=1;date.day=1;date.hour=0;date.minute=0;date.second=0
+        return date
     }
 }
 @MainActor
@@ -36,6 +45,64 @@ final class FridgeModel: ObservableObject {
     @Published var query=""
     @Published var searchError:String? = nil
     @Published var showAbout=false
+    @Published private(set) var newYearEnabled = UserDefaults.standard.bool(forKey:"fridge.newYearEnabled.v1")
+    @Published private(set) var newYearError = false
+    @Published private(set) var newYearRequestInProgress = false
+    private static let newYearID = "fridge.new-year.annual.v1"
+    private static let newYearCopy: [String:[String]] = {
+        guard let url=Bundle.main.url(forResource:"newyear-copy",withExtension:"json"),
+              let data=try? Data(contentsOf:url),
+              let copy=try? JSONDecoder().decode([String:[String]].self,from:data) else {return [:]}
+        return copy
+    }()
+    var newYearText: (title:String,body:String,setting:String) {
+        let id=locale.lowercased()
+        let lang:String
+        if id.hasPrefix("yue") {lang="yue"}
+        else if id.hasPrefix("zh-hant") || id.hasPrefix("zh-tw") || id.hasPrefix("zh-hk") {lang="zh-Hant"}
+        else if id.hasPrefix("zh") {lang="zh-Hans"}
+        else {lang=String(id.split(separator:"-").first ?? "en")}
+        let fallback=["🎆 Happy New Year! 🎉","May your fridge be full and your year filled with health, happiness and fulfilled wishes! ❤️","New Year greeting"]
+        let candidate=Self.newYearCopy[lang] ?? Self.newYearCopy["en"] ?? fallback
+        let values=candidate.count==3 ? candidate : fallback
+        return (values[0],values[1],values[2])
+    }
+    func setNewYearNotifications(_ enabled:Bool) async {
+        guard !newYearRequestInProgress else{return}
+        newYearRequestInProgress=true
+        defer {newYearRequestInProgress=false}
+        let center=UNUserNotificationCenter.current()
+        newYearError=false
+        if !enabled {
+            newYearEnabled=false; defaults.set(false,forKey:"fridge.newYearEnabled.v1")
+            center.removePendingNotificationRequests(withIdentifiers:[Self.newYearID])
+            return
+        }
+        do {
+            let granted=try await center.requestAuthorization(options:[.alert,.sound])
+            guard granted else {newYearError=true;return}
+            newYearEnabled=true;defaults.set(true,forKey:"fridge.newYearEnabled.v1")
+            await refreshNewYearNotification()
+        } catch {newYearError=true}
+    }
+    func refreshNewYearNotification() async {
+        guard newYearEnabled else{return}
+        let center=UNUserNotificationCenter.current()
+        let status=await center.notificationSettings().authorizationStatus
+        guard status == .authorized || status == .provisional || status == .ephemeral else {
+            newYearEnabled=false;newYearError=true;defaults.set(false,forKey:"fridge.newYearEnabled.v1")
+            center.removePendingNotificationRequests(withIdentifiers:[Self.newYearID]);return
+        }
+        let text=newYearText,content=UNMutableNotificationContent()
+        let pending=await center.pendingNotificationRequests()
+        if pending.contains(where: {$0.identifier==Self.newYearID && $0.content.title==text.title && $0.content.body==text.body && $0.trigger?.repeats==true}) {newYearError=false;return}
+        content.title=text.title;content.body=text.body;content.sound = .default
+        let trigger=UNCalendarNotificationTrigger(dateMatching:NewYearSchedule.components(),repeats:true)
+        do {
+            try await center.add(UNNotificationRequest(identifier:Self.newYearID,content:content,trigger:trigger))
+            newYearError=false
+        } catch {newYearError=true}
+    }
     @Published private(set) var christmasTurkeyYear: Int? = {
         let year=UserDefaults.standard.integer(forKey:"fridge.christmasTurkey.v1")
         return (2000...9999).contains(year) ? year : nil

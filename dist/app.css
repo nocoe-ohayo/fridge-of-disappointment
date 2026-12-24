@@ -1198,3 +1198,6 @@ dialog.settings-screen .settings-title {font-weight:700;letter-spacing:-.04em;}
 .global-contribution-row {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--space-8);align-items:center;padding:var(--space-8) 0;border-top:var(--hairline) solid var(--control-border);font-size:var(--type-13);}
 .global-contribution-row strong {font-variant-numeric:tabular-nums;}
 .global-contribution-row span:last-child {text-align:end;color:var(--secondary);}
+
+.newyear-notice{position:fixed;inset:auto 1rem 5.375rem;max-width:26.25rem;margin:auto;padding:1.25rem;border-radius:1.25rem;background:var(--surface);color:var(--text);box-shadow:var(--shadow-modal);z-index:99999;line-height:1.55;}
+.newyear-notice p{margin:.6em 0 1em}

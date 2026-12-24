@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const STATIC_ASSETS = new Set([
-  'index.html', 'app.css', 'tokens.css', 'app.js', 'android-report.js', 'design-spec.js',
+  'index.html', 'app.css', 'tokens.css', 'app.js', 'android-report.js', 'newyear.js', 'newyear-bridge.js', 'design-spec.js',
   'i18n.js', 'glass.js', 'kun-welcome.svg', 'kun-exile.svg', 'engine.js',
   'data.js', 'recipe-guidance.js', 'brand-youtube.svg', 'brand-tiktok.svg',
   'brand-tiktok-dark.svg', 'brand-douyin.svg', 'brand-douyin-dark.svg',

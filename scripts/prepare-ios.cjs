@@ -10,6 +10,7 @@ require('./prepare-data.cjs').prepareData();
 const read = p => fs.readFileSync(path.join(root,p),'utf8');
 const out = path.join(root,'ios','Generated');
 fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'newyear-copy.json'),JSON.stringify(require('../dist/newyear.js').messages));
 const sceneOut=path.join(out,'ApplianceScene');
 fs.mkdirSync(sceneOut,{recursive:true});
 for(const name of ['appliance-scene.html','holiday.js','christmas-turkey.svg','appliance-scene.css','appliance-ui.js','appliance-fluid.js','appliance-volume.js','appliance-vapor.js'])fs.copyFileSync(path.join(root,'dist',name),path.join(sceneOut,name));

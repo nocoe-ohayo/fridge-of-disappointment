@@ -19,7 +19,7 @@ test('existing static control ids, catalog, ranking and Android permission bound
   assert.equal(crypto.createHash('sha256').update(data).digest('hex'),baseline.unchanged['dist/data.js']);
   const manifest=fs.readFileSync('android/src/main/AndroidManifest.xml','utf8');
   const perms=[...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/g)].map(m=>m[1]).sort();
-  assert.ok(perms.every(p=>p==='android.permission.INTERNET'), 'No new permissions except HTTPS networking');
+  assert.deepEqual(perms,['android.permission.INTERNET','android.permission.POST_NOTIFICATIONS','android.permission.RECEIVE_BOOT_COMPLETED','android.permission.SCHEDULE_EXACT_ALARM'].sort(),'Only explicitly requested networking and New Year notification permissions');
   const source=fs.readFileSync('android/src/main/java/org/fridgedisappointment/MainActivity.java','utf8');
   assert.ok(source.includes('https://github.com/nocoe-ohayo/fridge-of-disappointment/blob/main/docs/token-vocabulary.json'));
   assert.ok(!/setAllowUniversalAccessFromFileURLs\s*\(\s*true/.test(source));

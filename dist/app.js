@@ -1238,6 +1238,7 @@ function changeLocale(next) {
   renderResults();
   showLanguagePicker();
   refreshContentLocale();
+  globalThis.FridgeNewYearBridge.updateLocale(locale);
 }
 
 
@@ -1512,6 +1513,19 @@ function showSettings(){
     },'kun');
     row.dataset.kunSettings='true';extras.append(row);body.append(extras);
   }
+  const newYearGroup=element('div',undefined,'preference-group');
+  const copy=globalThis.FridgeNewYear.copy(locale),reminder=globalThis.FridgeNewYearBridge.state();
+  const label=reminder.platform==='android'?(reminder.exact?'01/01 · 00:00':'01/01 · 00:00 ~'):'01/01 · 00:00';
+  const item=element('label',undefined,'preference-row');
+  const icon=element('span','🎆','preference-icon'); const text=element('span',copy.setting,'preference-label');
+  const toggle=element('input');toggle.type='checkbox';toggle.checked=reminder.enabled;toggle.disabled=reminder.ready===false;toggle.style.accentColor='var(--accent)';
+  toggle.setAttribute('aria-label',copy.setting);toggle.dataset.newyearToggle='true';
+  toggle.addEventListener('change',()=>{globalThis.FridgeNewYearBridge.setEnabled(toggle.checked,locale).catch(()=>{toggle.checked=false})});
+  item.append(icon,text,element('small',label,'preference-value'),toggle);newYearGroup.append(item);
+  const note=locale.startsWith('zh')?(reminder.platform==='android'?'系统通知权限须允许。系统省电可能延迟；精确闹钟获准时尽量准时。':'应用运行时提醒；完全关闭可能收不到。'):(reminder.platform==='android'?'Notification permission required; power saving can delay delivery.':'While the app is running; may not arrive if fully closed.');
+  newYearGroup.append(element('p',note,'settings-note'));
+  if(reminder.platform==='android'&&reminder.enabled&&!reminder.exact)newYearGroup.append(button(locale.startsWith('zh')?'允许精确闹钟':'Enable exact alarm','text-button',()=>globalThis.FridgeNewYearBridge.requestExact()));
+  body.append(newYearGroup);
   const aboutGroup=element('div',undefined,'preference-group');
   aboutGroup.append(preferenceRow('feedback',tr('feedback'),'',showFeedback,'feedback'),
     preferenceRow('info',tr('about'),'',showAboutDetails,'about'));body.append(aboutGroup);
@@ -1641,3 +1655,17 @@ renderPantry();
 renderResults();
 
 refreshContentLocale();
+// Web and unsupported native shells provide a foreground greeting only.
+window.addEventListener('fridge-newyear-state',()=>{
+ const dialog=$('dialog');
+ if(dialog?.open&&dialog.classList.contains('settings-root'))showSettings();
+});
+setInterval(()=>{
+ const greeting=globalThis.FridgeNewYearBridge.foregroundTick(locale);
+ if(!greeting)return;
+ const notice=element('aside',undefined,'newyear-notice');
+ notice.setAttribute('role','status');
+ notice.append(element('strong',greeting.title),element('p',greeting.body),button(tr('done'),'primary',()=>notice.remove()));
+ document.body.append(notice);
+ setTimeout(()=>notice.remove(),60000);
+},1000);

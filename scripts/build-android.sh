@@ -14,11 +14,13 @@ OUT="${OUTPUT_DIR:-build/android}"; mkdir -p "$OUT"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/classes" "$TMP/dex" "$TMP/assets"
 cp -R dist/. "$TMP/assets/"
+node -e 'process.stdout.write(JSON.stringify(require("./dist/newyear.js").messages))' > "$TMP/assets/newyear-copy.json"
+mapfile -t JAVA_SOURCES < <(find android/src/main/java -name '*.java' -print | sort)
 if command -v javac >/dev/null; then
- javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$TMP/classes" android/src/main/java/org/fridgedisappointment/MainActivity.java
+ javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$TMP/classes" "${JAVA_SOURCES[@]}"
 else
  : "${ECJ_JAR:?Set ECJ_JAR when javac is unavailable}"
- java -jar "$ECJ_JAR" -source 1.8 -target 1.8 -bootclasspath "$ANDROID_JAR" -d "$TMP/classes" android/src/main/java/org/fridgedisappointment/MainActivity.java
+ java -jar "$ECJ_JAR" -source 1.8 -target 1.8 -bootclasspath "$ANDROID_JAR" -d "$TMP/classes" "${JAVA_SOURCES[@]}"
 fi
 "$BUILD_TOOLS/d8" --min-api 23 --lib "$ANDROID_JAR" --output "$TMP/dex" $(find "$TMP/classes" -name '*.class')
 "$BUILD_TOOLS/aapt2" compile --dir android/src/main/res -o "$TMP/resources.zip"
