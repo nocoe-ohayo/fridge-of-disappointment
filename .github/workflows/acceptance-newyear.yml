@@ -1,7 +1,7 @@
 name: New Year notification acceptance (not a release)
 on:
   push:
-    branches: [qa-newyear]
+    branches: [qa-v1.4.2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -134,10 +134,10 @@ jobs:
           keytool -genkeypair -alias "$KEY_ALIAS" -keystore "$KEYSTORE" -storetype PKCS12 -storepass:env KEYSTORE_PASSWORD -keypass:env KEY_PASSWORD -dname "CN=QA Only" -keyalg RSA -keysize 2048 -validity 7
           export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-          export VERSION_NAME=1.4.1 VERSION_CODE=7
+          export VERSION_NAME=1.4.2 VERSION_CODE=8
           bash scripts/build-android.sh
           "$BUILD_TOOLS/apksigner" verify --verbose build/android/Fridge-of-Disappointment.apk
-          "$BUILD_TOOLS/aapt2" dump badging build/android/Fridge-of-Disappointment.apk | grep -F "name='org.fridgedisappointment' versionCode='7' versionName='1.4.1'"
+          "$BUILD_TOOLS/aapt2" dump badging build/android/Fridge-of-Disappointment.apk | grep -F "name='org.fridgedisappointment' versionCode='8' versionName='1.4.2'"
       - name: Boot Android 35 and smoke test installed APK
         shell: bash
         run: |

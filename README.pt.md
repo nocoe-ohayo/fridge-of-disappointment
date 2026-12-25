@@ -55,6 +55,10 @@ P é o conjunto de IDs dos ingredientes disponíveis e R o conjunto exigido por 
 
 Inglês na primeira abertura. A lista pesquisável mantém o inglês no início e chinês simplificado e tradicional no fim; as demais opções são embaralhadas ao iniciar. Nomes e etapas permanecem, em geral, no idioma de origem; alguns modos experimentais usam aproximações. Consulte as [notas de localização](docs/GLASS-I18N.md).
 
+## Traduções com IA
+
+> Versões futuras poderão incluir traduções de receitas geradas por IA e não revisadas por pessoas. Elas serão claramente identificadas e podem conter erros. Quantidades, unidades, temperaturas, tempos de preparo e informações sobre alergênicos devem ser conferidos com o original; conteúdos com dúvidas pendentes ou riscos à segurança serão omitidos. A versão v1.4.1 mantém a política anterior de distribuir apenas traduções revisadas. Correções humanas são bem-vindas.
+
 ## Contribua com as traduções
 
 Contribuições para as traduções são muito bem-vindas! Convidamos especialmente falantes nativos a revisar a interface, os nomes de pratos e ingredientes, as quantidades e as instruções de preparo. Abra uma [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) ou um pull request com o idioma, o texto original e a tradução proposta. Preserve as quantidades, temperaturas, tempos de preparo e informações sobre alergênicos.

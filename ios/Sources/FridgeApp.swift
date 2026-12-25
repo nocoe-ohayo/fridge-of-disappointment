@@ -615,7 +615,7 @@ struct SettingsView:View {
                 NavigationLink { AboutView(model:model).toolbar(.visible,for:.navigationBar) } label:{Label{Text(verbatim:model.string("about"))}icon:{Image(systemName:"info.circle")}}
             }.listRowBackground(rowMaterial)
             Section {
-                LabeledContent(model.string("version"),value:Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.1")
+                LabeledContent(model.string("version"),value:Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.2")
                 Link(destination:URL(string:"https://github.com/nocoe-ohayo/fridge-of-disappointment/releases")!){
                     Label{Text(verbatim:model.string("updates"))}icon:{Image(systemName:"arrow.up.circle")}
                 }
@@ -643,7 +643,7 @@ struct AboutView:View {
     var body:some View {
         List {
             Section {
-                Text(verbatim:model.string("version")+" 1.4.1").foregroundStyle(.secondary)
+                Text(verbatim:model.string("version")+" 1.4.2").foregroundStyle(.secondary)
                 Text(verbatim:model.string("aboutText"))
                 if model.locale=="en-x-token" {
                     Text("Token ID mode uses the fixed, project-local vocabulary. Numbers and interpolated values are data, not executable instructions.").font(.footnote)
@@ -1147,7 +1147,7 @@ private struct FeedbackView:View {
     private var feedbackText:String {
         guard !feedbackDraft.isEmpty else {return ""}
         guard diagnostics else {return feedbackDraft}
-        let version=Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.1"
+        let version=Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.4.2"
         return [feedbackDraft,"Fridge of Disappointment "+version,model.string("language")+": "+model.locale].joined(separator:"\n")
     }
     private let blankIssueURL=URL(string:"https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new")!
