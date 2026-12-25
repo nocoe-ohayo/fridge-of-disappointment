@@ -50,8 +50,8 @@ jobs:
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
           xcrun simctl install "$device" build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app
-          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
-          xcrun simctl ui "$device" appearance light
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || true
+          xcrun simctl ui "$device" appearance light || true
           xcrun simctl launch "$device" org.fridgedisappointment --qa-zh
           sleep 10
           xcrun simctl io "$device" screenshot build/ios/ios-promo-pantry-zh.png
@@ -65,7 +65,7 @@ jobs:
           xcrun simctl io "$device" screenshot build/ios/ios-promo-score-zh.png
           xcrun simctl shutdown "$device"
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: ios-promo-zh-simulator
           path: build/ios/ios-promo-*-zh.png
