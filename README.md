@@ -69,6 +69,10 @@ Ingredients are matched by catalog ID. The model does not evaluate quantities, s
 
 The application includes modern and historical languages, regional varieties, constructed languages, phonetic transcriptions and experimental text encodings. Choose a language in Settings; English is the initial default. A searchable list keeps English first and Simplified and Traditional Chinese last, with a fixed factory order for the remaining languages. Interface strings are localized; recipe translations without human review are excluded from this release and missing translations are indicated. Some experimental options use partial dictionaries or approximations rather than complete translations. See [localization notes](docs/GLASS-I18N.md).
 
+## AI translation policy
+
+> Future releases may include AI-generated recipe translations that have not been reviewed by a human. These translations will be clearly labeled and may contain errors. Ingredient quantities, units, temperatures, cooking times and allergen-related information must be checked against the source; unresolved or unsafe content will be withheld. Version v1.4.1 retains its previous reviewed-only distribution policy. Human corrections are always welcome.
+
 ## Help with translations
 
 Translation contributions are very welcome! In particular, native speakers can help review interface text, dish and ingredient names, measurements, and cooking instructions. Please open an [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) or pull request with the language, original text, and proposed translation. Preserve the original quantities, temperatures, cooking times, and allergen information. See the [translation contribution guide](CONTRIBUTING.md) for correction and batch-review forms.

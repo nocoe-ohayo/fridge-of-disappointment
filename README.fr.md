@@ -55,6 +55,10 @@ P désigne l’ensemble des identifiants disponibles et R ceux requis par la rec
 
 Anglais au premier lancement. La liste permet la recherche ; anglais en tête, chinois simplifié et traditionnel en fin, autres entrées mélangées au lancement. Les noms et étapes conservent généralement leur langue d’origine. Certains modes expérimentaux utilisent des approximations. Voir les [notes de localisation](docs/GLASS-I18N.md).
 
+## Traductions par IA
+
+> Les prochaines versions pourront inclure des traductions de recettes générées par IA et non relues par une personne. Elles seront clairement signalées et pourront contenir des erreurs. Les quantités, unités, températures, temps de cuisson et informations sur les allergènes doivent être vérifiés dans le texte original ; les contenus présentant des doutes non résolus ou des risques de sécurité seront écartés. La version v1.4.1 conserve sa politique de diffusion des traductions relues. Les corrections humaines sont les bienvenues.
+
 ## Contribuer aux traductions
 
 Vos contributions aux traductions sont les bienvenues ! Nous invitons notamment les locuteurs natifs à relire l’interface, les noms de plats et d’ingrédients, les quantités et les instructions de préparation. Ouvrez une [issue](https://github.com/nocoe-ohayo/fridge-of-disappointment/issues/new/choose) ou une pull request avec la langue, le texte original et votre proposition. Respectez les quantités, températures, temps de cuisson et informations sur les allergènes.
