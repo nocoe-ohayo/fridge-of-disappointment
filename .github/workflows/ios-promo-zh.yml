@@ -1,4 +1,4 @@
-name: iOS Chinese promo screenshot QA (not a release)
+name: iOS Chinese homepage screenshot QA (not a release)
 on:
   push:
     branches: [qa-ios-promo-zh]
@@ -17,6 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Start simulator while preparing app
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if k.endswith("iOS-26-5") for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          echo "IOS_PROMO_DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
       - name: Prepare checked-in source data
         run: node scripts/prepare-ios.cjs
       - name: Load QA-only sample dictionary
@@ -39,35 +45,44 @@ jobs:
           mkdir -p build/ios
           swiftc ios/Sources/ContentLocalization.swift ios/Tests/ContentLocalizationCheck.swift -o build/ios/content-check
           build/ios/content-check ios/Generated/content-locales ios/Generated/languages.json
+      - name: Select sample pantry on launch (Debug screenshot fixture only)
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('ios/Sources/FridgeModel.swift')
+          s=p.read_text()
+          target='        if ProcessInfo.processInfo.arguments.contains("--qa-zh") {'
+          assert s.count(target)==1
+          s=s.replace(target,'        if ProcessInfo.processInfo.arguments.contains("--qa-home") { tab = .pantry }\n'+target)
+          p.write_text(s)
+          PY
       - name: Build original native SwiftUI app in Debug
         run: |
           set -o pipefail
           xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/sim CODE_SIGNING_ALLOWED=NO build
-      - name: Capture actual iOS 26.5 simulator
+      - name: Capture Chinese homepage after WKWebView loads
         run: |
           set -euo pipefail
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if k.endswith("iOS-26-5") for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
-          xcrun simctl boot "$device"
+          device="$IOS_PROMO_DEVICE"
           xcrun simctl bootstatus "$device" -b
           xcrun simctl install "$device" build/ios/sim/Build/Products/Debug-iphonesimulator/Fridge.app
           xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || true
           xcrun simctl ui "$device" appearance light || true
-          xcrun simctl launch "$device" org.fridgedisappointment --qa-zh
-          sleep 10
-          xcrun simctl io "$device" screenshot build/ios/ios-promo-pantry-zh.png
-          xcrun simctl terminate "$device" org.fridgedisappointment
-          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh
-          sleep 10
-          xcrun simctl io "$device" screenshot build/ios/ios-promo-recipes-zh.png
-          xcrun simctl terminate "$device" org.fridgedisappointment
-          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh --qa-score
-          sleep 12
-          xcrun simctl io "$device" screenshot build/ios/ios-promo-score-zh.png
-          xcrun simctl shutdown "$device"
+          xcrun simctl launch "$device" org.fridgedisappointment --qa-sample --qa-zh --qa-home
+          sleep 40
+          xcrun simctl io "$device" screenshot build/ios/ios-home-40s-zh.png
+          sleep 40
+          xcrun simctl io "$device" screenshot build/ios/ios-home-80s-zh.png
+          sleep 40
+          xcrun simctl io "$device" screenshot build/ios/ios-home-120s-zh.png
+          xcrun simctl spawn "$device" log show --last 3m --predicate 'subsystem CONTAINS "WebKit"' --style compact > build/ios/webkit.log 2>&1 || true
+          xcrun simctl shutdown "$device" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ios-promo-zh-simulator
-          path: build/ios/ios-promo-*-zh.png
+          name: ios-homepage-zh-simulator
+          path: |
+            build/ios/ios-home-*-zh.png
+            build/ios/webkit.log
           if-no-files-found: error
           retention-days: 7
