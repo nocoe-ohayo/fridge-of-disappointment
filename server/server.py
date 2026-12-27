@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anonymous, opt-in global challenge score aggregate. Python 3 standard library."""
+"""Challenge score aggregate. Stdlib only."""
 import datetime
 import ipaddress
 import json
@@ -38,9 +38,8 @@ class Store:
         db.row_factory=sqlite3.Row
         return db
     def stats(self):
-        # One read snapshot keeps the headline and trend internally consistent.
-        # UTC day aggregates only; do not expose per-event IDs, timestamps or
-        # low-sample buckets, which could reveal individual challenge scores.
+        # one snapshot so headline/trend agree. day buckets only,
+        # nothing per-event, small buckets hidden
         today=datetime.datetime.now(datetime.timezone.utc).date()
         start=today-datetime.timedelta(days=TREND_DAYS-1)
         end=today+datetime.timedelta(days=1)
@@ -98,7 +97,7 @@ def json_data(payload):
 def handler(store,limiter,trust_proxy=False):
     class Handler(BaseHTTPRequestHandler):
         server_version="FridgeAggregate/1"
-        # No raw IP, User-Agent or request content logging.
+        # no request logging
         def log_message(self,*args): pass
         def setup(self):
             super().setup()

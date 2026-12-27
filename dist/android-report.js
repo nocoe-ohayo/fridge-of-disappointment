@@ -1,4 +1,4 @@
-// No-op outside the Android app's reserved virtual HTTPS origin.
+// android app only, no-op elsewhere
 (function(root) {
   'use strict';
   if (location.origin !== 'https://appassets.androidplatform.net') return;

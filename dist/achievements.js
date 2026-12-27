@@ -17,8 +17,7 @@
       String(date.getDate()).padStart(2, '0');
   }
 
-  // Gregorian civil dates are indexed at UTC midnight, so daylight-saving
-  // changes and time-of-day offsets never break consecutive local dates.
+  // dates pinned to UTC midnight, DST kept breaking streaks
   function dayNumber(day) {
     if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
     const [year, month, dayOfMonth] = day.split('-').map(Number);
@@ -60,7 +59,7 @@
     function all() {
       try {
         const raw = storage?.getItem(KEY);
-        // Retain a pending in-memory update if the browser denied writing.
+        // keep it in memory if storage said no
         const persisted = raw == null ? [] : sanitize(JSON.parse(raw));
         memory = sanitize([...persisted, ...memory]);
       } catch { /* malformed or unavailable storage: this session still works */ }
@@ -120,8 +119,7 @@
 
   function percentText(row) {
     const pct = roundedPercent(row);
-    // A result may round to 0% / 100% without being precisely 0% / 100%.
-    // In the result UI the actual matched/total ratio is shown alongside it.
+    // 0% on screen might just be rounding, UI shows the real ratio too
     return String(pct) + '% (' + row.matched + '/' + row.total + ')';
   }
 
@@ -151,7 +149,7 @@
           : roundedPercent(row) !== target) continue;
       if (min != null && row.total < min) continue;
       if (max != null && row.total > max) continue;
-      // Unknown or zero source times cannot be claimed as within a limit.
+      // no time on the recipe = not under the limit
       const knownTime = row.recipe.minutes;
       if (minutes != null && !(Number.isFinite(knownTime) && knownTime > 0 && knownTime <= minutes)) continue;
       result.push(row);

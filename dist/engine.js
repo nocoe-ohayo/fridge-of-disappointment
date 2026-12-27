@@ -101,7 +101,7 @@
   }
 
   function compareRecipes(a, b, normal) {
-    // Compare the fractions before rounding for display.
+    // fractions first, rounding is just for display
     const cross = a.matched * b.total - b.matched * a.total;
     if (cross) return normal ? -cross : cross;
 
@@ -123,8 +123,7 @@
       .sort((a, b) => compareRecipes(a, b, normal));
   }
 
-  // Empty pantries can take an explicit challenge without changing the
-  // existing conventional ranking/empty-state behavior.
+  // empty fridge still gets the challenge rows
   function challengeRows(recipes, pantry, options = {}) {
     const owned = new Set(pantry);
     return recipes.filter(recipe => matchesFilters(recipe, options))

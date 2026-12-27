@@ -66,7 +66,7 @@ function element(tag, text, className) {
   return node;
 }
 
-// Decorative artwork is separate from actions and carries no translated text.
+// artwork only, nothing to translate here
 function artwork(kind, className = 'empty-art') {
   const art = element('img', undefined, className);
   art.src = kind === 'fridge' ? 'art-fridge.svg' : 'art-setting.svg';
@@ -172,7 +172,7 @@ function applyLocale() {
     '#daily-challenge span':'dailyChallenge', '#random-challenge span':'randomChallenge',
     '#shopping-home span':'shoppingList'
   };
-  // Group heading ordinal is defined by the two explicit groups, not DOM type order.
+  // group order comes from the groups, not the DOM
   delete controls['.group-header:nth-of-type(1)'];
   for (const [selector, key] of Object.entries(controls)) set(selector, key);
   $('daily-challenge').setAttribute('aria-label',accessibleText('dailyChallenge'));
@@ -352,7 +352,7 @@ function measureContent(item) {
   if(item.raw)return localizedNotice()[2];
   const unit=item.unit&&content.localize(item.unit,locale,'measurement');
   const note=item.note&&content.localize(item.note,locale,'measurement');
-  // Never show an ambiguous bare quantity or omit an untranslated instruction.
+  // don't show a quantity we can't explain
   if(unit?.fallback||note?.fallback)return localizedNotice()[2];
   if(item.quantity!=null&&!/^[\d\s.,/½⅓⅔¼¾⅛⅜⅝⅞–-]+$/u.test(String(item.quantity)))return localizedNotice()[2];
   return [item.quantity,unit?.display,note?.display].filter(value=>value!=null&&value!=='').join(' ');
@@ -890,7 +890,7 @@ async function globalRequest(origin,path,body){
     return data;
   }finally{clearTimeout(timer);}
 }
-// Missing low-volume UTC buckets stay gaps, never zeroes or inferred values.
+// missing buckets stay missing, don't fake a zero
 function normalizeCommunityTrend(raw){
   if(!Array.isArray(raw)||raw.length!==7)return null;
   let previous=null;
@@ -1087,13 +1087,12 @@ function makeReportCanvas(values) {
   y=addBlock(tr('recipe'),y,{size:29,weight:600,color:secondary,step:37,cap:3});
   y=addBlock(values.name,y+5,{size:53,weight:700,step:62,cap:5});
   separator(y+18);y+=57;
-  // The strongest punchline is the truthful 0% match. Red is only a
-  // visual flourish; the localized label and exact score convey the meaning.
+  // the 0% is the joke, red is just decoration
   const perfect=values.total>0&&values.matchedCount===0;
   y=addBlock(tr('matched'),y,{size:31,weight:600,color:secondary,step:41,cap:3,x:width/2,align:'center'});
   y=addBlock(values.matched,y+2,{size:148,weight:750,color:perfect?zeroInk:ink,step:158,cap:1,x:width/2,align:'center'});
   const barY=y+13;
-  // True matched ratio, not the rounded display string.
+  // real ratio, not the rounded one
   stack.push(()=>{
     ctx.fillStyle=rule;ctx.fillRect(pad,barY,max,10);
     const filled=Math.max(0,Math.min(1,values.compatibility))*max;
@@ -1164,7 +1163,7 @@ function showDisappointmentReport(row) {
     const save=button(tr('saveReport'),'primary',()=>{
       const a=document.createElement('a');a.download='fridge-disappointment-report.png';a.href=canvas.toDataURL('image/png');
       if(globalThis.FridgeAndroidReport?.save(a.href))return;
-      // Web Share is only invoked on this explicit user click.
+      // share sheet only on tap
       if(reportFile&&typeof navigator.share==='function'&&navigator.canShare?.({files:[reportFile]})){
         navigator.share({files:[reportFile],title:'Fridge of Disappointment'}).catch(error=>{
           if(error?.name!=='AbortError'){document.body.append(a);a.click();a.remove();}
@@ -1216,8 +1215,7 @@ function showFeedback(){
     const url=new URL(ISSUES);
     url.searchParams.set('title',title);
     url.searchParams.set('body',feedbackText());
-    // Long feedback uses copy plus the blank issue composer. A GET request
-    // has a practical length limit; never silently truncate the actual report.
+    // long feedback goes via clipboard, URLs have limits
     issues.href=url.href.length<=7000?url.href:ISSUES;
     issues.dataset.prefilled=String(url.href.length<=7000);
     status.textContent=url.href.length<=7000?'':tr('copyFeedback')+' → '+tr('openIssues');
@@ -1345,7 +1343,7 @@ function bindSheetDrag(){
     if(target.closest('input, textarea, select, [contenteditable], #close-dialog, .settings-back, .atlas-map'))return false;
     if(target.closest('.dialog-grabber'))return true;
     if(!dialog.classList.contains('settings-screen'))return false;
-    // Scrollable content must not dismiss while already scrolled down.
+    // scrolled down? don't dismiss
     return !body.contains(target)||body.scrollTop<=1;
   }
   function begin(kind,id,x,y,target){
