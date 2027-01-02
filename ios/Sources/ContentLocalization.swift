@@ -26,7 +26,7 @@ struct ContentLocalePack: Decodable {
     let locale: String
     let sourceSha256: String
     let entries: [String:String]
-    struct Metadata: Decodable { let expectedEntries:Int?; let productionApproved:Bool?; let humanReviewed:Bool?; let reviewRequired:Bool? }
+    struct Metadata: Decodable { let expectedEntries:Int?; let productionApproved:Bool?; let humanReviewed:Bool?; let reviewRequired:Bool?; let qaMachineTranslationPreview:Bool?; let qaHeldSources:[String]? }
     let metadata: Metadata?
 }
 struct LocalizedRecipeText: Equatable {
@@ -43,8 +43,10 @@ final class ContentLocalizer {
     private var packs: [String:ContentLocalePack] = [:]
     private var missingPacks: Set<String> = []
     private let allowUnreviewed: Bool
-    init(directory: URL?, allowUnreviewed: Bool = false) {
+    private let qaPreview: Bool
+    init(directory: URL?, allowUnreviewed: Bool = false, qaPreview: Bool = false) {
         self.allowUnreviewed=allowUnreviewed
+        self.qaPreview=qaPreview
         self.directory=directory
         config=Self.read(directory?.appendingPathComponent("locales.json"),ContentLocaleConfiguration.self)
         manifest=Self.read(directory?.appendingPathComponent("manifest.json"),ContentLocaleManifest.self)
@@ -87,11 +89,26 @@ final class ContentLocalizer {
         // In Chinese modes even a partial source-language word is not displayed.
         text.range(of:#"[A-Za-z]"#,options:.regularExpression)==nil
     }
+    private func numericLiterals(_ value: String) -> [String] {
+        let normalized = value.precomposedStringWithCompatibilityMapping
+        guard let rx = try? NSRegularExpression(pattern: #"[\\p{N}]+(?:[.,/][\\p{N}]+)?"#) else { return [] }
+        return rx.matches(in: normalized, range: NSRange(normalized.startIndex..., in: normalized)).compactMap {
+            Range($0.range, in: normalized).map { String(normalized[$0]) }
+        }
+    }
+
     func render(_ original:String, locale:String, curated:String?=nil, kind:String="name")->LocalizedRecipeText {
         let m=mapping(locale)
-        let missing=LocalizedRecipeText(original:original,text:unavailable(locale),status:"unavailable")
+        let fallback = LocalizedRecipeText(original: original, text: original, status: "source-fallback")
+        let missing = qaPreview && (kind == "name" || kind == "base" || kind == "step" || kind == "measurement")
+            ? fallback : LocalizedRecipeText(original: original, text: unavailable(locale), status: "unavailable")
+        if qaPreview && (pack(m.base)?.metadata?.qaHeldSources?.contains(original) == true ||
+            (m.stylePack.flatMap { pack($0) }?.metadata?.qaHeldSources?.contains(original) == true)) {
+            return fallback
+        }
         if original.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {return LocalizedRecipeText(original:original,text:original,status:"original")}
         if m.mode=="unsupported" {return missing}
+        if qaPreview && kind=="step" && (m.mode=="style" || m.mode=="approximate") { return fallback }
         if kind=="step" && (m.mode=="symbolic" || (!allowUnreviewed && m.mode=="approximate")) {return missing}
         if m.mode=="style",kind != "measurement",kind != "base",
            let name=m.stylePack, let value=pack(name)?.entries[original],
@@ -103,7 +120,7 @@ final class ContentLocalizer {
         if m.base=="en" || m.mode=="source" {
             text=original;status="original"
         } else if let value=pack(m.base)?.entries[original],!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
-                  !usesChinese(m.base) || readableInChinese(value) {
+                  (!usesChinese(m.base) || readableInChinese(value) || (qaPreview && (m.base == "zh-Latn-x-pinyin" || value.range(of:#"\p{Han}"#,options:.regularExpression) != nil))) {
             text=value;status=allowUnreviewed ? "machine":"reviewed"
         } else if kind=="name",let curated=curated,!curated.isEmpty {
             text=curated;status="approximate"
@@ -116,6 +133,8 @@ final class ContentLocalizer {
            let result=RecipeContentTransforms.apply(transform,text) {
             return LocalizedRecipeText(original:original,text:result,status:"symbolic")
         }
+        if qaPreview && (kind == "step" || kind == "measurement") && status != "original",
+           numericLiterals(original) != numericLiterals(text) { return fallback }
         let finalStatus=(m.mode=="style" || m.mode=="approximate" || m.mode=="symbolic") ? "approximate":status
         var display=text
         if m.mode=="style" && allowUnreviewed && (kind=="name" || kind=="step") {
@@ -158,12 +177,15 @@ final class ContentLocalizer {
         let m=mapping(locale),zh=locale.hasPrefix("zh") || locale=="yue",hant=locale=="zh-Hant"
         if m.mode=="unsupported" {return zh ? "此语言暂无食谱翻译。":"Recipe translation is unavailable in this language."}
         if m.mode=="symbolic" {return zh ? "文字编码仅供娱乐，烹饪请切换至英文。":"Experimental encoding; switch to English before cooking."}
-        if m.mode=="style" {return zh ? "语言彩蛋仅供娱乐，烹饪请切换至英文。":"Experimental style; switch to English before cooking."}
+        if m.mode=="style" {return zh ? "AI 语言彩蛋仅供娱乐，烹饪请切换至英文。":"AI style preview for entertainment; switch to English before cooking."}
         if m.mode=="approximate" {return zh ? "食谱内容使用近似语言，并非专业翻译。":"Recipe content uses an approximate base language, not a verified translation."}
         if m.base=="en" || m.mode=="source" {return ""}
         guard let active=pack(m.base) else {return hant ? "食譜語言包不可用，未翻譯內容不顯示。":(zh ? "食谱语言包不可用，未翻译内容不显示。":"Recipe translation pack unavailable; untranslated content is hidden.")}
         if let total=active.metadata?.expectedEntries,total>active.entries.count {
             return hant ? "已翻譯 \(active.entries.count)/\(total) 條內容；部分食譜內容暫不可用。":(zh ? "已翻译 \(active.entries.count)/\(total) 条内容；部分食谱内容暂不可用。":"Partially translated catalog (\(active.entries.count)/\(total) strings); some content is unavailable.")
+        }
+        if qaPreview {
+            return hant ? "AI 翻譯測試版，未經獨立人工校對；請以原文為準。" : (zh ? "AI 翻译测试版，未经独立人工校对；请以原文为准。" : "AI translation preview; not independently human-reviewed. Refer to the original.")
         }
         return allowUnreviewed ? (zh ? "此为未经正式复核的测试语言包，勿用于烹饪。":"Experimental translation; not approved for cooking.") : ""
     }
