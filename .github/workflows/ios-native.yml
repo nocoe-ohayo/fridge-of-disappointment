@@ -28,6 +28,8 @@ jobs:
           node-version: '22'
       - name: Verify Xcode 26 and simulator runtimes
         run: xcodebuild -version && xcodebuild -showsdks && xcrun simctl list runtimes
+      - name: Verify and unpack all QA translation shards
+        run: python3 scripts/unpack-qa-ai-packs.py
       - name: Generate exact shared offline data
         run: node scripts/prepare-ios.cjs
       - name: Swift and JavaScript ranking parity
@@ -42,11 +44,11 @@ jobs:
       - name: Build native iOS simulator app
         run: |
           set -o pipefail
-          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/sim CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/sim CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS='DEBUG FRIDGE_AI_TRANSLATION_QA' build
       - name: Build unsigned iPhone device app
         run: |
           set -o pipefail
-          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/device CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project ios/Fridge.xcodeproj -scheme Fridge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/device CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS=FRIDGE_AI_TRANSLATION_QA build
       - name: Package unsigned outputs
         run: |
           set -euo pipefail
