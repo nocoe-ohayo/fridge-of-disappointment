@@ -169,45 +169,21 @@ struct PantryView: View {
         .toolbar{AppControls(model:model)}
     }
 }
-@available(iOS 26.0, *)
 @MainActor
-struct NativeGlassModeBar:View {
-    @ObservedObject var model:FridgeModel
-    @Namespace private var glass
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    var body:some View {
-        GlassEffectContainer(spacing:8) {
-            HStack(spacing:8) {
-                ForEach(RecommendationMode.allCases,id:\.self){mode in
-                    if model.mode == mode {
-                        modeButton(mode).glassEffect(.regular.interactive(),in:.capsule).glassEffectID("ranking-segment",in:glass)
-                    } else {modeButton(mode)}
-                }
-            }
+struct RankingModeBar: View {
+    @ObservedObject var model: FridgeModel
+
+    var body: some View {
+        Picker(selection: $model.mode, label: Text(verbatim: model.string("ranking"))) {
+            Text(verbatim: model.string("missing"))
+                .tag(RecommendationMode.inverse)
+                .accessibilityIdentifier("mode-inverse")
+            Text(verbatim: model.string("available"))
+                .tag(RecommendationMode.normal)
+                .accessibilityIdentifier("mode-normal")
         }
-    }
-    private func modeButton(_ mode:RecommendationMode)->some View {
-        Button {
-            withAnimation(reduceMotion ? nil : .spring(response:0.28,dampingFraction:0.7)){model.mode=mode}
-        } label:{Text(verbatim:model.string(mode == .inverse ? "missing":"available")).font(.subheadline.weight(model.mode==mode ? .semibold:.regular)).frame(maxWidth:.infinity,minHeight:44).contentShape(Rectangle())}
-        .buttonStyle(.plain)
-        .foregroundStyle(model.mode==mode ? Color.accentColor:Color.secondary)
-        .accessibilityAddTraits(model.mode==mode ? [.isSelected]:[])
-        .accessibilityIdentifier(mode == .inverse ? "mode-inverse":"mode-normal")
-    }
-}
-@MainActor
-struct RankingModeBar:View {
-    @ObservedObject var model:FridgeModel
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    var body:some View {
-        if #available(iOS 26.0,*), !reduceTransparency {NativeGlassModeBar(model:model)}
-        else {
-            Picker(selection:$model.mode,label:Text(verbatim:model.string("ranking"))){
-                Text(verbatim:model.string("missing")).tag(RecommendationMode.inverse)
-                Text(verbatim:model.string("available")).tag(RecommendationMode.normal)
-            }.pickerStyle(.segmented)
-        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("ranking-mode")
     }
 }
 @MainActor
@@ -467,7 +443,19 @@ struct RecipeDetailView:View {
                         HStack(alignment:.top,spacing:12) {
                             Text(verbatim:String(index+1)).font(.headline.monospacedDigit()).foregroundStyle(Color.accentColor)
                             VStack(alignment:.leading,spacing:6) {
+                                #if FRIDGE_AI_TRANSLATION_QA
+                                let translated = model.contentText(step.text,kind:"step")
+                                if translated.differs && translated.status != "unavailable" {
+                                    Text(verbatim: model.locale.hasPrefix("zh") ? "AI 译文 · 仅供参考" : "AI translation · reference only")
+                                        .font(.caption2).foregroundStyle(.secondary)
+                                    Text(verbatim: translated.text)
+                                    Text(verbatim: step.text).font(.subheadline).foregroundStyle(.secondary)
+                                } else {
+                                    Text(verbatim: step.text)
+                                }
+                                #else
                                 Text(verbatim:model.contentText(step.text,kind:"step").text)
+                                #endif
                                 if let minutes=step.minutes,minutes>0 {
                                     Text(verbatim:model.string("min",["n":minutes])).font(.caption).foregroundStyle(.secondary)
                                 }
@@ -528,11 +516,19 @@ struct RecipeDetailView:View {
                 VStack(alignment:.leading,spacing:4) {
                     let label=model.ingredientText(item.id,item.name)
                     Text(verbatim:label.text)
+                    #if FRIDGE_AI_TRANSLATION_QA
+                    if label.differs {
+                        Text(verbatim:label.original).font(.caption).foregroundStyle(.secondary)
+                    }
+                    #endif
                     ForEach(Array(measurements(for:item).enumerated()),id:\.offset) { _,measurement in
                         // Preserve source quantities while translating display labels and measures.
                         let name=model.contentText(measurement.name,kind:"name")
                         if name.original != label.original {
                             Text(verbatim:name.text).font(.caption)
+                            #if FRIDGE_AI_TRANSLATION_QA
+                            if name.differs { Text(verbatim:name.original).font(.caption).foregroundStyle(.secondary) }
+                            #endif
                         }
                         if !measurement.amount.isEmpty {Text(verbatim:model.measureText(measurement)).font(.caption).foregroundStyle(.secondary)}
                     }
