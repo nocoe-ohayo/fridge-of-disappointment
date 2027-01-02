@@ -52,7 +52,9 @@ final class FridgeModel: ObservableObject {
     // never read an unreviewed translation pack even if it is accidentally bundled.
     private let content:ContentLocalizer = {
         let dir=Bundle.main.resourceURL?.appendingPathComponent("content-locales",isDirectory:true)
-        #if DEBUG
+        #if FRIDGE_AI_TRANSLATION_QA
+        return ContentLocalizer(directory:dir,allowUnreviewed:true,qaPreview:true)
+        #elseif DEBUG
         return ContentLocalizer(directory:dir,allowUnreviewed:true)
         #else
         return ContentLocalizer(directory:dir)
@@ -120,6 +122,10 @@ final class FridgeModel: ObservableObject {
     func canShowMethod(_ steps:[CookingStep])->Bool {content.canShowMethod(steps.map(\.text),locale:locale)}
     func measureText(_ measurement:Ingredient)->String {
         if locale=="en" {return measurement.amount}
+        #if FRIDGE_AI_TRANSLATION_QA
+        // Amounts stay authoritative; translated label text is supplementary.
+        return measurement.amount
+        #else
         if let raw=measurement.raw,!raw.isEmpty {
             let translated=contentText(raw,kind:"measurement")
             // Only show a translated raw measure if all numerical tokens are retained exactly.
@@ -145,6 +151,7 @@ final class FridgeModel: ObservableObject {
         // If any unit, quantity or note is unavailable, do not expose an incomplete measure.
         if parts.count != [quantity,unit,note].filter({!$0.isEmpty}).count {return content.unavailable(locale)}
         return parts.joined(separator:" ")
+        #endif
     }
     func contentText(_ value:String, curated:String?=nil, kind:String="name")->LocalizedRecipeText {
         content.render(value,locale:locale,curated:curated,kind:kind)
@@ -162,7 +169,7 @@ final class FridgeModel: ObservableObject {
     func ingredientName(_ id:String,_ fallback:String)->String { ingredientText(id,fallback).text }
     func recipeName(_ recipe:Recipe)->String { recipeText(recipe).text }
     func countryName(_ name:String)->String{localization.countryLabels[locale]?[name] ?? name}
-    func selectLanguage(_ id:String){localeChoice=id;defaults.set(id,forKey:"fridge.locale")}
+    func selectLanguage(_ id:String){localeChoice=id;searchError=nil;defaults.set(id,forKey:"fridge.locale")}
     func selectKun(_ value:Bool){kun=value;defaults.set(value,forKey:"fridge.kun");selectLanguage("zh-Hans")}
     func setTheme(_ value:String){guard ["auto","light","dark"].contains(value) else{return};theme=value;defaults.set(value,forKey:"fridge.theme")}
     func toggleTheme(current:ColorScheme){setTheme(current == .dark ? "light":"dark")}
