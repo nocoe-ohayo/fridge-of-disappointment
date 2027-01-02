@@ -1,0 +1,130 @@
+{
+  "qa-ai-packs-01.zip": {
+    "sha256": "6cba2b3b26a0fe2d9e4b00a018c8a3c1e167ef6d310adeee58682508bb5fcfbe",
+    "files": {
+      "ang-x-lab.json.gz": "242d38134078e61b5149b4924f448128b238e1ffe758f429e8284ec61e2269c4",
+      "ar.json.gz": "5fc6521b998c51134bd7648fad6bff3b9232dd4beec05fbc606f6c2cfb8ee781",
+      "art-x-doth.json.gz": "9d987c58f982ae98426d5847149d9aad6e76195b157d00d5366faa71b43b8ecb",
+      "art-x-navi.json.gz": "a2a1bbd1850f9a9774da82ad00779923006cef01517fc63a8dade91a60a005f1",
+      "bar.json.gz": "1c5a08dfa16f0f5cc3955c6fea37736fc659b6c60e4438eb4c8af42173e16e98",
+      "de.json.gz": "2d21aff87ef524f4fd38b60d492ba8d892c433e3b2d2f8c7ae0ac514e5bbcef4",
+      "en-x-american.json.gz": "03a3d260e461448c26125bbb17e15f1262bf19e1b050800f51cc5eb55b4c8a20",
+      "en-x-anglish.json.gz": "0b37f35afb5684763acff34c8b4ba9af742f093f305c85af344bca915acfffcf",
+      "en-x-aussie.json.gz": "8120b4dacb60edc5889cb0e245a62f039ddd4fd6daa339a0c17c230400410582",
+      "en-x-bard.json.gz": "68142da6ad948434eb9df44e4caf4d4186d454dbd1519a453241a8619c64a954",
+      "en-x-bbc.json.gz": "127ea343bf7775bde720af67a55303839079fb21696c6bdd9989cea9c13fc6f7",
+      "en-x-brainrot.json.gz": "120d53462acb1cc2daddb3f10d7589af4d22810c70ed3b81f39def81d310b4cb",
+      "en-x-brat.json.gz": "8d917df28f8508573c14ddd3c830234e9993c28ad75f489d1592a4c4b8d01eb7",
+      "en-x-cnn.json.gz": "aa53191da4baada3e87565ba5b35a1cdb01458f7eab0824253a5248a410380a2",
+      "en-x-cockney.json.gz": "29d3c5ce75e9f7c80bbad9122116d7adf65540d659c4c179ab91cba7770054e5",
+      "en-x-corp.json.gz": "7c998415fc451c41e8b8dab76fde25739a188de408794e5e7ab612479d175a42",
+      "en-x-espn.json.gz": "e99332923a0564b0f0950b60a95665b992b64d7c4040be5788f870dc498f54f6",
+      "en-x-late.json.gz": "2263f2b10d585399b1048fcbe1bc4fd62901140be4932dda994b2f05f661f59d",
+      "en-x-lolcat.json.gz": "70e3d17e403f14e62b5cf2c97d4725e2421a9f0f68c253d18f537ee372dad356",
+      "en-x-maid.json.gz": "a044c7c47585af1979588fbcffdd1826ae2ef79ea713126dfb5b531126698c85",
+      "en-x-memes.json.gz": "3b57ebe4429e7d124d7e47d84535687748b251e7772dc9de0efe1ba8efce71c1",
+      "en-x-nacho.json.gz": "b824bbade1edcd1b0e40adbce08fdd28a4ac73e6910d71bd11e7d88c51728379",
+      "en-x-pirate.json.gz": "fceedcb234d3fd258eb0bf9f8a1272ebc62c34a9f3a0bfca8e16152c86849c2f",
+      "en-x-polari.json.gz": "e91e6dd7da8ce91ace7a622ca3d34a185024f221486ed56d17e82e60c33852cc",
+      "en-x-rally.json.gz": "911bcec1d446cbd1f2a59a702472238362f3e075733ea3d1de247cd8831c9087",
+      "en-x-singlish.json.gz": "07878b518a7079682d3b72bbf7aaa6e4d3f4d713823c31522ed02b3de6b85f79",
+      "en-x-sky.json.gz": "fdbeb614f480ae0e11cd21e37f3faea7c9d11c8851e479bfae01684b70971a23",
+      "en-x-xqc.json.gz": "3dd800c7722f706b93552fecf4c7ebd2e1272b782256ad662fe6ba33c632d6c8",
+      "enm.json.gz": "9871911b401b9c9dd271e06102f5b1ef912299a6fcec646b88bbdfb3ac8bb7a9",
+      "eo.json.gz": "fa006ef0496b1549dda475fe3a804b77a243b7bd96fff84e8bb2bfcde45bd655",
+      "es-x-lunfardo.json.gz": "8919345e0cfa13095e0347fca8657a7f43cb5f3bed75e2d1862f8b6aca2f3651"
+    }
+  },
+  "qa-ai-packs-02.zip": {
+    "sha256": "bab44519c93f2b5e745d58ffd8faa7ec47fa4f25a7504bca94ea405169df8c5c",
+    "files": {
+      "es.json.gz": "396899c5c3888bae7fc73cdbe50167aa60153575feb22486995442faeafec96d",
+      "eu.json.gz": "ca1e37ef195443f6b0006a0dc7ed5af17cca48c22471e9425fa529a42fe91327",
+      "fr-x-quebec.json.gz": "15c0f83d0053571fcd9ab0077828d4a8dc3a65d5014758f2ac2fa875d5426c13",
+      "fr.json.gz": "1ab64750301c05b3192db323943b7f64b12ab1e56d6a9b2defb46760eb028466",
+      "ga.json.gz": "b920965a3da66002650a33668c986a00b33e73279dfff30231fc3914e326c3d1",
+      "grc.json.gz": "22a4d8a19d632f9a37601267fceca8824df4eebf9ad3bbaa4bce8fe0afade0a5",
+      "gsw.json.gz": "d496b6662d59553f983deca2afa92b9e8672f3050506761bdee483113b9f3e5f",
+      "hak.json.gz": "e6827f1fe930da4d6c56a5439e6945b4619f11cce3c2dcf6dcc2e0437a45a886"
+    }
+  },
+  "qa-ai-packs-03.zip": {
+    "sha256": "6e1cc76f7f20ed3512706a7cff067e14cdae3db20f688d69dc0f09487d03d44c",
+    "files": {
+      "hi.json.gz": "7a932b40395bbbe251154db45c82e43ca7a58a0542d741c08d8b5eb7a0f69219",
+      "hwc.json.gz": "fee10621a61b1aa2cc326203f315064d20b9a134372aa91caea2b83cd34bbf09",
+      "id.json.gz": "9a6feaa01d1f29d6f034dccdb427b4cdec95e8e138da3f4ff7ff9445fa425440",
+      "it.json.gz": "d5d2cb5ac9050b53fbb85dcb7f692ab382864ea2db412a87b7cfa705a674935d",
+      "ja-x-brat.json.gz": "3abcb8d537d5e5df0a9e9a1bc05e080c2880a747635f333a8653fe8e411de666",
+      "ja-x-chuuni.json.gz": "d960ee3b761e1221efd9280bd6b914aa4dc44feeff3e465bca0390df85c14b7a",
+      "ja-x-kana.json.gz": "e4e549d7d019762a3dae9f17c6ecd6a51e322863f4be3bbc59585ca5e46a36ed",
+      "ja-x-kansai.json.gz": "bcd1c9475b6050421eaf10917f1a5f8c86f1a47d86dc7355a87de56797dc1965",
+      "ja-x-maid.json.gz": "960acf26fc3402e91e1b48f3c9708b60ff57d434ad0ca71803622c275cf84ff4",
+      "ja-x-nacho.json.gz": "8dcbca7e610e5daffdcf813ec289789fb311287d0f53e5f5114b53a0fce8da3b",
+      "ja-x-nhk.json.gz": "1dd22d3fb8a1f98f201c3b0098d9fd3484db6c9e9bf9e57e82cc9f8fb36edf75",
+      "ja-x-sports.json.gz": "e084f06c8e7c30496183456b1758871ab3db9052de9332b21ac0c96c7399a661",
+      "ja-x-tsugaru.json.gz": "5073cf95ea5bbe7495ff2a90e2336c39ad658819a29b97d0480c5277c5fe5d6d",
+      "ja.json.gz": "607a355a1b11b4a3ed1ed1d96b5e9abf1f03b1fe5bcd27dd7a62a8e787fed319",
+      "jam.json.gz": "bd53cc034cbb78526186327ea9883024df16b9877676864f39ff73521c228abf"
+    }
+  },
+  "qa-ai-packs-04.zip": {
+    "sha256": "6c1360709764d95205a3c17f4b6438a5fe304d9c73ad224de5a751770928e9b2",
+    "files": {
+      "jbo.json.gz": "d46489c993e3df289c94772a42f46f192a9b9780dadc0d067771146f87113157",
+      "ko.json.gz": "e7e58f449879f349002f0dc5438663e00643faed21ee7eb7a9519f49d502271b",
+      "la.json.gz": "417fac06f404600e01e500cbad4a66ce428de659518b3d59e8b92403253eae16",
+      "lzh-x-classic.json.gz": "e914e5aa8ad33f417985a729e6f2378e7d8be10752909c9be79b45e0fe7bfc5c",
+      "nan-x-teochew.json.gz": "07f8dc87c322c05b886123f9f21038d16d2400aa056bd758dc1705ce90f8198a",
+      "nan.json.gz": "6bb27fe1576a510f09149fdd255faab1b6382b8abd32a05f3476ef5fd57d4dae",
+      "non.json.gz": "a4e3dfe8c1e5c1b3f6b3ff9b564fc4690e6ee46a44962c5a31a31f75e85363d7",
+      "pt.json.gz": "4b5e3faed27f1b2f6a4e430e896ecb3cc61123c1c0ce539dd161fb7a0a3968f9",
+      "qya-x-lab.json.gz": "98494c528bb6fcd09372c0b6f3c3b75fc252fdbfce09d41c26b2ad0be11d7390"
+    }
+  },
+  "qa-ai-packs-05.zip": {
+    "sha256": "61b7e07a3752f053477be421dda32f23ba7ab51a34f4d7c3d25a9d170d806e8b",
+    "files": {
+      "ru.json.gz": "4adfb131f79d9efd5a6d4e60315317fc2fe18bfc025a25262bf8b3a84e290fa1",
+      "ryu-x-lab.json.gz": "ba6a5132492262a2423ffc69da35afe7e8f1062c0f5eceaf2f5fc870dbf998a4",
+      "sco.json.gz": "6e6fb74b02df89f52fd68cfed79bb0ec422c0071f24cd7c7cb5d2ced98bae293",
+      "sjn-x-lab.json.gz": "428e02ea5f28c964bed567ed6885cf129a53803e509dc4f6c746e103bbd8b46e",
+      "th.json.gz": "cef46cf9469042d36f34164d1b6f23c407170676a5a588f2776276cb6fc936c3",
+      "tlh-x-lab.json.gz": "ad29d8d475a0d749950cb6246611da173f3c32e3b040c255cf1fa5ebd6b18ebd",
+      "tok.json.gz": "f420e54d1fa8500b7787bf0873d8d7e1ad982911ad7f277218759144bbf756e3",
+      "tpi.json.gz": "e07cf36b7cf433fc1f2b400175bc0878d58570401a61947b85ebce065ae27af1",
+      "tr.json.gz": "669ed9e7f3c52ac874dd0dbf36c9d96146c2f8761fd5ea9115f52975ba26830c"
+    }
+  },
+  "qa-ai-packs-06.zip": {
+    "sha256": "6dc391a7cb461abcae084f1bb1dd3eac9ad27d55c43ee0b4731d2113b7088009",
+    "files": {
+      "vi.json.gz": "c0bc6a28dc9b40cc8b80d786ef1d72206d7bf1c53874532a28ddae1ad9acf690",
+      "wuu-x-shanghai.json.gz": "1ebf205339cc95f104cd8f6b086d2c2bd77e1317700bbab90dd45f11a4c5afab",
+      "wuu-x-wenzhou.json.gz": "e49a654128c72d57f5baa64c7d34bd2be604a20b0718b04b336b227abb395c35",
+      "yue.json.gz": "6f36c40a185c740534094c56deaf725d5305a679d7086ec9599d7d4bf0646574",
+      "zh-Hans-x-brat.json.gz": "29c34d9612ebf370703c4dbc8d32f4baa9319a413a7fd2ca7dce68a993a636ee",
+      "zh-Hans-x-cctv.json.gz": "70fa40d997c26d16f7759838ef6ac72e46969ab5f7ad677604135bdb02d09f1b",
+      "zh-Hans-x-chuuni.json.gz": "957045a9fdce1608492bfc68bc6421e6c7b6dfd46e8065e14c272ce26fc1c84a",
+      "zh-Hans-x-ciallo.json.gz": "8856f90652b686297ebaf60a4353853f2a941ef26cb9de3573fbcfd214db6cb7",
+      "zh-Hans-x-click.json.gz": "5c3ecbe7a25e9ed0b3e225c32845dde384325438864e4f6539b479f8c242ac78",
+      "zh-Hans-x-dongbei.json.gz": "3f5152df26c146b6ad6d4b0bd243caa03c7eb762f9393fcea80f1ada9b432e47",
+      "zh-Hans-x-jiahao.json.gz": "9f0b809449206cece9b58648ad360de390df756b5e769ecc645d95d2ce77a9e5",
+      "zh-Hans-x-libai.json.gz": "804fa26b58f34ff04085f2469801854452fa62fe44d990643f4b4d4a4e317c64",
+      "zh-Hans-x-maid.json.gz": "de09ce16634290a763ba0782de24755be700483fe9daafc2559373b46eb030bf",
+      "zh-Hans-x-memes.json.gz": "22ad11e2e3029f0cf20c298b6acedd2863f7b16d8ad3b585d7b2730f50907b90",
+      "zh-Hans-x-nacho.json.gz": "e6777c299a6325f2f87d4fe93ea5a5027786f4f93ee8162ff44df0dc816680f4",
+      "zh-Hans-x-novel.json.gz": "dc7ed4735b02f2126046bc0aaa2c21c938eaef6d8fd516ca50a6ec123f00f3dd",
+      "zh-Hans-x-read.json.gz": "a58933d3436b8b790c939adb201f225282c29992e16e14d0cbada675a2e4e242",
+      "zh-Hans-x-service.json.gz": "75a416478808960ade70010cca5a02ecf4b05106edd8f6fb1b8c6ee082f864d5",
+      "zh-Hans-x-sichuan.json.gz": "07275fbf991ef9669951f58cd51b38c62ae20d358ae3636d0456adc2463fa534",
+      "zh-Hans-x-sino.json.gz": "3407e8b2ecd9d041aedd2b5964c77b4893966cd58406ed2913a1ca3873397214",
+      "zh-Hans-x-sportcn.json.gz": "161907dba6434f4863dcf444eb3d04a66f2ee74780b494f4c6fee3630bffe9c6",
+      "zh-Hans-x-waste.json.gz": "a15d0fc03a5f3aaf772d2f751ab1bf963a84bf6045ef51f159ad10563a92d58f",
+      "zh-Hans.json.gz": "c2c09821739c6197b85ff9e98001704b340c65410e41b5356871455171220693",
+      "zh-Hant-x-scoot.json.gz": "3fccf1b4c1fff9bddee0c96e4a1d87ec79ad0f882e2353ebe053ad2ed9d298d0",
+      "zh-Hant.json.gz": "dee9c1f386a5b94cab1adb06e645b143612f87b0fb69033dd6b8b85be32da7f9",
+      "zh-Latn-x-pinyin.json.gz": "402b44f289d461504d838d9291ed98c48132a1672f9e74a2aaec952aa9a2a007"
+    }
+  }
+}
